@@ -1,0 +1,59 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "flowmap",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const fs=require('fs');require('http').createServer((q,r)=>{r.setHeader('Content-Type','text/html; charset=utf-8');r.end(fs.readFileSync('/Users/farhadattaie/Documents/Claude/Projects/Primary-iD-web/.claude/flowmap-preview/index.html'))}).listen(+process.env.PORT||8765,'127.0.0.1')"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "bjos",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const fs=require('fs');require('http').createServer((q,r)=>{r.setHeader('Content-Type','text/html; charset=utf-8');r.end(fs.readFileSync('/private/tmp/claude-501/s/186385447980/scratchpad/marketing-system/index.html'))}).listen(+process.env.PORT||8766,'127.0.0.1')"
+      ],
+      "port": 8766
+    },
+    {
+      "name": "master",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const fs=require('fs');require('http').createServer((q,r)=>{r.setHeader('Content-Type','text/html; charset=utf-8');r.end(fs.readFileSync('/private/tmp/claude-501/s/186385447980/scratchpad/master-map/index.html'))}).listen(+process.env.PORT||8767,'127.0.0.1')"
+      ],
+      "port": 8767
+    },
+    {
+      "name": "stack",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const fs=require('fs');require('http').createServer((q,r)=>{r.setHeader('Content-Type','text/html; charset=utf-8');r.end(fs.readFileSync('/private/tmp/claude-501/s/186385447980/scratchpad/stack.html'))}).listen(+process.env.PORT||8768,'127.0.0.1')"
+      ],
+      "port": 8768
+    },
+    {
+      "name": "journey-board",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const fs=require('fs'),path=require('path');const R='/private/tmp/claude-501/s/186385447980/scratchpad/jb';require('http').createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u==='/')u='/index.html';const f=path.join(R,u);if(!f.startsWith(R)||!fs.existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('Content-Type',f.endsWith('.jpg')?'image/jpeg':'text/html; charset=utf-8');r.end(fs.readFileSync(f))}).listen(+process.env.PORT||8769,'127.0.0.1')"
+      ],
+      "port": 8769
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New patient flow map</title>
+<meta name="claude:search" content="A swimlane map of how a new patient moves between a dental practice's website, its lead CRM, its call team, its patient platform and its practice management system. Each numbered handoff between systems is coloured by how far along it is, with a filter by how the patient arrives. Below the map, a table of every handoff and the two open decisions: where phone bookings are made and which forms ask which questions.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical and calm, a working document for the team, nothing sold.
+   IDEA: a service blueprint pinned to the clinic wall, lanes of who and what, read left to right.
+   PICTURE: the swimlane itself, with numbered handoffs coloured by their state.
+   COLOUR and TYPE: Primary navy and white, blue for the patient's path, semantic states only; Montserrat structure, Georgia reading.
+   LAYOUT: modest title, path filter and legend, then the map full width; the handoffs and the two decisions below. */
+:root{color-scheme:light dark;
+ --navy:#0E2240;--navy-deep:#07142A;--blue:#24A7E0;--blue-soft:#5BC0EC;--warm:#FEFCF9;
+ --success:#48C28C;--warning:#E8985E;--danger:#D97757;--purple:#7B68EE;
+ --r-chip:8px;--r-card:16px;--r-panel:24px;--r-pill:999px;
+ --display:"Montserrat","Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+ --bg:light-dark(#FFFFFF,#07142A);--card:light-dark(#FEFCF9,#0E2240);--ink:light-dark(#121a2b,#EEF2F8);--soft:light-dark(#3a4a66,#B6C2D6);--muted:light-dark(#7A8695,#8C99AD);
+ --line:light-dark(rgba(14,34,64,.12),rgba(255,255,255,.14));--lane:light-dark(rgba(14,34,64,.035),rgba(255,255,255,.04));--head:light-dark(#0E2240,#FFFFFF)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 var(--serif);overflow-x:clip}
+h1,h2,h3,.lab,button,th,.node,.lane b{font-family:var(--display)}
+h1{font-weight:600;font-size:clamp(30px,4.2vw,48px);line-height:1.08;letter-spacing:-.025em;margin:6px 0 14px;color:var(--head);text-wrap:balance;max-width:24ch}
+h1 em{font-family:var(--serif);font-weight:400;color:var(--blue)}
+h2{font-weight:600;font-size:clamp(23px,3vw,32px);letter-spacing:-.02em;line-height:1.15;margin:0 0 10px;color:var(--head)}
+h3{font-weight:600;font-size:18px;letter-spacing:-.01em;margin:0 0 8px;color:var(--head)}
+p{margin:0 0 12px;color:var(--soft);max-width:68ch}
+.eyebrow{font:600 11px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.band{padding:clamp(26px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+.top{border-bottom:1px solid var(--line)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:18px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 16px;border-radius:var(--r-pill);border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;font-weight:600;letter-spacing:.02em;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 13px var(--display);color:var(--soft)}
+.legend span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.sw{width:22px;height:0;border-top:3px solid;display:inline-block}
+.pathnote{font-size:15px;color:var(--muted);margin-top:8px;min-height:1.5em}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.map{position:relative;min-width:1120px;display:grid;grid-template-columns:150px repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r-panel);overflow:hidden;background:var(--bg)}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.sh{font:600 13px var(--display);color:var(--head);padding:14px 12px 10px;border-bottom:1px solid var(--line)}
+.sh small{display:block;font:400 12px var(--mono);color:var(--muted);margin-top:2px}
+.lane{padding:14px 12px;border-top:1px solid var(--line);background:var(--lane)}
+.lane b{display:block;font-size:14px;font-weight:600;color:var(--head);line-height:1.25}
+.lane small{display:block;font:400 12px var(--mono);color:var(--muted);margin-top:3px}
+.cell{border-top:1px solid var(--line);border-left:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:22px;justify-content:center;min-height:96px}
+.cell.alt{background:var(--lane)}
+.node{position:relative;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:var(--r-chip);padding:8px 10px;font-size:13px;font-weight:500;line-height:1.35;color:var(--ink);box-shadow:0 1px 0 var(--line);transition:opacity .2s}
+.node.decide{border:1.5px dashed var(--warning)}
+.node .tag{display:block;margin-top:5px;font:600 11px var(--display);color:var(--warning)}
+.dim{opacity:.22}
+.badge{cursor:pointer;pointer-events:all}
+.caption{font-size:15px;color:var(--muted);margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:12px;font-weight:600;text-align:left;color:var(--muted);padding:10px 10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--soft)}
+td.n{font:600 14px var(--display);color:var(--head);white-space:nowrap}
+td.ft{font:600 14px/1.35 var(--display);color:var(--head)}
+td .own{display:block;font:400 12px var(--mono);color:var(--muted);margin-top:4px}
+tr.hi td{background:light-dark(rgba(36,167,224,.08),rgba(36,167,224,.14))}
+.pill{display:inline-block;white-space:nowrap;border-radius:var(--r-pill);padding:2px 10px;font:600 12px var(--display);border:1.5px solid;line-height:1.6}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:20px 22px}
+.card ul{margin:6px 0 0;padding-left:18px;color:var(--soft);font-size:15.5px}
+.card li{margin:3px 0}
+.k{font:600 12px var(--display);color:var(--muted);margin-top:12px}
+.k.good{color:var(--success)}.k.cost{color:var(--danger)}
+.decides{margin-top:18px;border-left:3px solid var(--warning);padding:4px 0 4px 16px}
+.ask{font-size:15.5px;color:var(--soft)}
+.ask li{margin:6px 0}
+ol.qs{padding-left:20px;color:var(--soft)}ol.qs li{margin:8px 0}
+footer{border-top:1px solid var(--line);font:400 12px/1.6 var(--mono);color:var(--muted)}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}body{font-size:16px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font:600 11px var(--display);color:var(--muted)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.node{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band top"><div class="wrap">
+ <div class="eyebrow" id="eb">New patient journey</div>
+ <h1>The new patient flow on Subscribili, <em>and the two decisions still open.</em></h1>
+ <p id="lede"></p>
+ <div class="controls">
+  <div class="seg" id="paths" role="group" aria-label="Show a path"></div>
+  <div class="legend" id="legend"></div>
+ </div>
+ <div class="pathnote" id="pathnote"></div>
+</div></section>
+
+<section class="band" style="padding-top:22px"><div class="wrap">
+ <figure style="margin:0">
+  <div class="scroll"><div class="map" id="map" role="img" aria-label="Swimlane map of the new patient flow across seven lanes and six stages, with numbered handoffs between systems."></div></div>
+  <figcaption class="caption">Each number is a handoff between two systems, coloured by how far along it is. Select a number to find it in the table below. On a narrow screen the map scrolls sideways.</figcaption>
+ </figure>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+ <h2>Every handoff, and how far along it is</h2>
+ <p>Taken from the journey record's integrations, so this table and the Blueprint always agree.</p>
+ <table class="stack" id="hand"><thead><tr><th>#</th><th>From and to</th><th>What passes</th><th>State</th><th>Where it stands</th></tr></thead><tbody></tbody></table>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)" id="phone-decision"><div class="wrap">
+ <div class="eyebrow">Open decision</div>
+ <h2 id="ph-q"></h2>
+ <p>Handoffs 9 and 10 on the map. Both options keep Open Dental as the record; they differ in where the booking starts.</p>
+ <div class="grid2" id="ph-opts"></div>
+ <div class="decides"><h3>What decides it</h3><p id="ph-dec" style="margin:0"></p><ul class="ask" id="ph-ask"></ul></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)" id="forms-decision"><div class="wrap">
+ <div class="eyebrow">Open decision</div>
+ <h2 id="fm-q"></h2>
+ <div class="grid3" id="fm-b"></div>
+ <div class="decides"><h3>What decides it</h3><p id="fm-note" style="margin:0"></p><ul class="ask" id="fm-ask"></ul></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+ <h2>Still open with Sudha</h2>
+ <ol class="qs" id="qs"></ol>
+</div></section>
+
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script id="data" type="application/json">{"meta": {"name": "Primary iD · New Patient Workflow", "chapter": "Chapter 1 · The new patient visit", "version": "v4.2", "date": "2026-12-08", "owner": "Farhad Attaie · Chief Ecosystem Architect", "relationship": "The source of truth for every journey at Primary (Farhad, 23 Oct 2026). The Journey Board, this Blueprint, the door pages, the Reach Desk, the Phase 1 Spec, the team desks and every partner version are built from this file and never edited by hand. On prices and the visit itself, Membership PRD v5 wins.", "example": "The screens use one invented example patient, Alex Rivera, run through a copy of the live Primary iD on 26 September 2026. Nothing was sent to GoHighLevel. Alex is not a real patient."}, "flow": {"title": "The new patient flow on Subscribili", "lede": "Where a new patient moves between our website, GoHighLevel, Reach, Subscribili and Open Dental, from the first click to the visit and after. Each numbered handoff is one connection between two systems, with how far along it is.", "lanes": [{"id": "patient", "n": "Patient", "s": "what they see"}, {"id": "web", "n": "Website and Primary iD", "s": "ours"}, {"id": "ghl", "n": "GoHighLevel", "s": "leads, never patients"}, {"id": "reach", "n": "Reach: Cesar", "s": "Mango phone"}, {"id": "sub", "n": "Subscribili", "s": "booking, messages, forms, PulsePay"}, {"id": "od", "n": "Open Dental", "s": "the system of record"}, {"id": "team", "n": "Front desk and clinic", "s": "Silvi, Leo, Dr. Gabi, Mila"}], "stages": [{"id": "find", "n": "Finds us", "steps": "Steps 1 and 2"}, {"id": "id", "n": "Primary iD", "steps": "Step 3"}, {"id": "book", "n": "Books", "steps": "Steps 4 and 5"}, {"id": "wait", "n": "Before the visit", "steps": "Steps 6 to 8"}, {"id": "visit", "n": "The visit", "steps": "Steps 9 to 13"}, {"id": "after", "n": "After", "steps": "Steps 14 and 15, recare"}], "paths": [{"id": "online", "n": "Books online", "d": "From the website or Google, straight to the scheduler."}, {"id": "idfirst", "n": "Primary iD first", "d": "Finishes the Primary iD, then books or gets Cesar's call."}, {"id": "phone", "n": "Calls", "d": "Rings the main number and Cesar books."}], "nodes": [{"id": "p_find", "lane": "patient", "stage": "find", "t": "Sees an ad, searches or is referred", "paths": ["online", "idfirst", "phone"]}, {"id": "p_call", "lane": "patient", "stage": "book", "t": "Calls the main number", "paths": ["phone"]}, {"id": "w_door", "lane": "web", "stage": "find", "t": "Door page: book, start the Primary iD, or call", "paths": ["online", "idfirst", "phone"]}, {"id": "w_id", "lane": "web", "stage": "id", "t": "Primary iD: the basics, then the five dimensions", "paths": ["idfirst", "online", "phone"]}, {"id": "w_record", "lane": "web", "stage": "wait", "t": "The Primary iD, linked to the booking and finished before the visit", "paths": ["online", "idfirst", "phone"]}, {"id": "g_contact", "lane": "ghl", "stage": "id", "t": "Contact, answers, lead source and a pipeline card", "paths": ["idfirst"]}, {"id": "g_stop", "lane": "ghl", "stage": "after", "t": "Stops at booked: never texts a current patient", "paths": ["online", "idfirst", "phone"]}, {"id": "r_call", "lane": "reach", "stage": "book", "t": "Calls within 5 minutes, or answers the call, with the Primary iD in front of him", "paths": ["idfirst", "phone"]}, {"id": "r_book", "lane": "reach", "stage": "book", "t": "Books the visit: in Subscribili or in Open Dental", "flag": "decide", "paths": ["idfirst", "phone"]}, {"id": "r_follow", "lane": "reach", "stage": "after", "t": "Day 3 and day 10 calls for a not-yet", "paths": ["online", "idfirst", "phone"]}, {"id": "s_sched", "lane": "sub", "stage": "book", "t": "Scheduler: insured or member, 60-minute new patient visit (cleaning adds 30); self-pay, $99 Express Visit paid by card", "paths": ["online", "idfirst", "phone"]}, {"id": "s_msgs", "lane": "sub", "stage": "wait", "t": "Welcome with the Primary iD link, confirm 3 days out, remind 1 day out and the same day", "paths": ["online", "idfirst", "phone"]}, {"id": "s_forms", "lane": "sub", "stage": "wait", "t": "New patient forms", "flag": "decide", "paths": ["online", "idfirst", "phone"]}, {"id": "s_yes", "lane": "sub", "stage": "visit", "t": "Savings Calculator, Create Subscriber, plan and consents to sign, PulsePay", "paths": ["online", "idfirst", "phone"]}, {"id": "s_after", "lane": "sub", "stage": "after", "t": "Missed-visit, check-ins and recall by each patient's interval; reactivation after month one", "paths": ["online", "idfirst", "phone"]}, {"id": "o_appt", "lane": "od", "stage": "book", "t": "The appointment and the patient's chart", "paths": ["online", "idfirst", "phone"]}, {"id": "o_chart", "lane": "od", "stage": "wait", "t": "Forms and consents saved to the chart", "paths": ["online", "idfirst", "phone"]}, {"id": "o_ledger", "lane": "od", "stage": "visit", "t": "Payments posted, treatment plan, member pricing", "paths": ["online", "idfirst", "phone"]}, {"id": "t_prep", "lane": "team", "stage": "wait", "t": "Silvi verifies insurance; the Brief and the huddle", "paths": ["online", "idfirst", "phone"]}, {"id": "t_visit", "lane": "team", "stage": "visit", "t": "Check-in ($99 on the terminal if not paid), records, Dr. Gabi's read, Mila's plan", "paths": ["online", "idfirst", "phone"]}], "edges": [{"n": 1, "from": "p_find", "to": "w_door", "int": 1, "label": "the click and its campaign", "paths": ["online", "idfirst", "phone"]}, {"n": 2, "from": "w_door", "to": "s_sched", "int": 2, "label": "Book online, on the site or Google", "paths": ["online"]}, {"n": 3, "from": "w_door", "to": "w_id", "int": null, "state": "live", "label": "starts the Primary iD", "paths": ["idfirst"]}, {"n": 4, "from": "w_id", "to": "g_contact", "int": 4, "label": "contact, answers, lead source", "paths": ["idfirst"]}, {"n": 5, "from": "g_contact", "to": "r_call", "int": 9, "label": "the Call Card for Cesar", "paths": ["idfirst"], "t": 0.3}, {"n": 6, "from": "w_id", "to": "s_sched", "int": 5, "label": "opens booking with the visit type and details", "paths": ["idfirst"], "t": 0.55}, {"n": 7, "from": "g_contact", "to": "s_sched", "int": 29, "label": "details and answers, so nothing is asked twice", "paths": ["idfirst"], "t": 0.75}, {"n": 8, "from": "p_call", "to": "r_call", "int": 3, "label": "which source the call came from", "paths": ["phone"]}, {"n": 9, "from": "r_book", "to": "s_sched", "int": null, "state": "decide", "label": "option A: book in Subscribili", "paths": ["idfirst", "phone"]}, {"n": 10, "from": "r_book", "to": "o_appt", "int": null, "state": "decide", "label": "option B: book in Open Dental", "paths": ["idfirst", "phone"]}, {"n": 11, "from": "s_sched", "to": "o_appt", "int": 6, "label": "writes the appointment after a live check", "paths": ["online", "idfirst", "phone"]}, {"n": 12, "from": "s_sched", "to": "w_record", "int": 7, "label": "booking event back to the Primary iD", "paths": ["online", "idfirst", "phone"]}, {"n": 13, "from": "o_appt", "to": "s_msgs", "int": 28, "label": "the booking starts the messages", "paths": ["online", "idfirst", "phone"]}, {"n": 14, "from": "s_msgs", "to": "w_record", "int": 8, "label": "the Primary iD link, shown as done", "paths": ["online", "idfirst", "phone"]}, {"n": 15, "from": "s_forms", "to": "o_chart", "int": 26, "label": "completed forms to the chart", "paths": ["online", "idfirst", "phone"]}, {"n": 16, "from": "w_record", "to": "o_chart", "int": 13, "label": "the Brief on the appointment", "paths": ["online", "idfirst", "phone"]}, {"n": 17, "from": "s_yes", "to": "o_ledger", "int": 27, "label": "the $99 and card payments posted", "paths": ["online", "idfirst", "phone"]}, {"n": 18, "from": "o_appt", "to": "g_stop", "int": 12, "label": "who is already a patient", "paths": ["online", "idfirst", "phone"]}, {"n": 19, "from": "o_ledger", "to": "s_after", "int": 28, "label": "recall dates start recall", "paths": ["online", "idfirst", "phone"]}], "phone": {"decision": 35, "q": "Where does Cesar book a phone new patient?", "options": [{"k": "A", "n": "In Subscribili's staff screen", "good": ["The Welcome, reminders and forms go out on their own", "The $99 card link goes to a self-pay patient", "Same booking path as online, so one set of visit types"], "cost": ["Cesar works in two screens: Mango and Subscribili", "Silvi's own bookings would move too, or there are two ways in"]}, {"k": "B", "n": "In Open Dental, as today", "good": ["One screen Cesar and Silvi already know", "Nothing changes for the desk on day one"], "cost": ["Messages start only if Sudha confirms Open Dental bookings trigger them", "The $99 card link has to be sent by hand", "Online and phone bookings take different paths"]}], "decides": "Sudha's answer on whether bookings made in Open Dental start the messages. If they do, B costs little; if not, A is the only way the messages go out.", "sudha": [6]}, "forms": {"decision": 30, "q": "Which questions does the Primary iD ask, and which do Subscribili forms ask, so a patient answers each once?", "buckets": [{"n": "The Primary iD asks", "d": "Why they came, in their own words; the five dimensions; safety items; how they pay. Ours, scored, and kept out of Subscribili."}, {"n": "Both ask today", "d": "Contact details, medical and dental history, insurance. The breakdown decides which one owns each question and how the answer passes to the other."}, {"n": "Only Subscribili forms", "d": "Signatures and consents: HIPAA, office policies, SMS consent, financial and treatment consents. These stay in Subscribili."}], "note": "A first cut, to confirm question by question against the question bank (ENG-01) and the 23 Subscribili forms. The answer sets the packet, handoff 7 and handoff 14.", "sudha": [2, 3, 5]}, "open": "Built 8 Dec 2026 from the journey record. The phone and forms questions are Farhad's to decide once the map is walked with the team."}, "stateLabels": {"live": "Live", "part": "Partly working", "towire": "Built, not set up", "notbuilt": "Not built", "designed": "Designed", "paused": "Paused", "ask": "Ask Sudha", "define": "Ours to define", "decide": "To decide", "configure": "To set up", "proposed": "Proposed"}, "sudha": ["Primary's membership page shows Silver, Gold and Diamond with an $80 activation fee. Can it show the PRD v5 list instead ($499 a year, $129 a quarter, $45 a month, the Restorer add-on) with no activation fee, and without 'free' in the copy?", "Answered 7 Dec: online booking is the Subscribili scheduler embedded on the website, and Google's Book online is Reserve with Google once it is live.", "Which details can the scheduler link accept? Can it take the visit type and the patient's details?", "Can our own fields (the Primary iD reference, the door, the campaign) be saved on the appointment or the patient?", "Can you send us an event when a booking is made, changed or canceled, or give us your MCP?", "Can a packet item be our Primary iD link, and show as done when the patient finishes?", "Answered 7 Dec: Cesar books in the DSO Scheduler staff screen. Open: do bookings made straight in Open Dental also start the journeys?", "Can the online menu ask insured or self-pay first, then offer the right visit and take the $99 only for self-pay?", "Will Subscribili write the Primary iD brief into the Open Dental chart?", "Answered 7 Dec: texting goes live on the main practice number after the transfer, about 9 December.", "Does the $99 taken at booking post to Open Dental by itself, and how is it applied when the patient joins?", "Which journey level counts: the location page shows every journey off, the group page shows 36 on?"], "ints": {"1": {"id": 1, "from": "Ads", "to": "Website", "what": "Where the click came from (campaign tags).", "how": "Tags on the link", "state": "paused", "owner": "Farhad · media buyer", "note": "Ads are paused until 1 October."}, "2": {"id": 2, "from": "Google profile", "to": "Subscribili booking", "what": "A Book online button that opens booking with the location already chosen, and Google's own tracking token.", "how": "Reserve with Google", "state": "towire", "owner": "Farhad · Sudha", "note": "Reserve with Google is built into Subscribili and is off today. It goes on once the scheduler is embedded on the website and the feed is submitted (Sudha, 7 Dec)."}, "4": {"id": 4, "from": "Primary iD", "to": "GoHighLevel", "what": "The contact, 36 answers, tags, a card on the Journey pipeline, and texting consent with its exact wording.", "how": "Live connection", "state": "live", "owner": "Farhad", "note": "Live: 36 answers land in GoHighLevel's 71 custom fields, with tags and a card on the Journey pipeline. The four workflows are drafts, so nothing acts on it yet."}, "9": {"id": 9, "from": "Primary iD", "to": "Cesar's screen", "what": "The Call Card: why they came in their words, how they pay, what's missing, what to book.", "how": "View inside the CRM", "state": "notbuilt", "owner": "Farhad", "note": "Today Cesar would read 36 raw fields on a GoHighLevel contact."}, "5": {"id": 5, "from": "Primary iD", "to": "Subscribili booking", "what": "From the results screen, open booking with the right visit type, the patient's details filled in, and the Primary iD reference attached.", "how": "Booking link with details", "state": "towire", "owner": "Farhad · Sudha", "note": "The Subscribili scheduler goes on the website as an embedded page. Whether the link can carry the visit type and the Primary iD reference is still a question for Sudha."}, "29": {"id": 29, "from": "GoHighLevel", "to": "Subscribili", "what": "When a lead books, their details, the answers Subscribili's forms would ask again, and the lead source pass to Subscribili, so the patient is never asked twice.", "how": "To design: booking link fields, Subscribili's MCP or an export", "state": "notbuilt", "owner": "Farhad · Sudha", "note": "Added 8 Dec (Farhad): reconciling Subscribili forms with the Primary iD onboarding starts here. It needs the question bank broken down question by question against the Subscribili forms."}, "3": {"id": 3, "from": "Phone numbers", "to": "Call tracking", "what": "Which source a call came from.", "how": "A tracked number per source", "state": "notbuilt", "owner": "Farhad · Mango", "note": "Primary's Google profile and the website header both show (310) 564-8990, so Google calls and website calls can't be told apart."}, "6": {"id": 6, "from": "Subscribili", "to": "Open Dental", "what": "The appointment, written after a live check of the schedule; the patient found or created in the chart.", "how": "Subscribili's Open Dental connection", "state": "towire", "owner": "Sudha · Silvi", "note": "Built by Subscribili and connected. Five appointment types are set up (New Patient Visit 90 min, Consult, Emergency, Hygiene, Planned Treatment). There is no $99 Express Visit type yet and no split by how the patient pays."}, "7": {"id": 7, "from": "Subscribili", "to": "Primary iD", "what": "A booking was made, changed or canceled, so the appointment and the Primary iD are linked to the same person.", "how": "Event sent to us (or their MCP)", "state": "notbuilt", "owner": "Farhad · Sudha", "note": "Nothing comes back today: 47 of 514 leads were ever matched to a seen patient. Subscribili's journeys fire on booking events inside Subscribili; whether they can be sent to us is still a question for Sudha."}, "28": {"id": 28, "from": "Subscribili journeys", "to": "Patient", "what": "Confirmations, reminders, the Welcome, forms requests, missed-visit and recall messages, by text and email.", "how": "Subscribili journeys, triggered by the Open Dental schedule and recall dates", "state": "part", "owner": "Silvi", "note": "8 Dec: the Welcome, booked, cancelled, missed, recall and form journeys are on; every confirmation request and confirmed-patient reminder is off. No treatment-based or reactivation journey exists."}, "8": {"id": 8, "from": "Subscribili", "to": "Primary iD", "what": "The pre-visit message carries a link to the patient's Primary iD, tied to their booking; when they finish it, Subscribili shows it as done.", "how": "Packet link", "state": "towire", "owner": "Farhad · Sudha", "note": "Packets are set up by appointment type and can send on their own. None exist yet. The Welcome message can carry the Primary iD link today; a packet that shows it as done is a question for Sudha."}, "26": {"id": 26, "from": "Subscribili forms", "to": "Open Dental", "what": "Completed forms and consents saved as PDFs on the patient's chart.", "how": "Subscribili's Open Dental sync", "state": "towire", "owner": "Sudha · Silvi", "note": "Every form has a sync setting. Medical history fields that should land as structured data in Open Dental still need checking, form by form."}, "13": {"id": 13, "from": "Primary iD", "to": "Open Dental", "what": "The Brief, on the appointment where the team works.", "how": "Chart note through Subscribili, or the Open Dental API", "state": "notbuilt", "owner": "Farhad · Sudha", "note": "The Brief already exists as a prototype ('Provider view') but only on the patient's own screen."}, "27": {"id": 27, "from": "Subscribili PulsePay", "to": "Open Dental", "what": "Card payments (the $99 at booking, invoices, the desk terminal) posted to the patient's account.", "how": "PulsePay posting", "state": "towire", "owner": "Sudha · Silvi", "note": "To check at training: whether the $99 taken at booking posts to Open Dental by itself, and how it is applied when the patient joins."}, "12": {"id": 12, "from": "Open Dental", "to": "GoHighLevel", "what": "Who is already a patient, so marketing never texts them.", "how": "Exclusion list", "state": "part", "owner": "Farhad", "note": "This has broken before: active patients received promotional texts."}}}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const F=D.flow, I=D.ints, SL=D.stateLabels;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL={live:'var(--success)',part:'var(--blue-soft)',towire:'var(--blue)',configure:'var(--blue)',notbuilt:'var(--danger)',decide:'var(--warning)',ask:'var(--warning)',designed:'var(--purple)',paused:'var(--muted)',proposed:'var(--muted)',define:'var(--muted)'};
+const DASH={notbuilt:'5 4',decide:'5 4',ask:'5 4',designed:'2 4',paused:'2 4'};
+const st=e=>e.int!=null&&I[e.int]?I[e.int].state:(e.state||'decide');
+const nodeBy=Object.fromEntries(F.nodes.map(n=>[n.id,n]));
+let path='all';
+
+document.getElementById('lede').textContent=F.lede;
+document.getElementById('eb').textContent='New patient journey · JRN-01 '+D.meta.version+' · '+D.meta.date;
+
+const P=[{id:'all',n:'All paths',d:'Every way a new patient arrives.'}].concat(F.paths);
+const seg=document.getElementById('paths');
+seg.innerHTML=P.map(p=>`<button type="button" data-p="${esc(p.id)}" aria-pressed="${p.id==='all'}">${esc(p.n)}</button>`).join('');
+const used=[...new Set(F.edges.map(st))];
+document.getElementById('legend').innerHTML=used.map(s=>`<span><i class="sw" style="border-color:${COL[s]||'var(--muted)'};${DASH[s]?'border-top-style:dashed':''}"></i>${esc(SL[s]||s)}</span>`).join('');
+
+/* grid */
+const map=document.getElementById('map');
+let h='<div class="sh"></div>'+F.stages.map(s=>`<div class="sh">${esc(s.n)}<small>${esc(s.steps)}</small></div>`).join('');
+F.lanes.forEach((l,li)=>{
+ h+=`<div class="lane"><b>${esc(l.n)}</b><small>${esc(l.s)}</small></div>`;
+ F.stages.forEach((s,si)=>{
+  const ns=F.nodes.filter(n=>n.lane===l.id&&n.stage===s.id);
+  h+=`<div class="cell${si%2?' alt':''}">`+ns.map(n=>`<div class="node${n.flag?' '+esc(n.flag):''}" id="n-${esc(n.id)}" data-paths="${esc(n.paths.join(' '))}">${esc(n.t)}${n.flag==='decide'?'<span class="tag">To decide</span>':''}</div>`).join('')+'</div>';
+ });
+});
+map.innerHTML=h+'<svg id="wires" aria-hidden="true"></svg>';
+const svg=document.getElementById('wires');
+
+const li=id=>F.lanes.findIndex(l=>l.id===nodeBy[id].lane);
+const blocked=e=>{const a=nodeBy[e.from],b=nodeBy[e.to],lo=Math.min(li(e.from),li(e.to)),hi=Math.max(li(e.from),li(e.to));return F.nodes.some(n=>n.stage===a.stage&&n.id!==a.id&&n.id!==b.id&&li(n.id)>lo&&li(n.id)<hi)};
+const draw=()=>{
+ const M=map.getBoundingClientRect();
+ let out='<defs>'+Object.keys(COL).map(k=>`<marker id="a-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="${COL[k]}"/></marker>`).join('')+'</defs>';
+ const badges=[];
+ const count={};
+ F.edges.forEach(e=>{
+  const a=document.getElementById('n-'+e.from),b=document.getElementById('n-'+e.to);if(!a||!b)return;
+  const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();
+  const s=st(e),c=COL[s]||'var(--muted)';
+  const on=path==='all'||e.paths.includes(path);
+  const ax=A.left-M.left,ay=A.top-M.top,bx=B.left-M.left,by=B.top-M.top;
+  let x1,y1,x2,y2,c1x,c1y,c2x,c2y;
+  if(B.left>=A.right-4){x1=ax+A.width;y1=ay+A.height/2;x2=bx;y2=by+B.height/2;const k=Math.max(30,(x2-x1)/2);c1x=x1+k;c1y=y1;c2x=x2-k;c2y=y2}
+  else if(B.right<=A.left+4){x1=ax;y1=ay+A.height/2;x2=bx+B.width;y2=by+B.height/2;const k=Math.max(40,(x1-x2)/2);c1x=x1-k;c1y=y1+60*(y2>y1?1:-1);c2x=x2+k;c2y=y2+60*(y2>y1?-1:1)}
+  else if(blocked(e)){x1=ax+A.width;y1=ay+A.height/2;x2=bx+B.width;y2=by+B.height/2;c1x=x1+64;c1y=y1;c2x=x2+64;c2y=y2}
+  else{const down=B.top>A.top;x1=ax+A.width*.5;y1=down?ay+A.height:ay;x2=bx+B.width*.5;y2=down?by:by+B.height;const k=Math.max(18,Math.abs(y2-y1)/2)*(down?1:-1);c1x=x1;c1y=y1+k;c2x=x2;c2y=y2-k}
+  const key=e.from+'>'+e.to;count[key]=(count[key]||0)+1;
+  out+=`<path d="M${x1} ${y1}C${c1x} ${c1y} ${c2x} ${c2y} ${x2} ${y2}" fill="none" stroke="${c}" stroke-width="2" ${DASH[s]?`stroke-dasharray="${DASH[s]}"`:''} marker-end="url(#a-${COL[s]?s:'paused'})" opacity="${on?1:.12}"/>`;
+  const t=e.t||.5,mx=(1-t)**3*x1+3*(1-t)**2*t*c1x+3*(1-t)*t**2*c2x+t**3*x2,my=(1-t)**3*y1+3*(1-t)**2*t*c1y+3*(1-t)*t**2*c2y+t**3*y2;
+  badges.push(`<g class="badge" data-e="${e.n}" opacity="${on?1:.15}" role="button" tabindex="-1"><circle cx="${mx}" cy="${my}" r="11" fill="var(--bg)" stroke="${c}" stroke-width="2"/><text x="${mx}" y="${my+4}" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="11" font-weight="700" fill="currentColor">${e.n}</text></g>`);
+ });
+ svg.innerHTML=out+badges.join('');
+ svg.style.color='var(--ink)';
+};
+const ro=new ResizeObserver(draw);ro.observe(map);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+
+const setPath=p=>{
+ path=p;
+ seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
+ document.querySelectorAll('.node').forEach(n=>n.classList.toggle('dim',p!=='all'&&!n.dataset.paths.split(' ').includes(p)));
+ document.getElementById('pathnote').textContent=(P.find(x=>x.id===p)||P[0]).d;
+ document.querySelectorAll('#hand tbody tr').forEach(r=>r.style.opacity=(p==='all'||r.dataset.paths.split(' ').includes(p))?1:.35);
+ draw();
+};
+seg.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setPath(b.dataset.p)});
+svg.addEventListener('click',ev=>{const g=ev.target.closest('.badge');if(!g)return;const r=document.getElementById('h-'+g.dataset.e);if(!r)return;document.querySelectorAll('tr.hi').forEach(x=>x.classList.remove('hi'));r.classList.add('hi');r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})});
+
+/* handoff table */
+const lane=id=>F.lanes.find(l=>l.id===nodeBy[id].lane).n;
+document.querySelector('#hand tbody').innerHTML=F.edges.map(e=>{
+ const it=e.int!=null?I[e.int]:null,s=st(e),c=COL[s]||'var(--muted)';
+ const what=it?it.what:e.label;
+ const note=it?it.note:(s==='decide'?'One of the two ways a phone booking could go. See the phone decision below.':'Works today.');
+ return `<tr id="h-${e.n}" data-paths="${esc(e.paths.join(' '))}"><td class="n">${e.n}</td><td class="ft">${esc(lane(e.from))} to ${esc(lane(e.to))}<span class="own">${esc(e.label)}${it?' · integration '+it.id+' · '+esc(it.owner):''}</span></td><td>${esc(what)}</td><td><span class="pill" style="border-color:${c};color:${c}">${esc(SL[s]||s)}</span></td><td>${esc(note)}</td></tr>`;
+}).join('');
+
+/* phone decision */
+const ph=F.phone;
+document.getElementById('ph-q').textContent=ph.q;
+document.getElementById('ph-opts').innerHTML=ph.options.map(o=>`<div class="card"><div class="eyebrow">Option ${esc(o.k)}</div><h3>${esc(o.n)}</h3><div class="k good">What it gives</div><ul>${o.good.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="k cost">What it costs</div><ul>${o.cost.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('ph-dec').textContent=ph.decides;
+document.getElementById('ph-ask').innerHTML=ph.sudha.map(i=>`<li>Sudha: ${esc(D.sudha[i])}</li>`).join('');
+
+/* forms decision */
+const fm=F.forms;
+document.getElementById('fm-q').textContent=fm.q;
+document.getElementById('fm-b').innerHTML=fm.buckets.map(b=>`<div class="card"><h3>${esc(b.n)}</h3><p style="margin:0;font-size:15.5px">${esc(b.d)}</p></div>`).join('');
+document.getElementById('fm-note').textContent=fm.note;
+document.getElementById('fm-ask').innerHTML=fm.sudha.map(i=>`<li>Sudha: ${esc(D.sudha[i])}</li>`).join('');
+
+/* open with Sudha */
+document.getElementById('qs').innerHTML=D.sudha.filter(q=>!/^Answered/.test(q)).map(q=>`<li>${esc(q)}</li>`).join('');
+
+document.getElementById('foot').innerHTML=`Built from the journey record (JRN-01) ${esc(D.meta.version)}, ${esc(D.meta.date)}, by build_flow_map.py. Change the record and rebuild; never edit this page by hand. ${esc(F.open)}`;
+setPath(location.hash&&P.some(p=>'#'+p.id===location.hash)?location.hash.slice(1):'all');
+}
+</script>
+</body>
+</html>

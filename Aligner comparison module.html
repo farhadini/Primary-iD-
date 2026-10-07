@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Clear aligners at Primary, the comparison chart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --navy:#0E2240; --navy-deep:#07142A; --blue:#24A7E0; --blue-soft:#5BC0EC;
+  --cream:#FAF8F5; --warm:#FEFCF9;
+  --ink:#121a2b; --ink-soft:#3a4a66; --muted:#7A8695;
+  --line:rgba(14,34,64,.12); --line-soft:rgba(14,34,64,.06);
+  --r-card:16px; --r-panel:24px; --r-pill:999px;
+  --display:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --wrap:1100px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:var(--wrap);margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media(min-width:760px){.wrap{padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--warm)}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;color:var(--navy)}
+h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-.024em;line-height:1.1}
+p{margin:0 0 14px;color:var(--ink-soft)}
+em{font-style:italic;color:var(--blue);font-family:var(--serif)}
+.eyebrow{font-family:var(--sans);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--blue);flex:none}
+.lede{font-size:18px;line-height:1.58;color:var(--ink-soft);max-width:58ch}
+section{padding:58px 0}
+
+/* ---------- THE CHART ---------- */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:30px}
+.allbtn{font-family:var(--sans);font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--warm);
+  color:var(--ink-soft);padding:8px 15px;border-radius:var(--r-pill);cursor:pointer}
+.allbtn:hover{border-color:var(--navy)}
+
+.chart{margin-top:16px;border:1px solid var(--line);border-radius:var(--r-panel);overflow:hidden;background:var(--warm)}
+.r{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.18fr) minmax(0,.95fr);align-items:stretch}
+.c{padding:16px 20px;min-width:0;border-top:1px solid var(--line-soft)}
+.c.us{background:rgba(36,167,224,.055);border-left:1px solid rgba(36,167,224,.22);border-right:1px solid rgba(36,167,224,.22)}
+
+.r.hd .c{border-top:none;padding:24px 20px 20px;background:transparent}
+.r.hd .c.us{background:rgba(36,167,224,.1);border-top:3px solid var(--blue);padding-top:21px}
+.cn{font-family:var(--display);font-size:clamp(16px,1.5vw,20px);font-weight:700;color:var(--navy);letter-spacing:-.018em;line-height:1.18}
+.cn .by{display:block;font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);margin-top:6px}
+.cm{font-family:var(--display);font-size:clamp(14px,1.2vw,16px);font-weight:600;color:var(--muted);letter-spacing:-.01em;line-height:1.25}
+
+/* the clickable summary row */
+.rowbtn{display:contents}
+.q{all:unset;display:contents}
+.r.sum{cursor:pointer}
+.r.sum:hover .c{background:rgba(14,34,64,.022)}
+.r.sum:hover .c.us{background:rgba(36,167,224,.09)}
+.lab{font-family:var(--sans);font-size:14.5px;font-weight:600;color:var(--navy);line-height:1.32;letter-spacing:-.006em;
+  display:flex;align-items:baseline;gap:9px}
+.chev{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;transition:transform .18s ease}
+.go{font-family:var(--sans);font-size:11px;font-weight:600;color:var(--blue);margin-top:6px;margin-left:20px;opacity:0;transition:opacity .16s}
+.r.sum:hover .go,.r.sum:focus-visible .go{opacity:1}
+.r.open .go{opacity:1;color:var(--muted)}
+.r.open .go::after{content:" \2014 close";color:var(--muted)}
+.r.open .chev{transform:rotate(90deg)}
+.v{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.v .t{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--navy);line-height:1.4;letter-spacing:-.004em}
+.v .t b{color:var(--blue);font-weight:600}
+.v.them .t{font-size:13.2px;font-weight:400;color:var(--muted);line-height:1.42}
+.ic{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;margin-top:1px;flex:none;
+  font-family:var(--sans);font-size:10.5px;font-weight:700;line-height:1}
+.ic.yes{background:var(--navy);color:#fff}
+.ic.no{background:rgba(14,34,64,.07);color:#aab3bd}
+.ic.var{background:rgba(14,34,64,.07);color:#8d97a3;font-size:12px}
+
+/* the detail drawer */
+.drw{display:none;border-top:1px solid var(--line-soft);background:rgba(14,34,64,.022)}
+.r.open + .drw{display:block}
+.drwin{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.18fr) minmax(0,.95fr)}
+.drwin > div{padding:4px 20px 20px}
+.drwin .dus{background:rgba(36,167,224,.04);border-left:1px solid rgba(36,167,224,.22);border-right:1px solid rgba(36,167,224,.22);padding-top:16px}
+.drwin .dthem{padding-top:16px}
+.dl{font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.dul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.dul li{font-family:var(--sans);font-size:13.2px;line-height:1.5;color:var(--ink-soft);padding-left:15px;position:relative}
+.dul li::before{content:'';position:absolute;left:0;top:.56em;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.dul.them li{color:var(--muted)}
+.dul.them li::before{background:#c4ccd4}
+.dul li sup{font-size:9px}
+.hold{display:inline-block;font-family:var(--sans);font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  background:rgba(232,152,94,.22);color:#a15f22;padding:2px 7px;border-radius:var(--r-pill);margin-left:6px;vertical-align:1px}
+
+/* the price row */
+.r.fee .c{background:var(--navy);border-top:1px solid rgba(255,255,255,.1);cursor:default}
+.r.fee .c.us{background:#132b4f;border-left-color:rgba(36,167,224,.4);border-right-color:rgba(36,167,224,.4)}
+.r.fee .lab{color:#fff}
+.r.fee .v .t{color:#fff}
+.r.fee .v.them .t{color:rgba(255,255,255,.6)}
+.r.fee .ic.var{background:rgba(255,255,255,.12);color:rgba(255,255,255,.5)}
+.pk{display:grid;gap:18px}
+.pkn{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.58);line-height:1.35;margin-bottom:7px}
+.pkmain{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.pkv{font-family:var(--serif);font-size:28px;color:#fff;letter-spacing:-.022em;font-variant-numeric:lining-nums tabular-nums;line-height:1}
+.pknote{font-family:var(--sans);font-size:11px;color:rgba(255,255,255,.55);line-height:1.5;margin-top:4px}
+
+.foot{font-family:var(--sans);font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:18px;max-width:92ch}
+.foot b{color:var(--ink-soft);font-weight:600}
+
+@media(max-width:900px){
+  .r,.drwin{grid-template-columns:1fr}
+  .r.hd{display:none}
+  .c{padding:12px 17px;border-top:none}
+  .c.us{border-left:3px solid var(--blue);border-right:none}
+  .c.lb{border-top:1px solid var(--line);padding-top:15px}
+  .c.us::before{content:'Primary iD';display:block;font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+  .c.them::before{content:'The usual way';display:block;font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .r.fee .c.them::before{color:rgba(255,255,255,.5)}
+  .drwin .dus{border-left:3px solid var(--blue);border-right:none}
+}
+
+/* ---------- the member mark ---------- */
+.mk{display:inline-flex;align-items:center;vertical-align:-2px}
+.mk svg{display:block;overflow:visible}
+.mk .d1{fill:var(--blue-soft)}
+.mk .d2{fill:var(--blue)}
+.mk .d3{fill:var(--navy)}
+.fee .mk .d1{fill:#8fd3f2}
+.fee .mk .d2{fill:var(--blue)}
+.fee .mk .d3{fill:#fff}
+
+/* A: pill */
+.mk.a{gap:7px;background:rgba(36,167,224,.14);border:1px solid rgba(36,167,224,.34);
+  padding:3px 10px 4px;border-radius:var(--r-pill)}
+.mk.a .lbl{font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
+.mk.a svg{width:17px}
+
+/* B: medallion */
+.mk.b{width:34px;height:34px;border-radius:50%;background:rgba(36,167,224,.13);border:1px solid rgba(36,167,224,.34);
+  flex-direction:column;justify-content:center;gap:2px}
+.mk.b svg{width:16px}
+.mk.b .lbl{font-family:var(--display);font-size:8.5px;font-weight:700;letter-spacing:.02em;color:var(--blue);line-height:1}
+
+/* C: bare */
+.mk.c svg{width:19px}
+
+/* on navy */
+.fee .mk.a{background:rgba(91,192,236,.16);border-color:rgba(91,192,236,.42)}
+.fee .mk.a .lbl,.fee .mk.b .lbl{color:var(--blue-soft)}
+.fee .mk.b{background:rgba(91,192,236,.14);border-color:rgba(91,192,236,.4)}
+
+.memline{display:inline-flex;align-items:center;gap:8px}
+.memline .amt{font-family:var(--serif);font-size:20px;color:var(--blue-soft);letter-spacing:-.018em;font-variant-numeric:lining-nums tabular-nums}
+
+/* picker */
+.picker{margin-top:30px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--warm);padding:22px 24px}
+.picker h3{font-size:15px;margin-bottom:5px}
+.picker .ph{font-family:var(--sans);font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:18px;max-width:78ch}
+.opts{display:flex;gap:12px;flex-wrap:wrap}
+.opt{flex:1 1 180px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--cream);padding:18px;cursor:pointer;text-align:left}
+.opt[aria-pressed="true"]{border-color:var(--blue);background:rgba(36,167,224,.07);box-shadow:0 0 0 1px var(--blue) inset}
+.opt .on{font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.opt[aria-pressed="true"] .on{color:var(--blue)}
+.opt .stage{display:flex;align-items:center;gap:10px;min-height:40px}
+.opt .od{font-family:var(--sans);font-size:12px;color:var(--ink-soft);line-height:1.45;margin-top:12px}
+
+/* ---------- internal ---------- */
+.internal{margin-top:44px;border:1px dashed rgba(232,152,94,.55);background:rgba(232,152,94,.07);border-radius:var(--r-card);padding:22px 26px}
+.inlab{font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#a15f22;margin-bottom:12px}
+.internal ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.internal li{font-family:var(--sans);font-size:13.2px;color:var(--ink-soft);line-height:1.52;padding-left:18px;position:relative}
+.internal li::before{content:'';position:absolute;left:0;top:.52em;width:6px;height:6px;border-radius:50%;background:#E8985E}
+.internal li b{color:var(--navy);font-weight:600}
+.internal table{width:100%;border-collapse:collapse;margin-top:12px;font-family:var(--sans);font-size:12.5px}
+.internal th,.internal td{text-align:left;padding:7px 10px;border-bottom:1px solid rgba(232,152,94,.3);color:var(--ink-soft)}
+.internal th{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a15f22}
+.internal td b{color:var(--navy)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Clear aligners</div>
+    <h2 style="max-width:16ch">Primary iD, <em>powered by OrthoFX.</em></h2>
+    <p class="lede" style="margin-top:16px">Five differences and a price. Go deeper on any row for what sits behind it.</p>
+
+    <div class="top">
+      <span></span>
+      <button class="allbtn" id="allbtn" type="button" aria-expanded="false">Go deeper on all five</button>
+    </div>
+
+    <div class="chart" id="chart"></div>
+    <p class="foot" id="foot"></p>
+    <div class="picker" id="picker"></div>
+    <div class="internal" id="internal"></div>
+  </div>
+</section>
+
+<script>
+/* ============================================================
+   FIVE ROWS AND A PRICE. Each row is complete on its own; the
+   drawer carries the proof for anyone who wants it.
+   Primary cells: a process we perform or a fee we post.
+   Right-hand cells: "varies", a plain no, or another system's
+   own published instruction, never a Primary claim about them.
+   Sources: BRD-37, BRD-38, BRD-45, MBR-08, DAT-11 (7 Oct).
+   ============================================================ */
+var COLS = {us:{n:"Primary iD", by:"Powered by OrthoFX"}, them:{n:"The usual clear aligner experience"}};
+
+var ROWS = [
+  {
+    lab:"The aligner",
+    us:{i:"yes", t:"<b>AirFlex from OrthoFX</b>, or another system, matched to your case"},
+    them:{i:"var", t:"Usually whichever single brand the practice carries"},
+    more:{
+      us:[
+        "AirFlex, FXClear or a shorter package, chosen by a prosthodontist for the case in front of him. A bite that needs braces is sent to braces.",
+        "OrthoFX&rsquo;s description, in their words: a patented HyperElastic&trade; polymer with a highly adaptable inner surface, designed to conform precisely to the tooth.",
+        {t:"OrthoFX states AirFlex is the first FDA-cleared aligner system for at least 12 hours of continuous daily wear time.<sup>*</sup>", hold:"Holds until written"},
+        "Remote monitoring and rescue aligners between visits, inside the fee."
+      ],
+      them:["One system, whatever the case","20 to 22 hours a day, which is what most brands instruct","Monitoring, where it exists, is often an extra"]
+    }
+  },
+  {
+    lab:"Who plans it",
+    us:{i:"yes", t:"<b>Dr. Tzur Gabi, prosthodontist</b>, from a 3D scan and an intraoral scan"},
+    them:{i:"var", t:"A dentist or an orthodontist, usually from an intraoral scan alone"},
+    more:{
+      us:[
+        "Gums staged against the published criteria before anything moves.",
+        "The bite recorded, and decay treated first.",
+        "If your teeth should not be moving, we say so and we say why. Straighten first, restore less."
+      ],
+      them:["Varies by practice","A 3D scan is not usually taken"]
+    }
+  },
+  {
+    lab:"What else we look at",
+    us:{i:"yes", t:"Your jaws, sinuses and airway in the same capture, and your <b>Primary iD</b>"},
+    them:{i:"no", t:"Your teeth, and the form you filled in"},
+    more:{
+      us:[
+        "One 3D capture shows the jaws, the sinuses and the airway. If something is worth asking about, we ask.",
+        "Your Primary iD scores five dimensions and is re-scored every year, so the case sits inside a record rather than beside one.",
+        "Nothing here is a diagnosis of a sleep condition, and aligners are not offered as a treatment for one."
+      ],
+      them:["No imaging beyond the scan the aligners are made from","No record of you between visits"]
+    }
+  },
+  {
+    lab:"What the fee includes",
+    us:{i:"yes", t:"Everything through your first retainers, and a year of retention checks"},
+    them:{i:"var", t:"Varies. Retainers are usually extra"},
+    more:{
+      us:[
+        "Records, the plan, every aligner, attachments, check-in visits, monitoring, rescue aligners, your first retainers.",
+        "A year of retention checks after the case finishes.",
+        {t:"Whitening at the shade check once your case is done, included with membership.", hold:"C67, not live"}
+      ],
+      them:["Refinements and retainers are commonly charged at the end","Retention is usually a separate conversation"]
+    }
+  },
+  {
+    lab:"After the case ends",
+    us:{i:"yes", t:"A scan compared against your finish at every preventive visit"},
+    them:{i:"no", t:"You come back if you notice something has moved"},
+    more:{
+      us:[
+        "Movement gets caught while it is small, which is the whole reason retention exists.",
+        "The same practice looks after the rest of your mouth, at the interval your Primary iD sets.",
+        "Replacement retainers at the member price."
+      ],
+      them:["Straightening and general care usually sit in two different practices"]
+    }
+  },
+  {
+    fee:true,
+    lab:"The price you are given",
+    them:{i:"var", t:"A range, narrowed at the consultation"}
+  }
+];
+
+var PACKS = [
+  {n:"Full case &middot; D8090", v:"$6,500", m:"$5,850"},
+  {n:"Shorter case", v:"$4,500", m:"$4,050", hold:"Fee to post"}
+];
+var PACKNOTE = "One posted fee for each package, the same for everyone. Primary iD membership is $499 a year and takes 10% off orthodontics; member pricing applies while the membership is active and is for active members only.";
+
+var FOOT = "<sup>*</sup><b>OrthoFX&rsquo;s footnote, in their words:</b> FDA-Cleared for at least 12 hours of continuous wear. Your protocol is set by your treating clinician. &nbsp;&middot;&nbsp; Wear times in the right-hand column are the published daily wear instructions of other aligner systems, not a claim by Primary. Clear aligner treatment is not suitable for every case and candidacy is decided at an examination. Dr. Tzur Gabi is a prosthodontist. The Primary iD is directional: it is not a diagnosis and not a measure of biological age. Primary iD membership is a membership, not dental insurance, and does not pay for treatment; member rates come off fees the practice actually and regularly charges.";
+
+var INTERNAL_HEAD = "Internal only, not part of the module";
+var INTERNAL = [
+  "<b>&lsquo;Up to 25% off&rsquo; is not written anywhere above, and I would not write it.</b> Our published member rate on orthodontics is <b>10%</b>; 25% is the restorative and endodontic rate. Beside an aligner price, &lsquo;up to 25%&rsquo; reads as 25% off the aligner, which is a $1,625 implied saving against the $650 we actually give. &lsquo;Up to&rsquo; is also on our own banned list and is the exact construction we told Subscribili to take off their staging page. If you want a deeper aligner discount, it is a real option with a real number, below.",
+  "<b>The $4,500 shorter-case fee is in the chart as you set it, and it is not posted yet.</b> It has to be on the Open Dental schedule before it is advertised, and the Aligner strategy still has the Limited fee as Dr. Gabi&rsquo;s to set. Our actual charges at that tier have been around $3,500.",
+  "<b>Do not call it Express.</b> Express is already the name of the $99 first visit and the Express plan. A shorter aligner package called Express will collide with it on the site, in Open Dental and on the phone. The strategy calls it Limited; Shorter case is what the chart uses.",
+  "<b>The wear-day line runs only in OrthoFX&rsquo;s exact wording with its footnote</b>, once their written approval names that sentence (C56).",
+  "<b>Whitening with treatment is in the drawer, chipped, and cannot publish</b> until C67 settles whether whitening sits inside the $499 and the D9975 fee is posted.",
+  "<b>Nothing of OrthoFX&rsquo;s financing appears.</b> Their 98% FXPay approval figure is their lender&rsquo;s credit claim; no monthly figure runs without the lender&rsquo;s name, its approved text and the Reg Z disclosures on the same screen.",
+  "<b>Partnership status.</b> No signed OrthoFX agreement is on file and the Gleamery is also an OrthoFX partner on the Westside. &lsquo;Powered by OrthoFX&rsquo; should follow the signature."
+];
+var RATES = [
+  ["10% &middot; today&rsquo;s published rate","$5,850","$650","$4,050","$450","&ndash;"],
+  ["20%","$5,200","$1,300","$3,600","$900","$650 a case"],
+  ["25%","$4,875","$1,625","$3,375","$1,125","$975 a case"]
+];
+
+
+/* ---------- the member mark ----------
+   Not a new logo. The brand logo is six dots on the lower half of a
+   circle, sizes about 1 : 0.8 : 0.66 from the corners in, light to
+   dark blue (WEB-01). This reuses that exact geometry at badge size
+   so the mark reads as family rather than as a second identity. */
+var DOTS = [
+  {x:1.66,  y:3.76,  r:1.90, k:"d1"},
+  {x:4.64,  y:8.17,  r:1.52, k:"d2"},
+  {x:9.34,  y:10.67, r:1.25, k:"d3"},
+  {x:14.66, y:10.67, r:1.25, k:"d3"},
+  {x:19.36, y:8.17,  r:1.52, k:"d2"},
+  {x:22.34, y:3.76,  r:1.90, k:"d1"}
+];
+function glyph(){
+  return '<svg viewBox="0 0 24 13" role="img" aria-label="Primary iD">'+
+    DOTS.map(function(d){
+      return '<circle class="'+d.k+'" cx="'+d.x+'" cy="'+d.y+'" r="'+d.r+'"/>';
+    }).join('')+'</svg>';
+}
+var MARKS = {
+  a:{n:"A &middot; the pill",  d:"Reads at any size and says the word. Safest on a price line, and the one I would ship.",
+     html:function(){ return '<span class="mk a">'+glyph()+'<span class="lbl">Member</span></span>'; }},
+  b:{n:"B &middot; the medallion", d:"More of an object. Wants 32px or more, so it suits a card or a badge on the membership page rather than a line of type.",
+     html:function(){ return '<span class="mk b">'+glyph()+'<span class="lbl">iD</span></span>'; }},
+  c:{n:"C &middot; the bare mark", d:"Quietest. Needs the words beside it to mean anything, so it only works where the context already says member.",
+     html:function(){ return '<span class="mk c">'+glyph()+'</span>'; }}
+};
+var markChoice = 'a';
+
+/* ---------- render ---------- */
+function icon(i){
+  return i==='yes' ? '<span class="ic yes">&#10003;</span>'
+       : i==='no'  ? '<span class="ic no">&#10005;</span>'
+       :             '<span class="ic var">&ndash;</span>';
+}
+function li(x, them){
+  if(typeof x === 'string') return '<li>'+x+'</li>';
+  return '<li>'+x.t+(x.hold?'<span class="hold">'+x.hold+'</span>':'')+'</li>';
+}
+
+var chart = document.getElementById('chart');
+
+function toggle(row){
+  var open = row.classList.toggle('open');
+  row.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function paintChart(){
+  var out = '<div class="r hd">'+
+  '<div class="c"></div>'+
+  '<div class="c us"><div class="cn">'+COLS.us.n+'<span class="by">'+COLS.us.by+'</span></div></div>'+
+  '<div class="c"><div class="cm">'+COLS.them.n+'</div></div>'+
+'</div>';
+
+ROWS.forEach(function(r,idx){
+  if(r.fee){
+    out += '<div class="r fee">'+
+      '<div class="c lb"><div class="lab">'+r.lab+'</div></div>'+
+      '<div class="c us"><div class="pk">'+
+        PACKS.map(function(p){
+          return '<div class="pkrow"><div class="pkn">'+p.n+
+            (p.hold?'<span class="hold">'+p.hold+'</span>':'')+'</div>'+
+            '<div class="pkmain"><span class="pkv">'+p.v+'</span>'+
+            '<span class="memline">'+MARKS[markChoice].html()+'<span class="amt">'+p.m+'</span></span></div></div>';
+        }).join('')+
+        '</div><div class="pknote">'+PACKNOTE+'</div></div>'+
+      '<div class="c them"><div class="v them">'+icon(r.them.i)+'<span class="t">'+r.them.t+'</span></div></div>'+
+    '</div>';
+    return;
+  }
+  out += '<div class="r sum" data-i="'+idx+'" role="button" tabindex="0" aria-expanded="false">'+
+    '<div class="c lb"><div class="lab"><span class="chev">&#9656;</span>'+r.lab+'</div><div class="go">Go deeper</div></div>'+
+    '<div class="c us"><div class="v">'+icon(r.us.i)+'<span class="t">'+r.us.t+'</span></div></div>'+
+    '<div class="c them"><div class="v them">'+icon(r.them.i)+'<span class="t">'+r.them.t+'</span></div></div>'+
+  '</div>'+
+  '<div class="drw"><div class="drwin">'+
+    '<div></div>'+
+    '<div class="dus"><div class="dl">What that means here</div><ul class="dul">'+r.more.us.map(li).join('')+'</ul></div>'+
+    '<div class="dthem"><div class="dl">Elsewhere</div><ul class="dul them">'+r.more.them.map(li).join('')+'</ul></div>'+
+  '</div></div>';
+});
+
+  chart.innerHTML = out;
+
+  Array.prototype.forEach.call(chart.querySelectorAll('.r.sum'), function(row){
+  row.addEventListener('click', function(){ toggle(row); });
+  row.addEventListener('keydown', function(e){
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(row); }
+  });
+});
+}
+
+paintChart();
+
+var allbtn = document.getElementById('allbtn');
+allbtn.addEventListener('click', function(){
+  var expand = allbtn.getAttribute('aria-expanded') !== 'true';
+  Array.prototype.forEach.call(chart.querySelectorAll('.r.sum'), function(row){
+    row.classList.toggle('open', expand);
+    row.setAttribute('aria-expanded', expand ? 'true' : 'false');
+  });
+  allbtn.setAttribute('aria-expanded', expand ? 'true' : 'false');
+  allbtn.textContent = expand ? 'Close them again' : 'Go deeper on all five';
+});
+
+
+function paintPicker(){
+  document.getElementById('picker').innerHTML =
+    '<h3>The member mark</h3>'+
+    '<p class="ph">Not a new logo. The brand logo is six dots on the lower half of a circle, sized about 1 : 0.8 : 0.66 from the corners in and running light to dark blue. All three options below are that same geometry at badge size, so the mark reads as family rather than as a second identity. Click one to see it on the price.</p>'+
+    '<div class="opts">'+
+      Object.keys(MARKS).map(function(k){
+        return '<button class="opt" type="button" data-m="'+k+'" aria-pressed="'+(k===markChoice)+'">'+
+          '<div class="on">'+MARKS[k].n+'</div>'+
+          '<div class="stage">'+MARKS[k].html()+'</div>'+
+          '<div class="od">'+MARKS[k].d+'</div>'+
+        '</button>';
+      }).join('')+
+    '</div>';
+  Array.prototype.forEach.call(document.querySelectorAll('.opt'), function(o){
+    o.addEventListener('click', function(){
+      markChoice = o.dataset.m;
+      paintChart();
+      paintPicker();
+    });
+  });
+}
+
+document.getElementById('foot').innerHTML = FOOT;
+paintPicker();
+document.getElementById('internal').innerHTML =
+  '<div class="inlab">'+INTERNAL_HEAD+'</div>'+
+  '<ul>'+INTERNAL.map(function(i){ return '<li>'+i+'</li>'; }).join('')+'</ul>'+
+  '<table><thead><tr><th>If the aligner member rate were</th><th>Full, member</th><th>Saves</th><th>Shorter, member</th><th>Saves</th><th>Costs us</th></tr></thead><tbody>'+
+  RATES.map(function(r){
+    return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td></tr>';
+  }).join('')+'</tbody></table>';
+</script>
+</body>
+</html>

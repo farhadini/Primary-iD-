@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Primary iD — Membership PRD v5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E2240; --navy-deep:#07142A; --blue:#24A7E0; --blue-soft:#5BC0EC;
+  --cream:#FAF8F5; --warm:#FEFCF9;
+  --ink:#121a2b; --ink-soft:#3a4a66; --muted:#7A8695;
+  --line:rgba(14,34,64,.12); --line-soft:rgba(14,34,64,.06);
+  --d-oral:#D4B584; --d-sleep:#7B68EE; --d-nutrition:#48C28C; --d-family:#E8985E; --d-longevity:#D97757;
+  --success:#48C28C; --warning:#E8985E; --danger:#D97757; --danger-tint:rgba(217,119,87,.12);
+  --r-chip:8px; --r-card:16px; --r-panel:24px; --r-pill:999px;
+  --display:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --wrap:1080px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;margin:0;color:var(--navy)}
+h1{font-size:clamp(33px,4.6vw,54px);letter-spacing:-.025em;line-height:1.10}
+h1 .wink{font-weight:400;color:var(--ink-soft);font-size:.62em;letter-spacing:0;white-space:nowrap}
+h2{font-size:clamp(24px,3.3vw,35px);letter-spacing:-.02em;line-height:1.16;margin-bottom:14px}
+h3{font-size:20px;letter-spacing:-.01em;margin-bottom:8px}
+h4{font-size:17px;letter-spacing:-.01em;margin-bottom:6px}
+p{margin:0 0 14px;color:var(--ink-soft)}
+em{font-style:italic;color:var(--blue);font-family:var(--serif)}
+.eyebrow{font-family:var(--sans);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--blue);flex:none}
+.eyebrow.on-navy{color:var(--blue-soft)}.eyebrow.on-navy::before{background:var(--blue-soft)}
+.lede{font-size:19px;line-height:1.6;color:var(--ink-soft);max-width:68ch}
+.meta{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:500}
+.tiny{font-family:var(--sans);font-size:12.5px;color:var(--muted);line-height:1.65}
+header.hero{background:var(--warm);padding:88px 0 66px;border-bottom:1px solid var(--line-soft)}
+.badge{display:inline-block;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--navy);color:#fff;padding:6px 14px;border-radius:var(--r-pill);margin-bottom:22px}
+section{padding:62px 0}
+section.alt{background:var(--warm)}
+section.dark{background:var(--navy)}
+section.dark h2,section.dark h3,section.dark h4{color:#fff}
+section.dark p,section.dark .lede{color:rgba(255,255,255,.74)}
+section.dark .tiny{color:rgba(255,255,255,.55)}
+section+section{border-top:1px solid var(--line-soft)}
+.card{background:var(--warm);border:1px solid var(--line);border-radius:var(--r-panel);padding:26px 28px}
+.glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--r-panel);padding:24px 26px}
+.glass h4{color:#fff}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:13.5px;font-variant-numeric:lining-nums tabular-nums}
+th,td{text-align:left;padding:11px 15px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+th{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);border-bottom:1.5px solid var(--navy)}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.sum td{border-top:1.5px solid var(--navy);font-weight:600;color:var(--navy)}
+.neg{color:var(--danger);font-weight:600}
+.pos{color:#2e8f68;font-weight:600}
+.tablewrap{background:var(--warm);border:1px solid var(--line);border-radius:var(--r-panel);overflow:hidden;margin:20px 0}
+.tablewrap .cap{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:16px 15px 0}
+@media(max-width:720px){.tablewrap{overflow-x:auto}.tablewrap table{min-width:560px}.glass>table{display:block;overflow-x:auto}}
+code{font-family:var(--mono);font-size:12.5px;background:rgba(14,34,64,.06);padding:2px 7px;border-radius:6px;color:var(--navy)}
+section.dark code{background:rgba(255,255,255,.12);color:#cfe4f5}
+.metric{text-align:center;padding:20px 12px}
+.metric .n{font-family:var(--serif);font-size:38px;color:var(--navy);line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.metric .l{font-family:var(--sans);font-size:10.5px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:9px;line-height:1.5}
+section.dark .metric .n{color:#fff}section.dark .metric .l{color:rgba(255,255,255,.6)}
+.finding{background:var(--warm);border:1px solid var(--line);border-left:3px solid var(--danger);border-radius:0 var(--r-panel) var(--r-panel) 0;padding:24px 28px;margin:18px 0}
+.finding.med{border-left-color:var(--warning)}
+.finding.ok{border-left-color:var(--success)}
+.finding h4{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sev{display:inline-block;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:var(--r-pill);color:#fff}
+.s1{background:#C0392B}.s2{background:var(--danger)}.s3{background:var(--warning)}.s4{background:var(--success)}
+.finding .rec{font-family:var(--sans);font-size:13.5px;color:var(--navy);margin-top:12px;margin-bottom:0}
+.finding .rec b{color:var(--blue)}
+.gap{background:rgba(36,167,224,.06);border:1px solid rgba(36,167,224,.25);border-radius:var(--r-panel);padding:22px 26px;margin:16px 0}
+.gap h4{color:var(--blue);font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.gap p:last-child{margin-bottom:0}
+.assume{display:inline-block;font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(232,152,94,.2);color:#a15f22;padding:3px 8px;border-radius:var(--r-pill);vertical-align:2px}
+.tier{background:var(--warm);border:1px solid var(--line);border-radius:var(--r-panel);padding:26px;display:flex;flex-direction:column}
+.tier.feature{border:1.5px solid var(--blue);box-shadow:0 18px 44px -30px rgba(36,167,224,.7)}
+.tier .tn{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.tier .pr{font-family:var(--serif);font-size:42px;color:var(--navy);line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.tier .pr span{font-size:14px;color:var(--muted);font-family:var(--sans);letter-spacing:0}
+.tier .sub{font-family:var(--sans);font-size:12px;color:var(--muted);margin:8px 0 16px}
+.tier ul{list-style:none;padding:0;margin:0 0 16px}
+.tier li{position:relative;padding-left:20px;margin-bottom:9px;font-size:15px;color:var(--ink-soft);line-height:1.55}
+.tier li::before{content:'';position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--blue);opacity:.26}
+.tier li.key::before{opacity:1}
+.tier li b{color:var(--navy)}
+.tier .val{margin-top:auto;border-top:1px solid var(--line-soft);padding-top:13px;font-family:var(--sans);font-size:12.5px;color:var(--muted);line-height:1.6}
+.tier .val b{color:var(--navy);font-size:14px}
+.quote{border-left:2px solid var(--blue);padding:4px 0 4px 22px;margin:22px 0;font-size:19px;line-height:1.55;color:var(--navy);max-width:64ch}
+.quote .who{display:block;font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:12px}
+.script{background:var(--warm);border:1px solid var(--line);border-radius:var(--r-panel);padding:26px 28px;margin:16px 0}
+.script .sl{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.script p{font-size:17.5px;line-height:1.6;color:var(--navy)}
+.script p:last-child{margin-bottom:0}
+.step{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line-soft)}
+.step:last-child{border-bottom:none}
+.step .sn{font-family:var(--serif);font-size:30px;color:var(--blue);line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.step h4{margin-bottom:4px}
+.step p{margin-bottom:0;font-size:16px}
+.step .cost{font-family:var(--mono);font-size:11.5px;color:var(--muted);display:block;margin-top:7px}
+.matters{border-top:1px solid var(--line);margin:24px 0 0;max-width:68ch}
+.matters>div{border-bottom:1px solid var(--line);padding:17px 0}
+.matters b{display:block;font-family:var(--display);font-weight:600;font-size:16.5px;color:var(--navy);letter-spacing:-.01em;margin-bottom:5px}
+.matters p{margin:0;font-size:15.5px;line-height:1.6}
+.ladder{font-family:var(--mono);font-size:12.5px;line-height:2.1;background:var(--navy-deep);color:#cfe4f5;border-radius:var(--r-panel);padding:24px 26px;overflow-x:auto;white-space:pre;margin:18px 0}
+.ladder b{color:#fff}
+.ladder .hit{color:var(--blue-soft)}
+footer{background:var(--navy);color:rgba(255,255,255,.6);padding:52px 0;font-family:var(--sans);font-size:12.5px}
+footer b{color:#fff}footer p{color:rgba(255,255,255,.6)}
+footer code{background:rgba(255,255,255,.1);color:#cfe4f5}
+@media print{body{background:#fff}section{padding:34px 0}.ladder{white-space:pre-wrap}}
+.short{background:var(--navy);border-radius:var(--r-panel);padding:28px 30px;margin-top:34px;max-width:760px}
+.short h4{color:#fff;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-soft);margin-bottom:14px}
+.short dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:10px 18px}
+.short dt{font-family:var(--sans);font-size:12px;font-weight:600;color:rgba(255,255,255,.6);letter-spacing:.04em;padding-top:2px}
+.short dd{margin:0;color:#fff;font-size:15.5px;line-height:1.5}
+@media(max-width:600px){.short dl{grid-template-columns:1fr;gap:2px 0}.short dd{margin-bottom:10px}}
+pre.prompt{background:var(--navy-deep);color:#dbe9f5;font-family:var(--mono);font-size:12.5px;line-height:1.7;border-radius:var(--r-card);padding:20px 22px;white-space:pre-wrap;overflow-x:auto;margin:14px 0}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">Primary iD &middot; Membership PRD &middot; v5 &middot; 22 September 2026</span>
+    <h1 style="text-wrap:balance;max-width:20ch">Integrative care, designed around your needs, your wants, and <em>your longevity</em><span class="wink"> (risk).</span></h1>
+    <p class="lede" style="margin-top:22px">What we are building, why, what a member gets, what it costs, and what is still open. Every practice figure comes from OpenDental with its window stated. This version replaces everything before it.</p>
+
+    <div class="short">
+      <h4>The short version</h4>
+      <dl>
+        <dt>What it is</dt><dd>One membership every patient can join. $499 a year.</dd>
+        <dt>What you get</dt><dd>A 3D scan, a cancer screening, one more preventive visit than you have today, your Primary iD, a longevity and peptide consultation, and published member pricing on everything we do with no annual maximum.</dd>
+        <dt>Who it is for</dt><dd>Anyone who takes their wellbeing seriously &mdash; insured or not.</dd>
+        <dt>How it is sold</dt><dd>A $99 first visit for self-pay patients, credited toward the membership. The scan is taken the same day they join.</dd>
+        <dt>What is open</dt><dd>Thirteen questions, all in one place, in section 10.</dd>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<!-- 1 -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">1 &middot; Why this exists</div>
+    <h2>Dentists see their patients more often than doctors do. <em>Almost nothing is done with that.</em></h2>
+
+    <p style="max-width:68ch;margin-top:20px">Someone with a dental home sits in a chair two, three, four times a year. Their physician sees them once, if that. And the mouth is the one part of the body a clinician examines directly &mdash; no scan, no needle, no waiting on a result. Two decades of literature now connect what happens in the gums to the heart, to blood sugar, to sleep and the airway.</p>
+    <p style="max-width:68ch">So by nothing more than an accident of scheduling, dentistry holds the best early-warning position in medicine. <b style="color:var(--navy)">It is mostly unused.</b> Not through negligence &mdash; the profession was built to repair teeth, and the way it is paid still reflects that.</p>
+
+    <h3 style="margin-top:40px">What dental insurance actually is</h3>
+    <p style="max-width:68ch">Insurance exists for events that are rare, expensive and unpredictable. Cleanings are none of those things. Everyone needs them, on a schedule, for life, and you cannot insure a certainty. What most people carry is a prepaid maintenance budget with a ceiling &mdash; $1,000 to $2,500 in most plans, a level that has barely moved in forty years. <b style="color:var(--navy)">That is not a scandal. It is what the product has always been.</b> The difficulty is that almost nobody was told, so people plan their care around a number that was never designed to cover it.</p>
+
+    <p style="max-width:68ch;margin-top:26px">Here is what that produces in our practice:</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>What it is</th><th class="num">Today</th><th class="num">What it should be</th></tr></thead>
+        <tbody>
+          <tr><td>Hygiene visits per patient per year</td><td class="num neg">0.32</td><td class="num">3&ndash;4</td></tr>
+          <tr><td>Patients with zero hygiene visits last year</td><td class="num neg">80.4%</td><td class="num">&lt;10%</td></tr>
+          <tr><td>Case acceptance, patients needing over $10K of care</td><td class="num neg">18.1%</td><td class="num">&gt;50%</td></tr>
+          <tr><td>Patients with active perio who have not started treatment</td><td class="num neg">43 of 79</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+      <p class="tiny" style="padding:0 15px 16px">Completed procedures, Sep 2025 &ndash; Sep 2026, OpenDental.</p>
+    </div>
+    <p style="max-width:68ch">These are not a performance problem. <b style="color:var(--navy)">A budget written for two visits produces two visits at best</b> &mdash; ours produces 0.32. No recall script fixes that. You fix it by funding care differently.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">2 &middot; What Primary iD is</div>
+    <h2>For the person who already takes their wellbeing seriously.</h2>
+    <p style="max-width:68ch;margin-top:18px">They train. They track their sleep. They get the bloodwork done. They have opinions about how they want to look and feel in twenty years. <b style="color:var(--navy)">Almost none of them have ever had anyone connect their mouth to any of it.</b> Primary iD is a way to navigate your mouth proactively, in the direction of the things you actually care about &mdash; and those things are the same five, over and over.</p>
+
+    <div class="matters">
+      <div><b>How you look</b><p>Whitening, bonding, veneers, alignment &mdash; and the gum and bone work underneath, which decides whether a cosmetic result still looks right in five years. Dr. Gabi is a prosthodontist; rebuilding teeth so they last is the specialty he holds.</p></div>
+      <div><b>How you sleep</b><p>Sleep and airway history goes into the assessment before anything in your mouth moves. A dentist is usually the first clinician in a position to ask.</p></div>
+      <div><b>How your bite sits</b><p>The forces running through a bite take teeth apart quietly over decades. Correcting them is often the difference between maintaining what you have and replacing it.</p></div>
+      <div><b>How you age</b><p>Teeth remaining is one of the oldest signals in population health. What matters is the direction, which is why the iD is re-scored every year. A complimentary longevity and peptide consultation is part of the membership.</p></div>
+      <div style="border-bottom:none"><b>What you are already managing</b><p>If you are living with diabetes, cardiovascular disease or an inflammatory condition, that changes how we plan and how often we look &mdash; and we coordinate with the physician managing it.</p></div>
+    </div>
+
+    <p style="max-width:68ch;margin-top:26px">Underneath all five, the membership does the same three things for everyone: <b style="color:var(--navy)">it establishes where you stand, keeps you in front of us often enough to see that change, and prices everything in advance</b> so cost is never the reason something waits.</p>
+    <p style="max-width:68ch">What differs between patients is where they are starting from. Someone in good shape is kept there. Someone carrying active disease is brought back &mdash; treated, restored, returned to maintenance. <b style="color:var(--navy)">Nobody is a different kind of patient. They are at a different point on the same path.</b></p>
+
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card"><h4>Keeping things from getting worse</h4><p style="font-size:15.5px;margin-bottom:0">Hold what is healthy. Rebuild what is not. Bring the overall risk down, year over year. The iD score makes the direction visible, so both of us can see whether it is moving.</p></div>
+      <div class="card"><h4>Knowing what it costs, in advance</h4><p style="font-size:15.5px;margin-bottom:0">What the whole path costs, what it costs staged over two years, and what happens if you wait &mdash; priced before you decide, with no annual ceiling. Most people defer care because they cannot see the bottom of it.</p></div>
+      <div class="card"><h4>How much we do depends on where you stand</h4><p style="font-size:15.5px;margin-bottom:0">An early finding is watched in a low-risk patient and restored in a high-risk one. That is ordinary good dentistry, and far easier to practise when the visit is already paid for.</p></div>
+    </div>
+
+    <h3 style="margin-top:40px">Why we can say &ldquo;not yet&rdquo;</h3>
+    <p style="max-width:68ch">Some of the best dentistry is a decision not to do something. Watch this. Change that. Look again in six months. It is the right answer more often than people assume, and the hardest one for a practice to be built on, because a visit where nothing was done produces nothing. Membership settles that quietly: the visit is already paid for, so <em>not yet</em> costs nothing to say.</p>
+    <p style="max-width:68ch;margin-bottom:0">We still earn from treatment. A member who needs a crown pays for a crown, at the member rate. We are paid for the care someone needs, and nothing rests on finding more of it.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">3 &middot; What a member gets</div>
+    <h2>One membership, and one add-on for people who need more.</h2>
+    <p style="max-width:68ch;margin-top:18px">The rule that decides the structure: <b style="color:var(--navy)">if we deliver care on an ongoing basis, it is part of a membership. If it only changes a price at checkout, it is a member rate</b> &mdash; a benefit of the membership you already hold, not a second one.</p>
+
+    <div class="grid g2" style="margin-top:28px">
+      <div class="tier feature">
+        <div class="tn">Everyone</div>
+        <h3 style="margin-bottom:6px">Primary iD</h3>
+        <div class="pr">$499<span> / year</span></div>
+        <div class="sub">Every patient, insured or not. Offered at every visit, never required.</div>
+        <ul>
+          <li class="key"><b>A 3D scan of both jaws</b> ($500) and an <b>oral cancer screening</b> ($150), every year.</li>
+          <li class="key"><b>One more preventive visit than you have today</b> &mdash; a cleaning ($225) or periodontal maintenance ($250), plus an exam ($150). A third visit if you are insured, your first funded one if you are not.</li>
+          <li class="key"><b>Your Primary iD</b>, built during the preventive visit, re-scored every year, read at every appointment.</li>
+          <li class="key"><b>A longevity and peptide consultation</b> ($195), once a year. Labs are billed separately.</li>
+          <li class="key"><b>Member pricing on everything we do</b>, published in advance, with no annual maximum. Section 4.</li>
+          <li>Unlimited second opinions on any treatment plan, from any dentist.</li>
+          <li>Fees credit toward treatment on plans over $2,000 <span class="assume">Pending legal</span></li>
+        </ul>
+        <div class="val">Included value <b>$1,220</b> &middot; Cost to deliver <b>~$160</b> plus the consultation &middot; Margin <b>~68%</b> before it</div>
+      </div>
+
+      <div class="tier">
+        <div class="tn">For active disease</div>
+        <h3 style="margin-bottom:6px">The Restorer</h3>
+        <div class="pr">+$600<span> / year</span></div>
+        <div class="sub">For active periodontal disease or significant deferred treatment. It has a finish line.</div>
+        <ul>
+          <li class="key"><b>Three more periodontal maintenance visits</b> &mdash; four a year in total, the clinical minimum for active disease.</li>
+          <li class="key"><b>Quarterly gingival irrigation</b> ($200 a year).</li>
+          <li><b>Scaling and root planing at the member rate</b> &mdash; never included; $280 a quadrant.</li>
+          <li class="key"><b>You graduate.</b> When perio stabilises you return to the base membership.</li>
+        </ul>
+        <div class="val">Value added <b>$950</b> &middot; Cost <b>$285</b> &middot; Contribution <b>$315 (52%)</b></div>
+      </div>
+    </div>
+
+    <p style="max-width:68ch;margin-top:22px"><b style="color:var(--navy)">Who goes on the Restorer is a clinical decision, not a pricing one.</b> It is offered at the first member visit, once the scan has been read &mdash; never on day one. And it is the one place the price could suppress the behaviour it is meant to cause: base plus Restorer is $1,099 a year for someone already deferring a large case. Worth testing $480 against $600 before it is locked.</p>
+
+    <h3 style="margin-top:40px">How it can be paid</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Route</th><th class="num">Cost</th><th>Terms</th></tr></thead>
+        <tbody>
+          <tr><td><b style="color:var(--navy)">Paid in full</b></td><td class="num">$499</td><td>Everything available day one</td></tr>
+          <tr><td><b style="color:var(--navy)">Quarterly</b></td><td class="num">$129 &times; 4 = $516</td><td>12-month term, everything available day one</td></tr>
+          <tr><td><b style="color:var(--navy)">Monthly</b></td><td class="num">$45 &times; 12 = $540</td><td>12-month term, everything available day one; the remaining balance falls due on early cancellation</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="max-width:68ch">Nobody waits for care because of how they chose to pay. The small premium on the spread routes covers the front-loaded scan and visit; the term is what protects against someone taking $1,000 of care in month two and cancelling.</p>
+
+    <h3 style="margin-top:40px">Why $499 holds</h3>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card"><h4>It covers delivery</h4><p style="font-size:15px;margin-bottom:0">About $160 to deliver the scan, screening, visit, exam and iD at loaded staff rates. $499 clears it comfortably, before the consultation.</p></div>
+      <div class="card"><h4>It is not below what insurance pays</h4><p style="font-size:15px;margin-bottom:0">Insurance would leave us about $434 on the same services. Charging less than that would underprice our own care. $499 is above it.</p></div>
+      <div class="card"><h4>Half of it we already deliver</h4><p style="font-size:15px;margin-bottom:0">541 of 1,092 patients seen last year already had a scan. For them the scan is not new cost, which is why the fee can sit well below the $1,220 it includes.</p></div>
+    </div>
+
+    <h3 style="margin-top:40px">Why insured patients too</h3>
+    <p style="max-width:68ch">The membership adds to insurance rather than replacing it. The extra visit stacks on top of what the plan funds. The scan is something most plans pay about seventeen cents on the dollar toward. Member pricing has no annual maximum. And <b style="color:var(--navy)">insurance pays nothing at all toward whitening, cosmetic work, guards, panels or products</b>, so every dollar saved there is one no plan would have saved.</p>
+    <p style="max-width:68ch;margin-bottom:0">588 insured patients have active treatment plans. None of the 67 current members is insured &mdash; because until now the membership was described as an alternative to insurance. The line changes to: <b style="color:var(--navy)">&ldquo;Whether or not you have insurance, Primary iD gives you the care and pricing your plan was never designed for.&rdquo;</b></p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">4 &middot; What members pay</div>
+    <h2>One published price list, for everything.</h2>
+    <p style="max-width:68ch;margin-top:18px">Every member rate is fixed and published in advance. Never &ldquo;up to,&rdquo; never &ldquo;as low as.&rdquo; The clinical work people are told they need and the work they come in wanting sit on the same list.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Category</th><th>Examples</th><th class="num">Member rate</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3" style="font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);padding-top:16px">Clinical</td></tr>
+          <tr><td>Restorative</td><td>Fillings, crowns</td><td class="num">25% off</td></tr>
+          <tr><td>Endodontics</td><td>Root canals</td><td class="num">25% off</td></tr>
+          <tr><td>Diagnostic</td><td>Imaging and exams beyond those included</td><td class="num">20% off</td></tr>
+          <tr><td>Periodontics</td><td>Deep cleaning, grafting</td><td class="num">20% off</td></tr>
+          <tr><td>Prosthodontics</td><td>Bridges, dentures</td><td class="num">20% off</td></tr>
+          <tr><td>Oral surgery</td><td>Extractions</td><td class="num">20% off</td></tr>
+          <tr><td>Implants</td><td>Implant placement and crown</td><td class="num">15% off</td></tr>
+          <tr><td>Orthodontics</td><td>Clear aligners</td><td class="num">10% off</td></tr>
+          <tr><td colspan="3" style="font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);padding-top:20px">What people come in wanting</td></tr>
+          <tr><td>Whitening</td><td>In-office and take-home</td><td class="num">20% off</td></tr>
+          <tr><td>Cosmetic</td><td>Bonding, veneers</td><td class="num">20% off</td></tr>
+          <tr><td>Appliances</td><td>Night guards</td><td class="num">20% off</td></tr>
+          <tr><td>Sleep appliances</td><td>Oral appliance therapy</td><td class="num">15% off</td></tr>
+          <tr><td>Comfort</td><td>Nitrous oxide</td><td class="num">20% off</td></tr>
+          <tr><td>Surgical adjunct</td><td>PRF</td><td class="num">15% off</td></tr>
+          <tr><td colspan="3" style="font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);padding-top:20px">Longevity and diagnostics</td></tr>
+          <tr><td>Longevity and peptides</td><td>Peptide consultation with labs, follow-up and dosing review, comprehensive functional medicine visit</td><td class="num">20% off</td></tr>
+          <tr><td>Salivary and microbiome panels</td><td>Pathogen and microbiome testing</td><td class="num">lab cost + $50</td></tr>
+          <tr><td>Products</td><td>Paste, rinse, probiotics, flossers, whitening refills</td><td class="num">15% off</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:34px">On an actual treatment plan</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Procedure</th><th class="num">Our fee</th><th class="num">Member price</th><th class="num">Saves</th></tr></thead>
+        <tbody>
+          <tr><td>Crown, porcelain <code>D2740</code></td><td class="num">$2,150</td><td class="num">$1,613</td><td class="num pos">$537</td></tr>
+          <tr><td>Implant placement <code>D6010</code></td><td class="num">$2,500</td><td class="num">$2,125</td><td class="num pos">$375</td></tr>
+          <tr><td>Root canal, molar <code>D3330</code></td><td class="num">$1,650</td><td class="num">$1,238</td><td class="num pos">$412</td></tr>
+          <tr><td>Deep cleaning, per quadrant <code>D4341</code></td><td class="num">$350</td><td class="num">$280</td><td class="num pos">$70</td></tr>
+          <tr><td>Night guard <code>D9944</code></td><td class="num">$675</td><td class="num">$540</td><td class="num pos">$135</td></tr>
+          <tr><td>Porcelain veneer <code>D2962</code></td><td class="num">$2,500</td><td class="num">$2,000</td><td class="num pos">$500</td></tr>
+          <tr><td>Whitening, in-office, per arch <code>D9972</code></td><td class="num">$395</td><td class="num">$316</td><td class="num pos">$79</td></tr>
+          <tr><td>Whitening, take-home, per arch <code>D9975</code></td><td class="num">$450</td><td class="num">$360</td><td class="num pos">$90</td></tr>
+          <tr><td>Sleep appliance <code>D9947</code></td><td class="num">$2,360</td><td class="num">$2,006</td><td class="num pos">$354</td></tr>
+          <tr><td>Adult ortho <code>D8090</code></td><td class="num">$6,500</td><td class="num">$5,850</td><td class="num pos">$650</td></tr>
+          <tr><td>Peptide consultation with labs</td><td class="num">$295</td><td class="num">$236</td><td class="num pos">$59</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:34px">How the rates were set</h3>
+    <p style="max-width:68ch">For each clinical category, we compared the member rate with what insurance leaves us after its write-off. In every category the member rate leaves us more &mdash; which is why the discounts can be real and still sustainable. Members also pay at the time of service, so none of it is lost to unpaid balances.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Category</th><th class="num">Insurance leaves us</th><th class="num">A member leaves us</th></tr></thead>
+        <tbody>
+          <tr><td>Endodontics</td><td class="num">42.6%</td><td class="num pos">75%</td></tr>
+          <tr><td>Restorative</td><td class="num">53.9%</td><td class="num pos">75%</td></tr>
+          <tr><td>Diagnostic</td><td class="num">51.7%</td><td class="num pos">80%</td></tr>
+          <tr><td>Periodontics</td><td class="num">53.5%</td><td class="num pos">80%</td></tr>
+          <tr><td>Prosthodontics</td><td class="num">59.3%</td><td class="num pos">80%</td></tr>
+          <tr><td>Oral surgery</td><td class="num">61.6%</td><td class="num pos">80%</td></tr>
+          <tr><td>Implants</td><td class="num">66.4%</td><td class="num pos">85%</td></tr>
+          <tr><td>Orthodontics</td><td class="num">83.7%</td><td class="num pos">90%</td></tr>
+        </tbody>
+      </table>
+      <p class="tiny" style="padding:0 15px 16px">&ldquo;Insurance leaves us&rdquo; is our fee minus the insurance write-off, Sep 2025 &ndash; Sep 2026. It has not yet been checked against what was actually collected &mdash; see question 3 in section 10.</p>
+    </div>
+
+    <p class="tiny" style="max-width:68ch">Every fee above is the one we charge most often over the last 24 months. A discount can only be published off a price we actually and regularly charge, so two are held back: <b>nitrous oxide</b> has been charged anywhere from $44 to $650, and <b>adult ortho</b> from $3,500 to $6,500. Each needs one posted fee first (section 10). Longevity and lab figures are still pending.</p>
+    <p style="max-width:68ch">One more thing the fee pull shows: in 24 months, whitening was done <b style="color:var(--navy)">five times</b>. Nobody has been offered it at a member price, or offered it much at all. That is the want side of the price list working as intended once it exists.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">5 &middot; The first visit</div>
+    <h2>Three ways in, and the same membership at the end of each.</h2>
+    <p style="max-width:68ch;margin-top:18px">Today every self-pay new patient gets a free visit with a 3D scan, a comprehensive exam and about forty-five minutes of doctor time &mdash; $650 of the membership&rsquo;s value, given away on the one day we have the most influence. Then we ask for $499 for a package whose most visible parts the patient already has.</p>
+    <div class="gap"><h4>The change</h4><p>The first visit&rsquo;s job is not to deliver care. <b>Its job is to produce a decision.</b> Self-pay patients pay $99 for a first visit that tells them where they stand. The scan moves from the giveaway to the close.</p></div>
+
+    <div class="grid g3" style="margin:22px 0 18px">
+      <div class="card metric"><div class="n">367</div><div class="l">New patients in the last 12 months &middot; about 31 a month</div></div>
+      <div class="card metric"><div class="n">93%</div><div class="l">Had the 3D scan at their free first visit</div></div>
+      <div class="card metric"><div class="n">$169,500</div><div class="l">Of scans given away, at our $500 fee</div></div>
+    </div>
+
+    <h3 style="margin-top:34px">The three new patient visits</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th style="width:18%">Patient</th><th>First visit</th><th class="num" style="width:14%">Price</th><th>Path to the membership</th></tr></thead>
+        <tbody>
+          <tr><td><b style="color:var(--navy)">Insured</b></td><td>Standard new patient visit</td><td class="num">Billed to insurance</td><td>Offered at the visit: one more preventive visit than the plan funds, the annual scan, and member pricing with no annual maximum.</td></tr>
+          <tr style="background:rgba(36,167,224,.06)"><td><b style="color:var(--navy)">Self-pay</b></td><td>The Express Visit &mdash; forty minutes, no scan</td><td class="num"><b style="color:var(--navy)">$99</b></td><td>The $99 counts toward the $499 membership if they join within 14 days. <b style="color:var(--navy)">If they join, the scan is taken the same day.</b> <span class="assume">Credit pending legal</span></td></tr>
+          <tr><td><b style="color:var(--navy)">Referred by a partner</b></td><td>The Express Visit</td><td class="num">No charge</td><td>Same visit and same close, at the full $499. Reserved for named partner channels such as OrthoFX and the Collective &mdash; not the default.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:34px">What the $99 includes</h3>
+    <p style="max-width:68ch">The $99 buys a clear read of where you stand. The scan is how you find out what is underneath.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Included in the $99 Express Visit</th><th>Not included</th></tr></thead>
+        <tbody>
+          <tr><td>The Primary iD &mdash; completed online before the visit, read with the patient in the chair</td><td>The 3D scan (CBCT)</td></tr>
+          <tr><td>Photographs of teeth and gums, shown to the patient on screen</td><td>Cleaning</td></tr>
+          <tr><td>Periodontal screening</td><td>Comprehensive exam</td></tr>
+          <tr><td>2D images if clinically needed</td><td>Adjunctive oral cancer screening</td></tr>
+          <tr><td>Fifteen minutes with Dr. Gabi: what he can see, and what he cannot see without a scan</td><td>Longevity and peptide consultation</td></tr>
+          <tr><td><b style="color:var(--navy)">Their first Living Record</b> &mdash; a one-page written summary to take home</td><td>A full treatment plan</td></tr>
+        </tbody>
+      </table>
+      <p class="tiny" style="padding:0 15px 16px">The Living Record is what makes $99 feel like care rather than an entry fee: where they stand across the five things that matter, what Dr. Gabi saw, and what is still unanswered.</p>
+    </div>
+
+    <h3 style="margin-top:34px">Forty minutes</h3>
+    <div class="card" style="margin-top:14px">
+      <div class="step"><div class="sn">00</div><div><h4>Before they arrive</h4><p>The Primary iD assessment, online at booking. Forty questions, six minutes. The score exists before anyone uses a chair.</p><span class="cost">$0</span></div></div>
+      <div class="step"><div class="sn">01</div><div><h4>Fifteen minutes &mdash; hygienist or health coach</h4><p>Photographs, periodontal screening, a 2D image if clinically needed. No full-mouth series, no scan.</p><span class="cost">~$19</span></div></div>
+      <div class="step"><div class="sn">02</div><div><h4>Fifteen minutes &mdash; Dr. Gabi</h4><p>A limited exam. He reads the iD against what he sees, names what he can see &mdash; and <b style="color:var(--navy)">names what he cannot see without a scan.</b> No treatment plan is presented on incomplete imaging.</p><span class="cost">~$50</span></div></div>
+      <div class="step"><div class="sn">03</div><div><h4>Ten minutes &mdash; treatment coordination</h4><p>Here is your Living Record. Here is what we cannot answer yet. Here is the membership &mdash; <b style="color:var(--navy)">your $99 goes toward it, and if you join today, we take the scan before you leave.</b></p><span class="cost">~$6</span></div></div>
+    </div>
+    <p style="max-width:68ch">About $82 of staff time instead of $214, thirty minutes of doctor time back per new patient &mdash; <b style="color:var(--navy)">about fifteen doctor-hours a month</b>. A patient who does not join has still covered the cost of the visit. The scan costs us about $3 to take and carries $500 of value &mdash; delivered minutes after the patient joins, it is the strongest same-day close we have.</p>
+
+    <h3 style="margin-top:34px">The math at the desk</h3>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h4>The scan on its own</h4><div class="pr" style="font-family:Georgia,serif;font-size:34px;color:var(--navy);margin:6px 0 8px">$599</div><p style="font-size:15px;margin-bottom:0">$99 for the visit plus the posted $500 for the scan. That buys the visit and the scan, and nothing else.</p></div>
+      <div class="card"><h4>The membership</h4><div class="pr" style="font-family:Georgia,serif;font-size:34px;color:var(--blue);margin:6px 0 8px">$499</div><p style="font-size:15px;margin-bottom:0">The $99 already paid plus $400. The scan, a preventive visit and exam, the oral cancer screening, the longevity consultation, and member pricing for a year.</p></div>
+    </div>
+    <p style="max-width:68ch;margin-top:16px">Nobody needs to push. Once someone wants the scan, the membership is the better deal. The $99 is part of the $499, not added to it &mdash; year-one membership revenue is unchanged.</p>
+
+    <h3 style="margin-top:34px">Two closes, depending on why they came</h3>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="script" style="margin:0">
+        <div class="sl">Something needs attention</div>
+        <p>&ldquo;There are three things I can&rsquo;t answer from the outside &mdash; <i>[name them]</i>. The scan answers all three. It&rsquo;s $500 on our fee schedule.</p>
+        <p>It&rsquo;s included in the membership, and the $99 you paid today goes toward it. If you&rsquo;d like to go ahead, we&rsquo;ll take the scan before you leave and go through it with you.&rdquo;</p>
+      </div>
+      <div class="script" style="margin:0">
+        <div class="sl">They came about how they look</div>
+        <p>&ldquo;I can absolutely whiten these &mdash; and before I do, I want to look at the gums and bone underneath, because that decides whether the result still looks right in three years.</p>
+        <p>The membership includes the scan, and takes twenty per cent off the whitening, the guard and anything cosmetic afterwards. Your $99 today counts toward it.&rdquo;</p>
+      </div>
+    </div>
+    <p class="tiny" style="max-width:68ch;margin-top:12px">Both scripts mention the $99 credit. Until question 2 in section 10 is answered, drop that sentence.</p>
+
+    <h3 style="margin-top:34px">Five rules</h3>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h4>An offer, never a condition</h4><p style="font-size:15px;margin-bottom:0">A patient who declines still gets their exam, their iD and their Living Record. &ldquo;Never required&rdquo; is what keeps us clear of PPO contracts and California rules on conditioning care.</p></div>
+      <div class="card"><h4>Clinical need comes first</h4><p style="font-size:15px;margin-bottom:0">If Dr. Gabi needs the scan to diagnose something that day &mdash; pain, a suspected infection &mdash; he takes it, at the posted fee or the member rate. The sales design never withholds an image a patient needs. Someone in pain is treated, and the membership conversation waits for the follow-up.</p></div>
+      <div class="card"><h4>Never take the scan and hold the read</h4><p style="font-size:15px;margin-bottom:0">Once a scan is taken, we are responsible for everything in it. There is no version where it is taken on day one and read only if they join.</p></div>
+      <div class="card"><h4>The $99 is for self-pay patients</h4><p style="font-size:15px;margin-bottom:0">Insured patients have their standard visit billed to insurance. Offering a cash special to insured patients can create problems with the usual fee we report to carriers &mdash; question 11.</p></div>
+      <div class="card"><h4>Only the base on day one</h4><p style="font-size:15px;margin-bottom:0">The Restorer needs a diagnosis we cannot make before the scan. It is offered at the first member visit.</p></div>
+    </div>
+
+    <p style="max-width:68ch;margin-top:22px">Per converted new patient: <b style="color:var(--navy)">$257 contribution in year one, $339 every year after</b> &mdash; and that is only the fee. Members produce about 4.4 times the practice average in treatment.</p>
+    <p style="max-width:68ch;margin-bottom:0">About half of new patients have insurance &mdash; higher than the 34% across the whole base &mdash; so the first visit is also where the insured pitch gets tested first. Separately worth a look: the share of new patients coming back for a second visit fell from roughly three in four last winter to under half since May. The most recent months are too new to judge, but May, June and July have had time.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">6 &middot; How we talk about it</div>
+    <h2>What we say, and what we never say.</h2>
+    <p style="max-width:68ch;margin-top:18px">The voice is Primary&rsquo;s own: thoughtful, deeply human, declarative rather than clever. We describe what we do for someone, not what is wrong with everyone else.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th style="width:22%">Moment</th><th>We say</th><th>We never say</th></tr></thead>
+        <tbody>
+          <tr><td><b style="color:var(--navy)">The offer</b></td><td>Integrative care, designed around your needs, your wants, and your longevity (risk). The parenthetical is the point: lowering risk is how longevity is delivered.</td><td>A membership priced on your risk. / Reimagining dentistry.</td></tr>
+          <tr><td><b style="color:var(--navy)">Why it exists</b></td><td>Most plans fund two cleanings and cap what they will spend. Most people need more, and a cap should not decide your care.</td><td>The insurance model is broken.</td></tr>
+          <tr><td><b style="color:var(--navy)">Treatment</b></td><td>How much we do depends on where you stand. Sometimes the right plan is to watch it &mdash; and we will tell you when.</td><td>Aggressive treatment. / We catch everything.</td></tr>
+          <tr><td><b style="color:var(--navy)">The first visit</b></td><td>A $99 first visit that tells you where you stand &mdash; and it counts toward the membership if you join.</td><td>Free consultation. / Free $500 scan.</td></tr>
+          <tr><td><b style="color:var(--navy)">The scan</b></td><td>A 3D scan of both jaws, included every year.</td><td>A free $500 CBCT.</td></tr>
+          <tr><td><b style="color:var(--navy)">The iD score</b></td><td>A read across five dimensions, built from validated instruments, looked at every visit.</td><td>Your biological age. / A diagnosis. <b>Both disclaimers wherever a score appears.</b></td></tr>
+          <tr><td><b style="color:var(--navy)">Pricing</b></td><td>Every price published in advance. No annual maximum.</td><td>Save up to 25%. / As low as.</td></tr>
+          <tr><td><b style="color:var(--navy)">Cosmetic</b></td><td>We look at the gums underneath first, because that decides how the result lasts.</td><td>Smile makeover. Before-and-afters without identified procedures and the results disclaimer.</td></tr>
+          <tr><td><b style="color:var(--navy)">Dr. Gabi</b></td><td>Dr. Tzur Gabi, prosthodontist.</td><td>Oral physician. Orthodontist. Specialises in orthodontics. <b>B&amp;P 651.</b></td></tr>
+          <tr><td><b style="color:var(--navy)">Oral&ndash;systemic</b></td><td>We consider your sleep, airway, nutrition and family history before we recommend anything.</td><td>Reduces inflammation. Treats sleep apnea. Extends longevity.</td></tr>
+          <tr><td><b style="color:var(--navy)">What it is</b></td><td>A membership with Primary.</td><td>Dental insurance. Coverage. <b>It is neither, and saying so is required.</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">7 &middot; What the data says</div>
+    <h2>Who our patients are, and what the 67 members already show.</h2>
+
+    <div class="grid g2" style="margin-top:24px;align-items:start">
+      <div class="tablewrap" style="margin:0">
+        <p class="cap">The practice &middot; Sep 2025 &ndash; Sep 2026</p>
+        <table><tbody>
+          <tr><td>Active patients</td><td class="num">3,097</td></tr>
+          <tr><td>Insured</td><td class="num">1,038 (34%)</td></tr>
+          <tr><td>Self-pay</td><td class="num">2,058 (66%)</td></tr>
+          <tr><td>Seen in the last 12 months</td><td class="num">1,092</td></tr>
+          <tr><td>On a membership today</td><td class="num">67</td></tr>
+        </tbody></table>
+      </div>
+      <div class="tablewrap" style="margin:0">
+        <p class="cap">What they need &middot; 24-month treatment plans</p>
+        <table>
+          <thead><tr><th>Planned</th><th class="num">Patients</th><th class="num">Accept</th></tr></thead>
+          <tbody>
+            <tr><td>Over $10K</td><td class="num">389</td><td class="num neg">18.1%</td></tr>
+            <tr><td>$2.5K &ndash; $10K</td><td class="num">312</td><td class="num">38.7%</td></tr>
+            <tr><td>Under $2.5K</td><td class="num">364</td><td class="num pos">63.2%</td></tr>
+            <tr class="sum"><td>Engaged patients</td><td class="num">1,140</td><td class="num"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p style="max-width:68ch;margin-top:20px"><b style="color:var(--navy)">The more someone needs, the less they say yes to.</b> That is not a comprehension problem &mdash; it is not being able to see the cost ahead. The 1,957 remaining records average 0.01 hygiene visits a year; they are records, not patients. Every projection here is built on the 1,140.</p>
+
+    <h3 style="margin-top:40px">Members against non-members, in the same band</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th></th><th class="num">Over $10K</th><th class="num">$2.5K &ndash; $10K</th><th class="num">Under $2.5K</th></tr></thead>
+        <tbody>
+          <tr><td>Case acceptance &mdash; members</td><td class="num"><b style="color:var(--navy)">36.6%</b></td><td class="num"><b style="color:var(--navy)">56.3%</b></td><td class="num"><b style="color:var(--navy)">80.7%</b></td></tr>
+          <tr><td>Case acceptance &mdash; non-members</td><td class="num">17.2%</td><td class="num">37.3%</td><td class="num">63.8%</td></tr>
+          <tr><td>Completed production, 24 months &mdash; members</td><td class="num"><b style="color:var(--navy)">$14,106</b></td><td class="num"><b style="color:var(--navy)">$11,371</b></td><td class="num"><b style="color:var(--navy)">$7,724</b></td></tr>
+          <tr><td>Completed production, 24 months &mdash; non-members</td><td class="num">$6,747</td><td class="num">$7,387</td><td class="num">$4,694</td></tr>
+          <tr><td>Hygiene visits a year &mdash; members</td><td class="num"><b style="color:var(--navy)">1.5</b></td><td class="num"><b style="color:var(--navy)">1.5</b></td><td class="num"><b style="color:var(--navy)">1.7</b></td></tr>
+          <tr><td>Hygiene visits a year &mdash; non-members</td><td class="num">0.62</td><td class="num">0.97</td><td class="num">0.98</td></tr>
+        </tbody>
+      </table>
+      <p class="tiny" style="padding:0 15px 16px">Completed procedures, Sep 2024 &ndash; Sep 2026. Controlled for case size, not for motivation &mdash; people who choose to join are more engaged to begin with.</p>
+    </div>
+
+    <div class="grid g3" style="margin-top:6px">
+      <div class="card metric"><div class="n">+17&ndash;19</div><div class="l">Points of case acceptance, every band</div></div>
+      <div class="card metric"><div class="n">21 of 43</div><div class="l">Diamond members had no production before joining</div></div>
+      <div class="card metric"><div class="n">4.4&times;</div><div class="l">Member production vs practice average</div></div>
+    </div>
+    <h3 style="margin-top:40px">Does the visit come first?</h3>
+    <p style="max-width:68ch">The obvious objection to the member numbers is that engaged people both join and accept treatment. So we looked forward in time instead: patients with a $2,500&ndash;$10,000 plan, grouped by how many cleanings they had in one year, and what treatment they went on to complete the <i>next</i> year.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Cleanings in year one</th><th class="num">Patients</th><th class="num">Treatment completed in year two</th></tr></thead>
+        <tbody>
+          <tr><td>None</td><td class="num">65</td><td class="num">$1,086</td></tr>
+          <tr><td>One</td><td class="num">72</td><td class="num">$1,071</td></tr>
+          <tr><td>Two</td><td class="num">61</td><td class="num pos">$1,631</td></tr>
+          <tr><td>Three or more</td><td class="num">22</td><td class="num pos">$2,281</td></tr>
+        </tbody>
+      </table>
+      <p class="tiny" style="padding:0 15px 16px">Plans made Sep 2024 &ndash; Sep 2025; completed non-preventive production Sep 2025 &ndash; Sep 2026.</p>
+    </div>
+    <p style="max-width:68ch">Two things are now true that were not before. <b style="color:var(--navy)">The visits come before the treatment</b>, not alongside it. And <b style="color:var(--navy)">more visits go with more treatment</b> &mdash; half as much again at two, double at three or more. That is the strongest evidence observational data can give. It is not proof: people who come back twice may still be the ones who were always going to. The three-or-more group is also small.</p>
+    <div class="gap"><h4>What it means for the design</h4><p><b>The lift starts at the second visit, not the first.</b> One cleaning a year performs no better than none. An insured member gets a third visit, well past that point. But a self-pay member&rsquo;s one included visit lands them at <i>one</i> &mdash; exactly where the data shows no effect. Section 10, question 9.</p></div>
+    <p style="max-width:68ch;margin-bottom:0">Still not shown: that the membership works for insured patients, since none are members yet, or that any of this holds at scale.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">8 &middot; What it produces</div>
+    <h2>Built on 1,140 engaged patients.</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Attach rate</th><th class="num">Members at $499</th><th class="num">Restorer at +$600</th><th class="num">Recurring fees</th><th>What it takes</th></tr></thead>
+        <tbody>
+          <tr><td>Today</td><td class="num">64</td><td class="num">&mdash;</td><td class="num">~$32,000</td><td>Offered when someone remembers</td></tr>
+          <tr><td>10%</td><td class="num">114</td><td class="num">39</td><td class="num">$80,286</td><td>Offered at every first visit and every iD read</td></tr>
+          <tr style="background:rgba(36,167,224,.06)"><td><b style="color:var(--navy)">20% &mdash; the target</b></td><td class="num"><b style="color:var(--navy)">228</b></td><td class="num"><b style="color:var(--navy)">78</b></td><td class="num"><b style="color:var(--navy)">$160,572</b></td><td>Plus insured patients and a first reactivation wave</td></tr>
+          <tr><td>35%</td><td class="num">399</td><td class="num">136</td><td class="num">$280,701</td><td>Membership is the default</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="max-width:68ch">The fee is the smaller number. At 228 members, 4.4&times; production is roughly <b style="color:var(--navy)">$1.18M a year against $271K</b> if the same patients stayed at the practice average. The membership can claim a share of that, not all of it.</p>
+    <div class="gap"><h4>The one metric</h4><p><b>Attach rate at the first visit</b> &mdash; the share of first visits and completed assessments that end in a membership. Tracked weekly, owned by a named person. At today&rsquo;s 5.4 enrolments a month, 228 members takes thirty months; doing it in twelve takes about fourteen a month. <b>With 31 new patients a month, converting about three in ten on the day closes that gap on its own.</b></p></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">9 &middot; Moving the 67 existing members</div>
+    <h2>Honour what has been promised.</h2>
+    <p style="max-width:68ch;margin-top:16px">Anything already treatment-planned before the switch keeps its current discount; new plans use the new list. Each member moves at their renewal date &mdash; the earliest Diamond renewal is January 2027.</p>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card"><h4>Diamond &middot; 43</h4><p style="font-size:15px;margin-bottom:0">Currently 25% off everything. Keeps 25% on restorative and endodontics; 15&ndash;20% elsewhere. Pays $499 instead of $1,299.</p></div>
+      <div class="card"><h4>Gold &middot; 6</h4><p style="font-size:15px;margin-bottom:0">Most categories stay at 20% or improve.</p></div>
+      <div class="card"><h4>Silver &middot; 18</h4><p style="font-size:15px;margin-bottom:0">Every category stays the same or improves.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="dark">
+  <div class="wrap">
+    <div class="eyebrow on-navy">10 &middot; What is still open</div>
+    <h2>Thirteen questions. This is the only list.</h2>
+    <p style="max-width:68ch;color:rgba(255,255,255,.74)">Everything unresolved lives here and nowhere else. The first four block launch. New-patient volume and the visit-order question are answered and now sit in sections 5 and 7.</p>
+
+    <div class="tablewrap" style="background:var(--warm);border-color:var(--warm)">
+      <table>
+        <thead><tr><th style="width:4%">#</th><th style="width:30%">Question</th><th>Why it matters</th><th style="width:20%">Who answers</th></tr></thead>
+        <tbody>
+          <tr><td><b style="color:var(--navy)">1</b></td><td><b style="color:var(--navy)">Is every public price $499?</b></td><td>The site and printed pieces have carried $25 a month, $300 a year and $500. Any published fee is an advertising claim.</td><td>Farhad</td></tr>
+          <tr><td><b style="color:var(--navy)">2</b></td><td><b style="color:var(--navy)">Can fees be credited &mdash; the membership toward treatment, and the $99 visit toward the membership?</b></td><td>Either may not be allowed on a discount-plan rail in California. Both stay off every patient-facing piece until confirmed. The membership beats paying cash without either.</td><td>Subscribili and counsel</td></tr>
+          <tr><td><b style="color:var(--navy)">3</b></td><td><b style="color:var(--navy)">What do we actually collect on insured work?</b></td><td>The first report could not answer it. See below.</td><td>DayDream, re-run</td></tr>
+          <tr><td><b style="color:var(--navy)">4</b></td><td><b style="color:var(--navy)">Who orders and bills lab panels and peptides?</b></td><td>Both sit under the medical provider&rsquo;s licence. Counsel should confirm the ordering provider of record and which entity bills.</td><td>Counsel</td></tr>
+          <tr><td>5</td><td>One posted fee for nitrous oxide and adult ortho</td><td>Nitrous has been charged $44 to $650 (most often $150); adult ortho $3,500 to $6,500 (most often $6,500). A discount needs one real fee. The night guard and veneer have a few stragglers to clean up.</td><td>Dr. Gabi</td></tr>
+          <tr><td>6</td><td>Lab and product costs</td><td>&ldquo;Lab cost plus $50&rdquo; and &ldquo;15% off products&rdquo; need the underlying cost.</td><td>Invoices, Fullscript</td></tr>
+          <tr><td>7</td><td>Can Subscribili enforce a 12-month term?</td><td>The quarterly and monthly routes depend on it.</td><td>Subscribili</td></tr>
+          <tr><td>8</td><td>Restorer at $480 or $600?</td><td>The one place the price could stop the people who need it most from joining.</td><td>Test, then Dr. Gabi</td></tr>
+          <tr><td>9</td><td>Should self-pay members get a second visit?</td><td>The data shows no lift from one cleaning a year and a clear lift from two. A self-pay member&rsquo;s included visit stops at one. Options: include a second, offer it at the member rate with a two-visit recall standard, or accept the gap.</td><td>Dr. Gabi</td></tr>
+          <tr><td>10</td><td>Why fewer new patients are coming back</td><td>Second-visit return fell from roughly three in four to under half since May. Worth understanding before driving more new patients in.</td><td>Front desk, DayDream</td></tr>
+          <tr><td>11</td><td>Is a $99 self-pay visit safe alongside insurance?</td><td>If insured patients can buy the same visit for $99 cash, carriers may treat $99 as our usual fee. Confirm the $99 visit is limited to self-pay patients and described so it does not set our reported fee.</td><td>Counsel</td></tr>
+          <tr><td>12</td><td>How the annual scan is described</td><td>Professional guidance ties CBCT to clinical need. Today 93% of new patients are scanned. The membership should say the scan is taken when clinically indicated &mdash; confirm Dr. Gabi is comfortable with that wording.</td><td>Dr. Gabi</td></tr>
+          <tr><td>13</td><td>Does $99 cost us new patients?</td><td>Charging $99 may reduce bookings compared with free. Run $99 for 60 days and track bookings and first-visit attach rate against the last 60 days of free visits.</td><td>Farhad</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="glass" style="margin-top:28px">
+      <h4 style="margin-bottom:10px">Question 3, in plain terms</h4>
+      <p style="color:rgba(255,255,255,.8)">When we bill insurance, the carrier agrees to a lower amount and we write off the difference. Our table in section 4 uses that agreed amount. Part of it is the patient&rsquo;s share, and some patients never pay it &mdash; so we may have received less than the table says. That would make member pricing look better, not worse. It only means we should not print those percentages until they are checked.</p>
+      <p style="color:rgba(255,255,255,.8)"><b style="color:#fff">The first report came back saying we collect 11&ndash;31% of what we bill.</b> No working practice collects that little, so the report is wrong, not the practice. Its &ldquo;patient owes&rdquo; column is simply whatever was left after the other columns &mdash; not a real balance. It subtracted insurance write-offs but not our own adjustments, so every free scan, courtesy discount and legacy membership discount landed in &ldquo;patient owes.&rdquo; The 339 free scans alone come to $169,500, which is most of the $199,275 left over in diagnostic.</p>
+      <p style="color:rgba(255,255,255,.8)">Re-run it with this:</p>
+<pre class="prompt">Re-run the insured collections report with one change: subtract every
+adjustment, not only insurance write-offs.
+
+For every completed procedure (ProcStatus = 2) in the last 12 months on a
+patient with dental insurance at the time, grouped by the same categories
+as before, give me:
+  1. What we billed, at our full fee, counting each procedure once even
+     if it has more than one claim
+  2. Insurance write-offs
+  3. Practice adjustments from the adjustment table, broken out by
+     adjustment type (courtesy, membership, free scan, and so on)
+  4. What insurance paid
+  5. What the patient paid, including payments not allocated to a
+     specific procedure
+
+Then: (insurance paid + patient paid) divided by
+(billed - insurance write-offs - practice adjustments), as a percentage.
+
+As a cross-check, give me practice-wide totals for the same 12 months from
+Open Dental's Production and Income report: gross production, total
+adjustments, total write-offs, insurance income and patient income.</pre>
+      <p style="color:rgba(255,255,255,.8);margin-bottom:0">The cross-check is the one to trust. If the practice-wide collection rate comes back in the high nineties, the category figures can be believed too.</p>
+    </div>
+  </div>
+</section>
+
+<!-- APPENDIX A -->
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Appendix A &middot; Evolving the membership</div>
+    <h2>What comes after version one.</h2>
+    <p style="max-width:68ch;margin-top:16px">Two things are deliberately not in the first version. Both are real, both are likely to belong, and both are easier to add once the base is running than to remove once promised.</p>
+
+    <h3 style="margin-top:36px">A1 &middot; The rest of the Primary Collective</h3>
+    <p style="max-width:68ch">Two clinicians practise alongside Dr. Gabi. <b style="color:var(--navy)">Dr. Jodie Gibson, DC</b> &mdash; chiropractic, functional and regenerative medicine. <b style="color:var(--navy)">Dr. Teresa Wlasiuk, DAOM</b> &mdash; acupuncture and East Asian medicine, with a practice built around the jaw, the face and the muscles that clench them. Clenching and grinding show up in the dental chair years before anyone feels them, and treating the tooth without the muscle means seeing the same problem six months later. That is the case for bringing them in.</p>
+    <p style="max-width:68ch">The longevity and peptide consultation, and member pricing on longevity and functional medicine, are already in version one. <b style="color:var(--navy)">Chiropractic and Dr. Wlasiuk&rsquo;s services are not.</b> When they are added, the proposed pricing is one flat rate across both:</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Service</th><th class="num">Standard fee</th><th class="num">At 20% off</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3" style="font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);padding-top:16px">Chiropractic &middot; Dr. Gibson</td></tr>
+          <tr><td>New patient exam and adjustment</td><td class="num">$275</td><td class="num">$220</td></tr>
+          <tr><td>Follow-up adjustment</td><td class="num">$145</td><td class="num">$116</td></tr>
+          <tr><td colspan="3" style="font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);padding-top:20px">Jaw, face and acupuncture &middot; Dr. Wlasiuk</td></tr>
+          <tr><td>Deep Tissue Facial Therapy &mdash; first visit / single session</td><td class="num">$425 / $375</td><td class="num">$340 / $300</td></tr>
+          <tr><td>Acupuncture &mdash; initial 90 min / follow-up 60 min</td><td class="num">$275 / $195</td><td class="num">$220 / $156</td></tr>
+          <tr><td>Pelvic floor acupuncture &mdash; initial / follow-up</td><td class="num">$425 / $295</td><td class="num">$340 / $236</td></tr>
+          <tr><td>Deep tissue release 60 min / massage with dry needling 60 min</td><td class="num">$245 / $325</td><td class="num">$196 / $260</td></tr>
+          <tr><td>Focused dry needling, 45 min</td><td class="num">$195</td><td class="num">$156</td></tr>
+        </tbody>
+      </table>
+      <p class="tiny" style="padding:0 15px 16px">Packages are already discounted and the member rate would not stack on them.</p>
+    </div>
+
+    <p style="max-width:68ch"><b style="color:var(--navy)">Three things to settle before adding them:</b></p>
+    <div class="grid g3" style="margin-top:10px">
+      <div class="card"><h4>A written agreement with each</h4><p style="font-size:15px;margin-bottom:0">Dr. Wlasiuk practises independently, so a member discount on her work comes out of her revenue. The rate, who absorbs it, and how any included time is paid need writing down &mdash; structured so nothing reads as payment for a referral, which California prohibits.</p></div>
+      <div class="card"><h4>One rate, never &ldquo;up to&rdquo;</h4><p style="font-size:15px;margin-bottom:0">Current collateral says &ldquo;save up to 25%.&rdquo; Pick one number and state it. Twenty per cent matches the rest of the list and gives prices the front desk can say without a calculator.</p></div>
+      <div class="card"><h4>Exosome therapy stays off</h4><p style="font-size:15px;margin-bottom:0">FDA&rsquo;s position is that no exosome product is approved for treatment, and &ldquo;stem cell&rdquo; is the wrong name for them. Not on the membership or any member-facing piece until counsel has reviewed it.</p></div>
+    </div>
+
+    <h3 style="margin-top:40px">A2 &middot; The Optimizer</h3>
+    <p style="max-width:68ch">A premium tier for integrative and functional care is part of where this goes. It is not a tier yet because, over 24 months, nobody bought what it would contain &mdash; genetic testing, biocompatibility panels, PRF, functional nutrition, occlusion analysis, sleep screening, medical consultation: <b style="color:var(--navy)">zero purchases each, including among the 67 members.</b></p>
+    <p style="max-width:68ch;margin-bottom:0">That is as likely to mean nothing was ever offered at a member price as that nobody wants it. So those services go on the price list first. After twelve months, the ones members actually choose become the Optimizer &mdash; built on demand, not on hope.</p>
+  </div>
+</section>
+
+<!-- APPENDIX B -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Appendix B &middot; Where every number comes from</div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Pull</th><th style="width:22%">Window</th><th>What it established</th></tr></thead>
+        <tbody>
+          <tr><td>Procedure fees</td><td>Sep 2025 &ndash; Sep 2026</td><td><code>D1110</code> $225 (831 of 897) &middot; <code>D0367</code> $500 (592 of 620) &middot; <code>D0150</code> $150 (349 of 352) &middot; <code>D4341</code> $350 (60 of 60) &middot; <code>D4910</code> $250 (74 of 74) &middot; <code>D9944</code> $675</td></tr>
+          <tr><td>Hygiene compliance</td><td>Sep 2025 &ndash; Sep 2026</td><td>980 visits &middot; 0.32 per active patient &middot; 80.4% had none</td></tr>
+          <tr><td>Scan penetration</td><td>Sep 2025 &ndash; Sep 2026</td><td>541 unique patients of 1,092 seen &middot; 49.5%</td></tr>
+          <tr><td>Patient universe</td><td>Sep 2025 &ndash; Sep 2026</td><td>3,097 active &middot; 1,038 insured &middot; 2,058 self-pay</td></tr>
+          <tr><td>Write-offs by category</td><td>Sep 2025 &ndash; Sep 2026</td><td>Our fee against insurance adjustments; collections not yet separated (question 3)</td></tr>
+          <tr><td>Severity and acceptance</td><td>Sep 2024 &ndash; Sep 2026</td><td>Treatment plans within 24 months, diagnostic and preventive codes excluded</td></tr>
+          <tr><td>Member cohort</td><td>Sep 2024 &ndash; Sep 2026</td><td>67 members against non-members by severity band &middot; 100% self-pay &middot; 95.5% retention</td></tr>
+          <tr><td>Collective fees</td><td>Current</td><td>Published fee schedules for Dr. Gibson and Dr. Wlasiuk</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tiny" style="max-width:74ch">Annual-maximum history from the American Dental Association. Loaded delivery rates from <code>Primary_Membership.xlsx</code> &mdash; doctor $200/hr, hygiene $70&ndash;80/hr, assistant $30/hr.</p>
+
+    <h3 style="margin-top:32px">What changed in v5</h3>
+    <ul style="max-width:68ch;color:var(--ink-soft);font-size:15.5px;line-height:1.7;padding-left:20px">
+      <li>Price set at <b style="color:var(--navy)">$499</b> a year; quarterly $129, monthly $45.</li>
+      <li>Chiropractic and Dr. Wlasiuk&rsquo;s services moved to Appendix A. The longevity and peptide consultation stays in version one.</li>
+      <li>Clinical and elective pricing merged into one list.</li>
+      <li>New patient visits set: insured billed to insurance; self-pay $99 Express Visit without the scan, credited toward the membership within 14 days; free only for named partner referrals.</li>
+      <li>Every open question consolidated into section 10, in plain language, with an owner.</li>
+      <li>22 Sep, later: real elective fees, new-patient volume and the visit-order evidence added from DayDream; the first collections report set aside and re-specified.</li>
+      <li>Thirteen parts reduced to ten sections and two appendices.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p style="max-width:78ch"><b>Required disclosures.</b> Primary iD is a membership, not dental insurance, and does not pay for treatment. The Primary iD score is directional &mdash; not a diagnosis, and not a measure of biological age. Published fees state what is included and what generates a separate charge.</p>
+    <p style="max-width:78ch"><b>Limits.</b> The comparison with insurance in section 4 uses agreed amounts, not collections. The member cohort in section 7 is not controlled for motivation. First-visit timings in section 5 are estimates. Elective, lab and product fees are pending.</p>
+    <p style="margin-top:24px;margin-bottom:0"><b>Primary Integrative Dentistry</b> &middot; 11980 San Vicente Blvd, Suite 902, Los Angeles CA 90049 &middot; Founded by Dr. Tzur Gabi, Prosthodontist &middot; PRD v5 &middot; 22 September 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
