@@ -365,6 +365,16 @@ export default function BookPage() {
           box-shadow: 0 40px 80px -28px rgba(14,34,64,0.4);
           display: flex; align-items: flex-end; padding: 28px; position: relative;
         }
+        /* Dr. Gabi in the chair: cropped from the "Meet Dr. Gabi" still so he fills the card and the patient stays out of frame. */
+        .book-page .author .portrait img {
+          position: absolute; inset: 0; width: 100%; height: 100%;
+          object-fit: cover; object-position: 90% 30%;
+        }
+        .book-page .author .portrait::after {
+          content: ""; position: absolute; inset: 0; pointer-events: none;
+          background: linear-gradient(180deg, transparent 55%, rgba(14,34,64,0.72) 100%);
+        }
+        .book-page .author .portrait .tag { position: relative; z-index: 1; }
         .book-page .author .portrait .tag {
           font-family: var(--serif); color: #fff; font-size: 15px; line-height: 1.4;
         }
@@ -668,6 +678,7 @@ export default function BookPage() {
         <section className="author">
           <div className="grid">
             <div className="portrait">
+              <img src="/images/stories/gabi-with-patient.jpg" alt="Dr. Tzur Gabi smiling in the chair at Primary Integrative Dentistry" loading="lazy" />
               <div className="tag">Dr. Tzur Gabi<br /><em>Functional prosthodontist</em></div>
             </div>
             <div>
