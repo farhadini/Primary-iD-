@@ -413,8 +413,8 @@ Each door asks at most three questions before the request. A track only reorders
 | Door | Reason, preset | Questions before the request | State | Note |
 |---|---|---|---|---|
 | Implants and failing teeth (`implants`) | Something to fix | What is going on (missing, failing, old work, dentures); What fixing it would mean; Where they are with it | Live | The live restorative track. |
-| Implants, asked on the implant page (`implants`) | Something to fix | What is going on; Where they are with it; How they are thinking of paying | Built, not set up | The consult card on /dental-implant/. The first two are the live track's own questions. The third is a new unscored flag (`pay`). Sent to the same record as the flow. |
-| Implants, paying for it (`implants`, track `financing`) | Something to fix | Where they are with it; Whether they have applied for financing before; What would help most | Built, not set up | Opens from the cost section of /dental-implant/. The first is an existing question. The other two are new unscored flags (`fin_applied`, `fin_help`). Never asks for a Social Security number, a date of birth or income. |
+| Implants, asked on the implant page (`implants`) | Something to fix | What is going on; Where they are with it; How they are thinking of paying | Built, not set up | The consult card on /dental-implant/. The first two are the live track's own questions. The third is a new unscored flag (pay). Sent to the same record as the flow. |
+| Implants, paying for it (track: financing) (`implants`) | Something to fix | Where they are with it; Whether they have applied for financing before; What would help most | Built, not set up | Opens from the cost section of /dental-implant/. The first is an existing question. The other two are new unscored flags (fin_applied, fin_help). Never asks for a Social Security number, a date of birth or income. |
 | Aligners (`orthofx`) | Something to fix | What they would like from straightening; How much of the day they could wear aligners; Braces or aligners before | Partly working | Live since August, with case types asked first. Proposed 20 October: what they want comes first; the case types move to Your smile, about a minute after the bridge (P1-07), with the retainer, between-meals, what-gets-in-the-way and ready-by questions, all unscored. The door is renamed aligners, with /book/orthofx/ kept as a redirect (BRD-38 decision 12). The full smile quiz is on The OrthoFX door page. |
 | Cosmetic (`cosmetic`) | Something to fix | What they would change about their smile; How confident they feel about their smile; Where they are with it | Proposed | The second question is an existing scored question, asked early. |
 | Preventive (`preventive`) | Get ahead of it | Last professional cleaning; Last full dental exam; How dental visits feel for them | Proposed | All three are existing questions, asked early. |
@@ -428,8 +428,8 @@ Each door asks at most three questions before the request. A track only reorders
 
 | They say | Visit | Length | Includes | Price |
 |---|---|---|---|---|
-| Insured, PPO plans Primary accepts | New patient visit · with insurance | About 90 minutes (confirm) | Photos, x-rays, CBCT, vitals; 3D scan when needed. Exam with Dr. Gabi and the plan conversation. | Billed to the plan |
-| Self-pay | Express Visit | 40 minutes | Photos on screen, perio screening, x-rays only if needed. Dr. Gabi 15 minutes, plan conversation 10 minutes. No scan, no cleaning, no full plan. | $99 |
+| Insured, PPO plans Primary accepts | Comprehensive new patient visit · with insurance | 60 minutes; a 30-minute same-day cleaning can be added | Photos, x-rays, CBCT, vitals; 3D scan when needed. Exam with Dr. Gabi and the plan conversation. | Billed to the plan |
+| Self-pay | Express Visit | 40 minutes | Photos on screen, perio screening, x-rays only if needed. Dr. Gabi 15 minutes, plan conversation 10 minutes. No scan, no full plan. A same-day cleaning can be added. Can upgrade to Comprehensive. | $99 |
 | Named partner referrals only | Partner Express Visit | 40 minutes | Same as the Express Visit. | No charge |
 
 ## The guide

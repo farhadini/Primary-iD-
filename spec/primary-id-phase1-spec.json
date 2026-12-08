@@ -8,7 +8,7 @@
   "rule": "This is the spec. The site, the GoHighLevel setup and the call are built to it, tested against it and audited against it. When the flow needs to change, this file changes first and the build follows.",
   "supersedes": "For phase 1 this replaces steps 2 to 5 of the Workflow Blueprint (the door, the Primary iD, the booking, the first call). The rest of the Blueprint stands."
  },
- "data_version": "v2.4",
+ "data_version": "v4.3",
  "spec": {
   "meta": {
    "name": "Primary iD · Phase 1 spec",
@@ -1293,7 +1293,7 @@
      "where": "Implant page · Book a complimentary virtual consult",
      "today": "The Pathfinder's own questions asked on the page, sent to the same record",
      "target": "The same, with the answers carried into the flow so nothing is asked twice (PF3)",
-     "st": "partly"
+     "st": "part"
     },
     {
      "where": "Implant page · Send us your treatment plan",
@@ -1479,10 +1479,10 @@
  },
  "visits": [
   {
-   "n": "New patient visit · with insurance",
+   "n": "Comprehensive new patient visit · with insurance",
    "who": "Insured, PPO plans Primary accepts",
-   "menu": "First visit · I have dental insurance",
-   "length": "About 90 minutes (confirm)",
+   "menu": "Comprehensive first visit · I have dental insurance",
+   "length": "60 minutes; a 30-minute same-day cleaning can be added",
    "includes": "Photos, x-rays, CBCT, vitals; 3D scan when needed. Exam with Dr. Gabi and the plan conversation.",
    "price": "Billed to the plan",
    "scope": "This chapter"
@@ -1492,7 +1492,7 @@
    "who": "Self-pay",
    "menu": "First visit · self-pay ($99 Express Visit)",
    "length": "40 minutes",
-   "includes": "Photos on screen, perio screening, x-rays only if needed. Dr. Gabi 15 minutes, plan conversation 10 minutes. No scan, no cleaning, no full plan.",
+   "includes": "Photos on screen, perio screening, x-rays only if needed. Dr. Gabi 15 minutes, plan conversation 10 minutes. No scan, no full plan. A same-day cleaning can be added. Can upgrade to Comprehensive.",
    "price": "$99",
    "scope": "This chapter"
   },
