@@ -12,7 +12,7 @@ Last update: 23 Oct 2026 (the aligner page after OrthoFX's deck and meeting of 2
 - [ ] GoHighLevel: add "tag is not Test contact" to every marketing workflow
 - [ ] The Subscribili join link, for the membership page
 - [ ] Decide: what the pain screen says out of hours (is anyone answering the phone?)
-- [ ] Decide: the number Cesar calls from (today: (310) 564-8990)
+- [ ] Decide: the number Cesar calls from (today: (310) 826-8260)
 - [ ] Dr. Gabi: Pathfinder questions for cosmetic, preventive, airway, longevity; score bands
 
 - [ ] Existing patient pathway: merge its pull request with **Squash and merge**

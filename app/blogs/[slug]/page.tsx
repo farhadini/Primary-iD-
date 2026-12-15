@@ -163,7 +163,7 @@ export default async function BlogPostPage({
               Book a visit
             </a>
             <a
-              href="tel:+13105648990"
+              href="tel:+13108268260"
               style={{
                 color: "#FEFCF9",
                 padding: "13px 8px",
@@ -175,7 +175,7 @@ export default async function BlogPostPage({
                 opacity: 0.85,
               }}
             >
-              or call (310) 564-8990
+              or call (310) 826-8260
             </a>
           </div>
           <p style={{ fontSize: 12, opacity: 0.55, margin: "8px 0 0" }}>

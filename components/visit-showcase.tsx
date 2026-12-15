@@ -415,7 +415,7 @@ const OUTCOMES: Outcome[] = [
   { want: "A second opinion", pillar: "Bring your plan", href: "/book/second-opinion/",
     accent: "#4A6D8C", tint: "228,235,243", deep: ["#486D8E", "#3C5B76"],
     icon: (c) => <path {...ic(c)} d="M7 4h10a2 2 0 012 2v13a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2zM9 4h6v3H9zM8 12h8M8 16h5" /> },
-  { want: "Out of pain", pillar: "Call (310) 564-8990", href: "tel:+13105648990",
+  { want: "Out of pain", pillar: "Call (310) 826-8260", href: "tel:+13108268260",
     accent: "#0E2240", tint: "232,236,243", deep: ["#0E2240", "#16305A"],
     icon: (c) => <path {...ic(c)} d="M13 2L5 13h5l-1 9 8-12h-5z" /> },
 ];

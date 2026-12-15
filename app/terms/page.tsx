@@ -91,7 +91,7 @@ export default function TermsOfServicePage() {
           <li><strong>Message frequency:</strong> varies based on your interactions with us and your appointments.</li>
           <li><strong>Cost:</strong> Message and data rates may apply, according to your mobile carrier plan.</li>
           <li><strong>Opt out:</strong> Reply STOP at any time to stop receiving text messages. You will receive one final message confirming that you have been unsubscribed.</li>
-          <li><strong>Help:</strong> Reply HELP for assistance, or call us at (310) 564-8990.</li>
+          <li><strong>Help:</strong> Reply HELP for assistance, or call us at (310) 826-8260.</li>
           <li><strong>Carriers:</strong> Mobile carriers are not liable for delayed or undelivered messages.</li>
         </ul>
         <p>
@@ -144,7 +144,7 @@ export default function TermsOfServicePage() {
           Gabi Dental Corp dba Primary Integrative Dentistry<br />
           11980 San Vicente Blvd, Suite 902<br />
           Los Angeles, CA 90049<br />
-          Phone: <a href="tel:+13105648990" style={{ color: PALETTE.blue, textDecoration: "none" }}>(310) 564-8990</a><br />
+          Phone: <a href="tel:+13108268260" style={{ color: PALETTE.blue, textDecoration: "none" }}>(310) 826-8260</a><br />
           Email: <a href="mailto:care@myprimaryid.com" style={{ color: PALETTE.blue, textDecoration: "none" }}>care@myprimaryid.com</a>
         </p>
 

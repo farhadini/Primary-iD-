@@ -361,7 +361,7 @@ export default function BrandHubPage() {
               ["Tagline", "Dentistry reimagined to see the whole you."],
               ["One-liner", "Whole-body health, read through your mouth, the front door to your health."],
               ["Address", "11980 San Vicente Blvd, Suite 902, Los Angeles, CA 90049"],
-              ["Phone", "(310) 564-8990"],
+              ["Phone", "(310) 826-8260"],
               ["Web", "myprimaryid.com"],
               ["Social", "LinkedIn /in/drgabi · IG @dentalogics · FB DentalogicsUSA"],
             ].map(([k, v]) => (

@@ -237,7 +237,7 @@ export default async function BookPathwayPage({
               Start the assessment
             </Link>
             <a
-              href="tel:+13105648990"
+              href="tel:+13108268260"
               style={{
                 color: PALETTE.navy,
                 textDecoration: "underline",
@@ -248,7 +248,7 @@ export default async function BookPathwayPage({
                 alignSelf: "center",
               }}
             >
-              Or call (310) 564-8990
+              Or call (310) 826-8260
             </a>
           </div>
 

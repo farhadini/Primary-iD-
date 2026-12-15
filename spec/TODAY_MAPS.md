@@ -17,7 +17,7 @@ Destinations: **PID** = `/primary-id/` door picker · **PID:x** = `/primary-id/?
 | Page | File:line | Label | Goes to today | Spec check |
 |---|---|---|---|---|
 | Every page · header | components/site-nav.tsx:95 | Book a visit | `/book/` → PID | Partly: picker, not reason question (L1) |
-| Every page · header | components/site-nav.tsx:79, :154 | (310) 564-8990 | `tel:` | Same number as the Google profile |
+| Every page · header | components/site-nav.tsx:79, :154 | (310) 826-8260 | `tel:` | Same number as the Google profile |
 | Every page · footer | components/site-footer.tsx:16 | Book appointment | `/book/` → PID | Partly (L1) |
 | Every page · footer | site-footer.tsx:22 / :23 | Preventive care / Airway & sleep | PID:preventive / PID:airway | OK, but labelled as content |
 | Every page · footer | site-footer.tsx:35 | Health assessment | PID | Partly (L1) |
@@ -26,7 +26,7 @@ Destinations: **PID** = `/primary-id/` door picker · **PID:x** = `/primary-id/?
 | Home · hero | app/page.tsx:222 | Take the health assessment | PID | Promises "results sent to your inbox", which no longer happens |
 | Home · 5 dimension cards | components/meet-your-primary-id.tsx:221 | Get your score | PID:preventive&dim=oral, PID:airway&dim=sleep, PID:longevity&dim=nutrition / genetics / longevity | OK; `dim` is attribution only |
 | Home · door cards | components/our-approach.tsx:32–88 | Take the assessment / Book a visit / Get a review | PID:cosmetic, orthofx, preventive (×2), airway, longevity, implants, second_opinion | OK |
-| Home · Emergency card | our-approach.tsx:74 | Call (310) 564-8990 | `tel:` | The `pain` door is unreachable from any link (PF4) |
+| Home · Emergency card | our-approach.tsx:74 | Call (310) 826-8260 | `tel:` | The `pain` door is unreachable from any link (PF4) |
 | Home · "Free Plan Review" card | our-approach.tsx:88 | Get a review | PID:second_opinion | "Free" in the title (rules) |
 | Home · check-up card | our-approach.tsx:190 / :191 | Take the Primary iD / Book a cleaning | PID / PID:preventive | — |
 | Home · oral-systemic | components/oral-systemic-section.tsx:442 | Get my Primary Health Score | PID:longevity | Every visitor is labelled longevity (R2) |

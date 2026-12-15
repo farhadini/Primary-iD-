@@ -17,7 +17,7 @@ const PRACTICE = {
   "@id": `${SITE_URL}/#dentist`,
   name: "Primary Integrative Dentistry",
   url: SITE_URL,
-  telephone: "+1-310-564-8990",
+  telephone: "+1-310-826-8260",
   email: "hello@myprimaryid.com",
   description:
     "Integrative, whole-body dentistry in Los Angeles. Functional prosthodontics, airway-centered care, biocompatible materials, and the Primary iD oral-systemic scoring framework.",

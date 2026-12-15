@@ -71,7 +71,7 @@ const TILES: Tile[] = [
   {
     chip: "Emergency & Sensitivity", ac: "#C7305A", tint: "250,232,236", name: "Out of ", em: "pain",
     root: "Pain is the last step, not the first. By the time a tooth hurts, a cavity, crack, or infection has been building. We get you comfortable fast, then find the cause.",
-    cta: { label: "Call (310) 564-8990", href: "tel:+13105648990" },
+    cta: { label: "Call (310) 826-8260", href: "tel:+13108268260" },
     learn: { label: "New patients →", href: "/new-patient/" },
     icon: <svg viewBox="0 0 24 24" {...S("#C7305A")}><path d="M13 2L5 13h5l-1 9 8-12h-5z"/></svg>,
   },
