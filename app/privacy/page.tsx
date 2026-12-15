@@ -163,7 +163,7 @@ export default function PrivacyPolicyPage() {
           Gabi Dental Corp dba Primary Integrative Dentistry<br />
           11980 San Vicente Blvd, Suite 902<br />
           Los Angeles, CA 90049<br />
-          Phone: <a href="tel:+13105648990" style={{ color: PALETTE.blue, textDecoration: "none" }}>(310) 564-8990</a><br />
+          Phone: <a href="tel:+13108268260" style={{ color: PALETTE.blue, textDecoration: "none" }}>(310) 826-8260</a><br />
           Email: <a href="mailto:care@myprimaryid.com" style={{ color: PALETTE.blue, textDecoration: "none" }}>care@myprimaryid.com</a>
         </p>
 

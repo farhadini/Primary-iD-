@@ -2257,7 +2257,7 @@ export const POSTS: BlogPost[] = [
 <h2>Moving Forward Together</h2>
 <p>The evolution of dentistry is not about choosing between different labels. It is about understanding how all of these approaches contribute to a more complete picture of health. For a deeper look at how these approaches compare, read our guide on <a href="https://myprimaryid.com/integrative-dentistry-vs-holistic-dentistry/">integrative dentistry vs. holistic dentistry</a>. At Primary, we have chosen the functional medicine framework because it offers a clear, systematic way to integrate these insights while maintaining rigorous scientific standards.</p>
 <p>What matters most is not the term we use to describe our approach, but the results we achieve together. By understanding these connections and working within established functional medicine frameworks, we can better serve as a meaningful part of your overall healthcare team.</p>
-<p>Ready to experience how this comprehensive approach can transform your health? <a href="tel:+13105648990">Contact us</a> to schedule your functional dental evaluation.</p>
+<p>Ready to experience how this comprehensive approach can transform your health? <a href="tel:+13108268260">Contact us</a> to schedule your functional dental evaluation.</p>
 <p><em>Dr. Gabi, Founder, Primary</em></p>`,
     author: "Dr. Tzur Gabi",
     datePublished: "2026-02-28",

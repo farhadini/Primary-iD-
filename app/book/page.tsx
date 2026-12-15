@@ -6,7 +6,7 @@ import { BreadcrumbSchema } from "@/components/schema"
 export const metadata: Metadata = {
   title: "Book a visit",
   description:
-    "Five pathways into Primary Integrative Dentistry: preventive, airway, cosmetic, implants, and longevity. Start with the assessment or call (310) 564-8990.",
+    "Five pathways into Primary Integrative Dentistry: preventive, airway, cosmetic, implants, and longevity. Start with the assessment or call (310) 826-8260.",
   alternates: { canonical: "https://myprimaryid.com/book/" },
   robots: { index: false, follow: true },
 }
@@ -65,8 +65,8 @@ export default function BookIndexPage() {
           <p style={{ color: PALETTE.body, margin: "0 0 8px" }}>
             <strong style={{ color: PALETTE.navy }}>Prefer to talk first?</strong>
           </p>
-          <a href="tel:+13105648990" style={{ color: PALETTE.blue, textDecoration: "none", fontWeight: 500 }}>
-            (310) 564-8990
+          <a href="tel:+13108268260" style={{ color: PALETTE.blue, textDecoration: "none", fontWeight: 500 }}>
+            (310) 826-8260
           </a>
         </div>
       </ArticleContainer>

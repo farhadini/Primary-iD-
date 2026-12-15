@@ -51,7 +51,7 @@ This codebase started as a v0 generation and is now in the middle of a migration
 
 - **Practice name:** Primary Integrative Dentistry
 - **Founder:** Dr. Tzur Gabi, DMD — Functional Prosthodontist
-- **Phone:** (310) 564-8990
+- **Phone:** (310) 826-8260
 - **Address:** 11980 San Vicente Blvd, Suite 902, Los Angeles, CA 90049
 - **Hours:** Mon–Thu 9 AM – 6 PM, Fri 9 AM – 5 PM, Sat–Sun closed (confirmed by Farhad, 6 Nov 2026)
 - **Google Business Profile URL:** see live-site link (rated 4.9/5 from 373+ reviews)
@@ -98,7 +98,7 @@ The membership funnel lives on a Subscribili-hosted subdomain. Pending the rep's
 
 ## Scheduler
 
-The `/book/[pathway]/` routes need a real scheduler embed (NexHealth/LocalMed/Modento — Subscribili rep to advise). For now, render a placeholder `<SchedulerEmbed pathway={...} />` component and a `tel:+13105648990` fallback button.
+The `/book/[pathway]/` routes need a real scheduler embed (NexHealth/LocalMed/Modento — Subscribili rep to advise). For now, render a placeholder `<SchedulerEmbed pathway={...} />` component and a `tel:+13108268260` fallback button.
 
 ## Don't
 

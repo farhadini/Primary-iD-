@@ -111,13 +111,13 @@ export default function SecondOpinionPage() {
                 }}>
                   Send us your treatment plan →
                 </a>
-                <a href="tel:+13105648990" style={{
+                <a href="tel:+13108268260" style={{
                   background: "transparent", color: "#FEFCF9",
                   padding: "13px 26px", borderRadius: 999, fontFamily: SANS, fontWeight: 600,
                   textDecoration: "none", fontSize: 15,
                   border: "1.5px solid rgba(254,252,249,0.35)",
                 }}>
-                  Or call (310) 564-8990
+                  Or call (310) 826-8260
                 </a>
               </div>
             </div>
@@ -372,13 +372,13 @@ export default function SecondOpinionPage() {
             }}>
               Send your treatment plan
             </a>
-            <a href="tel:+13105648990" style={{
+            <a href="tel:+13108268260" style={{
               background: "transparent", color: PALETTE.navy,
               padding: "13px 26px", borderRadius: 999, fontFamily: SANS, fontWeight: 600,
               textDecoration: "none", fontSize: 15,
               border: `1.5px solid ${PALETTE.navy}`,
             }}>
-              Call (310) 564-8990
+              Call (310) 826-8260
             </a>
           </div>
           <Link href="/dental-implant/" style={{ fontFamily: SANS, fontSize: 14, color: PALETTE.blue, textDecoration: "none", fontWeight: 500 }}>

@@ -74,8 +74,8 @@ const R = { chip: 8, card: 16, panel: 24, pill: 999 } as const
 const SERIF = "Georgia, 'Times New Roman', serif"
 const SANS = "var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif"
 
-const PHONE_DISPLAY = "(310) 564-8990"
-const PHONE_HREF = "tel:+13105648990"
+const PHONE_DISPLAY = "(310) 826-8260"
+const PHONE_HREF = "tel:+13108268260"
 const CONSULT = "#virtual-consult"
 
 // Google rating. Google showed 4.9 from 457 reviews on 11 Nov 2026 (456 on
