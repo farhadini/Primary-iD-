@@ -49,14 +49,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: "Primary Integrative Dentistry",
-    title: "Los Angeles Holistic Dentist | Primary Integrative Dentistry",
+    // The line shown under the link preview when the site is shared by text.
+    title: "Integrated Dental + Medical care built for your biology",
     description:
       "A whole-body approach to dental care. Oral-systemic, airway, and biocompatible dentistry in Los Angeles.",
     // OG image auto-injected from app/opengraph-image.tsx
   },
   twitter: {
     card: "summary_large_image",
-    title: "Los Angeles Holistic Dentist | Primary Integrative Dentistry",
+    title: "Integrated Dental + Medical care built for your biology",
     description:
       "A whole-body approach to dental care. Oral-systemic, airway, and biocompatible dentistry in Los Angeles.",
     // Twitter image auto-injected from app/twitter-image.tsx (we share opengraph-image.tsx via re-export below)
