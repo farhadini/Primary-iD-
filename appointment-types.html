@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appointment types</title>
+<meta name="claude:search" content="A one-page visual of a dental practice's appointment types for online booking: three new patient visits drawn as time bars, the recare recall rules, and the five appointment journeys. Navy and blue, set like a clean planning sheet. Also called an appointment type map or booking setup sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FEFCF9,#08152A);--ink:light-dark(#0E2240,#F2F5F9);--body:light-dark(#4A4A5A,#C3CAD6);--muted:light-dark(#8A8A9A,#8C97A8);--card:light-dark(#fff,#0F1F38);--line:light-dark(rgba(14,34,64,.1),rgba(255,255,255,.1));--navy:#0E2240;--blue:#24A7E0;--lb:light-dark(#E8F6FC,#123552);--acc:#E8985E;--ct:#48C28C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);margin:0;line-height:1.1}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff;padding:36px 0 30px}
+header h1{color:#fff;font-size:clamp(28px,4.4vw,44px);max-width:22ch}
+header p{color:rgba(255,255,255,.82);max-width:70ch;margin:12px 0 0}
+header small{display:block;color:var(--blue);font-weight:600;margin-bottom:10px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
+.lead{margin:0 0 22px;max-width:72ch}
+.np{display:grid;gap:16px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:760px){.row{grid-template-columns:1fr}}
+.row h3{font-size:20px}.row .tag{font-size:13px;color:var(--muted);margin-top:4px}
+.price{display:inline-block;margin-top:8px;font:700 15px Montserrat,sans-serif;color:var(--blue)}
+.opt{display:grid;gap:8px}
+.optl{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.bar{display:flex;height:40px;border-radius:8px;overflow:hidden;background:var(--lb)}
+.bar span{display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden}
+.dr{background:var(--navy)}:root[data-theme=dark] .dr,.dr{outline:1px solid rgba(255,255,255,.08)}
+.hy{background:var(--blue)}.ctb{background:var(--ct)}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:6px 0 0 240px}
+@media(max-width:760px){.scale{margin-left:0}}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin-top:14px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.note{margin-top:20px;background:var(--lb);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.note b{color:var(--ink)}
+.box{width:26px;height:26px;border:2px solid var(--blue);border-radius:6px;display:grid;place-items:center;color:var(--blue);font-weight:700;background:var(--card)}
+.grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.j{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.j .n{font:700 28px Montserrat,sans-serif;color:var(--blue)}
+.j h3{font-size:18px;margin:4px 0 6px}.j p{margin:0;font-size:14px}
+.j.first{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.t h3{font-size:17px;margin-bottom:6px}.t p{margin:0;font-size:14px}
+.tl{position:relative;height:28px;margin-top:12px;background:var(--lb);border-radius:6px}
+.tl em{position:absolute;top:4px;bottom:4px;width:4px;background:var(--navy);border-radius:2px}
+:root[data-theme=dark] .tl em{background:#fff}
+.tl s{white-space:nowrap;position:absolute;bottom:-20px;font-size:12px;color:var(--muted);text-decoration:none;transform:translateX(-50%)}
+.t .gap{height:22px}
+.open{display:grid;gap:10px}
+.open>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:12px 16px}
+.open b{color:var(--ink)}
+.open span{font:700 15px Montserrat,sans-serif;color:var(--acc)}
+footer{padding:22px 0 40px;font-size:13px;color:var(--muted)}
+</style></head><body>
+<header><div class="w">
+<small>From the call with Adarsh (Subscribili), 16 Dec</small>
+<h1>Three new patient visits, five journeys</h1>
+<p>What we agreed to set up in Subscribili booking. The lengths still need Dr. Gabi to lock them, and Subscribili can't be set up until he does.</p>
+</div></header>
+
+<main>
+<section><div class="w">
+<h2>New patient: three visits</h2>
+<p class="lead">The patient picks how they pay. That choice sets the visit length. Express and Insurance each come in two lengths, depending on whether the patient wants a cleaning the same day.</p>
+<div class="np" id="np"></div>
+<div class="scale"><span>0</span><span>30 min</span><span>60 min</span><span>90 min</span></div>
+<div class="key"><span><i class="dr"></i>Exam and X-rays with Dr. Gabi</span><span><i class="hy"></i>Cleaning (hygiene)</span></div>
+<div class="note"><div class="box">✓</div><div><b>How the cleaning gets booked.</b> A cleaning runs in a separate chair with a different provider, so Subscribili can't book it as one combined appointment. At booking, the patient ticks a box that asks for a cleaning the same day. The team then calls them back to confirm there's room in the hygiene column. Member cleanings are included in the $499. A same-day cleaning for Express costs $225 (D1110).</div></div>
+</div></section>
+
+<section><div class="w">
+<h2>Recare: when a cleaning is due</h2>
+<p class="lead">Silvi checks every patient's insurance eligibility. Open Dental already tracks when each patient is eligible, and Subscribili reads that and reminds them. Insurance plans use one of three rules.</p>
+<div class="tiers" id="tiers"></div>
+<div class="note"><div class="box">$</div><div><b>Members ($499).</b> The clinical team sets the recall interval (3, 4, 5 or 6 months) for each patient in Open Dental. Subscribili follows that interval.</div></div>
+</div></section>
+
+<section><div class="w">
+<h2>Five appointment journeys</h2>
+<p class="lead">Each journey gets its own Subscribili setup: when messages go out, when consents are sent, and what the patient hears before and after the visit. New patient and Recare come first.</p>
+<div class="grid5" id="j5"></div>
+</div></section>
+
+<section><div class="w">
+<h2>Still to decide</h2>
+<div class="open" id="open"></div>
+</div></section>
+</main>
+<footer><div class="w">Source: Granola notes and transcript of the 16 Dec call with Adarsh. Prices are from the fee schedule. Nothing here has been set up in Subscribili yet.</div></footer>
+
+<script>
+{
+const M=90,pct=m=>(m/M*100)+'%';
+const np=[
+ {n:'Express',t:'Self-pay, no insurance',p:'$99',o:[
+   {l:'Without a cleaning',m:40,s:[['dr',40,'Exam + X-rays']]},
+   {l:'With a cleaning',m:60,s:[['dr',40,'Exam + X-rays'],['hy',20,'Cleaning']]}]},
+ {n:'Insurance',t:'Benefits checked by Silvi',p:'Billed to insurance',o:[
+   {l:'Without a cleaning',m:40,s:[['dr',40,'Exam + X-rays']]},
+   {l:'With a cleaning',m:60,s:[['dr',40,'Exam + X-rays'],['hy',20,'Cleaning']]}]},
+ {n:'Membership',t:'CT scan and cleaning included',p:'$499',o:[
+   {l:'One visit (how the 90 minutes split is still to be set)',m:90,s:[['dr',90,'Exam, X-rays, CT scan and cleaning']]}]}
+];
+document.getElementById('np').innerHTML=np.map(r=>`<div class="row"><div><h3>${r.n}</h3><div class="tag">${r.t}</div><span class="price">${r.p}</span></div><div class="opt">${r.o.map(o=>`<div><div class="optl"><span>${o.l}</span><b>${o.m} min</b></div><div class="bar">${o.s.map(s=>`<span class="${s[0]}" style="width:${pct(s[1])}">${s[2]}</span>`).join('')}</div></div>`).join('')}</div></div>`).join('');
+
+const tiers=[
+ {h:'2 per calendar year',p:'Any two cleanings between Jan 1 and Dec 31. The gap between them can vary.',m:[[0,'Jan'],[100,'Dec']],dots:[15,70]},
+ {h:'6 months and 1 day',p:'The next cleaning can be no sooner than 6 months and 1 day after the last one.',m:[[0,'Visit'],[50,'6 mo + 1 day'],[100,'12 mo']],dots:[0,50.5]},
+ {h:'2 in any 12 months',p:'Two cleanings in any rolling 12 months. The next can come at about 7 months.',m:[[0,'Visit'],[58,'about 7 mo'],[100,'12 mo']],dots:[0,58]}
+];
+document.getElementById('tiers').innerHTML=tiers.map(t=>`<div class="t"><h3>${t.h}</h3><p>${t.p}</p><div class="tl">${t.dots.map(d=>`<em style="left:calc(${d}% - 2px)"></em>`).join('')}${t.m.map(m=>`<s style="left:${Math.min(Math.max(m[0],8),92)}%">${m[1]}</s>`).join('')}</div><div class="gap"></div></div>`).join('');
+
+const j=[
+ ['New patient','Three versions: Express, Insurance and Membership.',1],
+ ['Recare','Cleanings and check-ups, with reminders that follow the recall rules above.',1],
+ ['Aligners','Messages before and after the visit, and the consent for aligner treatment.'],
+ ['Crowns and inlays','Consent review link the day before the prep. The delivery consent is sent by hand after the procedure.'],
+ ['Full arch','Its own messages, and consents timed to each stage of treatment.']
+];
+document.getElementById('j5').innerHTML=j.map((x,i)=>`<div class="j${x[2]?' first':''}"><div class="n">${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
+
+const open=[
+ ['Lock the visit lengths and the column setup','Dr. Gabi. Subscribili setup waits on this.'],
+ ['Hygiene column for new patients','Whether to add a new patient hygiene column, or keep using the checkbox and callback.'],
+ ['When the $99 is charged','At checkout (our 15 Dec decision), or hold the card and charge only on a no-show (Adarsh\u2019s suggestion).'],
+ ['Sending patients to the Primary iD and back','Adarsh is checking with Sudha whether the patient can go from booking to our form flow, and have the answers come back to Subscribili.']
+];
+document.getElementById('open').innerHTML=open.map((x,i)=>`<div><span>${i+1}</span><div><b>${x[0]}.</b> ${x[1]}</div></div>`).join('');
+}
+</script>
+</body></html>
