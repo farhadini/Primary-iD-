@@ -26,8 +26,6 @@ const SCORES = [
   ["Longevity", 73, "#D97757"],
 ] as const
 
-const VIDEOS = ["Dr. Wlasiuk on the jaw", "Dr. Gibson on posture", "A first facial therapy session", "The gua sha ritual, step by step"]
-
 /** Answers still to be confirmed are shown as such, and are left out of the search data. */
 export function questions(people: PublicPerson[]): { question: string; answer: string; open?: boolean }[] {
   const [acu, chiro, cranio, jr] = people
@@ -72,6 +70,13 @@ function Bars({ numbers }: { numbers?: boolean }) {
 export function CollectivePage({ people }: { people: PublicPerson[] }) {
   const [acu, chiro, , jr] = people
   const full = (p: PublicPerson) => p.name.split(",")[0]
+  // Surnames come from the sealed file: this repo is public.
+  const videos = [
+    `${acu.short} on the jaw`,
+    `${chiro.short} on posture`,
+    "A first facial therapy session",
+    "The gua sha ritual, step by step",
+  ]
   return (
     <div className="cp">
       <CollectiveHeader tel={TEL} />
@@ -202,7 +207,7 @@ export function CollectivePage({ people }: { people: PublicPerson[] }) {
               What a session <em>actually feels like.</em>
             </h2>
             <ul>
-              {VIDEOS.map((v) => (
+              {videos.map((v) => (
                 <li key={v}>
                   <b>{v}</b>
                   <div>Video to come</div>
