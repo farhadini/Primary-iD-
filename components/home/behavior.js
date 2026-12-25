@@ -142,16 +142,15 @@ export function initHome() {
     cv.raf = requestAnimationFrame(k)
   }
   // Eight lessons. [key, name, the line on its card, slider from, slider to, booking page, which part of the Primary iD, its page]
-  // Whitening, jaw and longevity get their own pages next; until those are live, their cards point to the closest page there is.
   const L = [
-    ["white", "Whiter teeth", "A brighter smile that still looks like you.", "Stained", "White", "cosmetic/", 0, "/cosmetic-dentistry/"],
+    ["white", "Whiter teeth", "A brighter smile that still looks like you.", "Stained", "White", "cosmetic/", 0, "/teeth-whitening/"],
     ["straight", "Straighter teeth", "A straighter smile, with clear aligners.", "Crowded", "Straight", "aligners/", 0, "/clear-aligners/"],
     ["gums", "Gums and breath", "Bleeding gums or bad breath, treated at the cause.", "Inflamed", "Healthy", "preventive/", 0, "/preventive-care/"],
     ["implant", "Missing teeth", "Missing or failing teeth, from one to a full set.", "Missing", "Restored", "implants/", 0, "/dental-implant/"],
     ["airway", "Restful sleep", "If you snore, we check your airway and jaw.", "Closed", "Open", "airway/", 1, "/airway-sleep/"],
-    ["jaw", "A calmer jaw", "Help for clenching, grinding and tension.", "Clenched", "Relaxed", "airway/", 1, "/five-dimensions/"],
+    ["jaw", "A calmer jaw", "Help for clenching, grinding and tension.", "Clenched", "Relaxed", "airway/", 1, "/jaw-pain/"],
     ["makeover", "Smile makeover", "A new smile, designed on your own face.", "Worn", "Rebuilt", "cosmetic/", 0, "/cosmetic-dentistry/"],
-    ["longevity", "Longevity", "Care for your gums with your heart in mind.", "", "", "longevity/", 4, "/five-dimensions/"],
+    ["longevity", "Longevity", "Care for your gums with your heart in mind.", "", "", "longevity/", 4, "/longevity/"],
   ]
   // Each lesson is three small screens. see: the one thing most people don't know, and why it matters. q: a question that sorts
   // them, and r: what their answer means. help: what we do about it. One idea and one button on each.
@@ -161,6 +160,7 @@ export function initHome() {
   const Q = {
     white: {
       c: "Professional whitening",
+      more: "More about whitening",
       see: ["Whitening won’t change <em>a filling or a crown.</em>", "So we look at what’s in your smile first, then plan one shade that matches."],
       q: "Do your front teeth have <em>a filling, crown or veneer?</em>",
       o: ["No", "Yes", "Not sure"],
@@ -215,6 +215,7 @@ export function initHome() {
     },
     jaw: {
       c: "Night guard and jaw care",
+      more: "More about jaw pain",
       see: ["You can clench all night <em>and never know.</em>", "The clues are a sore jaw, morning headaches and worn teeth."],
       q: "When is your jaw <em>at its worst?</em>",
       o: ["On waking", "At my desk", "It’s fine"],
@@ -237,6 +238,7 @@ export function initHome() {
     },
     longevity: {
       c: "Yearly longevity consultation",
+      more: "More about longevity",
       d: 3,
       see: ["Most checkups <em>skip the mouth.</em>", "Yet people with gum disease have heart disease more often. We look at both."],
       q: "Does heart disease or diabetes <em>run in your family?</em>",
@@ -437,17 +439,11 @@ export function initHome() {
       done.add(k)
       dims()
       if (q.b >= 0) mode === 0 ? stop(q.b) : (here = q.b)
-      const nx = L.find((x, i) => i > w && !done.has(x[0])) || L.find((x) => !done.has(x[0]))
       const book = BOOK + L[w][5],
         page = L[w][7]
       act = q.first
         ? `<a class="pill" href="${page}">${q.more}</a><a class="txt" href="${book}">Book your first visit</a>`
-        : `<a class="pill" href="${book}">Book your first visit</a>` +
-        (q.more
-          ? `<a class="txt" href="${page}">${q.more}</a>`
-          : nx
-          ? `<button class="txt" data-k="${nx[0]}">Next: ${nx[1].toLowerCase()}</button>`
-          : '<button class="txt" data-sum>See where we’d start</button>')
+        : `<a class="pill" href="${book}">Book your first visit</a><a class="txt" href="${page}">${q.more}</a>`
     }
     $("#tell").innerHTML =
       `<div class="care"><p><b>${L[w][1]}</b><span>${q.c}</span></p><div class="steps">${ST.map((t, n) => `<button data-g="${n}" class="${n < j ? "done" : ""}" aria-current="${n === j}" aria-label="${t}"></button>`).join("")}</div></div><div class="idea"><h3>${h}</h3>${x && `<p class="x">${x}</p>`}${mid}</div><div class="acts">${act}</div>`
@@ -470,8 +466,7 @@ export function initHome() {
       $("#tell .acts").innerHTML = '<button class="pill" data-g="2">' + GO[1] + "</button>"
       to(Q[k].at[+t.a], 1500)
       dims()
-    } else if (t.k) open(t.k)
-    else if ("sum" in t) sum()
+    }
   })
   for (const q of ["#shelf", "#dims", "#visit"])
     $(q).addEventListener("click", (e) => {

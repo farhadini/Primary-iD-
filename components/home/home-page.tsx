@@ -43,9 +43,12 @@ export function HomePage() {
               </div>
             </div>
           </div>
-          <a className="pain" href="tel:+13108268260">
-            <span>In pain today?</span> <u>Call us now</u> <b>(310) 826-8260</b>
-          </a>
+          <p className="pain">
+            <a href="/emergency-dentist/">In pain today?</a>
+            <a href="tel:+13108268260">
+              Call us now<b> (310) 826-8260</b>
+            </a>
+          </p>
           <section className="rev" aria-labelledby="rv">
             <h2 id="rv">
               Rated <em>4.9 by 442+</em> patients on Google.
