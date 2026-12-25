@@ -57,12 +57,6 @@ export function initHome() {
       k: "nutrition",
       n: "Nutrition",
       c: "#48C28C",
-      o: ["6+", "3–5", "1–2", "Rarely"],
-      ok: [0, 1],
-      y: [
-        ["You drink plenty of water", "We’ll look at the rest of what you eat and drink."],
-        ["You could drink more water", "We’ll look for dry mouth and early decay."],
-      ],
     },
     {
       k: "family",
@@ -147,20 +141,22 @@ export function initHome() {
     }
     cv.raf = requestAnimationFrame(k)
   }
-  // Eight lessons. [key, name, the line on its card, slider from, slider to, booking page, which part of the Primary iD, dark picture]
+  // Eight lessons. [key, name, the line on its card, slider from, slider to, booking page, which part of the Primary iD, its page]
+  // Whitening, jaw and longevity get their own pages next; until those are live, their cards point to the closest page there is.
   const L = [
-    ["white", "Whiter teeth", "A brighter smile that still looks like you.", "Stained", "White", "cosmetic/", 2],
-    ["straight", "Straighter teeth", "A straighter smile, with clear aligners.", "Crowded", "Straight", "aligners/", 0],
-    ["breath", "Fresh breath", "Treat the cause, not just the smell.", "Dry", "Fresh", "preventive/", 2],
-    ["gums", "Healthy gums", "Find out why they bleed, and treat it.", "Inflamed", "Healthy", "preventive/", 0],
-    ["airway", "Restful sleep", "If you snore, we check your airway and jaw.", "Closed", "Open", "airway/", 1, 1],
-    ["jaw", "A calmer jaw", "Help for clenching, grinding and tension.", "Clenched", "Relaxed", "airway/", 1],
-    ["makeover", "Smile makeover", "A new smile, designed on your own face.", "Worn", "Rebuilt", "cosmetic/", 0],
-    ["longevity", "Longevity", "Care for your gums with your heart in mind.", "", "", "longevity/", 4],
+    ["white", "Whiter teeth", "A brighter smile that still looks like you.", "Stained", "White", "cosmetic/", 0, "/cosmetic-dentistry/"],
+    ["straight", "Straighter teeth", "A straighter smile, with clear aligners.", "Crowded", "Straight", "aligners/", 0, "/clear-aligners/"],
+    ["gums", "Gums and breath", "Bleeding gums or bad breath, treated at the cause.", "Inflamed", "Healthy", "preventive/", 0, "/preventive-care/"],
+    ["implant", "Missing teeth", "Missing or failing teeth, from one to a full set.", "Missing", "Restored", "implants/", 0, "/dental-implant/"],
+    ["airway", "Restful sleep", "If you snore, we check your airway and jaw.", "Closed", "Open", "airway/", 1, "/airway-sleep/"],
+    ["jaw", "A calmer jaw", "Help for clenching, grinding and tension.", "Clenched", "Relaxed", "airway/", 1, "/five-dimensions/"],
+    ["makeover", "Smile makeover", "A new smile, designed on your own face.", "Worn", "Rebuilt", "cosmetic/", 0, "/cosmetic-dentistry/"],
+    ["longevity", "Longevity", "Care for your gums with your heart in mind.", "", "", "longevity/", 4, "/five-dimensions/"],
   ]
   // Each lesson is three small screens. see: the one thing most people don't know, and why it matters. q: a question that sorts
   // them, and r: what their answer means. help: what we do about it. One idea and one button on each.
   // c: the care, always on screen. d: the part of the Primary iD whose answers it uses. at: where the picture moves.
+  // more: the link to its own page. first: these are bigger decisions, so the page comes before booking.
   // b: the place on the body this lesson lights up further down the page.
   const Q = {
     white: {
@@ -175,6 +171,8 @@ export function initHome() {
     },
     straight: {
       c: "Clear aligners",
+      more: "See how aligners work",
+      first: true,
       see: ["Teeth keep moving <em>your whole life.</em>", "That’s why they can crowd again, even after braces. Clear aligners guide them back."],
       q: "Have you had <em>braces before?</em>",
       o: ["No", "Yes"],
@@ -183,25 +181,30 @@ export function initHome() {
       help: ["See your finish <em>before you start.</em>", "A 3D preview shows the plan, with the fee and timing in writing."],
       b: 4,
     },
-    breath: {
-      c: "Cleaning and gum care",
-      d: 2,
-      see: ["Fresh breath starts <em>with saliva.</em>", "It washes bacteria away. In a dry mouth they build up, and mints only cover the smell."],
-      q: "How many glasses of water <em>do you drink per day?</em>",
-      r: ["Good. Then we look under your gums, the other common cause.", "That could be part of it. We check for dry mouth, and under your gums."],
-      help: ["Find the cause, <em>then clear it.</em>", "We check your gums, tongue and saliva, then clean where your brush can’t reach."],
-      b: 2,
-    },
     gums: {
-      c: "Gum treatment",
+      c: "Gum treatment and cleaning",
+      more: "More about gum care",
       d: 0,
-      see: ["Healthy gums <em>don’t bleed.</em>", "Not even when you floss. Bleeding is often the first sign of gum disease, when it’s easiest to treat."],
+      see: ["Healthy gums <em>don’t bleed.</em>", "Not even when you floss. Bleeding and bad breath often start the same way, with bacteria under the gums."],
       q: "Do your gums bleed <em>when you brush or floss?</em>",
       r: ["Good sign. We still measure, because gum disease often doesn’t hurt.", "Don’t wait on this one. Caught early, it can usually be reversed."],
       help: ["Know your numbers, <em>then treat them.</em>", "We measure around every tooth, clean where it’s inflamed, then measure again."],
       b: 1,
     },
+    implant: {
+      c: "Implants and full arch",
+      more: "See implants and full arch",
+      first: true,
+      see: ["The bone shrinks <em>when a tooth is gone.</em>", "An implant gives it work to do, which helps keep it. Waiting can mean adding bone first."],
+      q: "How many teeth <em>are missing or failing?</em>",
+      o: ["One", "A few", "Most or all"],
+      r: ["One implant and a crown can fill the gap. The teeth beside it stay untouched.", "Two implants can often hold three or four teeth, with no neighbors ground down.", "A full set can be fixed on four to six implants. It stays in day and night."],
+      at: [0.5, 0.5, 1],
+      help: ["See your new teeth <em>before surgery.</em>", "Your first visit is a conversation and a 3D scan. No treatment that day."],
+      b: -1,
+    },
     airway: {
+      more: "More about sleep and airway",
       c: "Airway check and sleep test",
       d: 1,
       see: ["Snoring is air squeezing <em>through a tight space.</em>", "Your throat relaxes as you sleep. We can look at that space on a 3D scan."],
@@ -222,6 +225,8 @@ export function initHome() {
     },
     makeover: {
       c: "Veneers, crowns and bonding",
+      more: "See smile makeovers",
+      first: true,
       see: ["In the right order, <em>you often need less.</em>", "Straighten and whiten first, and fewer teeth may need a veneer or a crown."],
       q: "What would you <em>change first?</em>",
       o: ["Color", "Shape", "Worn teeth"],
@@ -258,20 +263,22 @@ export function initHome() {
     pic,
     cv,
     P = 0
-  const asks = (i) => (L.find((x) => Q[x[0]].d === i) || L.find((x) => x[6] === i))[0]
+  // Nutrition has no lesson of its own: it is asked in the full Primary iD.
+  const asks = (i) => (L.find((x) => Q[x[0]].d === i) || L.find((x) => x[6] === i))?.[0]
   const TICK = '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     ico = (p) =>
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`
   $("#shelf").innerHTML = L.map(
     (x, i) =>
-      `<button class="ob" data-k="${x[0]}" aria-pressed="false"><span class="pic" style="view-transition-name:o${i}"><img src="/home/c-${x[0]}.webp" alt="" loading="lazy"></span><b>${x[1]}</b><span class="w">${x[2]}</span><span class="ar">See how we help</span></button>`,
+      `<a class="ob" href="${x[7]}" data-k="${x[0]}"><span class="pic" style="view-transition-name:o${i}"><img src="/home/c-${x[0]}.webp" alt="" loading="lazy"></span><b>${x[1]}</b><span class="w">${x[2]}</span><span class="ar">See how we help</span></a>`,
   ).join("")
   // The Primary iD fills as you go: a question fills its part, a lesson without one half fills it.
   function dims() {
     $("#dims").innerHTML = D.map((d, i) => {
       const own = L.some((x) => Q[x[0]].d === i && ans[x[0]] != null),
         near = L.some((x) => x[6] === i && ans[x[0]] != null)
-      return `<button data-k="${asks(i)}" style="--c:${d.c};--f:${own ? 1 : near ? 0.5 : 0}"><i></i>${["Oral", "Sleep", "Nutrition", "Family", "Longevity"][i]}</button>`
+      const t = `style="--c:${d.c};--f:${own ? 1 : near ? 0.5 : 0}"><i></i>${["Oral", "Sleep", "Nutrition", "Family", "Longevity"][i]}`
+      return asks(i) ? `<button data-k="${asks(i)}" ${t}</button>` : `<a href="${ID}" ${t}</a>`
     }).join("")
     $("#start").hidden = !Object.keys(ans).length
     $("#learn").classList.toggle("began", !!Object.keys(ans).length)
@@ -279,7 +286,6 @@ export function initHome() {
       const y = done.has(b.dataset.k)
       b.classList.toggle("done", y)
       b.querySelector(".ar").innerHTML = y ? ico(TICK) + "<span>See it again</span>" : "See how we help"
-      b.setAttribute("aria-pressed", L[w]?.[0] === b.dataset.k)
     })
   }
   // Phones: one screen at a time, moved with a finger.
@@ -432,9 +438,14 @@ export function initHome() {
       dims()
       if (q.b >= 0) mode === 0 ? stop(q.b) : (here = q.b)
       const nx = L.find((x, i) => i > w && !done.has(x[0])) || L.find((x) => !done.has(x[0]))
-      act =
-        `<a class="pill" href="${BOOK + L[w][5]}">Book your first visit</a>` +
-        (nx
+      const book = BOOK + L[w][5],
+        page = L[w][7]
+      act = q.first
+        ? `<a class="pill" href="${page}">${q.more}</a><a class="txt" href="${book}">Book your first visit</a>`
+        : `<a class="pill" href="${book}">Book your first visit</a>` +
+        (q.more
+          ? `<a class="txt" href="${page}">${q.more}</a>`
+          : nx
           ? `<button class="txt" data-k="${nx[0]}">Next: ${nx[1].toLowerCase()}</button>`
           : '<button class="txt" data-sum>See where we’d start</button>')
     }
@@ -465,6 +476,9 @@ export function initHome() {
   for (const q of ["#shelf", "#dims", "#visit"])
     $(q).addEventListener("click", (e) => {
       const b = e.target.closest("[data-k]")
+      // The cards are real links, so a new tab still opens the page. A plain tap opens the lesson.
+      if (b?.href && (e.metaKey || e.ctrlKey || e.shiftKey)) return
+      if (b) e.preventDefault()
       if (b) open(b.dataset.k, q === "#dims" ? 1 : 0)
     })
   $("#down").addEventListener("click", () =>
@@ -495,6 +509,7 @@ export function initHome() {
           (d, i) => {
             let k = asks(i),
               y = null
+            if (!k) return { y: [d.n, "Asked in your full Primary iD."], z: 2 }
             if (Q[k].d === i && ans[k] != null) y = d.y[d.ok.includes(ans[k]) ? 0 : 1]
             else {
               const n = L.find((x) => x[6] === i && ans[x[0]] != null)
@@ -503,13 +518,13 @@ export function initHome() {
                 y = [n[1], Q[k].r[ans[k]]]
               }
             }
-            return { k, y: y || [d.n, "Not answered yet. Tap to answer."], z: !y }
+            return { k, y: y || [d.n, "Not answered yet. Tap to answer."], z: y ? 0 : 1 }
           },
         )
           .sort((a, b) => a.z - b.z)
           .map(
             ({ k, y }) =>
-              `<li><button data-k="${k}"><img src="/home/t-${k}.webp" alt=""><b>${y[0]}</b><span class="t">${y[1]}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></li>`,
+              `<li>${k ? `<button data-k="${k}">` : `<a href="${ID}">`}<img src="/home/t-${k || "breath"}.webp" alt=""><b>${y[0]}</b><span class="t">${y[1]}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>${k ? "</button>" : "</a>"}</li>`,
           )
           .join("")}</ul>`
     })
@@ -645,7 +660,7 @@ export function initHome() {
     [
       "Silver fillings",
       "They contain mercury. Most can stay. Cracked or leaking ones need a look.",
-      "If one needs to come out, we use full mercury protection: a sealed-off tooth, strong suction and separate clean air for you.",
+      'If one needs to come out, we use full mercury protection: a sealed-off tooth, strong suction and separate clean air for you. <a class="tl" href="/safe-mercury-removal/">How we do it</a>',
     ],
     [
       "Grinding or clenching",
@@ -811,6 +826,16 @@ export function initHome() {
         "Find what’s wearing them down.",
         "Try your new smile on screen before we touch a tooth.",
         "Your bite, so the new edges last.",
+      ],
+    ],
+    implant: [
+      "I’m missing teeth",
+      "I’ve left it too long.",
+      "The bone has thinned where the tooth was. There’s still enough here to hold an implant.",
+      [
+        "Save the teeth worth saving.",
+        "Implants, planned from your 3D scan.",
+        "The bone around your implants, at every cleaning.",
       ],
     ],
   }
