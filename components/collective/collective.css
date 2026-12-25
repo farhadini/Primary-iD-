@@ -266,7 +266,7 @@
     .say { align-items: flex-end; padding: 0 16px 16px; }
     .say > div { width: 100%; gap: 11px; }
     .say .eye { font-size: 10.5px; }
-    h1 { font-size: 31px; line-height: 1.08; }
+    h1 { font-size: min(31px, 7.7vw); line-height: 1.08; }
     .sub { font-size: 16.5px; line-height: 1.42; max-width: none; align-items: start; }
     .say .bt { flex-wrap: nowrap; gap: 8px; }
     .say .btn { flex: 1; padding: 0 10px; }
@@ -312,6 +312,7 @@
     .score .bars dt { width: 100px; }
     .photo { aspect-ratio: auto; }
     .photo b { left: 12px; top: 12px; font-size: 12px; padding: 6px 10px; }
+    .score, .plan { height: auto; min-height: clamp(170px, calc(100svh - 446px), 270px); }
     .plan { padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; }
     .plan > div { padding-bottom: 5px; font-size: 11px; }
     .plan > div small { font-size: 9.5px; letter-spacing: 0.08em; }
@@ -335,7 +336,6 @@
   }
   @media (max-width: 350px) {
     .top .logo b { display: none; }
-    h1 { font-size: 24.5px; }
     h2 { font-size: 26px; }
     h3 { font-size: 18px; }
     .sub, article > p { font-size: 15px; }
