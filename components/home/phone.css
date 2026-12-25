@@ -1,3 +1,30 @@
+/* links to the Collective page */
+.hp .tl {
+  color: var(--navy);
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(14, 34, 64, 0.35);
+}
+.hp .ppl li {
+  position: relative;
+}
+.hp .ppl b a {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+.hp .ppl b a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.hp .col > .pill {
+  margin-top: 28px;
+}
+@media (max-width: 760px) {
+  .hp .col > .pill {
+    margin-top: 6px;
+  }
+}
 /* The homepage on a phone: one screen at a time. Every section fits the space between the
    header and Safari's toolbar (svh is the height with both of Safari's bars showing), and
    steps and cards are swiped. Loaded after home.css. */

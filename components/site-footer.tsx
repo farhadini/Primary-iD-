@@ -38,11 +38,14 @@ const footerLinks = [
   ]},
 ];
 
-export function SiteFooter() {
+export function SiteFooter({ collective = false }: {
+  /** Adds the Collective page to the Visit links. */
+  collective?: boolean
+} = {}) {
   return (
     <footer className="site-footer" style={{ background: B.navy, padding: "56px 32px 36px" }}>
       <style>{`
-        /* Phones: link groups side by side, and room for the bottom bar. */
+        /* Phones: link groups side by side, and room for the bottom bar where a page has one. */
         @media (max-width: 720px) {
           .site-footer { padding: 44px 20px 100px !important; }
           .site-footer .footer-cols { grid-template-columns: 1fr 1fr !important; gap: 32px 20px !important; }
@@ -78,7 +81,7 @@ export function SiteFooter() {
           {footerLinks.map(col => (
             <div key={col.heading}>
               <div style={{ fontFamily: "Georgia,serif", fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.5)", letterSpacing: "0.08em", marginBottom: 16 }}>{col.heading.toUpperCase()}</div>
-              {col.links.map(link => (
+              {[...col.links, ...(collective && col.heading === "Visit" ? [{ label: "The Primary Collective", href: "/collective/" }] : [])].map(link => (
                 <a key={link.label} href={link.href} style={{ display: "block", fontFamily: "Georgia,serif", fontSize: 14, color: "rgba(255,255,255,0.75)", textDecoration: "none", marginBottom: 10, transition: "color 0.2s" }}
                   onMouseOver={e => { (e.target as HTMLElement).style.color = B.blue; }}
                   onMouseOut={e => { (e.target as HTMLElement).style.color = "rgba(255,255,255,0.75)"; }}

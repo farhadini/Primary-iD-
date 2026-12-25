@@ -664,6 +664,11 @@ export function initHome() {
     addEventListener("resize", draw)
     draw()
   }
+  // Wherever the page names a Collective treatment, it links to the people who give it.
+  const who = (t) =>
+    $(".hp").dataset.collective && /chiropractic|acupuncture|craniosacral/i.test(t)
+      ? `${t} <a class="tl" href="/collective/#people">Meet the people who do this</a>`
+      : t
   const morph = (f) => (document.startViewTransition && !still ? document.startViewTransition(f) : f())
   const film = () => L[w]?.[0] === "longevity"
   function setP(p) {
@@ -761,11 +766,11 @@ export function initHome() {
     }
     if (j === 2) {
       ;[h, x] = o[1]
-      mid = `<div class="at"><b>${o[1][2]}</b>${o[1][3]}</div>`
+      mid = `<div class="at"><b>${o[1][2]}</b>${who(o[1][3])}</div>`
     }
     if (j === 3) {
       ;[h, x] = o[3]
-      mid = `<div class="at"><b>${o[3][2]}</b>${o[3][3]}</div>`
+      mid = `<div class="at"><b>${o[3][2]}</b>${who(o[3][3])}</div>`
       done.add(k)
       dims()
       btn = nx
@@ -1039,7 +1044,7 @@ export function initHome() {
     const [n, x, y, col, h, t, a, b] = S[i]
     document.querySelectorAll(".stop").forEach((e, j) => e.setAttribute("aria-pressed", j === i))
     $("#info").innerHTML =
-      `<p class="dim" style="--c:${col}"><span class="dot"></span>${n}</p><h3>${h}</h3><p class="x">${t}</p><dl class="rows"><div><dt>What we read</dt><dd>${a}</dd></div><div><dt>Who can help here</dt><dd>${b}</dd></div></dl><div class="acts" style="margin-top:22px"><a class="pill" href="${BOOK}">Book your first visit</a><button class="pill o" data-o="${(i + 1) % 6}">Next: ${S[(i + 1) % 6][0].toLowerCase()}</button><span class="dots" aria-hidden="true">${S.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</span></div>`
+      `<p class="dim" style="--c:${col}"><span class="dot"></span>${n}</p><h3>${h}</h3><p class="x">${t}</p><dl class="rows"><div><dt>What we read</dt><dd>${a}</dd></div><div><dt>Who can help here</dt><dd>${who(b)}</dd></div></dl><div class="acts" style="margin-top:22px"><a class="pill" href="${BOOK}">Book your first visit</a><button class="pill o" data-o="${(i + 1) % 6}">Next: ${S[(i + 1) % 6][0].toLowerCase()}</button><span class="dots" aria-hidden="true">${S.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</span></div>`
     const X = x * 300,
       Y = y * 400,
       m = [M[0] * 300, M[1] * 400],

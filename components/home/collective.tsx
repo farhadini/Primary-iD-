@@ -1,7 +1,7 @@
 import { getCollective } from "./collective-data"
 
 /** The people who work alongside Dr. Gabi. Hidden until their content can be opened. */
-export function Collective() {
+export function Collective({ linked }: { linked: boolean }) {
   const people = getCollective()
   if (!people.length) return null
   return (
@@ -15,13 +15,18 @@ export function Collective() {
           <li key={p.name}>
             <img src={`/api/collective/${i}/`} alt={p.name} loading="lazy" />
             <div>
-              <b>{p.name}</b>
+              <b>{linked ? <a href="/collective/#people">{p.name}</a> : p.name}</b>
               <small>{p.role}</small>
               <span>{p.line}</span>
             </div>
           </li>
         ))}
       </ul>
+      {linked && (
+        <a className="pill" href="/collective/">
+          Meet the Collective
+        </a>
+      )}
     </div>
   )
 }
