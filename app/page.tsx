@@ -152,118 +152,77 @@ function Nav({ scrolled }) {
 }
 
 // ── Hero ──────────────────────────────────────────────────────
-// Full-bleed patient video + navy wash. H1 is locked (do not change).
-// Dimension bar colors follow the locked system; Longevity is lightened
-// only because navy is invisible on the dark glass card.
-const HERO_DIMS = [
-  { name: "Oral Health", pct: 82, color: "#48C28C" },
-  { name: "Sleep & Airway", pct: 61, color: "#24A7E0" },
-  { name: "Nutrition", pct: 71, color: "#C7305A" },
-  { name: "Family History", pct: 58, color: "#7B68EE" },
-  { name: "Longevity", pct: 77, color: "#8EA9D6" },
-];
-
+// The office film leads: the room, the scanner, the 3D scan. The words stay
+// short so the film can be seen, and the last row says how people pay.
+// The film is only shown once it is really playing: a phone in Low Power Mode
+// blocks autoplay and would otherwise draw a play button over the headline.
+// Rails: membership is not insurance; $499 a year is the one published price.
 function Hero() {
-  const [loaded, setLoaded] = useState(false);
-  useEffect(() => { setTimeout(() => setLoaded(true), 80); }, []);
+  const film = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const v = film.current;
+    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    v.muted = true;
+    v.play().catch(() => {});
+  }, []);
 
   return (
-    <section style={{ position: "relative", overflow: "hidden", minHeight: 640, color: "#fff" }}>
+    <section className={`hero ${montserrat.className}`}>
       <style>{`
-        @media (prefers-reduced-motion: reduce){ .hero-video{ display:none } }
-        @media (max-width: 980px){
-          .hero-idcard{ display:none !important }
-          .hero-wash{ background:linear-gradient(0deg, rgba(10,22,44,.94), rgba(10,22,44,.5) 55%, rgba(10,22,44,.6)) !important }
+        .hero{position:relative;overflow:hidden;color:#fff;background:#0E2240;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(600px,calc(100svh - 110px),900px)}
+        .hero-film,.hero-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+        .hero-film video{opacity:0;transition:opacity .6s}
+        .hero-film video.on{opacity:1}
+        .hero-wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,44,.86) 0%,rgba(10,22,44,.6) 38%,rgba(10,22,44,.06) 72%),linear-gradient(0deg,rgba(10,22,44,.72),rgba(10,22,44,0) 42%)}
+        .hero-in{position:relative;width:100%;max-width:1228px;margin:0 auto;padding:72px 24px 0}
+        .hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(42px,5.6vw,84px);line-height:1.02;letter-spacing:-.022em;margin:0;max-width:11.5ch;text-wrap:balance}
+        .hero h1 em{color:#5BC0EC;font-style:italic}
+        .hero-sub{font-size:21px;line-height:1.45;font-weight:500;margin:22px 0 0;max-width:27em}
+        .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+        .hero-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+        .hero-cta .a{background:#fff;color:#0E2240}.hero-cta .a:hover{background:#24A7E0;color:#fff}
+        .hero-cta .b{border:1.5px solid rgba(255,255,255,.6);color:#fff;background:rgba(10,22,44,.25)}.hero-cta .b:hover{background:#fff;color:#0E2240}
+        .hero-trust{font-size:14.5px;line-height:1.5;margin:20px 0 0;color:#e4ecf6}
+        .hero-pay{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 32px;margin-top:44px;border-top:1px solid rgba(255,255,255,.28)}
+        .hero-pay p{margin:0;padding:20px 0 26px;font-size:15px;line-height:1.45;color:#e4ecf6}
+        .hero-pay b{display:block;font-size:17px;font-weight:600;color:#fff;margin-bottom:2px}
+        @media (max-width:760px){
+          .hero{min-height:clamp(560px,calc(100svh - 110px),800px)}
+          .hero-wash{background:linear-gradient(0deg,rgba(10,22,44,.96) 0%,rgba(10,22,44,.8) 48%,rgba(10,22,44,.04) 74%)}
+          .hero-film{height:58%;object-position:50% 50%;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}.hero-film .hero-film,.hero-film video{height:100%;object-position:50% 50%;-webkit-mask-image:none;mask-image:none}
+          .hero.hero{padding:0 !important}.hero-in{padding:176px 20px 0}.hero h1{font-size:clamp(34px,9.6vw,46px);max-width:none}
+          .hero-sub{font-size:18px;margin-top:14px}
+          .hero-cta{flex-wrap:nowrap;gap:9px;margin-top:20px}.hero-cta a{flex:1 1 auto;min-height:54px;padding:0 14px;font-size:15px;white-space:nowrap}
+          .hero-trust{font-size:14px;margin-top:14px}
+          .hero-pay{grid-template-columns:1fr 1fr;gap:0 18px;margin-top:16px}.hero-pay p{padding:12px 0 18px;font-size:14px}.hero-pay b{font-size:15px}
+          .hero-pay p:last-child{display:none}
         }
+        @media (prefers-reduced-motion:reduce){.hero *{transition:none}}
       `}</style>
 
-      <video
-        className="hero-video"
-        autoPlay muted loop playsInline
-        poster="/videos/myprimaryid-hero-poster.jpg"
-        aria-hidden="true"
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "60% 50%", zIndex: 0 }}
-      >
-        <source src="/videos/myprimaryid-hero.mp4" type="video/mp4" />
-      </video>
+      <div className="hero-film" aria-hidden="true">
+        <img src="/videos/myprimaryid-hero-poster.jpg" alt="" className="hero-film" />
+        <video ref={film} className={playing ? "on" : ""} onPlaying={() => setPlaying(true)} muted loop playsInline preload="auto" tabIndex={-1}>
+          <source src="/videos/myprimaryid-hero.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div className="hero-wash" />
 
-      <div className="hero-wash" style={{
-        position: "absolute", inset: 0, zIndex: 1,
-        background: "linear-gradient(100deg, rgba(10,22,44,.95) 0%, rgba(12,26,50,.82) 32%, rgba(14,34,64,.34) 64%, rgba(14,34,64,.22) 100%), radial-gradient(120% 90% at 82% 42%, rgba(36,167,224,.20), rgba(36,167,224,0) 55%), linear-gradient(0deg, rgba(10,22,44,.62) 0%, rgba(10,22,44,0) 40%)",
-      }} />
-
-      <div style={{ position: "relative", zIndex: 2, maxWidth: 1180, margin: "0 auto", padding: "0 24px" }}>
-        <div style={{
-          minHeight: 640, display: "flex", flexDirection: "column", justifyContent: "center",
-          padding: "56px 0", maxWidth: 560,
-          opacity: loaded ? 1 : 0, transform: loaded ? "translateY(0)" : "translateY(14px)",
-          transition: "all .8s cubic-bezier(0.23,1,0.32,1) .15s",
-        }}>
-          {/* the welcome line for the relaunch: a label above the locked H1, not a second headline */}
-          <div className={montserrat.className} style={{
-            display: "inline-flex", alignItems: "center", gap: 10, alignSelf: "flex-start",
-            margin: "0 0 20px", padding: "8px 16px 8px 13px", borderRadius: 999,
-            background: "rgba(36,167,224,.12)", border: "1px solid rgba(91,192,236,.35)",
-            fontSize: 11, fontWeight: 600, letterSpacing: ".14em", textTransform: "uppercase", color: "#5BC0EC",
-          }}>
-            <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: "50%", background: "#5BC0EC", flex: "none" }} />
-            Welcome to the new Primary
-          </div>
-          <h1 className="hero-h1" style={{
-            fontFamily: "Georgia,serif", fontWeight: 400, fontSize: "var(--fs-h1)", lineHeight: 1.06,
-            margin: "0 0 18px", maxWidth: "13ch", letterSpacing: "-.01em",
-            textShadow: "0 2px 30px rgba(0,0,0,.4)",
-          }}>
-            Dentistry reimagined to see <span style={{ color: B.blue, fontStyle: "italic" }}>the whole you</span>.
-          </h1>
-
-          <p style={{ fontSize: 17, lineHeight: 1.6, color: "#d7e2f1", maxWidth: 440, margin: "0 0 26px", textShadow: "0 1px 16px rgba(0,0,0,.4)" }}>
-            See what your mouth shows about your whole health, while you can still change it. One visit with Dr. Gabi reads your teeth, gums, bite and airway together.
-          </p>
-
-          <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
-            <a href="/book/" style={{
-              display: "inline-flex", alignItems: "center", gap: 9, background: "#fff", color: B.navy,
-              fontWeight: 600, fontSize: 15, textDecoration: "none", padding: "14px 26px",
-              borderRadius: 44, boxShadow: "0 14px 34px -14px rgba(0,0,0,.6)", transition: ".18s",
-            }}
-              onMouseOver={e => { e.currentTarget.style.background = B.blue; e.currentTarget.style.color = "#fff"; e.currentTarget.style.transform = "translateY(-2px)"; }}
-              onMouseOut={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.color = B.navy; e.currentTarget.style.transform = "translateY(0)"; }}
-            >Book a visit</a>
-
-            <div style={{ display: "flex", flexDirection: "column", gap: 7, alignItems: "flex-start" }}>
-              <a href="/primary-id/" style={{
-                display: "inline-flex", alignItems: "center", gap: 7, color: "#fff", fontWeight: 600,
-                fontSize: 15, textDecoration: "none", borderBottom: "1px solid rgba(255,255,255,.4)",
-                paddingBottom: 2, transition: ".18s",
-              }}
-                onMouseOver={e => { e.currentTarget.style.color = "#bfe4f6"; e.currentTarget.style.borderBottomColor = "#bfe4f6"; }}
-                onMouseOut={e => { e.currentTarget.style.color = "#fff"; e.currentTarget.style.borderBottomColor = "rgba(255,255,255,.4)"; }}
-              >
-                Build your Primary iD
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-              <div style={{ fontSize: 12.5, color: "#9fb4cf" }}>About six minutes · Private · Yours to keep.</div>
-            </div>
-          </div>
-
-          <div style={{
-            display: "flex", flexWrap: "wrap", gap: "8px 22px", marginTop: 26, paddingTop: 22,
-            borderTop: "1px solid rgba(255,255,255,.13)", fontSize: 13, color: "#d0dcec",
-          }}>
-            <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <svg viewBox="0 0 24 24" fill="currentColor" style={{ width: 15, height: 15, color: "#bfe4f6" }}><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.7L12 17.3 5.8 20.8l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-              <span><b style={{ color: "#fff" }}>4.9</b> · 442+ Google reviews</span>
-            </span>
-            <span style={{ display: "flex", alignItems: "center", gap: 8 }}>Brentwood, Los Angeles</span>
-          </div>
-
-          <div style={{ marginTop: 18, fontFamily: "Georgia,serif", fontStyle: "italic", fontSize: 13.5, color: "#9fb4cf" }}>
-            Founded by <a href="/about/" style={{ color: "#9fb4cf", textDecoration: "none" }} onMouseOver={e => e.currentTarget.style.color = "#fff"} onMouseOut={e => e.currentTarget.style.color = "#9fb4cf"}>Dr. Tzur Gabi, Functional Prosthodontist</a>
-          </div>
+      <div className="hero-in">
+        <h1>A new kind of dental visit, for <em>the whole you.</em></h1>
+        <p className="hero-sub">Start with one visit. Stay looked after all year.</p>
+        <div className="hero-cta">
+          <a className="a" href="/book/">Book your first visit</a>
+          <a className="b" href="/membership/">See membership</a>
+        </div>
+        <p className="hero-trust">Rated 4.9 on Google · Brentwood, LA</p>
+        <div className="hero-pay">
+          <p><b>Have insurance?</b>We accept PPO plans.</p>
+          <p><b>Membership $499 a year</b>With your insurance or without it.</p>
+          <p><b>Led by Dr. Tzur Gabi</b>Prosthodontist.</p>
         </div>
       </div>
-
     </section>
   );
 }
@@ -1746,6 +1705,9 @@ export default function PrimaryHomepage() {
       {/* The first visit as the way in: the four reads, then the outcome doors into the booking flow */}
       <div id="services"><VisitShowcase /></div>
 
+      {/* How it is paid for, straight after what the visit does: insurance, membership, or both */}
+      <MembershipTeaser />
+
       {/* The Primary iD: five dimensions, in the membership page's card design */}
       <PrimaryIdDimensions />
 
@@ -1754,9 +1716,6 @@ export default function PrimaryHomepage() {
 
       {/* What happens, in the order the booking flow runs */}
       <NewPatientVisit />
-
-      {/* The membership, in brief; the rest lives on /membership/ */}
-      <MembershipTeaser />
 
       {/* Final booking CTA */}
       <BookingCTA />

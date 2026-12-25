@@ -331,7 +331,7 @@ function Turn() {
 type Lead = { label: string; href: string };
 type Block = {
   n: string; name: string; color: string; img: string; alt: string; pos: string;
-  line: string; leads: Lead[];
+  line: string; member: string; leads: Lead[];
 };
 
 const BLOCKS: Block[] = [
@@ -339,6 +339,7 @@ const BLOCKS: Block[] = [
     n: "01", name: "Oral health", color: DIM.oral,
     img: "/images/visit/oral.webp", alt: "A dental mirror and a toothbrush in soft daylight", pos: "50% 100%",
     line: "Your gums, teeth and breath, read with x-rays, photos and a full gum exam.",
+    member: "Unlimited cleanings, with the exam each time.",
     leads: [
       { label: "Cleanings and gum care", href: "/preventive-care/" },
       { label: "Mercury-safe care", href: "/safe-mercury-removal/" },
@@ -348,12 +349,14 @@ const BLOCKS: Block[] = [
     n: "02", name: "Airway & grinding", color: DIM.sleep,
     img: "/images/visit/airway.webp", alt: "A clear night guard floating in morning light", pos: "50% 100%",
     line: "Snoring, clenching, waking tired. We look at how you breathe and how your teeth meet before anyone suggests a fix.",
+    member: "A 3D scan of your jaws, sinuses and airway, and a sleep screening, every year.",
     leads: [{ label: "Sleep and airway", href: "/airway-sleep/" }],
   },
   {
     n: "03", name: "Beauty & cosmetic", color: "#24A7E0",
     img: "/images/visit/cosmetic.webp", alt: "Porcelain shade tabs fanned out beside a white petal", pos: "50% 80%",
     line: "Shade, alignment and wear, and the bite underneath, so a better smile sits on teeth that can hold it.",
+    member: "Whitening in the chair, both arches, every year.",
     leads: [
       { label: "Whitening, veneers and bonding", href: "/cosmetic-dentistry/" },
       { label: "Clear aligners", href: "/book/aligners/" },
@@ -363,6 +366,7 @@ const BLOCKS: Block[] = [
     n: "04", name: "Longevity", color: DIM.longevity,
     img: "/images/visit/longevity.webp", alt: "A small glass sample vial in cool light", pos: "50% 100%",
     line: "Inflammation, heart and metabolic history, and family history, read alongside your mouth so you know what to watch.",
+    member: "A longevity consultation every year. Labs are billed separately.",
     leads: [
       { label: "Primary iD Plus", href: "/primary-id-plus/" },
       { label: "How the mouth connects", href: "/oral-systemic/" },
@@ -607,7 +611,7 @@ const CSS = `
 
 /* the four blocks */
 .vs-blocks{max-width:1120px;margin:0 auto;padding:60px 24px 0;}
-.vs-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 24px;margin-bottom:22px;}
+.vs-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 24px;margin-bottom:32px;}
 .vs-head .vs-eyebrow{margin:0;display:flex;align-items:center;gap:12px;}
 .vs-head .vs-eyebrow::before{content:"";width:26px;height:1px;background:currentColor;}
 .vs-note{font-family:var(--serif);font-size:15px;color:var(--muted);margin:0;}
@@ -631,6 +635,10 @@ const CSS = `
 .vs-n{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--muted);}
 .vs-dot{width:8px;height:8px;border-radius:50%;flex:none;}
 .vs-line{font-family:var(--serif);font-size:15px;line-height:1.55;color:var(--ink-soft);margin:0 0 18px;}
+.vs-line b{display:block;font-family:var(--sans);font-weight:600;font-size:13px;color:var(--navy);margin-bottom:3px;}
+.vs-mem{border-left:3px solid var(--blue);padding-left:12px;color:var(--navy);}
+.vs-h2.vs-h2-l{text-align:left;margin:0;max-width:17ch;}
+.vs-head .vs-note{max-width:21em;font-size:16px;line-height:1.5;color:var(--ink-soft);}
 .vs-leads{list-style:none;margin:auto 0 0;padding:14px 0 0;border-top:1px solid var(--line);
   display:flex;flex-direction:column;gap:9px;}
 .vs-leads a{font-family:var(--sans);font-weight:600;font-size:13.5px;color:var(--navy);text-decoration:none;}
@@ -800,8 +808,8 @@ export default function VisitShowcase({ visual = "person" }: { visual?: "person"
 
       <div className="vs-blocks">
         <div className="vs-head">
-          <p className="vs-eyebrow">What your first visit reads</p>
-          <p className="vs-note">Every new patient visit covers all four.</p>
+          <h2 className="vs-h2 vs-h2-l">What your first visit covers. <em>What membership adds.</em></h2>
+          <p className="vs-note">Every new patient visit covers all four, insured or not.</p>
         </div>
 
         <div className="vs-grid">
@@ -817,7 +825,8 @@ export default function VisitShowcase({ visual = "person" }: { visual?: "person"
                   <span className="vs-n">{b.n}</span>
                   {b.name}
                 </h3>
-                <p className="vs-line">{b.line}</p>
+                <p className="vs-line"><b>At your first visit</b>{b.line}</p>
+                <p className="vs-line vs-mem"><b>With membership</b>{b.member}</p>
                 <ul className="vs-leads">
                   {b.leads.map((l) => (
                     <li key={l.href}><a href={l.href}>{l.label} &rarr;</a></li>

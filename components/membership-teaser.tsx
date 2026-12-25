@@ -80,9 +80,9 @@ export default function MembershipTeaser() {
       `}</style>
       <div className="in">
         <span className="eyebrow">Membership</span>
-        <h2 id="mtz-h">$3,119 of care before you use it once. <em>Then everything else gets cheaper.</em></h2>
+        <h2 id="mtz-h">Keep your insurance. <em>Add what it leaves out.</em></h2>
         <p className="lede">
-          Dental insurance is built to pay for what already broke. Membership is built to see it before it does, for one fee a year, alongside your plan or on its own.
+          Your plan helps with cleanings and repairs. Membership adds the yearly scan, the whitening and the care in between, for one fee a year. No insurance? Membership works on its own.
         </p>
 
         <div className="two">
