@@ -655,7 +655,7 @@ export function initHome() {
     [
       "Silver fillings",
       "They contain mercury. Most can stay. Cracked or leaking ones need a look.",
-      'If one needs to come out, we use full mercury protection: a sealed-off tooth, strong suction and separate clean air for you. <a class="tl" href="/safe-mercury-removal/">How we do it</a>',
+      'If one comes out, we use full mercury protection. <a class="tl" href="/safe-mercury-removal/">How we do it</a>',
     ],
     [
       "Grinding or clenching",
@@ -689,6 +689,16 @@ export function initHome() {
     [0.47, 0.1],
     [0.46, 0.76],
   ]
+  // Phones: how close the picture comes, and the point at its center, for each place.
+  const VIEW = [
+      [2, 0.44, 0.25],
+      [1.35, 0.44, 0.42],
+      [1.1, 0.44, 0.54],
+      [1.8, 0.42, 0.31],
+      [1.8, 0.46, 0.31],
+      [1.25, 0.44, 0.45],
+    ],
+    aim = ([k, x, y]) => ["--k", "--fx", "--fy"].forEach((n, i) => $(".fig").style.setProperty(n, [k, x, y][i]))
   const light = (a) => {
     $("#lits").innerHTML = ""
     a.forEach(([x, y, z]) =>
@@ -701,7 +711,11 @@ export function initHome() {
       requestAnimationFrame(() => document.querySelectorAll(".lit").forEach((e) => e.classList.add("on"))),
     )
   }
-  const carried = () => light([...on].map((i) => LIT[i]))
+  const carried = () => {
+    light([...on].map((i) => LIT[i]))
+    const p = on.has(last) && LIT[last]
+    aim(!p ? [1, 0.5, 0.5] : p[1] > 0.5 ? [1.4, 0.44, 0.62] : [2, 0.42, 0.29])
+  }
   function stop(i) {
     here = i
     const [n, x, y, col, h, t, a, b] = S[i]
@@ -725,6 +739,11 @@ export function initHome() {
         })
       })
     light([[x, y, 30]])
+    aim(VIEW[i])
+  }
+  function turn(d) {
+    stop((here + d + 6) % 6)
+    slide($("#info"), d)
   }
   function carry() {
     const n = on.size,
@@ -746,6 +765,7 @@ export function initHome() {
     if (!b) return
     const d = b.dataset
     if (d.t != null) tab(+d.t)
+    else if (d.d != null) turn(+d.d)
     else if (d.o != null) {
       stop(+d.o)
       // On a phone the answer sits under the picture, so bring both into view.
@@ -1023,11 +1043,7 @@ export function initHome() {
     $(`#tell .steps [data-g="${step + d}"]`).click()
     slide($("#tell"), d)
   })
-  swipe($("#map"), (d) => {
-    if (mode) return
-    stop((here + d + 6) % 6)
-    slide($("#info"), d)
-  })
+  swipe($("#map"), (d) => mode || turn(d))
   swipe($("#inside"), (d) => {
     if (vm + d < 0 || vm + d > 3) return
     $(`#mom [data-m="${vm + d}"]`).click()
