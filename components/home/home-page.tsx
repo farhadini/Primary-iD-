@@ -15,7 +15,7 @@ import "./home.css"
 export function HomePage() {
   return (
     <>
-      <SiteNav />
+      <SiteNav bookOnPhone={false} />
       <div className="hp">
         <main>
           <div className="hero">
@@ -677,7 +677,7 @@ export function HomePage() {
         </main>
       </div>
       <SiteFooter />
-      <MobileStickyCTA />
+      <MobileStickyCTA yieldTo=".hp a.pill[href^='/book/']" />
       <HomeBehavior />
     </>
   )

@@ -3012,4 +3012,117 @@
   [id="learn"] {
     scroll-margin-top: 76px;
   }
+
+  /* ---- Phones: shorter screens, bigger type and taps, answers in view ---- */
+  @media (max-width: 860px) {
+    .hero {
+      min-height: min(88svh, 700px);
+    }
+    .hero .bt a + a,
+    .rev .all {
+      min-height: 44px;
+      display: grid;
+      place-items: center;
+    }
+    /* reviews: swipe at your own pace, no moving text */
+    .rail {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 0 16px;
+      scrollbar-width: none;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .trk {
+      animation: none;
+      gap: 10px;
+      padding: 0 16px;
+    }
+    .trk figure {
+      scroll-snap-align: start;
+      width: min(310px, 82vw);
+    }
+    .trk figure[aria-hidden] {
+      display: none;
+    }
+    .eyebrow {
+      font-size: 13px;
+    }
+    .note ul {
+      font-size: 12.5px;
+    }
+    .idp {
+      font-size: 11.5px;
+      gap: 8px;
+      padding: 11px 13px;
+      max-width: 100%;
+    }
+    .bar {
+      width: 64px;
+    }
+    .mine button,
+    .stop span,
+    .steps button,
+    .card li small {
+      font-size: 13.5px;
+    }
+    .learn {
+      padding: 40px 12px 48px;
+    }
+    /* an open lesson starts with its picture */
+    .open:not(.sm) .hdr,
+    .open:not(.sm) .shelf {
+      display: none;
+    }
+    .open:not(.sm) {
+      padding-top: 12px;
+    }
+    .whole > div {
+      padding: 44px 16px 48px;
+    }
+    .fig {
+      width: 74%;
+    }
+    .map {
+      scroll-margin-top: 72px;
+    }
+    .side {
+      min-height: 400px;
+    }
+    .visit {
+      padding: 44px 12px 48px;
+    }
+    .film {
+      height: 74vw;
+    }
+    .mem {
+      padding: 40px 12px 48px;
+    }
+    .doc > div:first-child > img {
+      max-height: 300px;
+      object-fit: cover;
+      object-position: 50% 12%;
+    }
+  }
+  @media (max-width: 380px) {
+    .tabs button {
+      font-size: 13.5px;
+      letter-spacing: -0.02em;
+    }
+    .stop span {
+      font-size: 12.5px;
+      padding: 0 8px;
+    }
+    .fig {
+      transform: translateX(8px);
+    }
+    .idp > b {
+      display: none;
+    }
+  }
+  @media (max-width: 860px) and (hover: none) {
+    .ob:active {
+      transform: scale(0.98);
+    }
+  }
 }

@@ -1,6 +1,7 @@
 // Behaviour for the homepage sections (components/home/home-page.tsx).
 // The markup is rendered on the server; this fills in the interactive parts once.
 export function initHome() {
+  const LITE = innerWidth <= 860 ? "/home/phone" : "/home"
   // Films wait until they are close to the screen, so they never slow the first load.
   document.querySelectorAll(".hp video[data-near]").forEach((v) => {
     v.muted = true
@@ -411,13 +412,14 @@ export function initHome() {
     )
   }
   // A scene is 30 frames; pos 0..1 picks one and blends to the next, so it moves with a finger on any phone.
+  // Phones get smaller files of the same frames.
   const N = 30,
     F = {}
   function load(n) {
     if (F[n]) return F[n]
     const f = (F[n] = Array.from({ length: N }, () => new Image())),
       t = document.createElement("script")
-    t.src = `/home/${n}.js`
+    t.src = `${LITE}/${n}.js`
     t.onload = () => f.forEach((m, i) => (m.src = SCENES[n][i]))
     document.head.append(t)
     return f
@@ -644,7 +646,7 @@ export function initHome() {
         $("#rg").setAttribute("aria-label", `${n}: from ${a.toLowerCase()} to ${b.toLowerCase()}`)
         if (cv) cancelAnimationFrame(cv.raf)
         $("#pic").innerHTML =
-          `<div class="xr"><img src="/home/o-${k}.webp" alt=""><div class="ry">${film() ? '<img src="/home/body-b.webp" alt="" style="object-position:50% 30%"><video src="/home/body.mp4" muted loop playsinline preload="auto"></video>' : '<canvas width="960" height="720"></canvas>'}</div><i class="bm"></i></div>`
+          `<div class="xr"><img src="/home/o-${k}.webp" alt=""><div class="ry">${film() ? '<img src="/home/body-b.webp" alt="" style="object-position:50% 30%"><video src="' + LITE + '/body.mp4" muted loop playsinline preload="auto"></video>' : '<canvas width="960" height="720"></canvas>'}</div><i class="bm"></i></div>`
         pic = $("#pic .xr")
         cv = pic.querySelector("canvas")
         const v = pic.querySelector("video")
@@ -856,7 +858,7 @@ export function initHome() {
     }
   }
   $("#bod").innerHTML =
-    `<div class="xr v"><img src="/home/body-p.webp" alt=""><div class="ry"><img src="/home/body-b.webp" alt=""><video src="/home/body.mp4" muted loop playsinline preload="none"></video></div><i class="bm"></i></div>`
+    `<div class="xr v"><img src="/home/body-p.webp" alt=""><div class="ry"><img src="/home/body-b.webp" alt=""><video src="${LITE}/body.mp4" muted loop playsinline preload="none"></video></div><i class="bm"></i></div>`
   $("#bod video").muted = true
   // The rest of you: each stop draws a line from the mouth and warms the place it reaches.
   const M = [0.325, 0.262],
@@ -1027,7 +1029,11 @@ export function initHome() {
     if (!b) return
     const d = b.dataset
     if (d.t != null) tab(+d.t)
-    else if (d.o != null) stop(+d.o)
+    else if (d.o != null) {
+      stop(+d.o)
+      // On a phone the answer sits under the picture, so bring both into view.
+      if (innerWidth <= 860) $("#map").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" })
+    }
     else if (d.c != null) {
       const i = +d.c
       on.has(i) ? on.delete(i) : on.add(i)
@@ -1277,11 +1283,11 @@ export function initHome() {
                 t.textContent = fmt(n)
                 if (i === r.length - 1) setTimeout(() => c.classList.add("done"), 550)
               },
-              200 + i * 260,
+              200 + i * (innerWidth > 860 ? 260 : 130),
             ),
           )
         },
-        { threshold: 0.35 },
+        { threshold: innerWidth > 860 ? 0.35 : 0.08 },
       ).observe(c)
     }
   }

@@ -2,7 +2,7 @@
 
 // ============================================================
 // PRIMARY: Shared site navigation
-// Sticky nav. Desktop: inline links. Mobile (<760px): hamburger
+// Sticky nav. Desktop: inline links. Phone and tablet (<1000px): hamburger
 // that opens a full-width slide-down menu. Takes its own 64px of
 // layout space on every page (no fixed-position overlap).
 // ============================================================
@@ -28,7 +28,10 @@ const NAV_LINKS = [
   { label: "Journal", href: "/blogs/" },
 ];
 
-export function SiteNav() {
+export function SiteNav({ bookOnPhone = true }: {
+  /** The homepage turns this off: its hero and its bottom bar already carry the button on a phone. */
+  bookOnPhone?: boolean
+} = {}) {
   const [open, setOpen] = useState(false);
 
   // Lock body scroll when the mobile menu is open; always release on unmount.
@@ -40,15 +43,16 @@ export function SiteNav() {
   return (
     <>
       <style>{`
-        /* Desktop links + phone show at >=760px; hamburger hides. */
+        /* Desktop links + phone show at >=1000px; hamburger hides. */
         .nav-desktop { display: none; }
         .nav-burger  { display: inline-flex; }
-        @media (min-width: 760px) {
+        @media (min-width: 1000px) {
           .nav-desktop { display: flex; }
           .nav-phone   { display: inline-flex !important; }
           .nav-burger  { display: none; }
           .nav-mobile-panel { display: none !important; }
         }
+        @media (max-width: 759px) { .nav-book-wide { display: none !important; } }
       `}</style>
 
       <nav style={{
@@ -93,7 +97,7 @@ export function SiteNav() {
               (310) 826-8260
             </a>
 
-            <a href="/book/" style={{
+            <a href="/book/" className={bookOnPhone ? undefined : "nav-book-wide"} style={{
               background: B.navy, color: B.white, textDecoration: "none",
               borderRadius: 8, padding: "9px 18px",
               fontFamily: "Georgia,serif", fontSize: 13, fontWeight: 400,

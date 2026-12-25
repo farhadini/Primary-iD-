@@ -40,9 +40,21 @@ const footerLinks = [
 
 export function SiteFooter() {
   return (
-    <footer style={{ background: B.navy, padding: "56px 32px 36px" }}>
+    <footer className="site-footer" style={{ background: B.navy, padding: "56px 32px 36px" }}>
+      <style>{`
+        /* Phones: link groups side by side, and room for the bottom bar. */
+        @media (max-width: 720px) {
+          .site-footer { padding: 44px 20px 100px !important; }
+          .site-footer .footer-cols { grid-template-columns: 1fr 1fr !important; gap: 32px 20px !important; }
+          .site-footer .footer-cols > :first-child { grid-column: 1 / -1; }
+          .site-footer .footer-cols a { padding: 5px 0; }
+          .site-footer .footer-cols > :last-child { grid-column: 1 / -1; columns: 2; column-gap: 20px; }
+          .site-footer .footer-cols > :last-child > div { column-span: all; }
+          .site-footer .footer-cols > :last-child a { break-inside: avoid; }
+        }
+      `}</style>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <div className="r-grid1 r-gap" style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: 48, marginBottom: 48, paddingBottom: 44, borderBottom: "1px solid rgba(255,255,255,0.12)" }}>
+        <div className="footer-cols" style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: 48, marginBottom: 48, paddingBottom: 44, borderBottom: "1px solid rgba(255,255,255,0.12)" }}>
           {/* Brand */}
           <div>
             <div style={{ marginBottom: 18 }}>
