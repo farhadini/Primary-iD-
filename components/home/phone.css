@@ -264,7 +264,10 @@
     }
     .open .play:not([hidden]) {
       flex: 1;
-      grid-template-rows: 1fr 292px;
+      grid-template-rows: minmax(150px, 1fr) 306px;
+    }
+    .play .scene::before {
+      padding-top: 0;
     }
     .play .scene {
       height: auto;
@@ -274,13 +277,20 @@
     .tell {
       padding: 6px 18px 12px;
     }
-    .steps {
-      justify-content: center;
-      margin: 0;
+    .care {
+      gap: 10px;
+      padding-top: 4px;
+    }
+    .care b {
+      font-size: 18px;
+    }
+    .care span {
+      margin-top: 0;
+      font-size: 14.5px;
     }
     .steps button {
-      height: 32px;
-      width: 36px;
+      height: 40px;
+      width: 28px;
     }
     .idea {
       padding: 0 0 18px;
@@ -866,7 +876,7 @@
 @media (max-width: 760px) and (orientation: portrait) and (max-device-height: 700px) {
   .hp {
     .open .play:not([hidden]) {
-      grid-template-rows: 1fr 262px;
+      grid-template-rows: minmax(150px, 1fr) 292px;
     }
     .tell h3 {
       font-size: 22px;

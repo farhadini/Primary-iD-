@@ -71,20 +71,14 @@ export function initHome() {
       o: ["No", "Yes"],
       ok: [0],
       y: [
-        ["No tooth loss from gum disease in the family", "We’ll ask about heart disease and diabetes too."],
-        ["Gum disease runs in the family", "We’d watch your gums more closely."],
+        ["No heart disease or diabetes in the family", "We’ll ask about gum disease in the family too."],
+        ["Heart disease or diabetes in the family", "We’d measure your gums early, and keep watch."],
       ],
     },
     {
       k: "longevity",
       n: "Longevity",
       c: "#D97757",
-      o: ["Yes", "No"],
-      ok: [0],
-      y: [
-        ["You know your cholesterol", "Bring the results. We’ll read them next to your gums."],
-        ["You don’t know your cholesterol", "We’ll ask about your heart and your last blood work."],
-      ],
     },
   ]
   // Pass the light over her once. A film takes over only when it is really playing.
@@ -161,78 +155,88 @@ export function initHome() {
     ["gums", "Healthy gums", "Find out why they bleed, and treat it.", "Inflamed", "Healthy", "preventive/", 0],
     ["airway", "Restful sleep", "If you snore, we check your airway and jaw.", "Closed", "Open", "airway/", 1, 1],
     ["jaw", "A calmer jaw", "Help for clenching, grinding and tension.", "Clenched", "Relaxed", "airway/", 1],
-    ["makeover", "Smile makeover", "A new smile, designed on your own face.", "Worn", "Rebuilt", "cosmetic/", 3],
+    ["makeover", "Smile makeover", "A new smile, designed on your own face.", "Worn", "Rebuilt", "cosmetic/", 0],
     ["longevity", "Longevity", "Care for your gums with your heart in mind.", "", "", "longevity/", 4],
   ]
-  // Each lesson is three small screens: see it, one question, how we help. One idea and one button on each.
-  // see and help: [headline, one line]. q: the question. d: the part of the Primary iD whose question and answers it uses.
-  // r: what we say back. at: where the picture moves. b: the place on the body this lesson lights up further down the page.
+  // Each lesson is three small screens. see: the one thing most people don't know, and why it matters. q: a question that sorts
+  // them, and r: what their answer means. help: what we do about it. One idea and one button on each.
+  // c: the care, always on screen. d: the part of the Primary iD whose answers it uses. at: where the picture moves.
+  // b: the place on the body this lesson lights up further down the page.
   const Q = {
     white: {
-      see: ["Stain sits on the tooth, <em>or inside it.</em>", "We find out which, because each one needs a different fix."],
-      q: "Do cold drinks <em>hurt your teeth?</em>",
-      o: ["No", "Yes"],
-      r: ["Good. We still check for decay before we whiten.", "Good to know. We find out why, then whiten more gently."],
-      at: [0.6, 0.15],
-      help: ["Match the treatment <em>to the cause.</em>", "Decay and gums first. Then whitening, in the chair or at home."],
+      c: "Professional whitening",
+      see: ["Whitening won’t change <em>a filling or a crown.</em>", "So we look at what’s in your smile first, then plan one shade that matches."],
+      q: "Do your front teeth have <em>a filling, crown or veneer?</em>",
+      o: ["No", "Yes", "Not sure"],
+      r: ["Then whitening alone may be enough. We check for decay first.", "Then we whiten first, and match that tooth afterward.", "That’s common. We’ll show you at your visit."],
+      at: [0.8, 0.4, 0.2],
+      help: ["Whiter teeth <em>in about an hour.</em>", "Once your teeth are ready, we whiten top and bottom here in the office."],
       b: 2,
     },
     straight: {
-      see: ["The root moves too, <em>not just the tooth you see.</em>", "So we check your gums and bone before anything moves."],
+      c: "Clear aligners",
+      see: ["Teeth keep moving <em>your whole life.</em>", "That’s why they can crowd again, even after braces. Clear aligners guide them back."],
       q: "Have you had <em>braces before?</em>",
       o: ["No", "Yes"],
-      r: ["Then we start with a scan of your teeth and bone.", "Teeth often drift back. We plan from where they are now."],
+      r: ["Then we start with your gums and bone. They hold the teeth we move.", "Teeth often drift afterward. This time, your plan includes retainers."],
       at: [0, 0.55],
-      help: ["Move them <em>in the right order.</em>", "You see the finish on screen before you start."],
+      help: ["See your finish <em>before you start.</em>", "A 3D preview shows the plan, with the fee and timing in writing."],
       b: 4,
     },
     breath: {
+      c: "Cleaning and gum care",
       d: 2,
-      see: ["It usually starts <em>in the mouth.</em>", "Bacteria build up under your gums and on your tongue."],
+      see: ["Fresh breath starts <em>with saliva.</em>", "It washes bacteria away. In a dry mouth they build up, and mints only cover the smell."],
       q: "How many glasses of water <em>do you drink per day?</em>",
-      r: ["That helps. Saliva keeps the bacteria in check.", "An easy place to start. A dry mouth lets bacteria build up."],
-      help: ["Clear the cause, <em>not the smell.</em>", "A careful clean above and below the gums, and a plan for a dry mouth."],
+      r: ["Good. Then we look under your gums, the other common cause.", "That could be part of it. We check for dry mouth, and under your gums."],
+      help: ["Find the cause, <em>then clear it.</em>", "We check your gums, tongue and saliva, then clean where your brush can’t reach."],
       b: 2,
     },
     gums: {
+      c: "Gum treatment",
       d: 0,
-      see: ["Bleeding is <em>your body reacting.</em>", "Bacteria sit at the gumline, and your gums swell to fight them."],
+      see: ["Healthy gums <em>don’t bleed.</em>", "Not even when you floss. Bleeding is often the first sign of gum disease, when it’s easiest to treat."],
       q: "Do your gums bleed <em>when you brush or floss?</em>",
-      r: ["Good sign. We still measure, because early gum disease often doesn’t hurt.", "Worth a look. It’s usually an early sign, and it can be treated."],
-      help: ["Calm them, <em>then keep them calm.</em>", "We clean where it’s needed, then measure again so you can see the change."],
+      r: ["Good sign. We still measure, because gum disease often doesn’t hurt.", "Don’t wait on this one. Caught early, it can usually be reversed."],
+      help: ["Know your numbers, <em>then treat them.</em>", "We measure around every tooth, clean where it’s inflamed, then measure again."],
       b: 1,
     },
     airway: {
+      c: "Airway check and sleep test",
       d: 1,
-      see: ["The space behind your tongue <em>gets smaller.</em>", "Muscles relax as you sleep. When the gap is narrow, you snore."],
+      see: ["Snoring is air squeezing <em>through a tight space.</em>", "Your throat relaxes as you sleep. We can look at that space on a 3D scan."],
       q: "Do you often feel tired <em>or sleepy during the day?</em>",
-      r: ["Good. We still check your teeth for grinding at night.", "Worth asking why. We look at your jaw and bite, and ask how you sleep."],
-      help: ["Find out <em>before you fix.</em>", "A one-night sleep test in your own bed, read by a physician."],
+      r: ["Good. If you snore, we still check your airway and look for grinding.", "Worth finding out why. If you snore too, that’s a good reason to test."],
+      help: ["Take the test <em>in your own bed.</em>", "We check your airway first. If you need the test, a physician reads it."],
       b: 3,
     },
     jaw: {
-      see: ["This muscle <em>never got its rest.</em>", "Clench at night, and your jaw works a second shift."],
+      c: "Night guard and jaw care",
+      see: ["You can clench all night <em>and never know.</em>", "The clues are a sore jaw, morning headaches and worn teeth."],
       q: "When is your jaw <em>at its worst?</em>",
       o: ["On waking", "At my desk", "It’s fine"],
-      r: ["That can point to clenching at night. We look for wear.", "That can point to posture and stress. We check your neck too.", "Good. Many people clench without knowing, so we still look for wear."],
+      r: ["That can point to clenching at night. We look for wear on your teeth.", "That can point to posture and stress. We check your neck too.", "Good. We still look for wear, because many people never feel it."],
       at: [0, 0.3, 1],
-      help: ["Let it go <em>from every side.</em>", "A night guard for your teeth, and hands-on care for the muscles around them."],
+      help: ["Protect your teeth, <em>relax the muscle.</em>", "A night guard made for your bite, and hands-on care for tight muscles."],
       b: 4,
     },
     makeover: {
-      d: 3,
-      see: ["A smile is only as strong <em>as what’s under it.</em>", "We fix what wore your teeth down, so the new ones don’t wear too."],
-      q: "Did a parent or sibling <em>lose teeth to gum disease?</em>",
-      r: ["One less thing to watch. We still check your gums first.", "Good to know early. We watch your gums more closely."],
-      help: ["See your new smile <em>before we start.</em>", "We design it on your own face, on screen. You change it until it looks like you."],
+      c: "Veneers, crowns and bonding",
+      see: ["In the right order, <em>you often need less.</em>", "Straighten and whiten first, and fewer teeth may need a veneer or a crown."],
+      q: "What would you <em>change first?</em>",
+      o: ["Color", "Shape", "Worn teeth"],
+      r: ["Then we start with whitening. It may be all you need.", "Then we look at bonding or veneers, only where they add something.", "Then we find out what wore them down, so the new ones are protected."],
+      at: [0.5, 0.7, 0],
+      help: ["See it on your own face, <em>then decide.</em>", "We design your smile on screen, and you get the fee in writing."],
       b: -1,
     },
     longevity: {
-      d: 4,
-      see: ["Most checkups <em>skip the mouth.</em>", "People with gum disease have heart disease more often, so we look at both."],
-      q: "Do you know your current <em>cholesterol numbers?</em>",
-      r: ["Bring them. We read them next to your gums.", "You’re not alone. We ask about your heart and your last blood work."],
-      help: ["A plan <em>for the years ahead.</em>", "Members get a longevity consultation every year. Labs are billed separately."],
+      c: "Yearly longevity consultation",
+      d: 3,
+      see: ["Most checkups <em>skip the mouth.</em>", "Yet people with gum disease have heart disease more often. We look at both."],
+      q: "Does heart disease or diabetes <em>run in your family?</em>",
+      r: ["Good. We still check your gums, because they can change quietly.", "Good to know. Both are linked with gum disease, so we watch your gums closely."],
+      help: ["Your gums and blood work, <em>read together.</em>", "Members get a longevity consultation every year. Lab tests are billed separately."],
       b: 1,
     },
   }
@@ -244,7 +248,8 @@ export function initHome() {
       x.r = o.map((_, j) => (ok.includes(j) ? x.r[0] : low))
       x.at = o.map((_, j) => (ok.includes(j) ? 1 : 0))
     }
-  const ST = ["See it", "Your turn", "How we help"],
+  const ST = ["What to know", "Your turn", "How we help"],
+    GO = ["One quick question", "See what we’d do"],
     IX = Object.fromEntries(L.map((x, i) => [x[0], i]))
   let w = -1,
     step = 0,
@@ -253,6 +258,7 @@ export function initHome() {
     pic,
     cv,
     P = 0
+  const asks = (i) => (L.find((x) => Q[x[0]].d === i) || L.find((x) => x[6] === i))[0]
   const TICK = '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     ico = (p) =>
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`
@@ -265,7 +271,7 @@ export function initHome() {
     $("#dims").innerHTML = D.map((d, i) => {
       const own = L.some((x) => Q[x[0]].d === i && ans[x[0]] != null),
         near = L.some((x) => x[6] === i && ans[x[0]] != null)
-      return `<button data-k="${L.find((x) => Q[x[0]].d === i)[0]}" style="--c:${d.c};--f:${own ? 1 : near ? 0.5 : 0}"><i></i>${["Oral", "Sleep", "Nutrition", "Family", "Longevity"][i]}</button>`
+      return `<button data-k="${asks(i)}" style="--c:${d.c};--f:${own ? 1 : near ? 0.5 : 0}"><i></i>${["Oral", "Sleep", "Nutrition", "Family", "Longevity"][i]}</button>`
     }).join("")
     $("#start").hidden = !Object.keys(ans).length
     $("#learn").classList.toggle("began", !!Object.keys(ans).length)
@@ -413,7 +419,7 @@ export function initHome() {
     let h,
       x = "",
       mid = "",
-      act = `<button class="pill" data-g="${j + 1}">Next</button>`
+      act = `<button class="pill" data-g="${j + 1}">${GO[j]}</button>`
     if (j === 0) [h, x] = q.see
     if (j === 1) {
       h = q.q
@@ -433,7 +439,7 @@ export function initHome() {
           : '<button class="txt" data-sum>See where we’d start</button>')
     }
     $("#tell").innerHTML =
-      `<div class="steps">${ST.map((t, n) => `<button data-g="${n}" class="${n < j ? "done" : ""}" aria-current="${n === j}" aria-label="${t}"></button>`).join("")}</div><div class="idea"><h3>${h}</h3>${x && `<p class="x">${x}</p>`}${mid}</div><div class="acts">${act}</div>`
+      `<div class="care"><p><b>${L[w][1]}</b><span>${q.c}</span></p><div class="steps">${ST.map((t, n) => `<button data-g="${n}" class="${n < j ? "done" : ""}" aria-current="${n === j}" aria-label="${t}"></button>`).join("")}</div></div><div class="idea"><h3>${h}</h3>${x && `<p class="x">${x}</p>`}${mid}</div><div class="acts">${act}</div>`
   }
   const rep = () => `<p class="ans">${Q[L[w][0]].r[ans[L[w][0]]]}</p>`
   $("#tell").addEventListener("click", (e) => {
@@ -450,7 +456,7 @@ export function initHome() {
       ans[k] = +t.a
       b.parentNode.querySelectorAll(".opt").forEach((x) => x.setAttribute("aria-pressed", x === b))
       $("#rep").innerHTML = rep()
-      $("#tell .acts").innerHTML = '<button class="pill" data-g="2">Next</button>'
+      $("#tell .acts").innerHTML = '<button class="pill" data-g="2">' + GO[1] + "</button>"
       to(Q[k].at[+t.a], 1500)
       dims()
     } else if (t.k) open(t.k)
@@ -487,9 +493,9 @@ export function initHome() {
       $("#sum").innerHTML =
         `<div><h3>Here’s where <em>we’d start with you.</em></h3><p>A few answers aren’t a score. They tell us where to look first.</p><div class="go"><a class="pill" href="${BOOK}">Book your first visit</a><a class="txt" href="${ID}">Get your full Primary iD score</a></div><button class="txt" data-x>Back to all eight</button></div><ul class="first">${D.map(
           (d, i) => {
-            let k = L.find((x) => Q[x[0]].d === i)[0],
+            let k = asks(i),
               y = null
-            if (ans[k] != null) y = d.y[d.ok.includes(ans[k]) ? 0 : 1]
+            if (Q[k].d === i && ans[k] != null) y = d.y[d.ok.includes(ans[k]) ? 0 : 1]
             else {
               const n = L.find((x) => x[6] === i && ans[x[0]] != null)
               if (n) {

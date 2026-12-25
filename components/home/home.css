@@ -417,13 +417,37 @@
     flex-direction: column;
     padding: clamp(28px, 3.4vw, 52px);
   }
+  /* which care this is, and how far along: the same place on every step */
+  .care {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .care p {
+    margin: 0;
+  }
+  .care b,
+  .care span {
+    display: block;
+    font: 600 24px/1.25 var(--sans);
+    letter-spacing: -0.015em;
+  }
+  .care span {
+    margin-top: 3px;
+    font-weight: 500;
+    font-size: 17px;
+    letter-spacing: 0;
+    color: var(--soft);
+  }
   .steps {
     display: flex;
-    gap: 6px;
-    margin-left: -4px;
+    flex: none;
+    margin-top: -6px;
+    margin-right: -4px;
   }
   .steps button {
-    width: 44px;
+    width: 34px;
     height: 44px;
     padding: 0 4px;
     border: 0;
