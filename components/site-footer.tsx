@@ -58,7 +58,8 @@ export function SiteFooter() {
             <p style={{ fontFamily: "Georgia,serif", fontSize: 12, color: "rgba(255,255,255,0.5)", marginTop: 16 }}>
               11980 San Vicente Blvd, Suite 902<br />
               Los Angeles, CA 90049<br />
-              <span style={{ color: B.blue }}>(310) 826-8260</span>
+              <a href="tel:+13108268260" style={{ color: B.blue, textDecoration: "none" }}>(310) 826-8260</a><br />
+              Mon to Thu 9 AM to 6 PM, Fri 9 AM to 5 PM
             </p>
           </div>
 

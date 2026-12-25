@@ -30,11 +30,6 @@ const PRACTICE = {
     postalCode: "90049",
     addressCountry: "US",
   },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 34.0522,
-    longitude: -118.2437,
-  },
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -54,7 +49,7 @@ const PRACTICE = {
     "https://www.instagram.com/dentalogics/",
     "https://www.facebook.com/DentalogicsUSA",
   ],
-  image: `${SITE_URL}/og-default.jpg`,
+  image: `${SITE_URL}/primary-hero-poster.jpg`,
   logo: `${SITE_URL}/icon.svg`,
   aggregateRating: {
     "@type": "AggregateRating",
@@ -94,7 +89,6 @@ export function LocalBusinessSchema() {
     url: PRACTICE.url,
     telephone: PRACTICE.telephone,
     address: PRACTICE.address,
-    geo: PRACTICE.geo,
     openingHoursSpecification: PRACTICE.openingHoursSpecification,
     image: PRACTICE.image,
     priceRange: PRACTICE.priceRange,
