@@ -30,7 +30,7 @@ export default function Page() {
         description={description}
         url={url}
       />
-      <FAQPageSchema questions={questions(people)} />
+      <FAQPageSchema questions={questions(people).filter((q) => !q.open)} />
       <BreadcrumbSchema
         items={[
           { name: "Home", url: "https://myprimaryid.com/" },

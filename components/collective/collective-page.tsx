@@ -1,17 +1,15 @@
 /**
  * /collective/ : the people who work alongside Dr. Gabi.
  *
- * Built from Farhad's Collective page draft (Asset Map BRD-104): the opening
- * whose last word changes, the people, how it works, the Primary iD band and
- * questions. The gua sha section is here because the gift box's QR code lands
- * on this page. Copy rules: say what happens in the room, never promise a result.
+ * A direct build of Farhad's own page design (Asset Map BRD-104,
+ * https://claude.ai/artifact/KU7psSU3N3oz9Vy8wUTixS): same sections, order,
+ * words and movement. That design is laptop only; the phone layout is added in
+ * collective.css. Craniosacral (Sarah) was added on Farhad's word, 25 Dec 2026.
  */
-import { SiteNav } from "@/components/site-nav"
-import { SiteFooter } from "@/components/site-footer"
-import MobileStickyCTA from "@/components/mobile-sticky-cta"
 import type { Person } from "./people"
+import { CollectiveHeader, Reveal } from "./header"
 import { Opening } from "./opening"
-import { People } from "./people-cards"
+import { Team } from "./team"
 import { Steps } from "./steps"
 import "./collective.css"
 
@@ -20,237 +18,250 @@ export type PublicPerson = Omit<Person, "photo">
 const PHONE = "(310) 826-8260"
 const TEL = "tel:+13108268260"
 
-export function questions(people: PublicPerson[]) {
-  const who = people.map((p) => `${p.name} (${p.role})`)
+const SCORES = [
+  ["Oral health", 75, "#D4B584"],
+  ["Sleep & airway", 69, "#7B68EE"],
+  ["Nutrition", 75, "#48C28C"],
+  ["Family history", 68, "#E8985E"],
+  ["Longevity", 73, "#D97757"],
+] as const
+
+const VIDEOS = ["Dr. Wlasiuk on the jaw", "Dr. Gibson on posture", "A first facial therapy session", "The gua sha ritual, step by step"]
+
+/** Answers still to be confirmed are shown as such, and are left out of the search data. */
+export function questions(people: PublicPerson[]): { question: string; answer: string; open?: boolean }[] {
+  const [acu, chiro, cranio, jr] = people
   return [
+    { question: "Do I need to be a Primary dental patient?", answer: "To confirm.", open: true },
+    {
+      question: "Is the Collective part of the membership?",
+      answer: "Collective sessions are booked separately from the membership.",
+    },
+    { question: "Do you take insurance, HSA or FSA?", answer: "To confirm, per service.", open: true },
     {
       question: "Who is in the Collective?",
-      answer: `${who.slice(0, -1).join(", ")} and ${who[who.length - 1]}. They work alongside Dr. Tzur Gabi, prosthodontist and founder of Primary.`,
+      answer: `${acu.name}, practices acupuncture and East Asian medicine. ${chiro.name}, practices chiropractic. ${cranio.name} practices craniosacral therapy. ${jr.name} is a performance coach who works with members who are ready to go further.`,
     },
     {
       question: "What happens at a first session?",
       answer:
-        "You talk through your history and what you are hoping for. The area is examined, and you hear what is suggested and why before anything begins.",
+        "Your clinician starts with your history and what you are hoping for, examines the area, and explains what they suggest before anything begins.",
     },
-    {
-      question: "Is the Collective part of the membership?",
-      answer: "No. Collective sessions are booked and paid for separately from the Primary membership.",
-    },
-    {
-      question: "How do I book?",
-      answer: `Call us at ${PHONE} and tell us what you’d like help with. If you’re not sure who to see, start with your Primary iD and we’ll suggest where to begin.`,
-    },
+    { question: "How do I book?", answer: `Call us at ${PHONE}, or use Book a session at the top of this page.` },
   ]
 }
 
-export function CollectivePage({ people }: { people: PublicPerson[] }) {
-  const [acu, chiro] = people
+function Bars({ numbers }: { numbers?: boolean }) {
   return (
-    <>
-      <SiteNav bookOnPhone={false} />
-      <div className="cp">
-        <main>
-          <Opening acu={acu.name} chiro={chiro.short} tel={TEL} />
+    <dl className="bars">
+      {SCORES.map(([n, v, c]) => (
+        <div key={n}>
+          <dt>{n}</dt>
+          <dd>
+            <span>
+              <i style={{ width: `${v}%`, background: c }} />
+            </span>
+            {numbers && v}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
 
-          <section className="who" id="people" aria-labelledby="who">
-            <div className="hd">
-              <h2 id="who">
-                The people behind <em>your care.</em>
-              </h2>
-              <p>Alongside Dr. Gabi, in the same clinic.</p>
-            </div>
-            <People people={people} tel={TEL} />
-          </section>
+export function CollectivePage({ people }: { people: PublicPerson[] }) {
+  const [acu, chiro, , jr] = people
+  const full = (p: PublicPerson) => p.name.split(",")[0]
+  return (
+    <div className="cp">
+      <CollectiveHeader tel={TEL} />
+      <Reveal />
+      <main>
+        <Opening
+          tel={TEL}
+          acu={acu.name}
+          chiro={chiro.short}
+          scores={
+            <>
+              <div className="hd">
+                <small>PRIMARY iD</small>
+                <strong>72</strong>
+              </div>
+              <Bars />
+              <span className="mono">Alex Rivera · directional, not a diagnosis</span>
+            </>
+          }
+        />
 
-          <section className="how" id="how" aria-labelledby="how-t">
-            <h2 id="how-t">
-              From your first visit to <em>your daily ritual.</em>
+        <section className="who" id="people" aria-labelledby="who-t">
+          <div className="in-w rv">
+            <p className="eye">THE COLLECTIVE</p>
+            <h2 id="who-t">
+              The people behind <em>your care.</em>
             </h2>
-            <Steps>
-              <article id="step-1">
-                <div className="tx">
-                  <i>01</i>
-                  <h3>Start with your Primary iD</h3>
-                  <p>
-                    Take it online, or call us. It shows the team what to look at first. Bring recent blood work or a
-                    body scan if you have one.
-                  </p>
-                </div>
-                <div className="pic navy">
-                  <div className="card">
-                    <div className="top">
-                      <b>Primary iD</b>
-                      <strong>72</strong>
-                    </div>
-                    <dl>
-                      {(
-                        [
-                          ["Oral health", 75, "#D4B584"],
-                          ["Sleep & airway", 69, "#7B68EE"],
-                          ["Nutrition", 75, "#48C28C"],
-                          ["Family history", 68, "#E8985E"],
-                          ["Longevity", 73, "#D97757"],
-                        ] as const
-                      ).map(([n, v, c]) => (
-                        <div key={n}>
-                          <dt>{n}</dt>
-                          <dd>
-                            <span style={{ width: `${v}%`, background: c }} />
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                    <small>Example. Directional, not a diagnosis.</small>
-                  </div>
-                </div>
-              </article>
-              <article id="step-2">
-                <div className="tx">
-                  <i>02</i>
-                  <h3>Your first session</h3>
-                  <p>It starts with you, not the treatment. Nothing begins until you know what is suggested and why.</p>
-                </div>
-                <div className="pic sand">
-                  <ol className="card seq">
-                    <li>
-                      <b>We listen</b>Your history, and what you’re hoping for.
-                    </li>
-                    <li>
-                      <b>We examine</b>The area, and what sits around it.
-                    </li>
-                    <li>
-                      <b>We explain</b>What we suggest, in plain words.
-                    </li>
-                    <li>
-                      <b>You decide</b>Then the session begins.
-                    </li>
-                  </ol>
-                </div>
-              </article>
-              <article id="step-3">
-                <div className="tx">
-                  <i>03</i>
-                  <h3>One plan, one team</h3>
-                  <p>Your dentist knows what your acupuncturist found, and the other way round.</p>
-                </div>
-                <div className="pic blue">
-                  <div className="card">
-                    <div className="top">
-                      <b>Your care plan</b>
-                      <small>Example</small>
-                    </div>
-                    <ul className="plan">
-                      <li>
-                        <b>Night guard fitting</b>Dr. Tzur Gabi
-                      </li>
-                      <li>
-                        <b>Acupuncture for the jaw muscles</b>
-                        {acu.short}
-                      </li>
-                      <li>
-                        <b>Neck and posture assessment</b>
-                        {chiro.short}
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </article>
-              <article id="step-4">
-                <div className="tx">
-                  <i>04</i>
-                  <h3>Between sessions</h3>
-                  <p>You go home with a gua sha tool and a map that shows where to glide, and where not to.</p>
-                  <a href="#ritual">See the daily ritual</a>
-                </div>
-                <div className="pic">
-                  <img
-                    src="/collective/gift-box.webp"
-                    alt="The Primary gift box, open: two gua sha tools, a cloth bag and the daily ritual card"
-                    loading="lazy"
-                  />
-                </div>
-              </article>
-            </Steps>
-          </section>
+            <p className="lead">
+              Clinicians and a performance coach who work alongside Dr. Tzur Gabi, prosthodontist, in the same rooms and on
+              the same record.
+            </p>
+            <Team people={people} />
+          </div>
+        </section>
 
-          <section className="rit" id="ritual" aria-labelledby="rit-t">
-            <div className="hd">
-              <h2 id="rit-t">
-                Follow the arrows. <em>Skip the marks.</em>
+        <section className="how" id="how" aria-labelledby="how-t">
+          <Steps
+            title={
+              <h2 id="how-t">
+                From your first visit to <em>your daily ritual.</em>
               </h2>
-              <p>Your daily gua sha ritual for the scalp, face and neck.</p>
-            </div>
-            <div className="rw">
-              <figure>
+            }
+          >
+            <article className="rv">
+              <i className="no">01</i>
+              <h3>Start with your Primary iD</h3>
+              <p>
+                Take the Primary iD online or at the front desk, or simply call us. It tells the team what to look at first,
+                in the dental chair and in the Collective. Already have recent blood work or a body scan? Bring it, and it
+                goes on the same record.
+              </p>
+              <div className="fig score">
+                <div>
+                  <small>PRIMARY iD · ALEX RIVERA</small>
+                  <strong>72</strong>
+                  <span className="mono">Directional, not a diagnosis</span>
+                </div>
+                <Bars numbers />
+              </div>
+            </article>
+            <article className="rv">
+              <i className="no">02</i>
+              <h3>Your first session</h3>
+              <p>
+                Your clinician starts with your history and what you are hoping for, examines the area, and explains what they
+                suggest before anything begins.
+              </p>
+              <div className="fig photo">
                 <img
-                  src="/collective/map.webp"
-                  alt="Front and side view of the face and neck. Arrows show the direction to glide. Crosses mark points on the neck to avoid."
+                  src="/api/collective-page/jaw/"
+                  alt="Fine acupuncture needles along a relaxed woman's jaw"
                   loading="lazy"
                 />
-              </figure>
-              <ol>
-                <li>
-                  <i>01</i>
-                  <b>Cleanse</b>
-                  <span>Wash your face, neck and gua sha tool.</span>
-                </li>
-                <li>
-                  <i>02</i>
-                  <b>Nourish</b>
-                  <span>Apply a few drops of your favorite facial oil.</span>
-                </li>
-                <li>
-                  <i>03</i>
-                  <b>Release</b>
-                  <span>Glide gently, following the map.</span>
-                </li>
-                <li>
-                  <i>04</i>
-                  <b>Breathe</b>
-                  <span>Inhale into your belly. Exhale a little longer.</span>
-                </li>
-              </ol>
-              <div className="avoid">
-                <h3>Areas to avoid</h3>
-                <p>
-                  The points marked on the neck, the carotid artery (red) and the jugular vein (blue). Also skip acne,
-                  rosacea, eczema and recent injections.
-                </p>
-                <p>On blood thinners, or have a bleeding disorder or other medical concern? Ask your clinician first.</p>
+                <b>Masseter · temporalis</b>
+                <span className="mono">Stand-in photo</span>
               </div>
-            </div>
-          </section>
+            </article>
+            <article className="rv">
+              <i className="no">03</i>
+              <h3>One plan, one team</h3>
+              <p>
+                Dr. Gabi’s team and the Collective work from the same record, so your dentist knows what your acupuncturist
+                found, and the other way round.
+              </p>
+              <div className="fig plan">
+                <div>
+                  <small>CARE PLAN · ALEX RIVERA · EXAMPLE</small>
+                  <span>Shared record</span>
+                </div>
+                <ul>
+                  <li>
+                    Night guard fitting <span>Dr. Tzur Gabi</span>
+                  </li>
+                  <li>
+                    Acupuncture for the jaw muscles <span>{full(acu)}</span>
+                  </li>
+                  <li>
+                    Neck and posture assessment <span>{full(chiro)}</span>
+                  </li>
+                  <li>
+                    Performance coaching, with the full record handed over <span>{jr.name}</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article className="rv">
+              <i className="no">04</i>
+              <h3>Between sessions</h3>
+              <p>
+                You go home with the Collective’s gift box: a gua sha tool, the daily ritual card and a map of where to glide
+                and where not to.
+              </p>
+              <div className="fig box">
+                <img
+                  src="/collective/gift-box.webp"
+                  alt="The Primary gift box, open, with the daily ritual card and a gua sha tool"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+          </Steps>
+        </section>
 
-          <section className="band" aria-labelledby="band-t">
-            <h2 id="band-t">
-              Not sure who to see? Start with <em>your Primary iD.</em>
+        <section className="room" aria-labelledby="room-t">
+          <div className="in-w rv">
+            <p className="eye">IN THE ROOM</p>
+            <h2 id="room-t">
+              What a session <em>actually feels like.</em>
             </h2>
-            <p>A short set of questions online. It shows the team where to begin, in the dental chair and in the Collective.</p>
-            <div className="bt">
-              <a className="pill lt" href="/primary-id/">
-                Build your Primary iD
-              </a>
-              <a href="/#inside">See what happens at your first dental visit</a>
-            </div>
-          </section>
+            <ul>
+              {VIDEOS.map((v) => (
+                <li key={v}>
+                  <b>{v}</b>
+                  <div>Video to come</div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-          <section className="faq" id="questions" aria-labelledby="faq-t">
+        <section className="band" aria-labelledby="band-t">
+          <div className="in-w rv">
+            <div>
+              <h2 id="band-t">
+                Start with <em>your Primary iD.</em>
+              </h2>
+              <p>A short assessment online. It shows the team where to begin, in the chair and in the Collective.</p>
+            </div>
+            <a className="btn white" href="/primary-id/">
+              Build your Primary iD
+            </a>
+          </div>
+        </section>
+
+        <section className="faq" id="questions" aria-labelledby="faq-t">
+          <div className="rv">
+            <p className="eye">QUESTIONS</p>
             <h2 id="faq-t">
               Questions, <em>answered.</em>
             </h2>
-            <div>
-              {questions(people).map((q) => (
-                <details key={q.question} name="collective-faq">
-                  <summary>{q.question}</summary>
-                  <p>{q.answer}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-        </main>
-      </div>
-      <SiteFooter />
-      <MobileStickyCTA bookHref="/primary-id/" bookLabel="Build your Primary iD" yieldTo=".cp a.pill" />
-    </>
+            {questions(people).map((q) => (
+              <details key={q.question} name="collective-faq">
+                <summary>{q.question}</summary>
+                <p>{q.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div className="in-w">
+          <div>
+            <span className="logo">
+              <img src="/collective/logo-light.webp" alt="Primary" width={124} height={21} />
+              <b>COLLECTIVE</b>
+            </span>
+            <address>
+              11980 San Vicente Blvd, Suite 902
+              <br />
+              Los Angeles, CA 90049
+            </address>
+          </div>
+          <div className="fl">
+            <a href="/">myprimaryid.com</a>
+            <a href={TEL}>{PHONE}</a>
+            <span>© 2026 Primary Integrative Dentistry</span>
+          </div>
+        </div>
+      </footer>
+    </div>
   )
 }

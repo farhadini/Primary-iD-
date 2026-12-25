@@ -17,7 +17,9 @@ export type Person = {
   detail: string[]
   photo: string
 }
-type Content = { people: Person[]; hero: { jaw: string; spine: string } }
+/** The opening's five pictures. They are AI stand-ins until the shoot, so they stay sealed too. */
+export type Beat = "biology" | "jaw" | "face" | "spine" | "you"
+type Content = { people: Person[]; hero: Record<Beat, string> }
 
 export function getCollectivePage(): Content | null {
   const key = process.env.COLLECTIVE_PAGE_KEY
