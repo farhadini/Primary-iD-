@@ -199,27 +199,18 @@ function Hero() {
           opacity: loaded ? 1 : 0, transform: loaded ? "translateY(0)" : "translateY(14px)",
           transition: "all .8s cubic-bezier(0.23,1,0.32,1) .15s",
         }}>
-          {/* the welcome line for the relaunch: a label above the locked H1, not a second headline */}
-          <div className={montserrat.className} style={{
-            display: "inline-flex", alignItems: "center", gap: 10, alignSelf: "flex-start",
-            margin: "0 0 20px", padding: "8px 16px 8px 13px", borderRadius: 999,
-            background: "rgba(36,167,224,.12)", border: "1px solid rgba(91,192,236,.35)",
-            fontSize: 11, fontWeight: 600, letterSpacing: ".14em", textTransform: "uppercase", color: "#5BC0EC",
+          <p className={montserrat.className} style={{
+            margin: "0 0 16px", fontSize: "clamp(14.5px,1.3vw,17px)", fontWeight: 600, lineHeight: 1.4, color: "#fff", textWrap: "balance",
           }}>
-            <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: "50%", background: "#5BC0EC", flex: "none" }} />
-            Welcome to the new Primary
-          </div>
+            Integrative dentist in Brentwood, Los Angeles
+          </p>
           <h1 className="hero-h1" style={{
             fontFamily: "Georgia,serif", fontWeight: 400, fontSize: "var(--fs-h1)", lineHeight: 1.06,
-            margin: "0 0 18px", maxWidth: "13ch", letterSpacing: "-.01em",
+            margin: "0 0 30px", maxWidth: "13ch", letterSpacing: "-.01em",
             textShadow: "0 2px 30px rgba(0,0,0,.4)",
           }}>
             Dentistry reimagined to see <span style={{ color: B.blue, fontStyle: "italic" }}>the whole you</span>.
           </h1>
-
-          <p style={{ fontSize: 17, lineHeight: 1.6, color: "#d7e2f1", maxWidth: 440, margin: "0 0 26px", textShadow: "0 1px 16px rgba(0,0,0,.4)" }}>
-            See what your mouth shows about your whole health, while you can still change it. One visit with Dr. Gabi reads your teeth, gums, bite and airway together.
-          </p>
 
           <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
             <a href="/book/" style={{
@@ -255,7 +246,6 @@ function Hero() {
               <svg viewBox="0 0 24 24" fill="currentColor" style={{ width: 15, height: 15, color: "#bfe4f6" }}><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.7L12 17.3 5.8 20.8l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
               <span><b style={{ color: "#fff" }}>4.9</b> · 442+ Google reviews</span>
             </span>
-            <span style={{ display: "flex", alignItems: "center", gap: 8 }}>Brentwood, Los Angeles</span>
           </div>
 
           <div style={{ marginTop: 18, fontFamily: "Georgia,serif", fontStyle: "italic", fontSize: 13.5, color: "#9fb4cf" }}>

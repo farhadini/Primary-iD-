@@ -20,11 +20,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Los Angeles Holistic Dentist | Primary Integrative Dentistry",
+    default: "Holistic Dentist in Brentwood, Los Angeles | Primary",
     template: "%s | Primary Integrative Dentistry",
   },
   description:
-    "A whole-body approach to dental care in Los Angeles. Comprehensive oral-systemic, airway, and biocompatible dentistry led by Dr. Tzur Gabi.",
+    "Integrative dentist in Brentwood, Los Angeles. Dr. Tzur Gabi looks at your teeth, gums, bite and airway in one visit. PPO insurance accepted.",
   applicationName: "Primary Integrative Dentistry",
   keywords: [
     "Los Angeles dentist",
