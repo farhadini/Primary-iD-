@@ -594,12 +594,11 @@ export function initHome() {
     cv,
     P = 0
   const TICK = '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-    ARR = '<path d="M7 17L17 7M9 7h8v8"/>',
     ico = (p) =>
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`
   $("#shelf").innerHTML = L.map(
     (x, i) =>
-      `<button class="ob ${x[7] ? "d" : ""}" data-k="${x[0]}" aria-pressed="false"><span class="pic" style="view-transition-name:o${i}"><img src="/home/o-${x[0]}.webp" alt="" loading="lazy"></span><b>${x[1]}</b><span class="w">${x[2]}</span><span class="ar">${ico(ARR)}</span></button>`,
+      `<button class="ob" data-k="${x[0]}" aria-pressed="false"><span class="pic" style="view-transition-name:o${i}"><img src="/home/c-${x[0]}.webp" alt="" loading="lazy"></span><b>${x[1]}</b><span class="w">${x[2]}</span><span class="ar">See the answer</span></button>`,
   ).join("")
   // The Primary iD fills as you go: a question fills its part, a lesson without one half fills it.
   function dims() {
@@ -609,10 +608,11 @@ export function initHome() {
       return `<button data-k="${L.find((x) => Q[x[0]].d === i)[0]}" style="--c:${d.c};--f:${own ? 1 : near ? 0.5 : 0}"><i></i>${["Oral", "Sleep", "Nutrition", "Family", "Longevity"][i]}</button>`
     }).join("")
     $("#start").hidden = !Object.keys(ans).length
+    $("#learn").classList.toggle("began", !!Object.keys(ans).length)
     document.querySelectorAll(".ob").forEach((b) => {
       const y = done.has(b.dataset.k)
       b.classList.toggle("done", y)
-      b.querySelector(".ar").innerHTML = ico(y ? TICK : ARR)
+      b.querySelector(".ar").innerHTML = y ? ico(TICK) + "<span>See it again</span>" : "See the answer"
       b.setAttribute("aria-pressed", L[w]?.[0] === b.dataset.k)
     })
   }
@@ -774,7 +774,7 @@ export function initHome() {
       done.add(k)
       dims()
       btn = nx
-        ? `<button class="pill next" data-k="${nx[0]}"><img src="/home/o-${nx[0]}.webp" alt="">Next: ${nx[1].toLowerCase()}</button>`
+        ? `<button class="pill next" data-k="${nx[0]}"><img src="/home/t-${nx[0]}.webp" alt="">Next: ${nx[1].toLowerCase()}</button>`
         : '<button class="pill" data-sum>See where we’d start</button>'
     }
     $("#tell").innerHTML =
@@ -820,9 +820,12 @@ export function initHome() {
   $("#down").addEventListener("click", () =>
     $("#learn").scrollIntoView({ behavior: still ? "auto" : "smooth" }),
   )
+  let back = () => {}
   const shut = () => {
     morph(() => {
+      const last = w
       $("#learn").classList.remove("open", "sm")
+      back(last)
       w = -1
       pic = null
       $("#pic").innerHTML = ""
@@ -856,7 +859,7 @@ export function initHome() {
           .sort((a, b) => a.z - b.z)
           .map(
             ({ k, y }) =>
-              `<li><button data-k="${k}"><img src="/home/o-${k}.webp" alt=""><b>${y[0]}</b><span class="t">${y[1]}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></li>`,
+              `<li><button data-k="${k}"><img src="/home/t-${k}.webp" alt=""><b>${y[0]}</b><span class="t">${y[1]}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></li>`,
           )
           .join("")}</ul>`
     })
@@ -1199,7 +1202,7 @@ export function initHome() {
   }
   function note() {
     $("#nt").innerHTML = vk
-      ? `<div class="note"><div class="h"><img src="/home/o-${vk}.webp" alt=""><div><small>${vm === 3 ? "Where it started" : "In your words"}</small><q>${WHY[vk][0]}</q></div></div>${
+      ? `<div class="note"><div class="h"><img src="/home/t-${vk}.webp" alt=""><div><small>${vm === 3 ? "Where it started" : "In your words"}</small><q>${WHY[vk][0]}</q></div></div>${
           vn.size
             ? `<ul>${[...vn]
                 .sort()
@@ -1361,7 +1364,49 @@ export function initHome() {
     slide($(".vis"), d)
   })
   dots($(".rail"))
-  dots($("#shelf"))
+  // The row of names: jumps to a card, and follows the cards as they are swiped.
+  {
+    const s = $("#shelf"),
+      row = $("#names"),
+      obs = [...s.children],
+      left = (b) => b.offsetLeft - parseFloat(getComputedStyle(s).paddingLeft),
+      jump = (i) => s.scrollTo({ left: left(obs[i]), behavior: still ? "auto" : "smooth" })
+    let at = -1,
+      held = 0
+    row.innerHTML = L.map((x, i) => `<button data-i="${i}">${x[1]}</button>`).join("")
+    const mark = (i) => {
+      if (i === at) return
+      at = i
+      ;[...row.children].forEach((b, j) => b.setAttribute("aria-current", j === i))
+      const b = row.children[i]
+      row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: still ? "auto" : "smooth" })
+    }
+    const read = () => {
+      if ($("#learn").classList.contains("open")) return
+      const end = s.scrollLeft >= s.scrollWidth - s.clientWidth - 4
+      $("#prev").disabled = s.scrollLeft < 4
+      $("#next").disabled = end
+      if (Date.now() < held) return
+      mark(phone() && end ? 7 : obs.reduce((m, b, i) => (Math.abs(left(b) - s.scrollLeft) < Math.abs(left(obs[m]) - s.scrollLeft) ? i : m), 0))
+    }
+    s.addEventListener("scroll", read, { passive: true })
+    addEventListener("resize", read)
+    row.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-i]")
+      if (!b) return
+      held = Date.now() + 900
+      mark(+b.dataset.i)
+      jump(+b.dataset.i)
+    })
+    const page = (d) => s.scrollBy({ left: d * (obs[1].offsetLeft - obs[0].offsetLeft), behavior: still ? "auto" : "smooth" })
+    $("#prev").addEventListener("click", () => page(-1))
+    $("#next").addEventListener("click", () => page(1))
+    back = (i) => {
+      s.scrollLeft = left(obs[Math.max(i, 0)])
+      read()
+    }
+    read()
+  }
   if ($(".ppl")) dots($(".ppl"))
   dims()
   new IntersectionObserver(

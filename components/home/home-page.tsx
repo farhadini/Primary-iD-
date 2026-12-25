@@ -420,6 +420,21 @@ export function HomePage() {
                 <div className="dims" id="dims" />
               </div>
             </div>
+            <div className="pick">
+              <div className="names" id="names" role="group" aria-label="Jump to a topic" />
+              <div className="pn">
+                <button id="prev" aria-label="Previous">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                    <path d="M15 6l-6 6 6 6" />
+                  </svg>
+                </button>
+                <button id="next" aria-label="Next">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                    <path d="M9 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
             <div className="shelf" id="shelf" />
             <div className="play" id="play">
               <div className="scene" id="scene">

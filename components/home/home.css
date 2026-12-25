@@ -903,11 +903,85 @@
     transform-origin: 0;
     transition: transform 0.9s var(--ease);
   }
-  .shelf {
+  /* the eight cards: one calm background, one object each, words and a button below it */
+  .learn:not(.open) {
+    --in: max(24px, calc((100vw - 1180px) / 2));
+    max-width: none;
+    padding-inline: var(--in);
+    background:
+      linear-gradient(115deg, transparent 18%, rgba(255, 255, 255, 0.42) 34%, rgba(255, 255, 255, 0.1) 47%, transparent 56%),
+      linear-gradient(115deg, transparent 60%, rgba(255, 255, 255, 0.24) 70%, transparent 82%), #dacbb8;
+  }
+  .learn:not(.open):not(.began) .mine,
+  .open .pick {
+    display: none;
+  }
+  .pick {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 26px;
+  }
+  .names {
+    position: relative;
+    display: flex;
+    gap: 4px;
+    margin-left: -14px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .names button {
+    flex: none;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    font: 600 15px var(--sans);
+    color: rgba(14, 34, 64, 0.78);
+    transition: background 0.3s;
+  }
+  .names button:hover {
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .names button[aria-current="true"] {
+    background: var(--navy);
+    color: #fff;
+  }
+  .pn {
+    display: flex;
+    gap: 8px;
+  }
+  .pn button {
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 50%;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 30px;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.55);
+    transition:
+      background 0.3s,
+      opacity 0.3s;
+  }
+  .pn button:hover {
+    background: #fff;
+  }
+  .pn button:disabled {
+    opacity: 0.4;
+  }
+  .learn:not(.open) .shelf {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    margin: 18px calc(-1 * var(--in)) 0;
+    padding: 0 var(--in);
+    scroll-padding: 0 var(--in);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
   .ob {
     position: relative;
@@ -918,66 +992,74 @@
     text-align: left;
     border-radius: 24px;
   }
+  .learn:not(.open) .ob {
+    flex: 0 0 calc((min(1180px, 100vw - 48px) - 24px) / 3);
+    height: clamp(480px, calc(100vh - 330px), 580px);
+    display: flex;
+    flex-direction: column;
+    padding: 26px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.3);
+    scroll-snap-align: start;
+    transition: background 0.4s;
+  }
+  .learn:not(.open) .ob:hover {
+    background: rgba(255, 255, 255, 0.44);
+  }
   .ob .pic {
-    display: block;
-    aspect-ratio: 3/4;
-    border-radius: 24px;
-    overflow: hidden;
-    background: #e6e3e6;
+    display: grid;
+    place-items: center;
+  }
+  .learn:not(.open) .ob .pic {
+    flex: 1;
+    min-height: 0;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    padding: 12px 8px 30px;
   }
   .ob img {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: 50% 100%;
+    object-fit: contain;
+    filter: drop-shadow(-9px 10px 0 rgba(66, 46, 26, 0.26));
     transition: transform 0.9s var(--ease);
   }
+  .learn:not(.open) .ob img {
+    max-width: 280px;
+    max-height: 270px;
+    margin: auto;
+  }
   .ob:hover img {
-    transform: scale(1.05);
+    transform: translateY(-6px);
   }
   .ob b {
-    position: absolute;
-    left: 20px;
-    right: 20px;
-    top: 20px;
-    font: 600 21px/1.15 var(--sans);
-    letter-spacing: -0.015em;
+    font: 600 26px/1.15 var(--sans);
+    letter-spacing: -0.02em;
   }
   .ob .w {
-    position: absolute;
-    left: 20px;
-    right: 26px;
-    top: 50px;
+    margin-top: 7px;
     font: 17px/1.35 var(--serif);
   }
-  .ob.d b,
-  .ob.d .w {
-    color: #fff;
-  }
   .ob .ar {
-    position: absolute;
-    right: 16px;
-    bottom: 16px;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.9);
-    display: grid;
-    place-items: center;
-    transition: 0.35s var(--ease);
-  }
-  .ob:hover .ar {
-    background: #fff;
-    transform: scale(1.08);
-  }
-  .ob .ar svg {
-    width: 20px;
-    height: 20px;
-  }
-  .ob.done .ar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    margin-top: 20px;
+    border-radius: 999px;
     background: var(--navy);
     color: #fff;
+    font: 600 16px var(--sans);
+  }
+  .ob .ar svg {
+    width: 18px;
+    height: 18px;
+  }
+  .learn:not(.open) .ob.done .ar {
+    background: none;
+    color: var(--navy);
+    box-shadow: inset 0 0 0 1.5px var(--navy);
   }
   /* a lesson is open: the shelf becomes a row of small pictures */
   @media (min-width: 861px) {
@@ -1002,9 +1084,6 @@
     .open .shelf .ob .pic {
       aspect-ratio: 4/3;
     }
-    .open .shelf .ob img {
-      object-position: 50% 80%;
-    }
     .open .scene,
     .open .tell {
       min-height: 0;
@@ -1022,6 +1101,7 @@
     }
   }
   .open .shelf {
+    display: grid;
     grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 10px;
     margin: 22px 0 16px;
@@ -1032,6 +1112,12 @@
   .open .ob .pic {
     aspect-ratio: 1;
     border-radius: 14px;
+    background: #dacbb8;
+    padding: 12%;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .open .ob img {
+    filter: drop-shadow(-3px 3px 0 rgba(66, 46, 26, 0.26));
   }
   .open .ob b {
     position: static;
@@ -1043,9 +1129,6 @@
   }
   .open .ob .w {
     display: none;
-  }
-  .open .ob img {
-    object-position: 50% 92%;
   }
   .ill {
     position: absolute;
@@ -1064,8 +1147,15 @@
   .open .ob .ar {
     display: none;
   }
+  .open .ob.done .ar span {
+    display: none;
+  }
   .open .ob.done .ar {
+    position: absolute;
     display: grid;
+    place-items: center;
+    min-height: 0;
+    margin: 0;
     right: 6px;
     top: 6px;
     bottom: auto;
@@ -2799,33 +2889,12 @@
     .mine {
       flex-basis: 100%;
     }
-    .shelf {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
-      margin-top: 20px;
+    .learn:not(.open) .ob {
+      flex-basis: min(82%, 380px);
+      height: 500px;
     }
-    .ob,
-    .ob .pic {
-      border-radius: 18px;
-    }
-    .ob b {
-      left: 14px;
-      right: 12px;
-      top: 14px;
-      font-size: 17.5px;
-    }
-    .ob .w {
-      left: 14px;
-      right: 12px;
-      top: 38px;
-      font-size: 15px;
-      line-height: 1.3;
-    }
-    .ob .ar {
-      right: 11px;
-      bottom: 11px;
-      width: 38px;
-      height: 38px;
+    .pn {
+      display: none;
     }
     .open .shelf {
       display: flex;
