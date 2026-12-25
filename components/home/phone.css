@@ -698,7 +698,7 @@
       position: relative;
       overflow: clip; /* hidden would keep the two stops below to itself */
       padding: 0 12px;
-      background: linear-gradient(var(--cream), #f3f6fa 12%, #f3f6fa 88%, var(--cream));
+      background: var(--cream);
     }
     .mem::before,
     .mem::after {

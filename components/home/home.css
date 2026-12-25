@@ -169,12 +169,17 @@
     --navy: #0e2240;
     --blue: #24a7e0;
     --link: #147ca9;
-    --cream: #faf8f5;
+    --cream: #fefcf9;
+    /* Tooth enamel, held to the light: blue at the edge, warm at the root. Every section takes its color from this. */
+    --edge: #d8eefa;
+    --clear: #e4f3fb;
+    --root: #fdf2e6;
+    --enamel: linear-gradient(196deg, var(--edge) 0%, #eaf6fb 34%, #fbfaf7 64%, var(--root) 100%);
     --warm: #fefcf9;
     --soft: #3a4a66;
     --mute: #5d6a7c;
     --line: rgba(14, 34, 64, 0.12);
-    --panel: #f1f6f9;
+    --panel: #eef6fb;
     --sans: "HP Montserrat", "Helvetica Neue", Arial, sans-serif;
     --serif: Georgia, Gelasio, "Times New Roman", serif;
     --c: var(--blue);
@@ -651,7 +656,7 @@
     max-width: 1376px;
     margin: 16px auto 0;
     width: calc(100% - 32px);
-    background: var(--panel);
+    background: linear-gradient(184deg, var(--edge), var(--clear) 40%, #f3f8fb 72%, var(--root));
     border-radius: 24px;
     padding: 52px 24px 48px;
     position: relative;
@@ -917,8 +922,7 @@
     --in: max(24px, calc((100vw - 1180px) / 2));
     max-width: none;
     padding-inline: var(--in);
-    --enamel: linear-gradient(196deg, #d8eefa 0%, #eaf6fb 34%, #fbfaf7 64%, #fdf2e6 100%);
-    background: #fefcf9;
+    background: var(--cream);
   }
   .learn:not(.open):not(.began) .mine,
   .open .pick {
@@ -1320,7 +1324,7 @@
   }
   /* the rest of you */
   .whole {
-    background: linear-gradient(var(--cream), #f1eae0 22%, #f1eae0);
+    background: linear-gradient(var(--cream), var(--clear) 20%, var(--clear) 62%, var(--root) 92%, var(--cream));
   }
   .whole > div {
     max-width: 1228px;
@@ -2083,7 +2087,7 @@
   .doc > div:first-child {
     display: grid;
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-    background: #dedede;
+    background: var(--enamel);
     border-radius: 28px;
     overflow: hidden;
     align-items: stretch;
@@ -2260,7 +2264,7 @@
     }
     .doc .dx {
       padding: 26px 20px 28px;
-      background: var(--warm);
+      background: none;
     }
     .doc p {
       font-size: 17.5px;
@@ -2409,7 +2413,7 @@
   .mem {
     padding: 76px 24px 96px;
     overflow: hidden;
-    background: linear-gradient(var(--cream), #f3f6fa 30%, #f3f6fa 75%, var(--cream));
+    background: var(--cream);
   }
   .mem > div {
     max-width: 1180px;
@@ -2470,11 +2474,8 @@
     border-radius: 50%;
     pointer-events: none;
     background:
-      radial-gradient(36% 34% at 20% 16%, rgba(212, 181, 132, 0.64), transparent 68%),
-      radial-gradient(32% 32% at 82% 14%, rgba(123, 104, 238, 0.5), transparent 68%),
-      radial-gradient(38% 38% at 92% 58%, rgba(72, 194, 140, 0.48), transparent 68%),
-      radial-gradient(34% 34% at 54% 96%, rgba(232, 152, 94, 0.52), transparent 68%),
-      radial-gradient(32% 32% at 8% 76%, rgba(217, 119, 87, 0.46), transparent 68%);
+      radial-gradient(60% 52% at 62% 20%, #a9dbf3, transparent 70%),
+      radial-gradient(56% 40% at 42% 90%, #f8d3b2, transparent 70%);
     filter: blur(42px);
     opacity: 0.75;
   }
