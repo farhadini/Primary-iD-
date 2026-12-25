@@ -29,20 +29,14 @@ export function initHome() {
     still = matchMedia("(prefers-reduced-motion:reduce)").matches
   const BOOK = "/book/",
     ID = "/primary-id/"
-  // Questions are the live Primary iD's own wording. ok = index of answers that get the first reply.
+  // The five parts of the Primary iD. o = answers, ok = which of them get the first reply.
   const D = [
     {
       k: "oral",
       n: "Oral health",
       c: "#D4B584",
-      q: "Do your gums bleed when you brush or floss?",
       o: ["No", "Yes"],
       ok: [0],
-      a: [
-        "Good sign. We still measure around every tooth, because early gum disease often doesn’t hurt.",
-        "Worth a look. Bleeding is usually an early sign of inflamed gums, and that can be treated.",
-      ],
-      m: "Unlimited cleanings. Whitening in the chair and an oral cancer screening every year.",
       y: [
         ["Your gums don’t bleed", "We’ll still measure around every tooth."],
         ["Your gums bleed", "We’d start here, with a full gum measurement."],
@@ -52,14 +46,8 @@ export function initHome() {
       k: "sleep",
       n: "Sleep and airway",
       c: "#7B68EE",
-      q: "Do you often feel tired or sleepy during the day?",
       o: ["No", "Yes"],
       ok: [0],
-      a: [
-        "Good. Many people grind at night without knowing it, so we check your teeth for wear.",
-        "Worth asking why. A tight jaw, grinding, stress and poor sleep can go together. We look at all of them before we suggest a fix.",
-      ],
-      m: "A sleep screening and a 3D scan of your jaws, sinuses and airway, every year.",
       y: [
         ["You feel rested", "We’ll check your teeth for signs of grinding."],
         ["You’re often tired", "We’ll check your jaw and bite, and ask how you sleep."],
@@ -69,14 +57,8 @@ export function initHome() {
       k: "nutrition",
       n: "Nutrition",
       c: "#48C28C",
-      q: "How many glasses of water do you drink per day?",
       o: ["6+", "3–5", "1–2", "Rarely"],
       ok: [0, 1],
-      a: [
-        "That helps. Saliva keeps the bacteria in your mouth in check, and a dry mouth can’t.",
-        "An easy place to start. When your mouth is dry, the bacteria behind bad breath build up.",
-      ],
-      m: "A saliva test of the bacteria in your mouth, at the member price.",
       y: [
         ["You drink plenty of water", "We’ll look at the rest of what you eat and drink."],
         ["You could drink more water", "We’ll look for dry mouth and early decay."],
@@ -86,14 +68,8 @@ export function initHome() {
       k: "family",
       n: "Family history",
       c: "#E8985E",
-      q: "Did a parent or sibling lose teeth to gum disease?",
       o: ["No", "Yes"],
       ok: [0],
-      a: [
-        "One less thing to watch. We’ll also ask about diabetes and heart disease, because both are linked with gum health.",
-        "Good to know early. It doesn’t decide your future. It tells us to watch your gums more closely.",
-      ],
-      m: "Cleanings as often as your mouth needs, not as often as a plan allows.",
       y: [
         ["No tooth loss from gum disease in the family", "We’ll ask about heart disease and diabetes too."],
         ["Gum disease runs in the family", "We’d watch your gums more closely."],
@@ -103,296 +79,14 @@ export function initHome() {
       k: "longevity",
       n: "Longevity",
       c: "#D97757",
-      q: "Do you know your current cholesterol numbers?",
       o: ["Yes", "No"],
       ok: [0],
-      a: [
-        "Bring them. Most people have never had their blood work and their mouth looked at together.",
-        "You’re not alone. Your gums and your heart are worth looking at together, so we ask about both.",
-      ],
-      m: "A longevity consultation every year. Labs are billed separately.",
       y: [
         ["You know your cholesterol", "Bring the results. We’ll read them next to your gums."],
         ["You don’t know your cholesterol", "We’ll ask about your heart and your last blood work."],
       ],
     },
   ]
-  const V = "At your first visit",
-    G = {
-      white: [
-        [
-          "See why <em>they changed color.</em>",
-          "Coffee, thin enamel and early decay can look the same in a mirror. Close-up photos and x-rays tell them apart, and each one needs something different.",
-          V,
-          "You see every tooth on the screen, larger than life.",
-          0.3,
-          0.47,
-          "Stain or decay?",
-        ],
-        [
-          "Match the treatment <em>to the cause.</em>",
-          "Whitening in the chair, or trays you wear at home. White spots can often be blended in without drilling. Early decay can often be brushed with a mineral, not drilled.",
-          "In your plan",
-          "Decay and gums first, then whitening, so it’s comfortable and even.",
-          0.36,
-          0.47,
-          "Whitened evenly",
-        ],
-        [
-          "Set it <em>to your teeth.</em>",
-          "How sensitive you are, what you drink and whether you grind decide how strong we go and how often you’d top it up.",
-          "What we ask",
-          "What do you drink every day? Do cold drinks hurt?",
-          0.44,
-          0.44,
-          "Your enamel",
-        ],
-        [
-          "Wear on teeth <em>is a clue.</em>",
-          "Flat edges can come from grinding at night. Thin, smooth enamel can come from stomach acid.",
-          "Who can help here",
-          "A night guard for grinding. If it looks like acid, we’ll tell you to ask your doctor about reflux.",
-          0.4,
-          0.5,
-          "Worn by acid?",
-          2,
-        ],
-      ],
-      straight: [
-        [
-          "See the roots, <em>not just the teeth.</em>",
-          "A 3D scan shows the roots, the bone that holds them and both jaw joints. You can’t see any of that in a mirror.",
-          V,
-          "We check your gums and bite before anyone talks about aligners.",
-          0.36,
-          0.41,
-          "Roots and bone",
-        ],
-        [
-          "Move them <em>in the right order.</em>",
-          "Clear aligners planned by a prosthodontist, with the finish shown on screen before you start. If a tooth shouldn’t be moved, we say so.",
-          "In your plan",
-          "Healthy gums first, then movement, then a retainer to hold it.",
-          0.34,
-          0.47,
-          "Planned tooth by tooth",
-        ],
-        [
-          "Paced <em>for your bone and bite.</em>",
-          "Your bone, your gums and the way your teeth meet decide how far and how fast they can safely move.",
-          "What we ask",
-          "Do you clench at night? Have you had braces before?",
-          0.4,
-          0.5,
-          "Your bite",
-        ],
-        [
-          "Your bite <em>works with your jaw and neck.</em>",
-          "The muscles that close your teeth share the work with the ones that hold up your head.",
-          "Who can help here",
-          "Chiropractic for your neck and posture, in the same clinic.",
-          0.66,
-          0.55,
-          "Jaw and neck",
-          4,
-        ],
-      ],
-      breath: [
-        [
-          "See what’s <em>living in there.</em>",
-          "We look at your gums, your tongue and how dry your mouth is. A saliva test can name the bacteria.",
-          V,
-          "We check the places a toothbrush can’t reach.",
-          0.33,
-          0.45,
-          "Under the gumline",
-        ],
-        [
-          "Clear the cause, <em>not the smell.</em>",
-          "A professional cleaning above and below the gumline, care for your tongue, and a plan for a dry mouth.",
-          "In your plan",
-          "If your gums are the source, we treat them first.",
-          0.36,
-          0.48,
-          "Cleaned and wet again",
-        ],
-        [
-          "Your mix of bacteria <em>is your own.</em>",
-          "What you eat, how much water you drink and how you breathe at night shape it. Many everyday medicines dry the mouth too.",
-          "What we ask",
-          "What do you take, and do you wake up with a dry mouth?",
-          0.3,
-          0.52,
-          "Your saliva",
-        ],
-        [
-          "You swallow it <em>all day long.</em>",
-          "Saliva carries what lives in your mouth down to your gut. Researchers are still learning what that means for your health.",
-          "Who can help here",
-          "The saliva test and a talk about food and water, read together.",
-          0.5,
-          0.62,
-          "Down to your gut",
-          2,
-        ],
-      ],
-      gums: [
-        [
-          "See what <em>doesn’t hurt yet.</em>",
-          "Early gum disease is usually painless. We measure around every tooth and use x-rays to see the bone underneath.",
-          V,
-          "You hear the numbers as we take them, and what they mean.",
-          0.36,
-          0.44,
-          "Measured, tooth by tooth",
-        ],
-        [
-          "Calm them, <em>then keep them calm.</em>",
-          "Deep cleaning where it’s needed, further gum treatment if it isn’t enough, and cleanings as often as your gums ask for.",
-          "In your plan",
-          "We measure again afterwards, so you can see the change.",
-          0.38,
-          0.44,
-          "Firm and pink",
-        ],
-        [
-          "Some people <em>get it more easily.</em>",
-          "Family history, blood sugar, smoking and the bacteria you carry all change your risk. Two people can brush the same and need different care.",
-          "What we ask",
-          "Did a parent lose teeth? Does diabetes run in the family?",
-          0.42,
-          0.55,
-          "Your risk",
-        ],
-        [
-          "Linked with <em>your heart and blood sugar.</em>",
-          "People with gum disease have heart disease more often. With diabetes it runs both ways.",
-          "Who can help here",
-          "A yearly longevity consultation, included with membership. Labs are billed separately.",
-          0.4,
-          0.45,
-          "Into the bloodstream",
-          1,
-        ],
-      ],
-      airway: [
-        [
-          "See the space <em>you breathe through.</em>",
-          "The 3D scan shows your jaws, sinuses and airway in one picture. Most people have never seen theirs.",
-          V,
-          "We look at your tongue and jaw, and ask how you sleep.",
-          0.565,
-          0.57,
-          "Your airway",
-        ],
-        [
-          "Find out <em>before you fix.</em>",
-          "A sleep test you wear for one night in your own bed, read by a physician. Then the right step for what it finds.",
-          "In your plan",
-          "Tongue exercises when they help, or a mouthpiece once a physician has made a diagnosis.",
-          0.58,
-          0.55,
-          "Room to breathe",
-        ],
-        [
-          "Your shape, <em>your nights.</em>",
-          "A narrow jaw, a stuffy nose, a tired tongue: people snore for different reasons, so they need different answers.",
-          "What we ask",
-          "Do you snore? Do you wake up tired or with a headache?",
-          0.4,
-          0.5,
-          "Your tongue",
-        ],
-        [
-          "Sleep touches <em>everything else.</em>",
-          "Poor sleep is linked with blood pressure, stress and grinding at night.",
-          "Who can help here",
-          "Sleep, jaw and tongue care in one clinic, and your own doctor when it’s medical.",
-          0.62,
-          0.8,
-          "Down to your lungs",
-          3,
-        ],
-      ],
-      jaw: [
-        [
-          "See where <em>it’s holding on.</em>",
-          "A 3D scan of both jaw joints, a close look at the wear on your teeth, and hands on the muscles that ache.",
-          V,
-          "We show you the marks clenching has left.",
-          0.715,
-          0.36,
-          "Your jaw joint",
-        ],
-        [
-          "Let it go <em>from every side.</em>",
-          "A night guard made for your bite protects the teeth. Acupuncture for the jaw and face, and craniosacral therapy, work with the muscles around it.",
-          "In your plan",
-          "One plan, with everyone in the clinic working from it.",
-          0.6,
-          0.5,
-          "Letting go",
-        ],
-        [
-          "Why you clench <em>is personal.</em>",
-          "For one person it’s stress, for another it’s sleep, posture or a filling that sits too high.",
-          "What we ask",
-          "When is it worst: on waking, at your desk, or at night?",
-          0.62,
-          0.45,
-          "Your muscles",
-        ],
-        [
-          "A tight jaw <em>rarely stops at the jaw.</em>",
-          "Jaw pain often comes with headaches and a sore neck.",
-          "Who can help here",
-          "Chiropractic, acupuncture and craniosacral therapy, in the same clinic.",
-          0.76,
-          0.6,
-          "Neck and shoulders",
-          4,
-        ],
-      ],
-      makeover: [
-        [
-          "See your new smile <em>before we start.</em>",
-          "We design it on your own face, on screen, before touching a tooth. You change it until it looks like you.",
-          V,
-          "Photos, a full exam, and a talk about what you’d like to change.",
-          0.3,
-          0.57,
-          "Designed on your face",
-        ],
-        [
-          "Build it <em>to last and to fit.</em>",
-          "Bonding, ceramic or zirconia, chosen for each tooth and shaped for your bite. We keep as much of your own tooth as we can.",
-          "In your plan",
-          "Gums and decay first. Nothing cosmetic goes on top of a problem.",
-          0.34,
-          0.58,
-          "Rebuilt, tooth by tooth",
-        ],
-        [
-          "Made for <em>your face and your body.</em>",
-          "The way you talk, smile and bite shapes the design. If you react to certain materials, we can test before we choose.",
-          "What we ask",
-          "What do you want to keep exactly as it is?",
-          0.42,
-          0.6,
-          "Your own character",
-        ],
-        [
-          "A good time <em>to clear old problems.</em>",
-          "Old fillings, hidden infections and a worn bite are easier to deal with first.",
-          "Who can help here",
-          "If a silver filling needs to come out, we remove it with full mercury protection.",
-          0.45,
-          0.62,
-          "What’s underneath",
-          -1,
-        ],
-      ],
-    }
   // Pass the light over her once. A film takes over only when it is really playing.
   function sweep(e, wait = 0) {
     clearTimeout(e.t)
@@ -470,121 +164,87 @@ export function initHome() {
     ["makeover", "Smile makeover", "A new smile, designed on your own face.", "Worn", "Rebuilt", "cosmetic/", 3],
     ["longevity", "Longevity", "Care for your gums with your heart in mind.", "", "", "longevity/", 4],
   ]
-  // Step one of each lesson: what the 3D is showing you.
-  const SEE = {
-    white: [
-      "Stain sits on the tooth, <em>or inside it.</em>",
-      "Coffee, tea and wine settle on the outside. Age and old knocks darken the inside. Each needs something different.",
-      "Close-up photos and x-rays tell them apart.",
-    ],
-    straight: [
-      "The root moves too, <em>not just the tooth you see.</em>",
-      "Most of a tooth is hidden. To straighten it, the root has to travel slowly through bone.",
-      "We check your gums and bite before anyone talks about aligners.",
-    ],
-    breath: [
-      "It usually starts <em>in the mouth.</em>",
-      "Bacteria under the gumline and on the tongue give off the smell. A dry mouth lets them build up.",
-      "We check the places a toothbrush can’t reach.",
-    ],
-    gums: [
-      "Bleeding is <em>your body reacting.</em>",
-      "Bacteria sit at the gumline, and the gum swells to fight them. Left alone, the bone underneath can shrink, often without pain.",
-      "We measure around every tooth, and you hear the numbers.",
-    ],
-    airway: [
-      "The space behind your tongue <em>gets smaller.</em>",
-      "Muscles relax as you fall asleep. When the gap is narrow, the air shakes its walls. That’s the snore.",
-      "We look at your tongue, jaw and airway, and ask how you sleep.",
-    ],
-    jaw: [
-      "This muscle <em>never got its rest.</em>",
-      "It closes your teeth all day. Clench at night and it works that shift too, so the muscle aches, and so does the joint.",
-      "We show you the marks clenching has left.",
-    ],
-    makeover: [
-      "A smile is only as strong <em>as what’s under it.</em>",
-      "Worn edges have a cause: grinding, acid, or a bite that hits too hard. Cover them without fixing that, and they wear again.",
-      "We design your smile on your own face, on screen, before touching a tooth.",
-    ],
-    longevity: [
-      "Your gums and your heart <em>are linked.</em>",
-      "People with gum disease have heart disease more often. Whether one causes the other isn’t proven, so we look at both.",
-      "We ask about your heart, blood sugar and blood pressure, and read them next to your gums.",
-    ],
-  }
-  G.longevity = [
-    0,
-    [
-      "A plan <em>for the years ahead.</em>",
-      "Healthy gums first. Then once a year, your blood work and your mouth get looked at together.",
-      "With membership",
-      "A longevity consultation every year. Labs are billed separately.",
-    ],
-    [
-      "Your numbers <em>are your own.</em>",
-      "Two people with the same teeth can have very different hearts, families and habits.",
-    ],
-    [
-      "One mouth, <em>the whole of you.</em>",
-      "What we find often belongs with your own doctor too. When it does, we tell you.",
-      "Who can help here",
-      "Gum care, a longevity consultation, acupuncture and chiropractic, in the same clinic.",
-      0,
-      0,
-      "",
-      1,
-    ],
-  ]
-  // The one question in each lesson. Five are the live Primary iD's own; three help us get ready for you.
-  const pid = (i, at) => ({
-    q: D[i].q,
-    o: D[i].o,
-    r: D[i].o.map((_, j) => D[i].a[D[i].ok.includes(j) ? 0 : 1]),
-    at: D[i].o.map((_, j) => (D[i].ok.includes(j) ? 1 : 0)),
-    m: D[i].m,
-    d: i,
-  })
+  // Each lesson is three small screens: see it, one question, how we help. One idea and one button on each.
+  // see and help: [headline, one line]. q: the question. d: the part of the Primary iD whose question and answers it uses.
+  // r: what we say back. at: where the picture moves. b: the place on the body this lesson lights up further down the page.
   const Q = {
-    gums: pid(0),
-    airway: pid(1),
-    breath: pid(2),
-    makeover: pid(3),
-    longevity: pid(4),
     white: {
-      q: "Do cold drinks hurt your teeth?",
+      see: ["Stain sits on the tooth, <em>or inside it.</em>", "We find out which, because each one needs a different fix."],
+      q: "Do cold drinks <em>hurt your teeth?</em>",
       o: ["No", "Yes"],
-      r: [
-        "Good to know. We still check for decay and worn enamel before we whiten.",
-        "Worth telling us. We find out why first, then choose a gentler way to whiten.",
-      ],
+      r: ["Good. We still check for decay before we whiten.", "Good to know. We find out why, then whiten more gently."],
       at: [0.6, 0.15],
-      m: "Whitening in the chair, both arches, every year.",
+      help: ["Match the treatment <em>to the cause.</em>", "Decay and gums first. Then whitening, in the chair or at home."],
+      b: 2,
     },
     straight: {
-      q: "Have you had braces before?",
+      see: ["The root moves too, <em>not just the tooth you see.</em>", "So we check your gums and bone before anything moves."],
+      q: "Have you had <em>braces before?</em>",
       o: ["No", "Yes"],
-      r: [
-        "Then we start with the scan, and see what your bone and gums allow.",
-        "Teeth can drift when a retainer gets left in a drawer. It’s common, and we can plan from where they are now.",
-      ],
+      r: ["Then we start with a scan of your teeth and bone.", "Teeth often drift back. We plan from where they are now."],
       at: [0, 0.55],
-      m: "A 3D scan of your teeth and jaws, every year.",
+      help: ["Move them <em>in the right order.</em>", "You see the finish on screen before you start."],
+      b: 4,
+    },
+    breath: {
+      d: 2,
+      see: ["It usually starts <em>in the mouth.</em>", "Bacteria build up under your gums and on your tongue."],
+      q: "How many glasses of water <em>do you drink per day?</em>",
+      r: ["That helps. Saliva keeps the bacteria in check.", "An easy place to start. A dry mouth lets bacteria build up."],
+      help: ["Clear the cause, <em>not the smell.</em>", "A careful clean above and below the gums, and a plan for a dry mouth."],
+      b: 2,
+    },
+    gums: {
+      d: 0,
+      see: ["Bleeding is <em>your body reacting.</em>", "Bacteria sit at the gumline, and your gums swell to fight them."],
+      q: "Do your gums bleed <em>when you brush or floss?</em>",
+      r: ["Good sign. We still measure, because early gum disease often doesn’t hurt.", "Worth a look. It’s usually an early sign, and it can be treated."],
+      help: ["Calm them, <em>then keep them calm.</em>", "We clean where it’s needed, then measure again so you can see the change."],
+      b: 1,
+    },
+    airway: {
+      d: 1,
+      see: ["The space behind your tongue <em>gets smaller.</em>", "Muscles relax as you sleep. When the gap is narrow, you snore."],
+      q: "Do you often feel tired <em>or sleepy during the day?</em>",
+      r: ["Good. We still check your teeth for grinding at night.", "Worth asking why. We look at your jaw and bite, and ask how you sleep."],
+      help: ["Find out <em>before you fix.</em>", "A one-night sleep test in your own bed, read by a physician."],
+      b: 3,
     },
     jaw: {
-      q: "When is your jaw at its worst?",
+      see: ["This muscle <em>never got its rest.</em>", "Clench at night, and your jaw works a second shift."],
+      q: "When is your jaw <em>at its worst?</em>",
       o: ["On waking", "At my desk", "It’s fine"],
-      r: [
-        "That can point to clenching at night. We look for wear, and ask how you sleep.",
-        "That can point to posture and stress. We look at your neck as well as your bite.",
-        "Good. Many people clench without knowing it, so we check your teeth for wear.",
-      ],
+      r: ["That can point to clenching at night. We look for wear.", "That can point to posture and stress. We check your neck too.", "Good. Many people clench without knowing, so we still look for wear."],
       at: [0, 0.3, 1],
-      m: "A sleep screening and a 3D scan of your jaws, every year.",
+      help: ["Let it go <em>from every side.</em>", "A night guard for your teeth, and hands-on care for the muscles around them."],
+      b: 4,
+    },
+    makeover: {
+      d: 3,
+      see: ["A smile is only as strong <em>as what’s under it.</em>", "We fix what wore your teeth down, so the new ones don’t wear too."],
+      q: "Did a parent or sibling <em>lose teeth to gum disease?</em>",
+      r: ["One less thing to watch. We still check your gums first.", "Good to know early. We watch your gums more closely."],
+      help: ["See your new smile <em>before we start.</em>", "We design it on your own face, on screen. You change it until it looks like you."],
+      b: -1,
+    },
+    longevity: {
+      d: 4,
+      see: ["Most checkups <em>skip the mouth.</em>", "People with gum disease have heart disease more often, so we look at both."],
+      q: "Do you know your current <em>cholesterol numbers?</em>",
+      r: ["Bring them. We read them next to your gums.", "You’re not alone. We ask about your heart and your last blood work."],
+      help: ["A plan <em>for the years ahead.</em>", "Members get a longevity consultation every year. Labs are billed separately."],
+      b: 1,
     },
   }
-  const ST = ["See it", "Your turn", "How we treat it", "What it connects to"],
-    SHORT = ["See it", "Your turn", "Treat it", "Connects"], // fits one line on a phone
+  for (const x of Object.values(Q))
+    if (x.d != null) {
+      const { o, ok } = D[x.d],
+        low = x.r[1]
+      x.o = o
+      x.r = o.map((_, j) => (ok.includes(j) ? x.r[0] : low))
+      x.at = o.map((_, j) => (ok.includes(j) ? 1 : 0))
+    }
+  const ST = ["See it", "Your turn", "How we help"],
     IX = Object.fromEntries(L.map((x, i) => [x[0], i]))
   let w = -1,
     step = 0,
@@ -748,43 +408,34 @@ export function initHome() {
   function tell(j) {
     step = j
     const k = L[w][0],
-      o = G[k],
       q = Q[k],
-      book = BOOK + L[w][5],
-      nx = L.find((x, i) => i > w && !done.has(x[0])) || L.find((x) => x[0] !== k && !done.has(x[0]))
+      said = ans[k] != null
     let h,
-      x,
+      x = "",
       mid = "",
-      btn = j < 3 ? `<button class="pill" data-g="${j + 1}">Next: ${ST[j + 1].toLowerCase()}</button>` : ""
-    if (j === 0) {
-      ;[h, x] = SEE[k]
-      mid = `<div class="at"><b>${V}</b>${SEE[k][2]}</div>`
-    }
+      act = `<button class="pill" data-g="${j + 1}">Next</button>`
+    if (j === 0) [h, x] = q.see
     if (j === 1) {
-      ;[h, x] = o[2]
-      mid = `<div class="qq"><b>${q.q}</b><div class="opts">${q.o.map((t, i) => `<button class="opt" data-a="${i}" aria-pressed="${ans[k] === i}">${t}</button>`).join("")}</div></div><div id="rep">${ans[k] != null ? rep() : ""}</div>`
+      h = q.q
+      mid = `<div class="opts">${q.o.map((t, i) => `<button class="opt" data-a="${i}" aria-pressed="${ans[k] === i}">${t}</button>`).join("")}</div><div id="rep">${said ? rep() : ""}</div>`
+      if (!said) act = `<button class="txt" data-g="2">Skip</button>`
     }
     if (j === 2) {
-      ;[h, x] = o[1]
-      mid = `<div class="at"><b>${o[1][2]}</b>${who(o[1][3])}</div>`
-    }
-    if (j === 3) {
-      ;[h, x] = o[3]
-      mid = `<div class="at"><b>${o[3][2]}</b>${who(o[3][3])}</div>`
+      ;[h, x] = q.help
       done.add(k)
       dims()
-      btn = nx
-        ? `<button class="pill next" data-k="${nx[0]}"><img src="/home/t-${nx[0]}.webp" alt="">Next: ${nx[1].toLowerCase()}</button>`
-        : '<button class="pill" data-sum>See where we’d start</button>'
+      if (q.b >= 0) mode === 0 ? stop(q.b) : (here = q.b)
+      const nx = L.find((x, i) => i > w && !done.has(x[0])) || L.find((x) => !done.has(x[0]))
+      act =
+        `<a class="pill" href="${BOOK + L[w][5]}">Book your first visit</a>` +
+        (nx
+          ? `<button class="txt" data-k="${nx[0]}">Next: ${nx[1].toLowerCase()}</button>`
+          : '<button class="txt" data-sum>See where we’d start</button>')
     }
     $("#tell").innerHTML =
-      `<div class="steps">${ST.map((t, n) => `<button data-g="${n}" class="${n < j ? "done" : ""}" aria-current="${n === j}"><span class="lg">${t}</span><span class="shrt">${SHORT[n]}</span></button>`).join("")}</div><p class="dim" style="--c:${D[L[w][6]].c}"><span class="dot"></span>${L[w][1]}</p><h3>${h}</h3><p class="x">${x}</p>${mid}<div class="acts">${btn}<a class="pill o" href="${book}">Book your first visit</a>${j === 3 ? `<button class="txt" data-b="${o[3][7] ?? o[3][6]}">See it in your body</button>` : `<a class="txt" href="${ID}">Start your Primary iD</a>`}</div>`
+      `<div class="steps">${ST.map((t, n) => `<button data-g="${n}" class="${n < j ? "done" : ""}" aria-current="${n === j}" aria-label="${t}"></button>`).join("")}</div><div class="idea"><h3>${h}</h3>${x && `<p class="x">${x}</p>`}${mid}</div><div class="acts">${act}</div>`
   }
-  const rep = () => {
-    const k = L[w][0],
-      q = Q[k]
-    return `<p class="ans">${q.r[ans[k]]}</p><div class="at"><b>With membership</b>${q.m}</div>`
-  }
+  const rep = () => `<p class="ans">${Q[L[w][0]].r[ans[L[w][0]]]}</p>`
   $("#tell").addEventListener("click", (e) => {
     const b = e.target.closest("button")
     if (!b) return
@@ -799,18 +450,11 @@ export function initHome() {
       ans[k] = +t.a
       b.parentNode.querySelectorAll(".opt").forEach((x) => x.setAttribute("aria-pressed", x === b))
       $("#rep").innerHTML = rep()
+      $("#tell .acts").innerHTML = '<button class="pill" data-g="2">Next</button>'
       to(Q[k].at[+t.a], 1500)
       dims()
     } else if (t.k) open(t.k)
     else if ("sum" in t) sum()
-    else if (t.b != null) {
-      const n = +t.b
-      n < 0 ? tab(1) : (tab(0), stop(n))
-      $(phone() ? "#whole" : "#map").scrollIntoView({
-        behavior: still ? "auto" : "smooth",
-        block: innerWidth > 860 ? "center" : "start",
-      })
-    }
   })
   for (const q of ["#shelf", "#dims", "#visit"])
     $(q).addEventListener("click", (e) => {
@@ -1349,7 +993,7 @@ export function initHome() {
     }
   }
   swipe($("#tell"), (d) => {
-    if (step + d < 0 || step + d > 3) return
+    if (step + d < 0 || step + d >= ST.length) return
     $(`#tell .steps [data-g="${step + d}"]`).click()
     slide($("#tell"), d)
   })

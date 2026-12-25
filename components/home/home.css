@@ -406,6 +406,89 @@
     text-decoration-color: rgba(14, 34, 64, 0.3);
     text-underline-offset: 5px;
   }
+  /* an open lesson: one picture, one idea, one button. Nothing else from the section stays on screen. */
+  .open .hdr,
+  .open .pick,
+  .open .shelf {
+    display: none;
+  }
+  .tell {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(28px, 3.4vw, 52px);
+  }
+  .steps {
+    display: flex;
+    gap: 6px;
+    margin-left: -4px;
+  }
+  .steps button {
+    width: 44px;
+    height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+  }
+  .steps button::before {
+    content: "";
+    display: block;
+    height: 4px;
+    border-radius: 9px;
+    background: rgba(14, 34, 64, 0.13);
+    transition: background 0.4s;
+  }
+  .steps button.done::before {
+    background: var(--blue);
+  }
+  .steps [aria-current="true"]::before {
+    background: var(--navy);
+  }
+  .idea {
+    margin-top: auto;
+    padding: 20px 0 34px;
+    animation: hp-rise 0.5s var(--ease) both;
+  }
+  .tell h3 {
+    font-size: clamp(30px, 2.9vw, 42px);
+    text-wrap: balance;
+  }
+  .tell .x,
+  .tell .ans {
+    margin: 18px 0 0;
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--soft);
+    text-wrap: pretty;
+  }
+  .tell .opts {
+    margin-top: 26px;
+  }
+  .tell .opt {
+    min-height: 54px;
+    padding: 0 26px;
+    font-size: 16px;
+  }
+  .tell .acts {
+    gap: 8px 24px;
+    min-height: 54px;
+  }
+  .tell .acts .pill {
+    min-height: 54px;
+    padding: 0 32px;
+  }
+  .tell .acts .txt {
+    flex: none;
+    min-height: 44px;
+    padding: 0;
+  }
+  @media (min-width: 861px) {
+    .learn.open {
+      padding-top: 40px;
+    }
+    .open .play {
+      height: clamp(520px, calc(100vh - 150px), 700px);
+    }
+  }
   /* where we'd start */
   .first {
     list-style: none;
@@ -532,36 +615,6 @@
     border: 0;
     background: var(--k);
   }
-  .tell {
-    padding: 34px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .tell h3 {
-    font-size: clamp(25px, 2.4vw, 33px);
-  }
-  .tell ol {
-    list-style: none;
-    margin: 18px 0 22px;
-    padding: 0;
-  }
-  .tell li {
-    display: grid;
-    grid-template-columns: 10px 1fr;
-    gap: 3px 13px;
-    align-items: center;
-    padding: 10px 0;
-  }
-  .tell li b {
-    font: 600 15.5px var(--sans);
-  }
-  .tell li span:last-child {
-    grid-column: 2;
-    font-size: 16.5px;
-    line-height: 1.42;
-    color: var(--soft);
-  }
   .acts {
     display: flex;
     flex-wrap: wrap;
@@ -586,55 +639,6 @@
     padding: 0 24px;
   }
   /* go deeper: four steps, the picture moves with each */
-  .tell.deep {
-    justify-content: flex-start;
-  }
-  .tell.deep > * {
-    animation: hp-rise 0.5s var(--ease) both;
-  }
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 24px;
-    animation: none !important;
-  }
-  .steps button {
-    background: none;
-    border: 0;
-    padding: 0 0 10px;
-    text-align: left;
-    font-weight: 600;
-    font-size: 13px;
-    line-height: 1.25;
-    color: var(--mute);
-    min-height: 44px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-  .steps button::before {
-    content: "";
-    width: 100%;
-    height: 4px;
-    border-radius: 9px;
-    background: rgba(14, 34, 64, 0.13);
-    transition: 0.4s;
-  }
-  .steps button.done::before {
-    background: var(--blue);
-  }
-  .steps [aria-current="true"] {
-    color: var(--navy);
-  }
-  .steps [aria-current="true"]::before {
-    background: var(--navy);
-  }
-  .deep .x {
-    font-size: 18px;
-    color: var(--soft);
-    margin: 12px 0 16px;
-  }
   .at {
     background: var(--panel);
     border-radius: 16px;
@@ -924,8 +928,7 @@
     padding-inline: var(--in);
     background: var(--cream);
   }
-  .learn:not(.open):not(.began) .mine,
-  .open .pick {
+  .learn:not(.open):not(.began) .mine {
     display: none;
   }
   .pick {
@@ -1075,7 +1078,6 @@
     color: var(--navy);
     box-shadow: inset 0 0 0 1.5px var(--navy);
   }
-  /* a lesson is open: the shelf becomes a row of small pictures */
   @media (min-width: 861px) {
     .hdr {
       flex-wrap: nowrap;
@@ -1083,66 +1085,6 @@
     .hdr h2 {
       white-space: nowrap;
     }
-    .learn.open {
-      padding-top: 26px;
-    }
-    .open .hdr h2 {
-      display: none;
-    }
-    .open .mine {
-      flex: 1 1 100%;
-    }
-    .open .shelf {
-      margin: 14px 0 14px;
-    }
-    .open .shelf .ob .pic {
-      aspect-ratio: 4/3;
-    }
-    .open .scene,
-    .open .tell {
-      min-height: 0;
-    }
-    .open .play {
-      height: clamp(630px, calc(100vh - 272px), 700px);
-    }
-    .open .tell {
-      overflow: auto;
-      padding-top: 26px;
-      padding-bottom: 22px;
-    }
-    .tell .x {
-      margin-top: 10px;
-    }
-  }
-  .open .shelf {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 10px;
-    margin: 22px 0 16px;
-  }
-  .open .ob {
-    border-radius: 14px;
-  }
-  .open .ob .pic {
-    aspect-ratio: 1;
-    border-radius: 14px;
-    background: #e2f2fa;
-    padding: 12%;
-    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  }
-  .open .ob img {
-    filter: drop-shadow(-3px 4px 4px rgba(14, 34, 64, 0.16));
-  }
-  .open .ob b {
-    position: static;
-    display: block;
-    font-size: 13.5px;
-    letter-spacing: 0;
-    color: var(--mute);
-    margin-top: 8px;
-  }
-  .open .ob .w {
-    display: none;
   }
   .ill {
     position: absolute;
@@ -1157,36 +1099,6 @@
   }
   .pre .ill {
     opacity: 0;
-  }
-  .open .ob .ar {
-    display: none;
-  }
-  .open .ob.done .ar span {
-    display: none;
-  }
-  .open .ob.done .ar {
-    position: absolute;
-    display: grid;
-    place-items: center;
-    min-height: 0;
-    margin: 0;
-    right: 6px;
-    top: 6px;
-    bottom: auto;
-    width: 24px;
-    height: 24px;
-  }
-  .open .ob.done .ar svg {
-    width: 13px;
-    height: 13px;
-  }
-  .open .ob[aria-pressed="true"] .pic {
-    box-shadow:
-      0 0 0 3px var(--cream),
-      0 0 0 5.5px var(--navy);
-  }
-  .open .ob[aria-pressed="true"] b {
-    color: var(--navy);
   }
   .play {
     display: none !important;
@@ -1238,12 +1150,6 @@
   .scene.nod {
     cursor: default;
   }
-  .tell {
-    min-height: 600px;
-  }
-  .tell .dim {
-    margin-bottom: 12px;
-  }
   .qq {
     margin: 6px 0 16px;
   }
@@ -1254,23 +1160,6 @@
   }
   .opt {
     background: #fff;
-  }
-  #rep .ans {
-    margin: 0 0 14px;
-  }
-  .next {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0 26px 0 8px !important;
-    min-height: 58px;
-  }
-  .next img {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: 50% 90%;
   }
   /* where we'd start */
   #sum {
@@ -2907,26 +2796,6 @@
     .pn {
       display: none;
     }
-    .open .shelf {
-      display: flex;
-      overflow-x: auto;
-      margin: 14px -12px 8px;
-      padding: 6px 16px;
-      scrollbar-width: none;
-    }
-    .open .ob {
-      flex: 0 0 78px;
-    }
-    .open .ob b {
-      font-size: 12.5px;
-      line-height: 1.2;
-    }
-    .open .hdr h2 {
-      display: none;
-    }
-    .tell {
-      min-height: 0;
-    }
     #sum {
       grid-template-columns: minmax(0, 1fr);
       padding: 26px 18px;
@@ -2940,26 +2809,9 @@
     .drag {
       padding: 34px 18px 4px;
     }
-    .tell {
-      padding: 22px 20px 24px;
-    }
-    .tell ol {
-      margin: 10px 0 16px;
-    }
     .acts .pill {
       flex: 1 1 auto;
       padding: 0 18px;
-    }
-    .steps {
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-    .steps button {
-      font-size: 12.5px;
-    }
-    .deep .x {
-      font-size: 17px;
-      margin: 10px 0 14px;
     }
     .whole > div {
       padding: 52px 16px 60px;
@@ -3142,7 +2994,6 @@
     }
     .mine button,
     .stop span,
-    .steps button,
     .card li small {
       font-size: 13.5px;
     }
@@ -3150,13 +3001,6 @@
       padding: 40px 12px 48px;
     }
     /* an open lesson starts with its picture */
-    .open:not(.sm) .hdr,
-    .open:not(.sm) .shelf {
-      display: none;
-    }
-    .open:not(.sm) {
-      padding-top: 12px;
-    }
     .whole > div {
       padding: 44px 16px 48px;
     }

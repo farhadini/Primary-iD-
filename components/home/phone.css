@@ -249,123 +249,79 @@
     }
 
     /* an open lesson: picture on top, words below, buttons always in the same place */
+    .back {
+      left: 10px;
+      top: 10px;
+    }
+    /* once a question is answered, the answer takes the introduction's place */
+    #sum {
+      padding: 16px;
+      gap: 8px;
+      margin: auto 0;
+    }
     .learn.open:not(.sm) {
       padding: 8px 10px;
     }
     .open .play:not([hidden]) {
       flex: 1;
-      grid-template-rows: clamp(102px, calc(100svh - 512px), 44svh) 1fr;
+      grid-template-rows: 1fr 292px;
     }
     .play .scene {
       height: auto;
       min-height: 0;
       aspect-ratio: auto;
     }
-    .back {
-      left: 10px;
-      top: 10px;
-    }
     .tell {
-      display: flex;
-      flex-direction: column;
-      padding: 14px 18px 6px;
-    }
-    .tell > .dim {
-      display: none;
+      padding: 6px 18px 12px;
     }
     .steps {
-      margin-bottom: 10px;
+      justify-content: center;
+      margin: 0;
     }
     .steps button {
-      font-size: 13px;
-      min-height: 36px;
+      height: 32px;
+      width: 36px;
     }
-    .steps .lg {
-      display: none;
-    }
-    .steps .shrt {
-      display: inline;
-    }
-    .tell .opts {
-      grid-template-rows: auto;
-    }
-    /* once a question is answered, the answer takes the introduction's place */
-    .tell:has(.ans) > .x {
-      display: none;
-    }
-    .tell:has(.ans) h3 {
-      margin-bottom: 9px;
+    .idea {
+      padding: 0 0 18px;
     }
     .tell h3 {
-      font-size: 22px;
+      font-size: min(26px, 6.2vw);
     }
-    .deep .x {
-      font-size: 16px;
-      line-height: 1.42;
-      margin: 7px 0 9px;
-    }
-    .tell .at,
-    #rep .ans {
-      font-size: 15.5px;
+    .tell .x,
+    .tell .ans {
+      margin-top: 10px;
+      font-size: min(18px, 4.4vw);
       line-height: 1.4;
     }
-    .tell .at {
-      padding: 9px 14px;
-    }
-    #rep .ans {
-      margin: 0;
-    }
-    #rep .at {
+    /* the answer takes the place of the choices */
+    .idea:has(.ans) .opts {
       display: none;
     }
-    .qq {
-      margin: 0 0 10px;
+    .tell .opts {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 16px 0 0;
+      padding: 0;
+      overflow: visible;
     }
-    .qq > b {
-      font-size: 16px;
-      margin-bottom: 9px;
+    .tell .opt {
+      flex: 1 1 auto;
+      min-height: 50px;
+      padding: 0 10px;
+      font-size: 15px;
     }
     .tell .acts {
-      margin-top: auto;
-      padding-top: 8px;
       gap: 0;
-      justify-content: space-between;
+      min-height: 50px;
+      justify-content: center;
     }
-    .tell .acts .pill:not(.o) {
+    .tell .acts .pill {
       flex: 1 0 100%;
-      min-height: 48px;
+      min-height: 50px;
     }
-    .tell .acts .pill.o,
     .tell .acts .txt {
-      flex: 0 1 auto;
-      min-height: 44px;
-      padding: 0 2px;
-      margin: 0;
-      display: grid;
-      place-items: center;
-      background: none;
-      border: 0;
-      box-shadow: none;
-      color: var(--navy);
-      font: 600 14px var(--sans);
-      text-decoration: underline;
-      text-underline-offset: 5px;
-      text-decoration-color: rgba(14, 34, 64, 0.3);
-    }
-    .next {
-      min-height: 48px;
-    }
-    .next img {
-      width: 36px;
-      height: 36px;
-    }
-    .open.sm .shelf {
-      display: none;
-    }
-    #sum {
-      padding: 16px;
-      gap: 8px;
-      margin: auto 0;
+      min-height: 40px;
     }
     .open.sm #sum {
       display: flex;
@@ -417,9 +373,6 @@
     }
     #sum h3 {
       font-size: 24px;
-    }
-    .sm .hdr {
-      display: none;
     }
 
     /* the rest of the body */
@@ -912,6 +865,16 @@
 /* The smallest iPhones (SE): the same screens with less on each. */
 @media (max-width: 760px) and (orientation: portrait) and (max-device-height: 700px) {
   .hp {
+    .open .play:not([hidden]) {
+      grid-template-rows: 1fr 262px;
+    }
+    .tell h3 {
+      font-size: 22px;
+    }
+    .tell .x,
+    .tell .ans {
+      font-size: 16.5px;
+    }
     h2,
     .whole h2,
     .visit > h2,
@@ -934,8 +897,6 @@
       margin: 8px 0 10px;
     }
     .learn:not(.open) .mine,
-    .tell .acts .pill.o,
-    .tell .acts .txt,
     .rows,
     .lk [aria-pressed="true"] span,
     .card li small,
@@ -945,21 +906,13 @@
     .lk {
       padding-bottom: 0;
     }
-    .open .play:not([hidden]) {
-      grid-template-rows: 88px 1fr;
-    }
-    .tell h3,
     .side h3,
     .vt h3 {
       font-size: 20px;
     }
-    .deep .x,
     .side .x {
       font-size: 15.5px;
       line-height: 1.36;
-    }
-    .tell .acts {
-      padding-bottom: 8px;
     }
     #sum .txt,
     .drag div,
