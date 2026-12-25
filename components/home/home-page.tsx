@@ -8,6 +8,7 @@
 import { SiteNav } from "@/components/site-nav"
 import { SiteFooter } from "@/components/site-footer"
 import MobileStickyCTA from "@/components/mobile-sticky-cta"
+import { Collective } from "./collective"
 import { HomeBehavior } from "./home-behavior"
 import "./home.css"
 
@@ -641,6 +642,7 @@ export function HomePage() {
                 </a>
               </div>
             </div>
+            <Collective />
           </section>
           <section className="fin" aria-labelledby="fn">
             <h2 id="fn">
