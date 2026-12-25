@@ -1,142 +1,169 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 
-const WORDS = ["your biology.", "your jaw.", "your face.", "your spine.", "you."]
-const LABELS = ["Biology", "Jaw", "Face", "Spine", "You"]
+const BEATS = [
+  { id: "biology", label: "Biology", word: "your biology.", at: "72% 40%", alt: "A woman resting her fingertips along her jaw, eyes closed" },
+  { id: "jaw", label: "Jaw", word: "your jaw.", at: "50% 40%", alt: "Fine acupuncture needles along a relaxed woman's jaw" },
+  { id: "face", label: "Face", word: "your face.", at: "50% 35%", alt: "A brass gua sha tool gliding along a cheekbone" },
+  { id: "spine", label: "Spine", word: "your spine.", at: "50% 35%", alt: "A chiropractor assessing a seated patient's neck" },
+  { id: "you", label: "You", word: "you.", at: "50% 50%", alt: "A treatment room with a dental chair and a treatment table" },
+]
+
+const LINES = [
+  "Dentistry, acupuncture, facial therapy and chiropractic under one roof. Your Primary iD and your first visit show the team where to begin.",
+  "Clenching often shows up in the dental chair before you ever feel it. Our acupuncturist works on the muscles that hold it.",
+  "Deep tissue facial work in the room, and a gua sha ritual you take home with you.",
+  "Chiropractic care for the neck, shoulders and posture that sit around your jaw.",
+  "One team and one record, in one place in Brentwood. What Dr. Gabi sees in your mouth is shared with the clinicians who care for the rest of you.",
+]
 
 /**
- * The headline's last word changes, and the picture with it. On a laptop the
- * scroll moves it. On a phone it stays one screen: it plays through once by
- * itself, and a tap or a swipe takes over.
+ * The opening. A full-width photo shrinks into a card as you scroll, the last
+ * word steps through five beats with its photo and small card, then the photo
+ * opens back up. --o is how open the photo is (1 full width, 0 card); --n is
+ * the same for the menu, which stays frosted once the opening has passed.
  */
-export function Opening({ acu, chiro, tel }: { acu: string; chiro: string; tel: string }) {
+export function Opening({ tel, scores, acu, chiro }: { tel: string; scores: ReactNode; acu: string; chiro: string }) {
   const root = useRef<HTMLElement>(null)
   const [beat, setBeat] = useState(0)
-  const [seen, setSeen] = useState(1)
-  const [auto, setAuto] = useState(false)
-  const touch = useRef<{ x: number; y: number } | null>(null)
-
-  // Load each picture one step ahead of when it is needed.
-  useEffect(() => setSeen((s) => Math.max(s, beat + 1)), [beat])
 
   useEffect(() => {
-    const wide = window.matchMedia("(min-width: 861px)")
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const onScroll = () => {
-      const el = root.current
-      if (!el || !wide.matches || still.matches) return
-      const span = el.offsetHeight - window.innerHeight
-      const p = Math.min(Math.max((64 - el.getBoundingClientRect().top) / span, 0), 0.999)
-      setBeat(Math.floor(p * WORDS.length))
+    const el = root.current
+    const page = el?.closest<HTMLElement>(".cp")
+    if (!el || !page) return
+    let raf = 0
+    const read = () => {
+      raf = 0
+      const r = el.getBoundingClientRect()
+      const pin = el.firstElementChild as HTMLElement
+      const span = r.height - pin.offsetHeight
+      const p = Math.min(Math.max(-r.top / span, 0), 1)
+      const o = p < 0.05 ? 1 : p < 0.17 ? 1 - (p - 0.05) / 0.12 : p < 0.83 ? 0 : p < 0.95 ? (p - 0.83) / 0.12 : 1
+      const ease = o * o * (3 - 2 * o)
+      page.style.setProperty("--o", ease.toFixed(3))
+      page.style.setProperty("--n", r.bottom > 90 ? ease.toFixed(3) : "0")
+      setBeat(Math.min(4, Math.floor(p * 5)))
     }
-    setAuto(!wide.matches && !still.matches)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    window.addEventListener("resize", onScroll)
+    const on = () => {
+      raf ||= requestAnimationFrame(read)
+    }
+    // Phones: the photo card ends where the words begin.
+    const words = el.querySelector<HTMLElement>(".say > div")
+    const size = new ResizeObserver(() => words && page.style.setProperty("--say", `${words.offsetHeight + 28}px`))
+    if (words) size.observe(words)
+    read()
+    window.addEventListener("scroll", on, { passive: true })
+    window.addEventListener("resize", on)
     return () => {
-      window.removeEventListener("scroll", onScroll)
-      window.removeEventListener("resize", onScroll)
+      cancelAnimationFrame(raf)
+      size.disconnect()
+      window.removeEventListener("scroll", on)
+      window.removeEventListener("resize", on)
     }
   }, [])
 
-  useEffect(() => {
-    if (!auto) return
-    if (beat === WORDS.length - 1) return setAuto(false)
-    const t = setTimeout(() => setBeat((b) => b + 1), 3400)
-    return () => clearTimeout(t)
-  }, [auto, beat])
-
   const go = (k: number) => {
-    setAuto(false)
     const el = root.current
-    const span = el ? el.offsetHeight - window.innerHeight : 0
-    if (el && span > 400) {
-      const top = window.scrollY + el.getBoundingClientRect().top - 64 + (span * (k + 0.5)) / WORDS.length
-      window.scrollTo({ top, behavior: "smooth" })
-    } else setBeat(k)
+    if (!el) return
+    const span = el.offsetHeight - (el.firstElementChild as HTMLElement).offsetHeight
+    const top = window.scrollY + el.getBoundingClientRect().top + span * [0.185, 0.3, 0.5, 0.7, 0.97][k]
+    window.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })
   }
-
-  const on = (k: number) => (beat === k ? "on" : undefined)
-  const src = (k: number, s: string) => (k <= seen ? s : undefined)
+  const on = (k: number, c = "") => `${c} ${beat === k ? "on" : ""}`.trim() || undefined
 
   return (
-    <section
-      className="open"
-      ref={root}
-      data-beat={beat}
-      onTouchStart={(e) => {
-        touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }
-      }}
-      onTouchEnd={(e) => {
-        const s = touch.current
-        touch.current = null
-        if (!s || window.innerWidth > 860) return
-        const dx = e.changedTouches[0].clientX - s.x
-        const dy = e.changedTouches[0].clientY - s.y
-        if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.5)
-          go(Math.min(Math.max(beat + (dx < 0 ? 1 : -1), 0), WORDS.length - 1))
-      }}
-    >
+    <section className="open" id="top" ref={root}>
       <div className="pin">
         <div className="shot">
-          <img className={on(0)} src="/home/body-b.webp" alt="Illustration of a woman in profile, with her jaw, airway, heart and organs drawn in light" fetchPriority="high" style={{ objectPosition: "50% 12%" }} />
-          <img className={on(1)} src={src(1, "/api/collective-page/jaw/")} alt={acu} style={{ objectPosition: "50% 20%" }} />
-          <img className={`map ${on(2) ?? ""}`} src={src(2, "/collective/map.webp")} alt="A map of the face and neck muscles, with arrows for the gua sha tool" />
-          <img className={on(3)} src={src(3, "/api/collective-page/spine/")} alt={chiro} style={{ objectPosition: "50% 20%" }} />
-          <img className={on(4)} src={src(4, "/images/stories/gabi-with-patient.jpg")} alt="Dr. Gabi and a patient looking at a tablet together" style={{ objectPosition: "62% 30%" }} />
-          <div className="shade" />
-        </div>
-        <div className={`note ${on(1) ?? ""}`} aria-hidden="true">
-          <small>Example · noted at your dental visit</small>
-          <b>Wear on the back teeth, consistent with clenching.</b>
-          <span>Shared with {acu}</span>
-        </div>
-        <div className={`note ${on(3) ?? ""}`} aria-hidden="true">
-          <small>Example · your next session</small>
-          <b>Neck and posture with {chiro}</b>
-          <span>Thursday, 10:00 · Brentwood</span>
+          <div className="ph">
+            {BEATS.map((b, i) => (
+              <img
+                key={b.id}
+                className={on(i)}
+                src={`/api/collective-page/${b.id}/`}
+                alt={b.alt}
+                aria-hidden={beat !== i}
+                fetchPriority={i ? "low" : "high"}
+                style={{ objectPosition: b.at }}
+              />
+            ))}
+            <div className="shade" />
+            <span className="mono">Stand-in photo</span>
+          </div>
+
+          <div className={on(0, "note")} aria-hidden="true">
+            {scores}
+          </div>
+          <div className={on(1, "note")} aria-hidden="true">
+            <small>PRIMARY iD · ALEX RIVERA</small>
+            <b>Noted at your visit</b>
+            <p>Wear on the back teeth, consistent with clenching.</p>
+            <span className="foot">Shared with {acu}</span>
+          </div>
+          <div className={on(2, "note rit")} aria-hidden="true">
+            <small>THE DAILY RITUAL</small>
+            <ol>
+              {["Cleanse", "Nourish", "Release", "Breathe"].map((t, i) => (
+                <li key={t}>
+                  <i>0{i + 1}</i> {t}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className={on(3, "note ping")} aria-hidden="true">
+            <svg width="32" height="32" viewBox="-8 -8 32 32">
+              <rect x="-8" y="-8" width="32" height="32" rx="8" fill="#0E2240" />
+              <rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="#fff" strokeWidth="1.4" />
+              <path d="M2 6.5h12M5 1.5v3M11 1.5v3" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" />
+            </svg>
+            <span>
+              <em>PRIMARY · now</em>
+              <b>Your session with {chiro} is confirmed</b>
+              <em>Thursday, 10:00 · Brentwood</em>
+            </span>
+          </div>
+          <div className={on(3, "note chat")} aria-hidden="true">
+            <span>Can I add acupuncture after my cleaning on Thursday?</span>
+            <span>Yes. {acu.split(",")[0].replace(/^Dr\. \S+ /, "Dr. ")} has 11:30 open, right after you. Shall we hold it?</span>
+          </div>
         </div>
 
         <div className="say">
-          <p className="loc">The Primary Collective · Brentwood, Los Angeles</p>
-          <h1>
-            Integrated care built for{" "}
-            <span className="w">
-              {WORDS.map((w, i) => (
-                <em key={w} className={on(i)} aria-hidden={i > 0}>
-                  {w}
-                </em>
+          <div>
+            <p className="eye">THE PRIMARY COLLECTIVE</p>
+            <h1>
+              Integrated care built for{" "}
+              <span className="w">
+                {BEATS.map((b, i) => (
+                  <em key={b.id} className={on(i)} aria-hidden={i > 0}>
+                    {b.word}
+                  </em>
+                ))}
+              </span>
+            </h1>
+            <div className="sub">
+              {LINES.map((t, i) => (
+                <p key={t} className={on(i)}>
+                  {t}
+                </p>
               ))}
-            </span>
-          </h1>
-          <div className="sub">
-            <p className={on(0)}>
-              Dentistry, acupuncture, facial therapy, chiropractic and craniosacral therapy, all in one clinic.
-            </p>
-            <p className={on(1)}>
-              Clenching often shows up in the dental chair before you feel it. Our acupuncturist works on the muscles
-              that hold it.
-            </p>
-            <p className={on(2)}>Deep tissue facial work in the room, and a gua sha ritual you take home.</p>
-            <p className={on(3)}>Chiropractic care for the neck, shoulders and posture that sit around your jaw.</p>
-            <p className={on(4)}>
-              One team and one record. What Dr. Gabi sees in your mouth is shared with the people who care for the rest
-              of you.
-            </p>
-          </div>
-          <div className="bt">
-            <a className="pill" href={tel}>
-              Call to book
-            </a>
-            <a href="#people">Meet the people</a>
-          </div>
-          <div className="chips" role="group" aria-label="What the Collective cares for">
-            {LABELS.map((l, i) => (
-              <button key={l} type="button" aria-pressed={beat === i} onClick={() => go(i)}>
-                {l}
-              </button>
-            ))}
+            </div>
+            <div className="bt">
+              <a className="btn blue" href={tel}>
+                Book a session
+              </a>
+              <a className="btn navy" href="#questions">
+                Talk to us
+              </a>
+            </div>
+            <div className="chips" role="group" aria-label="What the Collective cares for">
+              {BEATS.map((b, i) => (
+                <button key={b.id} type="button" aria-pressed={beat === i} onClick={() => go(i)}>
+                  {b.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
