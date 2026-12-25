@@ -45,7 +45,7 @@ const COMPANIES = [
   },
   {
     name: "Superpower",
-    role: "Partner",
+    role: "Advisor and investor",
     what: "Blood testing across the whole body.",
     href: "https://superpower.com/",
     logo: "/images/partners/superpower.png",
@@ -160,7 +160,7 @@ export function AboutPage() {
 
           <section className="cos" id="companies" aria-labelledby="co">
             <h2 id="co">
-              Companies Dr.&nbsp;Gabi <em>founded, advises and works with.</em>
+              Companies Dr.&nbsp;Gabi <em>founded and advises.</em>
             </h2>
             <ul>
               {COMPANIES.map((c) => (
