@@ -6,14 +6,12 @@
  * words and movement. That design is laptop only; the phone layout is added in
  * collective.css. Craniosacral (Sarah) was added on Farhad's word, 25 Dec 2026.
  */
-import type { Person } from "./people"
+import { PEOPLE } from "./people"
 import { CollectiveHeader, Reveal } from "./header"
 import { Opening } from "./opening"
 import { Team } from "./team"
 import { Steps } from "./steps"
 import "./collective.css"
-
-export type PublicPerson = Omit<Person, "photo">
 
 const PHONE = "(310) 826-8260"
 const TEL = "tel:+13108268260"
@@ -26,16 +24,15 @@ const SCORES = [
   ["Longevity", 73, "#D97757"],
 ] as const
 
-/** Answers still to be confirmed are shown as such, and are left out of the search data. */
-export function questions(people: PublicPerson[]): { question: string; answer: string; open?: boolean }[] {
-  const [acu, chiro, cranio, jr] = people
+const [acu, chiro, cranio, jr] = PEOPLE
+
+// Two answers are still to come: seeing people who aren't dental patients, and insurance, HSA or FSA.
+export function questions(): { question: string; answer: string }[] {
   return [
-    { question: "Do I need to be a Primary dental patient?", answer: "To confirm.", open: true },
     {
       question: "Is the Collective part of the membership?",
       answer: "Collective sessions are booked separately from the membership.",
     },
-    { question: "Do you take insurance, HSA or FSA?", answer: "To confirm, per service.", open: true },
     {
       question: "Who is in the Collective?",
       answer: `${acu.name}, practices acupuncture and East Asian medicine. ${chiro.name}, practices chiropractic. ${cranio.name} practices craniosacral therapy. ${jr.name} is a performance coach who works with members who are ready to go further.`,
@@ -67,16 +64,8 @@ function Bars({ numbers }: { numbers?: boolean }) {
   )
 }
 
-export function CollectivePage({ people }: { people: PublicPerson[] }) {
-  const [acu, chiro, , jr] = people
-  const full = (p: PublicPerson) => p.name.split(",")[0]
-  // Surnames come from the sealed file: this repo is public.
-  const videos = [
-    `${acu.short} on the jaw`,
-    `${chiro.short} on posture`,
-    "A first facial therapy session",
-    "The gua sha ritual, step by step",
-  ]
+export function CollectivePage() {
+  const full = (p: (typeof PEOPLE)[number]) => p.name.split(",")[0]
   return (
     <div className="cp">
       <CollectiveHeader tel={TEL} />
@@ -108,7 +97,7 @@ export function CollectivePage({ people }: { people: PublicPerson[] }) {
               Clinicians and a performance coach who work alongside Dr. Tzur Gabi, prosthodontist, in the same rooms and on
               the same record.
             </p>
-            <Team people={people} />
+            <Team people={PEOPLE} />
           </div>
         </section>
 
@@ -146,7 +135,7 @@ export function CollectivePage({ people }: { people: PublicPerson[] }) {
               </p>
               <div className="fig photo">
                 <img
-                  src="/api/collective-page/jaw/"
+                  src="/collective/jaw.webp"
                   alt="Fine acupuncture needles along a relaxed woman's jaw"
                   loading="lazy"
                 />
@@ -200,23 +189,6 @@ export function CollectivePage({ people }: { people: PublicPerson[] }) {
           </Steps>
         </section>
 
-        <section className="room" aria-labelledby="room-t">
-          <div className="in-w rv">
-            <p className="eye">IN THE ROOM</p>
-            <h2 id="room-t">
-              What a session <em>actually feels like.</em>
-            </h2>
-            <ul>
-              {videos.map((v) => (
-                <li key={v}>
-                  <b>{v}</b>
-                  <div>Video to come</div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         <section className="band" aria-labelledby="band-t">
           <div className="in-w rv">
             <div>
@@ -237,7 +209,7 @@ export function CollectivePage({ people }: { people: PublicPerson[] }) {
             <h2 id="faq-t">
               Questions, <em>answered.</em>
             </h2>
-            {questions(people).map((q) => (
+            {questions().map((q) => (
               <details key={q.question} name="collective-faq">
                 <summary>{q.question}</summary>
                 <p>{q.answer}</p>

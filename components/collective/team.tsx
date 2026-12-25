@@ -1,10 +1,10 @@
 "use client"
 
 import { useRef, useState } from "react"
-import type { PublicPerson } from "./collective-page"
+import type { Person } from "./people"
 
 /** Equal cards. Opening one spreads it across the row with a longer bio. */
-export function Team({ people }: { people: PublicPerson[] }) {
+export function Team({ people }: { people: Person[] }) {
   const box = useRef<HTMLDivElement>(null)
   const [at, setAt] = useState(-1)
   const p = people[at]
@@ -22,7 +22,7 @@ export function Team({ people }: { people: PublicPerson[] }) {
     <div className="team" data-open={p ? "" : undefined} ref={box} onKeyDown={(e) => e.key === "Escape" && p && open(-1)}>
       {p && (
         <div className="wide">
-          <img src={`/api/collective-page/${at}/`} alt={p.name} />
+          <img src={p.photo} alt={p.name} />
           <div className="nm">
             <small>{p.role}</small>
             <h3>{p.name}</h3>
@@ -41,7 +41,7 @@ export function Team({ people }: { people: PublicPerson[] }) {
         (q, i) =>
           i !== at && (
             <button key={q.name} type="button" className="mini" data-i={i} aria-expanded="false" onClick={() => open(i)}>
-              <img src={`/api/collective-page/${i}/`} alt="" loading="lazy" />
+              <img src={q.photo} alt="" loading="lazy" />
               <b>{q.name}</b>
               <small>{q.role}</small>
               <span>{q.line}</span>

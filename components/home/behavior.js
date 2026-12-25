@@ -340,7 +340,7 @@ export function initHome() {
   }
   // Wherever the page names a Collective treatment, it links to the people who give it.
   const who = (t) =>
-    $(".hp").dataset.collective && /chiropractic|acupuncture|craniosacral/i.test(t)
+    /chiropractic|acupuncture|craniosacral/i.test(t)
       ? `${t} <a class="tl" href="/collective/#people">Meet the people who do this</a>`
       : t
   const morph = (f) => (document.startViewTransition && !still ? document.startViewTransition(f) : f())

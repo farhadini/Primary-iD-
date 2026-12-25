@@ -37,6 +37,7 @@ const footerLinks = [
   { heading: "Learn", links: [
     { label: "The Primary iD", href: "/five-dimensions/" },
     { label: "Dr. Gabi", href: "/about/" },
+    { label: "The Primary Collective", href: "/collective/" },
     { label: "Your mouth and body", href: "/oral-systemic/" },
     { label: "The book", href: "/your-mouth-keeps-the-score/" },
     { label: "Primary Journal", href: "/blogs/" },
@@ -45,10 +46,7 @@ const footerLinks = [
   ]},
 ];
 
-export function SiteFooter({ collective = false }: {
-  /** Adds the Collective page to the Visit links. */
-  collective?: boolean
-} = {}) {
+export function SiteFooter() {
   return (
     <footer className="site-footer" style={{ background: B.navy, padding: "56px 32px 36px" }}>
       <style>{`
@@ -88,7 +86,7 @@ export function SiteFooter({ collective = false }: {
           {footerLinks.map(col => (
             <div key={col.heading}>
               <div style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.5)", letterSpacing: "0.08em", marginBottom: 16 }}>{col.heading.toUpperCase()}</div>
-              {[...col.links, ...(collective && col.heading === "Visit" ? [{ label: "The Primary Collective", href: "/collective/" }] : [])].map(link => (
+              {col.links.map(link => (
                 <a key={link.label} href={link.href} style={{ display: "block", fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 14, color: "rgba(255,255,255,0.75)", textDecoration: "none", marginBottom: 10, transition: "color 0.2s" }}
                   onMouseOver={e => { (e.target as HTMLElement).style.color = B.blue; }}
                   onMouseOut={e => { (e.target as HTMLElement).style.color = "rgba(255,255,255,0.75)"; }}

@@ -7,19 +7,16 @@
  */
 import { SiteNav } from "@/components/site-nav"
 import { SiteFooter } from "@/components/site-footer"
-import { getCollectivePage } from "@/components/collective/people"
 import { Collective } from "./collective"
 import { HomeBehavior } from "./home-behavior"
 import "./home.css"
 import "./phone.css"
 
 export function HomePage() {
-  // The Collective page is a 404 until its content can be opened, so nothing links to it before then.
-  const collective = getCollectivePage() !== null
   return (
     <>
       <SiteNav callOnPhone />
-      <div className="hp" data-collective={collective || undefined}>
+      <div className="hp">
         <main>
           <div className="hero">
             <picture>
@@ -669,7 +666,7 @@ export function HomePage() {
                 </a>
               </div>
             </div>
-            <Collective linked={collective} />
+            <Collective />
           </section>
           <section className="fin" aria-labelledby="fn">
             <h2 id="fn">
@@ -703,7 +700,7 @@ export function HomePage() {
           </section>
         </main>
       </div>
-      <SiteFooter collective={collective} />
+      <SiteFooter />
       <HomeBehavior />
     </>
   )

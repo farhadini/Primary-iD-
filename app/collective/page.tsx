@@ -1,8 +1,6 @@
 import type { Metadata } from "next"
-import { notFound } from "next/navigation"
 import { BreadcrumbSchema, FAQPageSchema, ServiceSchema } from "@/components/schema"
 import { CollectivePage, questions } from "@/components/collective/collective-page"
-import { getCollectivePage } from "@/components/collective/people"
 
 // The gift box's printed QR code points at www.myprimaryid.com/collective, so this address can't change.
 const url = "https://myprimaryid.com/collective/"
@@ -20,9 +18,6 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  const content = getCollectivePage()
-  if (!content) notFound()
-  const people = content.people.map(({ photo: _photo, ...p }) => p)
   return (
     <>
       <ServiceSchema
@@ -30,14 +25,14 @@ export default function Page() {
         description={description}
         url={url}
       />
-      <FAQPageSchema questions={questions(people).filter((q) => !q.open)} />
+      <FAQPageSchema questions={questions()} />
       <BreadcrumbSchema
         items={[
           { name: "Home", url: "https://myprimaryid.com/" },
           { name: "The Primary Collective", url },
         ]}
       />
-      <CollectivePage people={people} />
+      <CollectivePage />
     </>
   )
 }

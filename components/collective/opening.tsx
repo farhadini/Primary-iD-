@@ -81,7 +81,7 @@ export function Opening({ tel, scores, acu, chiro }: { tel: string; scores: Reac
               <img
                 key={b.id}
                 className={on(i)}
-                src={`/api/collective-page/${b.id}/`}
+                src={`/collective/${b.id}.webp`}
                 alt={b.alt}
                 aria-hidden={beat !== i}
                 fetchPriority={i ? "low" : "high"}

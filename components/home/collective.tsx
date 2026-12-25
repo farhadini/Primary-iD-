@@ -1,9 +1,7 @@
-import { getCollective } from "./collective-data"
+import { PEOPLE } from "@/components/collective/people"
 
-/** The people who work alongside Dr. Gabi. Hidden until their content can be opened. */
-export function Collective({ linked }: { linked: boolean }) {
-  const people = getCollective()
-  if (!people.length) return null
+/** The people who work alongside Dr. Gabi. */
+export function Collective() {
   return (
     <div className="col">
       <h2>
@@ -11,22 +9,22 @@ export function Collective({ linked }: { linked: boolean }) {
       </h2>
       <p>The Primary Collective works alongside Dr. Gabi, so one place can help with more than your teeth.</p>
       <ul className="ppl">
-        {people.map((p, i) => (
+        {PEOPLE.map((p) => (
           <li key={p.name}>
-            <img src={`/api/collective/${i}/`} alt={p.name} loading="lazy" />
+            <img src={p.home.photo} alt={p.name} loading="lazy" />
             <div>
-              <b>{linked ? <a href="/collective/#people">{p.name}</a> : p.name}</b>
-              <small>{p.role}</small>
-              <span>{p.line}</span>
+              <b>
+                <a href="/collective/#people">{p.name}</a>
+              </b>
+              <small>{p.home.role}</small>
+              <span>{p.home.line}</span>
             </div>
           </li>
         ))}
       </ul>
-      {linked && (
-        <a className="pill" href="/collective/">
-          Meet the Collective
-        </a>
-      )}
+      <a className="pill" href="/collective/">
+        Meet the Collective
+      </a>
     </div>
   )
 }

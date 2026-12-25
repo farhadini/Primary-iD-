@@ -26,6 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/longevity/`,             lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/book/`,                  lastModified: now, changeFrequency: "monthly", priority: 0.8 },
 
+    { url: `${SITE}/collective/`,            lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+
     // Legacy SEO preservation
     { url: `${SITE}/dental-implant/`,        lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE}/dental-implant/zirconia/`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },

@@ -358,7 +358,7 @@ export function AboutPage() {
           </section>
         </main>
       </div>
-      <SiteFooter collective />
+      <SiteFooter />
     </>
   )
 }
