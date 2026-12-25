@@ -13,7 +13,7 @@ const montserrat = localFont({
 export const metadata: Metadata = {
   title: "Dental Implants in Los Angeles | Zirconia & Titanium",
   description:
-    "Zirconia and titanium dental implants in Los Angeles. 3D-guided planning, biocompatible materials, and 25+ years of full-arch experience with Dr. Tzur Gabi.",
+    "Zirconia and titanium dental implants in Los Angeles. 3D-guided planning, and full-arch teeth by Dr. Tzur Gabi, a prosthodontist in Brentwood.",
   alternates: { canonical: "https://myprimaryid.com/dental-implant/" },
   openGraph: {
     title: "Dental Implants in Los Angeles | Primary iD",

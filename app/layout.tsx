@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     "holistic dentist Los Angeles",
     "integrative dentistry",
     "biocompatible dentistry",
-    "functional prosthodontist",
+    "prosthodontist",
     "Dr. Tzur Gabi",
     "oral systemic health",
     "airway dentistry",

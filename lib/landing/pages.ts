@@ -132,7 +132,7 @@ export const PAGES: Record<string, Landing> = {
       p: "If you were going to have a checkup this year anyway, the membership usually costs less than paying for the two apart.",
       rows: [
         { t: "Whitening in the chair", p: "Top and bottom", v: "$450" },
-        { t: "As a member", p: "Whitening once a year, with your cleanings, exams and 3D scan.", v: "Included in $499 a year" },
+        { t: "As a member", p: "Once a year, with your cleanings, exams and 3D scan, for $499 a year.", v: "Included" },
         { t: "New here?", p: "We see you for a first visit before we whiten.", v: "From $99" },
       ],
     },

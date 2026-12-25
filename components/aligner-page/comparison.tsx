@@ -9,6 +9,7 @@
 // Items the module marks as on hold (the OrthoFX wear-time line, whitening
 // with treatment, the shorter-case fee) render only in preview builds
 // (`review`), chipped, so the team can see them; the live site leaves them out.
+// The price row waits for signed-off fees (lib/aligner-page.ts, `fees`).
 // The member mark is option A from the module (the pill), its recommendation.
 // The module's internal notes and mark picker are not part of the page.
 
@@ -125,7 +126,7 @@ function Icon({ i }: { i: Mark }) {
     : <span className="ic var">&ndash;</span>
 }
 
-export function AlignerComparison({ review = false }: { review?: boolean }) {
+export function AlignerComparison({ review = false, prices = false }: { review?: boolean; prices?: boolean }) {
   const [open, setOpen] = useState<boolean[]>(ROWS.map(() => false))
   const all = open.every(Boolean)
   const toggle = (i: number) => setOpen((o) => o.map((v, k) => (k === i ? !v : v)))
@@ -175,6 +176,7 @@ export function AlignerComparison({ review = false }: { review?: boolean }) {
           </div>
         ))}
 
+        {prices ? (
         <div className="r fee">
           <div className="c lb"><div className="lab">The price you are given</div></div>
           <div className="c us">
@@ -190,6 +192,7 @@ export function AlignerComparison({ review = false }: { review?: boolean }) {
           </div>
           <div className="c them"><div className="v them"><Icon i="var" /><span className="t">A range, narrowed at the consultation</span></div></div>
         </div>
+        ) : null}
       </div>
 
       <p className="foot" dangerouslySetInnerHTML={{ __html: (wearShown ? FOOT_WEAR : "") + FOOT }} />

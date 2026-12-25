@@ -1,121 +1,133 @@
-import { SiteHeader, SiteFooter } from "@/components/site-shell"
-import { BreadcrumbSchema } from "@/components/schema"
-import ChaptersView from "@/components/five-dimensions/chapters-view"
 import { CHAPTERS } from "@/components/five-dimensions/chapters"
+import { FirstLook } from "@/components/five-dimensions/first-look"
+import { LandingShell } from "@/components/landing/landing-page"
+import { BreadcrumbSchema, FAQPageSchema } from "@/components/schema"
+import "@/components/five-dimensions/primary-id.css"
 
 // ─────────────────────────────────────────────────────────────────────────
-// /five-dimensions/ : the Primary iD, taught. The card is broken out into five
-// chapters (components/five-dimensions/), each one the questions, why we ask
-// them, and what the answers tell Dr. Gabi.
+// /five-dimensions/ : what the Primary iD is, for someone who has never heard
+// of it. One idea a screen: what it is, try five questions, what you get back,
+// the five parts, how Dr. Gabi uses it, what it isn't, ways to come in.
 //
-// Order (Little Plains build order, Primary Brand OS copy): the plain
-// definition → ways in by feeling → five chapters → how it adds up → sources →
-// one action.
-//
-// Rails: patients never see instrument names (sources only); "Family history",
-// never "Genetics"; the score is directional, not a diagnosis and not
-// biological age; no claim that treatment treats sleep apnea, reduces
-// inflammation or extends life; no statistic without a confirmed source;
-// no tier bands until Dr. Gabi rules on them (spec S2).
+// Rails: "Family history", never "Genetics"; the score is directional, not a
+// diagnosis and not biological age; no claim that care treats sleep apnea,
+// lowers inflammation or lengthens life; every one of the forty questions and
+// its source stays readable on this page, folded.
 // ─────────────────────────────────────────────────────────────────────────
 
-const CSS = `
-  .fd{--navy:#0E2240;--blue:#24A7E0;--cream:#FAF8F5;--warm:#FEFCF9;--ink-soft:#3a4a66;--muted:#7A8695;--line:rgba(14,34,64,.12);background:var(--cream);color:var(--ink-soft)}
-  .fd .frame{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
-  .fd .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
-  .fd .eyebrow::before{content:"";width:26px;height:1px;background:var(--blue)}
-  .fd h1,.fd h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:var(--navy);letter-spacing:-.02em}
-  .fd h1 em,.fd h2 em{color:var(--blue);font-style:italic}
-  .fd .lede{font-family:Georgia,"Times New Roman",serif;font-size:20px;line-height:1.6;color:var(--ink-soft);max-width:60ch;margin:0}
-  .fd .hero{padding:96px 0 40px}
-  .fd .hero h1{font-size:clamp(40px,6vw,68px);line-height:1.04;margin:20px 0 22px;max-width:14ch}
-  .fd .hero .def{font-family:Georgia,"Times New Roman",serif;font-size:clamp(21px,2.4vw,26px);line-height:1.45;color:var(--navy);max-width:34ch;margin:0 0 18px}
-  .fd .sec{padding:96px 0;border-top:1px solid rgba(14,34,64,.06)}
-  .fd .sec h2{font-size:clamp(30px,4vw,48px);line-height:1.08;margin:16px 0 14px}
-  .fd .how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
-  .fd .how div{background:var(--warm);border:1px solid var(--line);border-radius:24px;padding:26px}
-  .fd .how b{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:22px;color:var(--navy);margin-bottom:8px}
-  .fd .how span{font-size:15px;line-height:1.55}
-  .fd .disc{font-size:13px;color:var(--muted);margin-top:22px}
-  .fd .src{margin-top:28px}
-  .fd .src div{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
-  .fd .src b{color:var(--navy);font-weight:600;font-size:13px}
-  .fd .src span{font-family:"JetBrains Mono","Geist Mono",ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted);line-height:1.6}
-  .fd .closer{background:var(--navy);padding:104px 0;text-align:center}
-  .fd .closer .eyebrow{color:#5BC0EC}.fd .closer .eyebrow::before{background:#5BC0EC}
-  .fd .closer h2{color:#fff;font-size:clamp(32px,4.4vw,52px);line-height:1.08;margin:16px auto 14px;max-width:18ch}
-  .fd .closer .lede{color:rgba(255,255,255,.74);margin:0 auto}
-  .fd .btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px}
-  .fd .btn{display:inline-flex;align-items:center;gap:8px;padding:15px 28px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;transition:.2s}
-  .fd .btn.solid{background:#fff;color:var(--navy)}.fd .btn.solid:hover{background:var(--blue);color:#fff}
-  .fd .btn.ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff}.fd .btn.ghost:hover{border-color:#fff}
-  @media(max-width:860px){.fd .how{grid-template-columns:1fr}.fd .src div{grid-template-columns:1fr;gap:4px}}
-  @media(max-width:620px){.fd .hero{padding:64px 0 28px}.fd .sec{padding:64px 0}}
-`
+const PLAIN: Record<string, string> = {
+  oral: "Teeth, gums and saliva. Bleeding and dryness often show before anything hurts.",
+  sleep: "How well you breathe at night. Some of the signs show up in your mouth first.",
+  nutrition: "What you eat and drink reaches your teeth and gums before anything else.",
+  family: "What runs in your family, so we know what to watch for early.",
+  longevity: "The everyday habits that shape your next twenty years.",
+}
 
-export default function FiveDimensionsPage() {
+const total = Math.round(CHAPTERS.reduce((a, c) => a + c.score, 0) / CHAPTERS.length)
+const lowest = CHAPTERS.reduce((a, c) => (c.score < a.score ? c : a))
+
+const FAQ = [
+  { q: "Is it a diagnosis?", a: "No. It’s a starting point built from your own answers. Dr. Gabi checks it with you at your visit." },
+  { q: "Is it my biological age?", a: "No. It doesn’t give you an age. It shows which part of your health has the most room to improve." },
+  { q: "How long does it take?", a: "There are forty questions with quick taps, about eight minutes for most people. You can stop and come back." },
+  { q: "Who sees my answers?", a: "You and your care team at Primary. We use them to prepare for your visit. Our privacy policy has the details." },
+  { q: "Do I have to do it before I book?", a: "No. You can book first and do it at home before you come in." },
+  { q: "Does it cost anything?", a: "No. Members have it scored again every year, so they can see what changed." },
+]
+
+export default function PrimaryIdExplainedPage() {
   return (
-    <>
-      <SiteHeader />
-      <BreadcrumbSchema items={[
-        { name: "Home", url: "https://myprimaryid.com/" },
-        { name: "The Five Dimensions", url: "https://myprimaryid.com/five-dimensions/" },
-      ]} />
-      <main className="fd">
-        <style>{CSS}</style>
+    <LandingShell>
+      <FAQPageSchema questions={FAQ.map((f) => ({ question: f.q, answer: f.a }))} />
+      <BreadcrumbSchema items={[{ name: "Home", url: "https://myprimaryid.com/" }, { name: "The Primary iD", url: "https://myprimaryid.com/five-dimensions/" }]} />
 
-        {/* The plain definition */}
-        <section className="hero">
-          <div className="frame">
-            <span className="eyebrow">The Primary iD</span>
-            <h1>One mouth. <em>Five dimensions of you.</em></h1>
-            <p className="def">The Primary iD is a reading of five parts of your health, taken from the one place they all show: your mouth.</p>
-            <p className="lede">Forty questions, about six minutes. Below is every one of them, why we ask it, and what your answers tell Dr. Gabi before he meets you.</p>
-          </div>
-        </section>
-
-        <ChaptersView />
-
-        {/* How it adds up */}
-        <section className="sec" id="how" aria-labelledby="how-h">
-          <div className="frame">
-            <span className="eyebrow">How it adds up</span>
-            <h2 id="how-h">Five scores, <em>one starting point.</em></h2>
-            <div className="how">
-              <div><b>Each dimension, 0 to 100.</b><span>Built from its eight answers. Higher means more protective.</span></div>
-              <div><b>Your Primary iD.</b><span>The average of the five. One number for the whole picture.</span></div>
-              <div><b>Your clearest lever.</b><span>The dimension with the most room to move. It is where your first visit starts.</span></div>
-            </div>
-            <p className="disc">Your Primary iD is directional. It is not a diagnosis, and it is not a measure of biological age. Dr. Gabi confirms it with you at your visit.</p>
-          </div>
-        </section>
-
-        {/* Sources */}
-        <section className="sec" aria-labelledby="sci-h">
-          <div className="frame">
-            <span className="eyebrow">The science</span>
-            <h2 id="sci-h">Built on published, <em>validated questionnaires.</em></h2>
-            <p className="lede">Each dimension adapts questions from screening tools used in dental and medical research. The scoring is ours, and it is directional. These are the sources.</p>
-            <div className="src">
-              {CHAPTERS.map((c) => <div key={c.slug}><b>{c.name}</b><span>{c.sources}</span></div>)}
+      <section className="top">
+        <div>
+          <div>
+            <p className="eb">The Primary iD</p>
+            <h1>Five parts of your health, <em>in one picture.</em></h1>
+            <p className="lead">Answer a few questions at home. You see where to start, and Dr. Gabi knows you before you walk in.</p>
+            <div className="acts">
+              <a className="pill" href="/primary-id/">Build my Primary iD</a>
+              <a className="txt" href="#try">Try five questions first</a>
             </div>
           </div>
-        </section>
+          <div className="pic"><img className="ph" src="/home/body-b.webp" alt="A woman in profile with her mouth, heart, lungs and gut lightly drawn over her" style={{ objectPosition: "50% 12%", mixBlendMode: "multiply" }} fetchPriority="high" /></div>
+        </div>
+      </section>
 
-        {/* One action */}
-        <section className="closer">
-          <div className="frame">
-            <span className="eyebrow">Start here</span>
-            <h2>You have read the questions. <em>Now answer them.</em></h2>
-            <p className="lede">Request your visit in about two minutes, then build your Primary iD in about six more. Your iD Guide calls you to confirm a time.</p>
-            <div className="btns">
-              <a className="btn solid" href="/book/">Build your Primary iD →</a>
-              <a className="btn ghost" href="tel:+13108268260">Call (310) 826-8260</a>
-            </div>
+      <section className="sec sort" id="try">
+        <div className="hd"><h2>A first look, <em>in five taps.</em></h2><p>One question from each part. No name, no number, and nothing is saved.</p></div>
+        <FirstLook />
+      </section>
+
+      <section className="sec cost">
+        <div className="hd">
+          <h2>What you <em>get back</em></h2>
+          <p>A score out of 100 for each part, and the one to work on first. This is a made-up example. Here the lowest is {lowest.name.toLowerCase()}, so that’s where the visit would begin.</p>
+        </div>
+        <figure className="idc" aria-label={`A sample Primary iD: ${total} out of 100`}>
+          <figcaption><b>Sample Primary iD</b><span>{total}<small> / 100</small></span></figcaption>
+          <ul>
+            {CHAPTERS.map((c) => (
+              <li key={c.slug} className={c === lowest ? "low" : undefined}>
+                <b>{c.name}</b><span>{c.score}</span>
+                <i><i style={{ width: `${c.score}%`, background: c.color }} /></i>
+                {c === lowest ? <em>Start here</em> : null}
+              </li>
+            ))}
+          </ul>
+        </figure>
+      </section>
+
+      <section className="sec">
+        <div className="hd"><h2>The <em>five parts</em></h2><p>Eight questions in each. Open one to read them all, and why we ask.</p></div>
+        <ul className="cards five">
+          {CHAPTERS.map((c) => (
+            <li key={c.slug} id={c.slug}>
+              <h3><i style={{ background: c.color }} />{c.name}</h3>
+              <p>{PLAIN[c.slug]}</p>
+              <a className="txt" href={c.href}>Start here</a>
+            </li>
+          ))}
+        </ul>
+        <div className="qs">
+          {CHAPTERS.map((c) => (
+            <details key={c.slug} name="questions">
+              <summary>{c.name}: the eight questions</summary>
+              <ol>{c.qs.map((q) => <li key={q.q}><b>{q.q}</b><span>{q.why}</span></li>)}</ol>
+              <p className="srcs">Adapted from: {c.sources}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="who">
+        <div>
+          <img src="/home/gabi.webp" alt="Dr. Tzur Gabi" loading="lazy" />
+          <div className="dx">
+            <h2>Dr. Gabi reads it <em>before you arrive.</em></h2>
+            <p>So the visit begins with your answers. If your gums bleed, that’s measured first. If you’re tired all day, your airway gets a closer look. Then you go through it together.</p>
+            <blockquote>“He genuinely listens and is never rushed.”<cite>Sarah H., on Google</cite></blockquote>
           </div>
-        </section>
-      </main>
-      <SiteFooter />
-    </>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="hd"><h2>What it is, <em>and what it isn’t</em></h2></div>
+        <div className="faq" style={{ marginTop: 22 }}>
+          {FAQ.map((f) => <details key={f.q} name="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="hd"><h2>Then <em>come and see us</em></h2></div>
+        <div className="ways">
+          <a className="way" href="/primary-id/"><b>Start with the questions</b><span>About eight minutes, at home.</span><u>Build my Primary iD</u></a>
+          <a className="way" href="/new-patient/"><b>Book your first visit</b><span>With PPO insurance, as a member, or for $99.</span><u>See your first visit</u></a>
+          <a className="way" href="/membership/"><b>Keep it up to date</b><span>Members are scored again every year, for $499 a year.</span><u>See the membership</u></a>
+        </div>
+      </section>
+    </LandingShell>
   )
 }

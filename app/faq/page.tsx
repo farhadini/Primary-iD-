@@ -9,18 +9,21 @@ const INSURANCE = [
 ]
 
 const FIRST_VISIT = [
-  { q: "How long is the first visit?", a: "Plan on 90 minutes. The comprehensive intake includes 3D CBCT imaging, salivary diagnostics, airway screening, periodontal staging, and review of your medical and dental history. You'll leave with your Primary iD score across five dimensions and a clear treatment plan." },
-  { q: "What should I bring?", a: "Any recent dental records or X-rays from previous providers, a list of current medications and supplements, and your insurance card if applicable. That's it." },
-  { q: "Do you treat dental anxiety?", a: "Yes. We schedule extra time for anxious patients, offer nitrous oxide, and can prescribe oral sedation for patients who need it. The first visit is non-invasive, diagnostics only, which is often the right way to start if anxiety is the obstacle." },
-  { q: "Is the first visit covered by insurance?", a: "Most PPOs cover the comprehensive exam, the basic X-rays, and the cleaning. Some additional diagnostics, like salivary microbiome testing, are out-of-pocket. We walk through what's covered before the visit." },
+  { q: "How long is the first visit?", a: "About an hour with insurance or as a member, and 40 minutes for an Express Visit. If your gums are ready for a cleaning the same day, that adds about 30 minutes." },
+  { q: "What happens at the first visit?", a: "We look at your teeth, gums, bite and airway, take the x-rays you need, and check for oral cancer. Dr. Gabi goes through what they see with you, along with your Primary iD, and you leave with a written plan." },
+  { q: "What does it cost?", a: "There are three ways to come in: with PPO insurance, as a member for $499 a year, or an Express Visit for $99. The first visit page shows what each one includes." },
+  { q: "What should I bring?", a: "Your insurance card if you have one, a list of your medicines and supplements, and any x-rays from the last year. We can ask your last dentist for them." },
+  { q: "I’m nervous about the dentist. What can you do?", a: "Tell us when you book. We go slowly, we stop when you say stop, and nitrous is available. For longer treatment Dr. Gabi can talk with you about sedation by mouth." },
+  { q: "Is the first visit covered by insurance?", a: "Most PPO plans pay for the exam, the basic x-rays and the cleaning. We check your benefits before the visit, so you know what your plan pays and what is left for you." },
+  { q: "How do I book?", a: "Choose how you want to come in on the booking page. With insurance you pick a time from the calendar. For a membership or an Express Visit, someone from our team calls you to set the time. You can also call (310) 826-8260." },
 ]
 
 const PRACTICE = [
-  { q: "What is the Primary iD?", a: "The Primary iD is your scored health roadmap across five dimensions: oral health, airway, nutrition, microbiome, and whole-body. We update it at every comprehensive visit so you have a baseline you can track over time, not just a snapshot." },
+  { q: "What is the Primary iD?", a: "A short set of questions about five parts of your health: your mouth, your sleep and airway, what you eat, your family history, and longevity. You get a score for each and see where to start. It is a guide for your visit, not a diagnosis. Members are scored again every year." },
   { q: "Do you offer second opinions?", a: "Yes. Bring your X-rays, CBCT scan, and proposed treatment plan from another provider. We'll give you our independent read on materials, timing, and whether the work proposed is the right path. This is one of the most common reasons new patients come to us." },
   { q: "Is the SMART mercury removal protocol safe?", a: "Yes. The SMART (Safe Mercury Amalgam Removal Technique) protocol, developed by the IAOMT, uses rubber dam isolation, high-volume evacuation, separate air supply, and mercury vapor capture to reduce exposure to a fraction of conventional removal. We use it on every amalgam removal, never as an add-on charge." },
   { q: "What materials do you use for fillings, crowns, and implants?", a: "Biocompatible by default. Composite resin (BPA-free) for smaller restorations; ceramic inlays/onlays for larger; full ceramic crowns. For implants we offer both titanium and zirconia. For patients with documented sensitivities, we do material-sensitivity testing (MELISA) before placing permanent work." },
-  { q: "Do you treat sleep apnea?", a: "We screen for sleep-disordered breathing using STOP-BANG and CBCT airway analysis. If the data points toward apnea, we coordinate with a sleep physician for a home sleep test. We offer oral appliance therapy for confirmed mild-to-moderate cases and refer for CPAP or surgical evaluation when appropriate." },
+  { q: "Can you help with snoring or sleep apnea?", a: "We screen your airway and look for signs that your sleep needs attention. Sleep apnea is diagnosed by a sleep physician, usually with a sleep test at home, and we help you arrange that. If your physician recommends an oral appliance, we can make and fit it." },
   { q: "Do you treat children?", a: "We see teens and young adults. For young children we refer to pediatric specialists we trust." },
 ]
 
@@ -48,6 +51,11 @@ export default function FAQPage() {
         <FAQ items={FIRST_VISIT} />
         <H2>How we work</H2>
         <FAQ items={PRACTICE} />
+        <p style={{ margin: "40px 0 0", display: "flex", flexWrap: "wrap", gap: "14px 26px", alignItems: "center" }}>
+          <a href="/book/" style={{ display: "inline-flex", alignItems: "center", minHeight: 52, padding: "0 28px", borderRadius: 999, background: "#0E2240", color: "#fff", fontWeight: 600, textDecoration: "none" }}>Book a visit</a>
+          <a href="/new-patient/" style={{ color: "#0E2240", fontWeight: 600 }}>See your first visit</a>
+          <a href="/five-dimensions/" style={{ color: "#0E2240", fontWeight: 600 }}>How the Primary iD works</a>
+        </p>
       </ArticleContainer>
       <SiteFooter />
     </>

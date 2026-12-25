@@ -62,7 +62,7 @@ export default function SecondOpinionPage() {
       <SiteHeader />
       <ServiceSchema
         serviceType="Dental Treatment Plan Second Opinion"
-        description="Second opinion review of dental implant, full-arch, and complex restorative treatment plans by Dr. Tzur Gabi, functional prosthodontist. Honest review against Primary iD risk picture."
+        description="Second opinion review of dental implant, full-arch, and complex restorative treatment plans by Dr. Tzur Gabi, prosthodontist. Honest review against Primary iD risk picture."
         url="https://myprimaryid.com/second-opinion/"
       />
       <FAQPageSchema questions={FAQ_ITEMS.map(f => ({ question: f.q, answer: f.a }))} />

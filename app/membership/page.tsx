@@ -22,8 +22,9 @@ import type React from "react"
 import { SiteHeader, SiteFooter } from "@/components/site-shell"
 
 // TODO(farhad): the enrolment URL. Subscribili is rebuilding the plans; until the
-// URL exists "Join the membership" goes to the booking flow. Do not invent a link.
-const JOIN_HREF = "/book/"
+// URL exists this opens the member choice on /book/, where the team calls to enrol.
+// When it exists, set it in lib/booking.ts, not here.
+const JOIN_HREF = "/book/?way=member"
 const ID_HREF = "/primary-id/"
 
 // The film, self-hosted (published at Farhad's direction, Nov 2026). Set FILM to

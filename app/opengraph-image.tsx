@@ -114,7 +114,7 @@ export default async function OpenGraphImage() {
             }}
           >
             Whole-body integrative dentistry led by Dr. Tzur Gabi,
-            functional prosthodontist.
+            prosthodontist.
           </div>
           <div
             style={{

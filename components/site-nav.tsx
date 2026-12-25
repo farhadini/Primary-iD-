@@ -2,12 +2,12 @@
 
 // ============================================================
 // PRIMARY: Shared site navigation
-// Sticky nav. Desktop: inline links. Phone and tablet (<1000px): hamburger
+// Sticky nav. Desktop: "What brings you in" list, then inline links. Phone and tablet (<1000px): hamburger
 // that opens a full-width slide-down menu. Takes its own 64px of
 // layout space on every page (no fixed-position overlap).
 // ============================================================
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const B = {
   navy: "#0E2240",
@@ -18,14 +18,27 @@ const B = {
   border: "rgba(14,34,64,0.07)",
 };
 
+const SANS = "'LP Montserrat','HP Montserrat','Helvetica Neue',Arial,sans-serif";
+
+// What people come in for, in their words. Same order on every screen.
+const CARE = [
+  { label: "Something hurts", href: "/emergency-dentist/" },
+  { label: "Missing or failing teeth", href: "/dental-implant/" },
+  { label: "Straighter teeth", href: "/clear-aligners/" },
+  { label: "A smile makeover", href: "/cosmetic-dentistry/" },
+  { label: "Whiter teeth", href: "/teeth-whitening/" },
+  { label: "Cleanings and gums", href: "/preventive-care/" },
+  { label: "Snoring and sleep", href: "/airway-sleep/" },
+  { label: "Jaw pain and grinding", href: "/jaw-pain/" },
+  { label: "Longevity", href: "/longevity/" },
+  { label: "A second opinion", href: "/second-opinion/" },
+];
+
 const NAV_LINKS = [
-  { label: "Why Primary", href: "/why-primary/" },
-  { label: "Five Dimensions", href: "/five-dimensions/" },
-  { label: "The Science", href: "/oral-systemic/" },
-  { label: "Dr. Gabi", href: "/about/" },
-  { label: "New Patients", href: "/new-patient/" },
+  { label: "The Primary iD", href: "/five-dimensions/" },
+  { label: "First visit", href: "/new-patient/" },
   { label: "Membership", href: "/membership/" },
-  { label: "Journal", href: "/blogs/" },
+  { label: "Our team", href: "/about/" },
 ];
 
 export function SiteNav({ callOnPhone = false }: {
@@ -33,6 +46,18 @@ export function SiteNav({ callOnPhone = false }: {
   callOnPhone?: boolean
 } = {}) {
   const [open, setOpen] = useState(false);
+  const [care, setCare] = useState(false);
+  const careBox = useRef<HTMLDivElement>(null);
+
+  // The laptop list closes on Escape or a click anywhere else.
+  useEffect(() => {
+    if (!care) return;
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setCare(false); };
+    const away = (e: PointerEvent) => { if (!careBox.current?.contains(e.target as Node)) setCare(false); };
+    document.addEventListener("keydown", key);
+    document.addEventListener("pointerdown", away);
+    return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", away); };
+  }, [care]);
 
   // Lock body scroll when the mobile menu is open; always release on unmount.
   useEffect(() => {
@@ -43,6 +68,16 @@ export function SiteNav({ callOnPhone = false }: {
   return (
     <>
       <style>{`
+        @font-face { font-family: "LP Montserrat"; src: url(/fonts/montserrat.woff2); font-weight: 100 900; font-display: swap; }
+        .nav-link { font: 500 13.5px ${SANS}; color: ${B.navy}; text-decoration: none; background: none; border: 0; padding: 12px 0; cursor: pointer; white-space: nowrap; }
+        .nav-link:hover, .nav-link[aria-expanded="true"] { color: #147ca9; }
+        .nav-care { position: absolute; top: calc(100% + 2px); left: -20px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; width: 460px; padding: 14px; background: #fff; border: 1px solid ${B.border}; border-radius: 20px; box-shadow: 0 26px 60px -24px rgba(14,34,64,0.4); }
+        .nav-care a { padding: 11px 12px; border-radius: 12px; font: 500 14.5px ${SANS}; color: ${B.navy}; text-decoration: none; }
+        .nav-care a:hover { background: #e4f3fb; }
+        .nav-mobile-panel { max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; }
+        .nav-mobile-panel .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px; }
+        .nav-mobile-panel .two a { display: flex; align-items: center; min-height: 50px; padding: 8px 14px; border: 1px solid rgba(14,34,64,0.12); border-radius: 14px; background: #fff; font: 500 14px/1.25 ${SANS}; color: ${B.navy}; text-decoration: none; }
+        .nav-mobile-panel .big { display: block; padding: 11px 4px; border-top: 1px solid ${B.border}; font: 600 16px ${SANS}; color: ${B.navy}; text-decoration: none; }
         /* Desktop links + phone show at >=1000px; hamburger hides. */
         .nav-desktop { display: none; }
         .nav-burger  { display: inline-flex; }
@@ -72,12 +107,17 @@ export function SiteNav({ callOnPhone = false }: {
 
           {/* Desktop nav links */}
           <div className="nav-desktop" style={{ alignItems: "center", gap: 22 }}>
-            {NAV_LINKS.map(item => (
-              <a key={item.label} href={item.href} style={{ fontFamily: "Georgia,serif", fontSize: 13, color: B.body, textDecoration: "none", opacity: 0.7, transition: "opacity 0.2s" }}
-                onMouseOver={e => (e.target as HTMLElement).style.opacity = "1"}
-                onMouseOut={e => (e.target as HTMLElement).style.opacity = "0.7"}
-              >{item.label}</a>
-            ))}
+            <div ref={careBox} style={{ position: "relative" }}>
+              <button type="button" className="nav-link" aria-expanded={care} onClick={() => setCare(v => !v)}>
+                What brings you in <span aria-hidden="true" style={{ fontSize: 10, marginLeft: 3 }}>▾</span>
+              </button>
+              {care && (
+                <div className="nav-care">
+                  {CARE.map(item => <a key={item.href} href={item.href}>{item.label}</a>)}
+                </div>
+              )}
+            </div>
+            {NAV_LINKS.map(item => <a key={item.href} className="nav-link" href={item.href}>{item.label}</a>)}
           </div>
 
           {/* Right cluster: phone (desktop) + Book CTA + hamburger (mobile) */}
@@ -88,7 +128,7 @@ export function SiteNav({ callOnPhone = false }: {
               style={{
                 display: "none",
                 color: B.navy, textDecoration: "none",
-                fontFamily: "Georgia,serif", fontSize: 13, fontWeight: 500,
+                fontFamily: SANS, fontSize: 13, fontWeight: 500,
                 alignItems: "center", gap: 6, opacity: 0.85,
               }}
             >
@@ -109,9 +149,8 @@ export function SiteNav({ callOnPhone = false }: {
             )}
             <a href="/book/" style={{
               background: B.navy, color: B.white, textDecoration: "none",
-              borderRadius: 8, padding: "9px 18px",
-              fontFamily: "Georgia,serif", fontSize: 13, fontWeight: 400,
-              letterSpacing: "0.01em",
+              borderRadius: 999, padding: "11px 18px",
+              fontFamily: SANS, fontSize: 13, fontWeight: 600,
               boxShadow: "0 2px 12px rgba(14,34,64,0.18)",
               transition: "all 0.2s ease", whiteSpace: "nowrap",
               display: "inline-block",
@@ -156,22 +195,17 @@ export function SiteNav({ callOnPhone = false }: {
               padding: "8px 20px 20px",
             }}
           >
-            {NAV_LINKS.map(item => (
-              <a key={item.label} href={item.href}
-                onClick={() => setOpen(false)}
-                style={{
-                  display: "block", fontFamily: "Georgia,serif", fontSize: 17,
-                  color: B.navy, textDecoration: "none",
-                  padding: "14px 4px", borderBottom: `1px solid ${B.border}`,
-                }}
-              >{item.label}</a>
-            ))}
+            <p style={{ margin: "10px 0 0", font: `600 12px ${SANS}`, color: "#147ca9" }}>What brings you in?</p>
+            <div className="two">
+              {CARE.map(item => <a key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</a>)}
+            </div>
+            {NAV_LINKS.map(item => <a key={item.href} className="big" href={item.href} onClick={() => setOpen(false)}>{item.label}</a>)}
             <a href="tel:+13108268260"
               onClick={() => setOpen(false)}
               style={{
                 display: "flex", alignItems: "center", gap: 8,
-                fontFamily: "Georgia,serif", fontSize: 16, fontWeight: 500,
-                color: B.blue, textDecoration: "none", padding: "16px 4px 4px",
+                fontFamily: SANS, fontSize: 16, fontWeight: 600,
+                color: "#147ca9", textDecoration: "none", padding: "12px 4px 0", borderTop: `1px solid ${B.border}`,
               }}
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

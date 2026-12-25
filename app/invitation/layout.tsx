@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Practitioner Invitation | Primary Integrative Dentistry",
+  title: "Practitioner Invitation",
   description:
     "An exclusive wellness invitation for LA practitioners. Comprehensive oral-systemic consultation.",
   alternates: { canonical: "https://myprimaryid.com/invitation/" },

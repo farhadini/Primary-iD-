@@ -326,7 +326,7 @@ export function AboutPage() {
                     <a href="/blogs/">The Primary Journal</a>
                   </li>
                   <li>
-                    <a href="/five-dimensions/">The Five Dimensions</a>
+                    <a href="/five-dimensions/">The Primary iD</a>
                   </li>
                   <li>
                     <a href="https://www.linkedin.com/in/drgabi" target="_blank" rel="noopener">

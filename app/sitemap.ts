@@ -8,19 +8,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${SITE}/`,                       lastModified: now, changeFrequency: "weekly",  priority: 1.0 },
-    { url: `${SITE}/why-primary/`,           lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/oral-systemic/`,         lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE}/diagnostics/`,           lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE}/about/`,                 lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/new-patient/`,           lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE}/research/`,              lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE}/primary-id-plus/`,       lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE}/five-dimensions/`,       lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE}/second-opinion/`,        lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE}/preventive-care/`,       lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE}/airway-sleep/`,          lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE}/your-mouth-keeps-the-score/`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE}/primaryinnovationlab/`,  lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+
+    { url: `${SITE}/membership/`,            lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE}/clear-aligners/`,        lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE}/emergency-dentist/`,     lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE}/teeth-whitening/`,       lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE}/jaw-pain/`,              lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE}/longevity/`,             lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE}/book/`,                  lastModified: now, changeFrequency: "monthly", priority: 0.8 },
 
     // Legacy SEO preservation
     { url: `${SITE}/dental-implant/`,        lastModified: now, changeFrequency: "monthly", priority: 0.9 },

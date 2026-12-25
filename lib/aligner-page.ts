@@ -15,8 +15,9 @@
 // deployments and in local development, so the team can review the page
 // with the films before anything is decided.
 //
-// `launched` turns on indexing. Leave it false until B1 to B5 are signed off
-// and Farhad approves the page to go live (spec, build note 9).
+// `launched` turns on indexing. It is on from the site build of 25 Dec 2026,
+// which goes live only when Farhad approves the merge (spec, build note 9).
+// B1 to B4 stay hidden until they are signed off.
 // ─────────────────────────────────────────────────────────────────────────
 
 export const IS_REVIEW =
@@ -87,7 +88,7 @@ export function filmOn(id: Film["id"]): boolean {
 }
 
 export const ALIGNER_PAGE = {
-  launched: false,
+  launched: true,
   doorHref: "/book/aligners/", // B5
   // B1: OrthoFX's exact wording and footnote, in writing, or leave null.
   airflexClaim: null as null | { claim: string; footnote: string },

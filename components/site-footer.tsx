@@ -13,27 +13,34 @@ const B = {
 
 const footerLinks = [
   { heading: "Visit", links: [
-    { label: "Book appointment", href: "/book/" },
-    { label: "New patients", href: "/new-patient/" },
+    { label: "Book a visit", href: "/book/" },
+    { label: "Your first visit", href: "/new-patient/" },
     { label: "Membership", href: "/membership/" },
+    { label: "Something hurts", href: "/emergency-dentist/" },
+    { label: "Second opinion", href: "/second-opinion/" },
+    { label: "Already a patient", href: "/book/?way=existing" },
     { label: "Our location", href: "https://maps.app.goo.gl/oQoaV1MrCoMEQ1CS8" },
-    { label: "FAQ", href: "/faq/" },
   ]},
   { heading: "Care", links: [
-    { label: "Preventive care", href: "/book/preventive/" },
-    { label: "Airway & sleep", href: "/book/airway/" },
-    { label: "Cosmetic dentistry", href: "/cosmetic-dentistry/" },
     { label: "Dental implants", href: "/dental-implant/" },
+    { label: "Zirconia implants", href: "/dental-implant/zirconia/" },
+    { label: "Clear aligners", href: "/clear-aligners/" },
+    { label: "Cosmetic dentistry", href: "/cosmetic-dentistry/" },
+    { label: "Teeth whitening", href: "/teeth-whitening/" },
+    { label: "Cleanings and gums", href: "/preventive-care/" },
+    { label: "Snoring and airway", href: "/airway-sleep/" },
+    { label: "Jaw pain and grinding", href: "/jaw-pain/" },
+    { label: "Longevity", href: "/longevity/" },
     { label: "Safe mercury removal", href: "/safe-mercury-removal/" },
-    { label: "Wholistic dentistry", href: "/wholistic-dentistry/" },
+    { label: "Holistic dentistry", href: "/wholistic-dentistry/" },
   ]},
   { heading: "Learn", links: [
-    { label: "Why Primary", href: "/why-primary/" },
-    { label: "Five Dimensions", href: "/five-dimensions/" },
+    { label: "The Primary iD", href: "/five-dimensions/" },
     { label: "Dr. Gabi", href: "/about/" },
-    { label: "Second opinions", href: "/second-opinion/" },
+    { label: "Your mouth and body", href: "/oral-systemic/" },
+    { label: "The book", href: "/your-mouth-keeps-the-score/" },
     { label: "Primary Journal", href: "/blogs/" },
-    { label: "Health assessment", href: "/primary-id/" },
+    { label: "Questions", href: "/faq/" },
     { label: "Primary Innovation Lab", href: "/primaryinnovationlab/" },
   ]},
 ];
@@ -67,10 +74,10 @@ export function SiteFooter({ collective = false }: {
                 style={{ height: 52, width: "auto", filter: "brightness(0) invert(1)" }}
               />
             </div>
-            <p style={{ fontFamily: "Georgia,serif", fontSize: 13, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, maxWidth: 260 }}>
+            <p style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 13, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, maxWidth: 260 }}>
               Integrative dentistry that looks at your whole health picture, not just your teeth.
             </p>
-            <p style={{ fontFamily: "Georgia,serif", fontSize: 12, color: "rgba(255,255,255,0.5)", marginTop: 16 }}>
+            <p style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 12, color: "rgba(255,255,255,0.5)", marginTop: 16 }}>
               11980 San Vicente Blvd, Suite 902<br />
               Los Angeles, CA 90049<br />
               <a href="tel:+13108268260" style={{ color: B.blue, textDecoration: "none" }}>(310) 826-8260</a><br />
@@ -80,9 +87,9 @@ export function SiteFooter({ collective = false }: {
 
           {footerLinks.map(col => (
             <div key={col.heading}>
-              <div style={{ fontFamily: "Georgia,serif", fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.5)", letterSpacing: "0.08em", marginBottom: 16 }}>{col.heading.toUpperCase()}</div>
+              <div style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.5)", letterSpacing: "0.08em", marginBottom: 16 }}>{col.heading.toUpperCase()}</div>
               {[...col.links, ...(collective && col.heading === "Visit" ? [{ label: "The Primary Collective", href: "/collective/" }] : [])].map(link => (
-                <a key={link.label} href={link.href} style={{ display: "block", fontFamily: "Georgia,serif", fontSize: 14, color: "rgba(255,255,255,0.75)", textDecoration: "none", marginBottom: 10, transition: "color 0.2s" }}
+                <a key={link.label} href={link.href} style={{ display: "block", fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 14, color: "rgba(255,255,255,0.75)", textDecoration: "none", marginBottom: 10, transition: "color 0.2s" }}
                   onMouseOver={e => { (e.target as HTMLElement).style.color = B.blue; }}
                   onMouseOut={e => { (e.target as HTMLElement).style.color = "rgba(255,255,255,0.75)"; }}
                 >{link.label}</a>
@@ -92,20 +99,20 @@ export function SiteFooter({ collective = false }: {
         </div>
 
         <div className="r-stack r-gap r-center" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ fontFamily: "Georgia,serif", fontSize: 12, color: "rgba(255,255,255,0.4)" }}>
+          <span style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 12, color: "rgba(255,255,255,0.4)" }}>
             © {new Date().getFullYear()} Gabi Dental Corp dba Primary Integrative Dentistry
           </span>
           <span style={{ display: "flex", gap: 18, alignItems: "center" }}>
-            <a href="/privacy/" style={{ fontFamily: "Georgia,serif", fontSize: 12, color: "rgba(255,255,255,0.55)", textDecoration: "none" }}
+            <a href="/privacy/" style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 12, color: "rgba(255,255,255,0.55)", textDecoration: "none" }}
               onMouseOver={e => { (e.target as HTMLElement).style.color = B.blue; }}
               onMouseOut={e => { (e.target as HTMLElement).style.color = "rgba(255,255,255,0.55)"; }}
             >Privacy Policy</a>
-            <a href="/terms/" style={{ fontFamily: "Georgia,serif", fontSize: 12, color: "rgba(255,255,255,0.55)", textDecoration: "none" }}
+            <a href="/terms/" style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 12, color: "rgba(255,255,255,0.55)", textDecoration: "none" }}
               onMouseOver={e => { (e.target as HTMLElement).style.color = B.blue; }}
               onMouseOut={e => { (e.target as HTMLElement).style.color = "rgba(255,255,255,0.55)"; }}
             >Terms of Service</a>
           </span>
-          <span style={{ fontFamily: "Georgia,serif", fontSize: 12, color: "rgba(255,255,255,0.35)", fontStyle: "italic" }}>
+          <span style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 12, color: "rgba(255,255,255,0.35)", fontStyle: "italic" }}>
             Dr. Tzur Gabi, Founder
           </span>
         </div>

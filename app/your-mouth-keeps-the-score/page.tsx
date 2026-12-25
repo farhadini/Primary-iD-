@@ -479,7 +479,7 @@ export default function BookPage() {
 
               <div className="subnote">Free chapter for early readers · No spam, ever.</div>
               <div className="byline">
-                By <a href="/about/">Dr. Tzur Gabi</a>, functional prosthodontist and founder of Primary Integrative Dentistry. The book behind the <Link href="/five-dimensions/">five-dimension</Link> framework.
+                By <a href="/about/">Dr. Tzur Gabi</a>, prosthodontist and founder of Primary Integrative Dentistry. The book behind the <Link href="/five-dimensions/">five-dimension</Link> framework.
               </div>
             </div>
 
@@ -604,7 +604,7 @@ export default function BookPage() {
                     <div className="cd">One chapter each: what the evidence actually shows, where it's settled, and where it's still emerging.</div>
                   </Link>
                   <Link href="/five-dimensions/" className="c">
-                    <div className="ct">Genetics &amp; Risk · Longevity &amp; Healthspan</div>
+                    <div className="ct">Family history · Longevity &amp; Healthspan</div>
                     <div className="cd">Personalized dentistry and the oral-aging connection: the science behind your Primary iD score.</div>
                   </Link>
                 </div>
@@ -679,12 +679,12 @@ export default function BookPage() {
           <div className="grid">
             <div className="portrait">
               <img src="/images/stories/gabi-with-patient.jpg" alt="Dr. Tzur Gabi smiling in the chair at Primary Integrative Dentistry" loading="lazy" />
-              <div className="tag">Dr. Tzur Gabi<br /><em>Functional prosthodontist</em></div>
+              <div className="tag">Dr. Tzur Gabi<br /><em>Prosthodontist</em></div>
             </div>
             <div>
               <span className="eyebrow">About the author</span>
               <h2>Written from the chair where prevention <em>fails</em>.</h2>
-              <p className="lede">Dr. Gabi is a functional prosthodontist, the specialty that rebuilds mouths after everything upstream has gone wrong.</p>
+              <p className="lede">Dr. Gabi is a prosthodontist, the specialty that rebuilds mouths after everything upstream has gone wrong.</p>
               <p>That vantage point is exactly why he writes about prevention. His daily work is what happens when the early signals go unread for decades. He has mentored thousands of clinicians worldwide and founded Primary Integrative Dentistry to practice a different kind of care: one that starts with your whole health and works backward to your mouth.</p>
               <p>The book is the argument behind that practice, and behind the five-dimension Primary iD framework patients already use in the chair.</p>
               <div className="more"><a href="/about/" className="btn-ghost">Meet Dr. Gabi</a></div>

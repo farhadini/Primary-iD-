@@ -49,7 +49,7 @@ const SERIF = "Georgia, 'Times New Roman', serif"
 const SANS = "var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif"
 
 type Step = { key: string; q: string; help?: string; options: string[] }
-type TrackName = "consult" | "financing"
+export type TrackName = "consult" | "financing" | "aligners"
 type Track = {
   /** pfTrack sent to /api/lead/. "restorative" is the live implants track. */
   pfTrack: string
@@ -59,7 +59,14 @@ type Track = {
   submit: string
   note: string
   done: string
+  /** The page the card sits on, its Primary iD door, and what is being asked for. */
+  page: string
+  pathway: string
+  visit: string
+  reason: string
 }
+
+const IMPLANTS = { page: "dental-implant", pathway: "implants", visit: "Virtual consult", reason: "Something to fix" }
 
 // Bank ids `where`, word for word. Shared by both tracks.
 const WHERE: Step = {
@@ -95,6 +102,7 @@ const TRACKS: Record<TrackName, Track> = {
     submit: "Request my virtual consult",
     note: `Your ${ROLE} will call you to set a time.`,
     done: "to set a time for your virtual consult",
+    ...IMPLANTS,
   },
   financing: {
     pfTrack: "financing",
@@ -116,6 +124,39 @@ const TRACKS: Record<TrackName, Track> = {
     submit: "Show me my options",
     note: `Your ${ROLE} will call you to go through them.`,
     done: "to go through your options with you",
+    ...IMPLANTS,
+  },
+  // /clear-aligners/. The aligner door's own questions and ids, so the lead
+  // route tags them the same way (public/primary-id-app.html, "alignment").
+  aligners: {
+    pfTrack: "alignment",
+    cta: "aligner-questions",
+    steps: [
+      {
+        key: "what",
+        q: "What would you like from straightening?",
+        options: ["A straighter smile, for photos and on camera", "Teeth that moved back after braces", "Getting ready for veneers or crowns", "A bite or wear concern", "Not sure yet"],
+      },
+      {
+        key: "ortho_history",
+        q: "Have you had braces or aligners at any point?",
+        help: "Teeth that have moved before tend to move again, and that changes the plan.",
+        options: ["Never", "As a teenager", "As an adult", "I'm in treatment now"],
+      },
+      {
+        key: "wear_tolerance",
+        q: "Realistically, how much of the day could you wear aligners?",
+        help: "There's no wrong answer. It helps Dr. Gabi plan hours you can keep.",
+        options: ["All day — that's fine", "Evenings and overnight only", "This is why I've put treatment off", "I'm not sure"],
+      },
+    ],
+    submit: "Call me about aligners",
+    note: `Your ${ROLE} will call you to talk it through.`,
+    done: "to talk through aligners and find you a time",
+    page: "clear-aligners",
+    pathway: "aligners",
+    visit: "Aligner consult",
+    reason: "Straighter teeth",
   },
 }
 
@@ -126,12 +167,6 @@ function countIfConsultCard(b: unknown) {
   if (r && r.visit === "Virtual consult" && r.leadSource?.from === "dental-implant" && r.assessmentId) {
     trackConsultSubmitted(r.assessmentId)
   }
-}
-
-// The page and button, plus the campaign tags and ad click IDs: from the
-// address bar, or kept from the page they landed on (lib/click-ids.ts, P1-01 L3).
-function leadSource(cta: string) {
-  return { ...touchForLead(), from: "dental-implant", cta }
 }
 
 export function VirtualConsult({ track = "consult" }: { track?: TrackName }) {
@@ -173,16 +208,16 @@ export function VirtualConsult({ track = "consult" }: { track?: TrackName }) {
       mode: "appt",
       phase: "request",
       assessmentId: assessmentId.current,
-      form: { firstName, mobile, reason: "Something to fix" },
-      visit: "Virtual consult",
+      form: { firstName, mobile, reason: T.reason },
+      visit: T.visit,
       idStatus: "Pathfinder",
-      pathway: "implants",
+      pathway: T.pathway,
       pathfinder: true,
       pfTrack: T.pfTrack,
       pf: answers,
-      leadSource: leadSource(T.cta),
+      leadSource: { ...touchForLead(), from: T.page, cta: T.cta },
       smsConsent: consent
-        ? { given: true, at, version: CONSENT_VER, text: CONSENT_TEXT, source: "/dental-implant/" }
+        ? { given: true, at, version: CONSENT_VER, text: CONSENT_TEXT, source: `/${T.page}/` }
         : { given: false, at, version: CONSENT_VER },
       context: "web",
     }
@@ -192,7 +227,7 @@ export function VirtualConsult({ track = "consult" }: { track?: TrackName }) {
     // (OPS-18 section 4). A held request counts when flush() delivers it.
     let sent = false
     try { await send(body); sent = true } catch { hold(body) }
-    if (sent) trackConsultSubmitted(assessmentId.current)
+    if (sent) countIfConsultCard(body)
     setBusy(false)
     // The patient sees the confirmation either way (G6).
     setWhen(callWindow())

@@ -20,6 +20,21 @@ export type Chapter = {
   answers: { short: string; label: string; score: number; lever: boolean }[]
 }
 
+// The first look on the page: one question from each part. `fine` lists the
+// answers that need nothing more; any other answer says "worth a closer look".
+export const FIRST_LOOK: { name: string; color: string; q: string; options: string[]; fine: number[]; next: string; href: string }[] = [
+  { name: "Oral health", color: "#D4B584", q: "Do your gums bleed when you brush or floss?", options: ["No", "Yes"], fine: [0],
+    next: "Bleeding gums are where we’d start. We’d measure around every tooth at your visit.", href: "/primary-id/?door=preventive&dim=oral" },
+  { name: "Sleep and airway", color: "#7B68EE", q: "Do you often feel tired or sleepy during the day?", options: ["No", "Yes"], fine: [0],
+    next: "We’d ask how you sleep, and look at your airway and jaw at your visit.", href: "/primary-id/?door=airway&dim=sleep" },
+  { name: "Nutrition", color: "#48C28C", q: "How many glasses of water do you drink per day?", options: ["Fewer than 4", "4 to 6", "7 or more"], fine: [1, 2],
+    next: "A dry mouth is harder on teeth and gums. We’d check for that at your visit.", href: "/primary-id/?door=longevity&dim=nutrition" },
+  { name: "Family history", color: "#E8985E", q: "Does heart disease or diabetes run in your family?", options: ["No", "Yes", "Not sure"], fine: [0],
+    next: "Both are linked with gum disease, so we’d watch your gums closely.", href: "/primary-id/?door=longevity&dim=genetics" },
+  { name: "Longevity", color: "#D97757", q: "How many hours do you sleep on most nights?", options: ["Under 6", "6 to 7", "7 or more"], fine: [1, 2],
+    next: "Short sleep is hard on the whole body. We’d ask what gets in the way.", href: "/primary-id/?door=longevity&dim=longevity" },
+]
+
 export const CHAPTERS: Chapter[] = [
   {
     "slug": "oral",
@@ -70,7 +85,7 @@ export const CHAPTERS: Chapter[] = [
     "tells": "Where decay and gum inflammation are most likely to start, so your first visit begins in the right place.",
     "close": "Every other dimension shows up here first.",
     "sources": "Featherstone JDB, J Calif Dent Assoc 2007 · Eke PI et al., J Periodontol 2013 · Slade GD, Community Dent Oral Epidemiol 1997",
-    "href": "/book/preventive/?dim=oral",
+    "href": "/primary-id/?door=preventive&dim=oral",
     "label": "A tooth with the gum line, three pocket depth readings and the bone level",
     "look": [
       {
@@ -196,7 +211,7 @@ export const CHAPTERS: Chapter[] = [
     "tells": "Whether a sleep test is worth a conversation with your physician. The Primary iD does not diagnose a sleep disorder.",
     "close": "Rest starts with how you breathe.",
     "sources": "Chung F et al., Anesthesiology 2008 · Johns MW, Sleep 1991",
-    "href": "/book/airway/?dim=sleep",
+    "href": "/primary-id/?door=airway&dim=sleep",
     "label": "A head in profile with the airway channel, palate and tongue base marked",
     "look": [
       {
@@ -322,7 +337,7 @@ export const CHAPTERS: Chapter[] = [
     "tells": "Which one or two changes would matter most, so any advice is specific to you rather than general.",
     "close": "Everything you eat starts in your mouth.",
     "sources": "Martínez-González MA et al., PLoS One 2012 · Hedrick VE et al., J Am Diet Assoc 2012",
-    "href": "/book/longevity/?dim=nutrition",
+    "href": "/primary-id/?door=longevity&dim=nutrition",
     "label": "A tooth with erosion zones and a timeline of acid exposures",
     "look": [
       {
@@ -448,7 +463,7 @@ export const CHAPTERS: Chapter[] = [
     "tells": "How closely to watch your gums, and how often you should be seen.",
     "close": "Knowing it early is how you get ahead of it.",
     "sources": "Jepsen S et al., J Periodontol 2018 · Nibali L et al., 2019",
-    "href": "/book/longevity/?dim=genetics",
+    "href": "/primary-id/?door=longevity&dim=genetics",
     "label": "A dental arch with the bone level traced across it",
     "look": [
       {
@@ -574,7 +589,7 @@ export const CHAPTERS: Chapter[] = [
     "tells": "Which habit has the most room to move, read alongside your mouth, so what we find there has context.",
     "close": "The basics compound. So does knowing where you stand.",
     "sources": "Lloyd-Jones DM et al., Circulation 2022",
-    "href": "/book/longevity/?dim=longevity",
+    "href": "/primary-id/?door=longevity&dim=longevity",
     "label": "Teeth remaining, with three gaps, above a rising trend line",
     "look": [
       {

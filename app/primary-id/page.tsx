@@ -3,7 +3,7 @@ import { headers } from "next/headers"
 import { SiteNav } from "@/components/site-nav"
 
 export const metadata: Metadata = {
-  title: "Your Primary iD | Primary Integrative Dentistry",
+  title: "Your Primary iD",
   description:
     "A six-minute conversation across five dimensions of your health. Private, and yours to keep.",
   robots: { index: false, follow: false },

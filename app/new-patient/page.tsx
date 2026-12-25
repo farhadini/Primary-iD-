@@ -13,9 +13,9 @@ export const metadata = landingMetadata({
 })
 
 const WAYS = [
-  { way: "insurance", t: "With your insurance", v: "Billed to your PPO plan", p: "The full visit, about an hour: a complete exam, gum measurements, x-rays and a 3D scan. We check your plan before you come." },
-  { way: "member", t: "As a member", v: "$499 a year", p: "The same full visit, included. So are your cleanings, exams, whitening and next year’s scan." },
-  { way: "express", t: "Express Visit", v: "$99", p: "About 40 minutes: photos, a gum check, a focused exam and a plan, with x-rays if you need them. The 3D scan and full treatment plan aren’t included." },
+  { way: "insurance", t: "With your insurance", v: "Billed to your PPO plan", p: "About an hour: a complete exam, gum measurements, x-rays and a 3D scan." },
+  { way: "member", t: "As a member", v: "$499 a year", p: "The same visit, included. So are your cleanings, exams and whitening." },
+  { way: "express", t: "Express Visit", v: "$99", p: "About 40 minutes: photos, a gum check and a focused exam, with x-rays if you need them. No 3D scan or full treatment plan." },
 ]
 
 const STEPS = [
@@ -52,7 +52,7 @@ export default function NewPatientPage() {
             </div>
             <p className="proof"><i aria-hidden="true">★★★★★</i> 4.9 from 442+ patients on Google</p>
           </div>
-          <div className="pic"><img className="ph" src="/images/stories/gabi-with-patient.jpg" alt="Dr. Gabi laughing with a patient over a tablet" style={{ objectPosition: "60% 50%" }} fetchPriority="high" /></div>
+          <div className="pic"><img className="ph" src="/images/stories/gabi-with-patient.jpg" alt="Dr. Gabi laughing with a patient over a tablet" style={{ objectPosition: "42% 50%" }} fetchPriority="high" /></div>
         </div>
       </section>
 

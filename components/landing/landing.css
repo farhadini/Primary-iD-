@@ -196,6 +196,7 @@
 }
 .lp .top .ph {
   display: block;
+  max-width: none;
   width: calc(100% + 56px);
   height: calc(100% + 96px);
   margin: -48px -56px -48px 0;
@@ -378,6 +379,13 @@
   max-height: 480px;
   object-fit: contain;
   object-position: 50% 100%;
+}
+.lp .who img.photo {
+  height: 100%;
+  max-height: none;
+  min-height: 440px;
+  object-fit: cover;
+  object-position: 50% 20%;
 }
 .lp .who .dx {
   align-self: center;
@@ -630,8 +638,10 @@
   gap: 0 20px;
   padding: 8px 24px;
 }
-.lp .cal .bar b {
+.lp .cal .bar h1 {
+  margin: 0;
   font: 600 15px/1.3 var(--sans);
+  letter-spacing: 0;
 }
 .lp .cal .frame {
   position: relative;
@@ -807,6 +817,28 @@
     height: 200px;
     object-fit: contain;
   }
+  .lp .who img.photo {
+    height: 230px;
+    min-height: 0;
+  }
+  .lp .ans.idle {
+    display: none;
+  }
+  .lp .ask .acts {
+    margin-top: 4px;
+  }
+  .lp .rf .opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lp .rf .opt {
+    width: auto;
+    min-height: 44px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 14.5px;
+  }
   .lp blockquote {
     margin-top: 16px !important;
     font-size: 17.5px;
@@ -877,5 +909,19 @@
   .lp .way .pr {
     margin-top: 2px;
     font-size: 18px;
+  }
+}
+
+/* Laptop: a photo fills its side of the first card, whatever its shape. */
+@media (min-width: 761px) {
+  .lp .top .pic:has(.ph) {
+    position: relative;
+    align-self: stretch;
+    min-height: 440px;
+  }
+  .lp .top .ph {
+    position: absolute;
+    top: 0;
+    left: 0;
   }
 }

@@ -111,7 +111,7 @@ export function LandingPage({ page: p }: { page: Landing }) {
 
       <section className="who">
         <div>
-          <img src={p.who.image ?? "/home/gabi.webp"} alt="Dr. Tzur Gabi" loading="lazy" />
+          <img className={p.who.image ? "photo" : undefined} src={p.who.image ?? "/home/gabi.webp"} alt="Dr. Tzur Gabi" loading="lazy" />
           <div className="dx">
             <h2><Head h={p.who.h} /></h2>
             <p>{p.who.p}</p>

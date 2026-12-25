@@ -3,6 +3,7 @@ import { ServiceSchema, FAQPageSchema } from "@/components/schema"
 import MobileStickyCTA from "@/components/mobile-sticky-cta"
 import { YouTubeFacade } from "@/components/youtube-facade"
 import { AlignerFilm } from "@/components/aligner-page/aligner-film"
+import { VirtualConsult } from "@/components/virtual-consult"
 import { SmileCases } from "@/components/aligner-page/smile-cases"
 import { AlignerComparison } from "@/components/aligner-page/comparison"
 import { ALIGNER_PAGE, FILMS, filmOn, GOOGLE, PHONE, IS_REVIEW } from "@/lib/aligner-page"
@@ -47,7 +48,8 @@ function faqItems() {
 }
 
 export default function ClearAlignersPage() {
-  const door = ALIGNER_PAGE.doorHref
+  const door = ALIGNER_PAGE.doorHref // the full question flow, for a smile picked on the page
+  const ask = "#ask" // the same three questions, asked here
   const quick = ALIGNER_PAGE.showQuickToBringBack
   const faq = faqItems()
   return (
@@ -69,7 +71,7 @@ export default function ClearAlignersPage() {
           </Link>
           <div className="al-header-actions">
             <a href={PHONE.href} className="al-header-phone">{PHONE.display}</a>
-            <a href={door} className="al-btn-sm">See if aligners suit you</a>
+            <a href={ask} className="al-btn-sm">See if aligners suit you</a>
           </div>
         </div>
       </header>
@@ -83,9 +85,9 @@ export default function ClearAlignersPage() {
             <p className="al-lead-serif">Photos you don&rsquo;t retake. Laughing on camera. Your own teeth, straighter.</p>
             <p style={{ margin: 0, maxWidth: "34em" }}>Clear aligners planned by Dr. Tzur Gabi, a prosthodontist who designs the whole smile, then looks after it at your visits for years.</p>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12, marginTop: 4 }}>
-              <a href={door} className="al-btn">See if aligners are right for you</a>
+              <a href={ask} className="al-btn">See if aligners are right for you</a>
               <a href={PHONE.href} className="al-btn-ghost">Call {PHONE.display}</a>
-              <span style={{ fontSize: 12.5 }}>Three questions &middot; About a minute &middot; A person from our team calls you back</span>
+              <span style={{ fontSize: 12.5 }}>Three questions, then a person from our team calls you</span>
               {filmOn("journey") && (
                 <a href="#how" className="al-watch">
                   <span aria-hidden="true" className="al-watch-dot"><svg width="10" height="11" viewBox="0 0 20 22"><path d="M4 2l14 9-14 9z" fill="#0E2240" /></svg></span>
@@ -175,8 +177,8 @@ export default function ClearAlignersPage() {
       <section id="stories" className="al-sec al-line">
         <div className="al-wrap" style={{ display: "flex", flexDirection: "column", gap: 32 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 14, maxWidth: 760 }}>
-            <div className="al-eyebrow">Smile stories</div>
-            <h2 className="al-h2">Straightened here, <em>in their words.</em></h2>
+            <div className="al-eyebrow">From our patients</div>
+            <h2 className="al-h2">What patients say <em>about Dr. Gabi.</em></h2>
           </div>
           <div className="al-cards3">
             {REVIEWS.map((r) => (
@@ -329,13 +331,13 @@ export default function ClearAlignersPage() {
         </div>
       </section>
 
-      {/* ── 9. Primary iD, powered by OrthoFX: five differences and a price ── */}
+      {/* ── 9. Primary iD, powered by OrthoFX: five differences ── */}
       <section id="compare" className="al-sec al-line">
         <div className="al-wrap" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div className="al-eyebrow">Clear aligners</div>
           <h2 className="al-h2" style={{ maxWidth: "18ch" }}>Primary iD, <em>powered by OrthoFX.</em></h2>
-          <p style={{ margin: 0, maxWidth: "58ch" }}>Five differences and a price. Go deeper on any row for what sits behind it.</p>
-          <AlignerComparison review={IS_REVIEW} />
+          <p style={{ margin: 0, maxWidth: "58ch" }}>Five differences. Go deeper on any row for what sits behind it.</p>
+          <AlignerComparison review={IS_REVIEW} prices={ALIGNER_PAGE.fees !== null} />
         </div>
       </section>
 
@@ -379,13 +381,16 @@ export default function ClearAlignersPage() {
         </div>
       </section>
 
-      {/* ── 12. The ask ── */}
-      <section id="ask" className="al-sec al-wash">
-        <div className="al-wrap" style={{ maxWidth: 860, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 20 }}>
-          <h2 className="al-h2" style={{ fontSize: "clamp(34px, 4.4vw, 52px)" }}>A smile you&rsquo;ll <em>want to show.</em></h2>
-          <p style={{ margin: 0, maxWidth: "34em" }}>Three short questions, then a person from our team calls you within one business hour.</p>
-          <a href={door} className="al-btn">See if aligners are right for you</a>
-          <a href={PHONE.href} className="al-link">Or call {PHONE.display}</a>
+      {/* ── 12. The ask: the three questions, on the page ── */}
+      <section id="ask" className="al-sec al-wash" style={{ scrollMarginTop: 60 }}>
+        <div className="al-wrap al-two">
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 16 }}>
+            <h2 className="al-h2">See if aligners <em>are right for you.</em></h2>
+            <p style={{ margin: 0, maxWidth: "34em" }}>Answer three short questions and leave your number. A person from our team calls you to talk it through.</p>
+            <a href={PHONE.href} className="al-link">Or call {PHONE.display}</a>
+            <a href="/book/cosmetic/" className="al-link">Or pick a time for a first visit</a>
+          </div>
+          <VirtualConsult track="aligners" />
         </div>
       </section>
 
@@ -395,12 +400,15 @@ export default function ClearAlignersPage() {
             <span style={{ fontWeight: 700, fontSize: 16, color: "#0E2240" }}>Primary Integrative Dentistry</span>
             <span>11980 San Vicente Blvd, Suite 902, Los Angeles, CA 90049</span>
             <a href={PHONE.href} style={{ color: "#0E2240" }}>{PHONE.display}</a>
+            <span style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", marginTop: 6 }}>
+              {[["Teeth whitening", "/teeth-whitening/"], ["Cosmetic dentistry", "/cosmetic-dentistry/"], ["Membership", "/membership/"], ["Your first visit", "/new-patient/"]].map(([t, h]) => <a key={h} href={h} style={{ color: "#0E2240" }}>{t}</a>)}
+            </span>
           </div>
           <p style={{ margin: 0, fontSize: 12, lineHeight: 1.6 }}>The Primary iD is a risk-and-opportunity assessment. It is directional, not a diagnosis. AirFlex and HyperElastic are trademarks of OrthoFX. People shown are models unless named as patients.</p>
         </div>
       </footer>
 
-      <MobileStickyCTA bookHref={door} bookLabel="See if aligners suit you" />
+      <MobileStickyCTA bookHref={ask} bookLabel="See if aligners suit you" />
     </main>
   )
 }

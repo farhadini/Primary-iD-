@@ -39,7 +39,7 @@ export default function PrimaryIdDimensions() {
         <IdDeck />
 
         <div className="after">
-          <a className="cta" href="/book/">Build your Primary iD →</a>
+          <a className="cta" href="/primary-id/">Build your Primary iD →</a>
           <p className="disc">Your Primary iD is directional. It is not a diagnosis, and it is not a measure of biological age.</p>
         </div>
       </div>

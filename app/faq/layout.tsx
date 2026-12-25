@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 export const metadata: Metadata = {
-  title: "FAQ | Primary Integrative Dentistry",
+  title: "Questions About Visits, Insurance and Membership",
   description:
     "Answers to the most common questions about integrative dentistry, insurance, membership, the first visit, and the Primary iD framework.",
   alternates: { canonical: "https://myprimaryid.com/faq/" },

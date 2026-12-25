@@ -98,7 +98,7 @@ export function Booking({ door }: { door?: string }) {
     return (
       <div className="cal" ref={top}>
         <div className="bar">
-          <b>{view === "existing" ? "Welcome back" : WAYS.find((w) => w.way === view)?.name}</b>
+          <h1>{view === "existing" ? "Welcome back" : WAYS.find((w) => w.way === view)?.name}</h1>
           <button type="button" className="txt" onClick={() => go("choose")}>Change</button>
         </div>
         <div className="frame">
@@ -112,6 +112,7 @@ export function Booking({ door }: { door?: string }) {
         </div>
         <div className="after">
           <button type="button" className="txt" onClick={() => { setView("booked"); window.scrollTo({ top: 0 }) }}>I’ve booked. What’s next?</button>
+          <a className="txt" href={src} target="_blank" rel="noopener">Open the calendar in a new page</a>
           <a className="txt" href={TEL}>No time that works? Call us</a>
         </div>
       </div>

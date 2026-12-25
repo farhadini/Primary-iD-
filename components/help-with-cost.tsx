@@ -30,7 +30,6 @@ import { ScholarshipYear } from "@/components/scholarship-year"
 const MEMBER_ROWS = [
   { name: "A 3D scan (CBCT) of both jaws, every year", why: "So the plan is built on what the bone looks like." },
   { name: "The member rate on implant treatment", why: "Confirmed in writing before anything is scheduled." },
-  { name: "Cleanings as often as your mouth needs, with the exam each time", why: "To keep implants healthy." },
 ]
 
 export function HelpWithCost({ consultHref }: { consultHref: string }) {
@@ -73,6 +72,8 @@ export function HelpWithCost({ consultHref }: { consultHref: string }) {
           ))}
         </dl>
 
+        <details className="hwc-more">
+        <summary>What is and isn’t included</summary>
         <div className="hwc-inc">
           <p>
             <em>Included</em>
@@ -83,6 +84,7 @@ export function HelpWithCost({ consultHref }: { consultHref: string }) {
             Implant and other treatment, lab fees and tests. These are billed at the member rate.
           </p>
         </div>
+        </details>
         <p className="hwc-not">Membership is not insurance and does not pay for treatment.</p>
         <Link href="/membership/" className="hwc-link">
           See everything in the membership →
@@ -120,6 +122,10 @@ export function HelpWithCost({ consultHref }: { consultHref: string }) {
         .hwc-rows dt { font-family: var(--hwc-serif); font-size: 18px; line-height: 1.3; color: #0E2240; margin: 0 0 3px; }
         .hwc-rows dd { font-family: var(--hwc-sans); font-size: 14.5px; line-height: 1.55; color: #3a4a66; margin: 0; }
 
+        .hwc-more { margin: 0 0 14px; }
+        .hwc-more summary { font-family: var(--hwc-sans); font-size: 14.5px; font-weight: 600; color: #0E2240; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+        .hwc-more summary::after { content: "+"; margin-left: auto; font-size: 20px; font-weight: 400; }
+        .hwc-more[open] summary::after { content: "−"; }
         .hwc-inc { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 0 0 14px; }
         .hwc-inc p { font-family: var(--hwc-sans); font-size: 13px; line-height: 1.6; color: #3a4a66; margin: 0; }
         .hwc-inc em { display: block; font-family: var(--hwc-serif); font-style: italic; font-size: 14px; color: #0E2240; margin-bottom: 3px; }

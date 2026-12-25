@@ -137,7 +137,7 @@ const MEET_DOCTOR_VIDEO = { id: "6-PaAY5zcsI", title: "Meet Dr. Gabi", poster: "
 // already published on /about/. Nothing here compares him to other dentists.
 const DOCTOR_FACTS = [
   { head: "Prosthodontist", body: "One of the dental specialties recognized by the American Dental Association. It takes three or more years of training after dental school, focused on replacing and rebuilding teeth." },
-  { head: "25+ years", body: "Of full-arch work, including All-on-4, All-on-6 and zygomatic implants." },
+  { head: "In practice here since 2012", body: "Full-arch work here includes All-on-4, All-on-6 and zygomatic implants." },
   { head: "One doctor, start to finish", body: "He plans your case and does the surgery himself. You are not handed from one office to another." },
   { head: "He teaches it", body: "For more than fifteen years he has taught other dentists how to handle complex restorative cases, in the U.S. and abroad." },
 ]
@@ -290,7 +290,7 @@ const HERO: Record<ImplantVariant, { eyebrow: string; h1: string; h1em: string; 
     h1: "Get back ",
     h1em: "the things you miss.",
     lead1: "Steak. Laughing without covering your mouth. Teeth that stay in at night.",
-    lead2: "Fixed full-arch implants, planned and placed by Dr. Gabi, a prosthodontist with 25+ years of this work.",
+    lead2: "Fixed full-arch implants, planned and placed by Dr. Gabi, a prosthodontist in practice here since 2012.",
     url: "https://myprimaryid.com/dental-implant/",
     crumb: "Dental Implants & Full Arch",
   },
@@ -299,7 +299,7 @@ const HERO: Record<ImplantVariant, { eyebrow: string; h1: string; h1em: string; 
     h1: "Zirconia implants, ",
     h1em: "planned around your health.",
     lead1: "Zirconia is a white ceramic, for a metal-free implant. Titanium is the other choice, and we go through both with you.",
-    lead2: "Planned and placed by Dr. Gabi, a prosthodontist with 25+ years of this work. We test for sensitivities when there is a reason to.",
+    lead2: "Planned and placed by Dr. Gabi, a prosthodontist in practice here since 2012. We test for sensitivities when there is a reason to.",
     url: "https://myprimaryid.com/dental-implant/zirconia/",
     crumb: "Zirconia Implants",
   },
@@ -753,6 +753,32 @@ export function ImplantPage({ variant = "full-arch" }: { variant?: ImplantVarian
         </div>
       </section>
 
+      {/* GET STARTED: the one place the page asks for something. One card, two
+          ways in (about my teeth, about paying for it). Right after
+          cost, because that is when people decide. */}
+      <section id="virtual-consult" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
+        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+          <div className="anchor-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1.05fr", gap: 64, alignItems: "center" }}>
+            <div>
+              <p className="eb" style={eyebrow}>Get started</p>
+              <h2 style={{ ...h2, margin: "0 0 24px" }}>
+                Start with a <em style={em}>complimentary virtual consult.</em>
+              </h2>
+              <p style={{ ...lead, margin: "0 0 20px" }}>
+                It is a 15-minute video call with your iD Guide. Ask about your options, what the process involves, or how to pay for it. If cost is the main thing on your mind, start there.
+              </p>
+              <p style={{ ...lead, margin: "0 0 20px" }}>
+                It is not an exam, so it does not replace a visit with Dr. Gabi. We never ask for your Social Security number or your income here.
+              </p>
+              <p style={small}>
+                Prefer the phone? Call us at <a href={PHONE_HREF} style={{ color: T.navy, fontWeight: 700 }}>{PHONE_DISPLAY}</a>.
+              </p>
+            </div>
+            <ConsultStart />
+          </div>
+        </div>
+      </section>
+
       {/* AM I A CANDIDATE: the four things Dr. Gabi asks before he plans */}
       <section id="candidate" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
@@ -827,31 +853,6 @@ export function ImplantPage({ variant = "full-arch" }: { variant?: ImplantVarian
         </div>
       </section>
 
-      {/* GET STARTED: the one place the page asks for something. One card, two
-          ways in (about my teeth, about paying for it). Not wired yet. */}
-      <section id="virtual-consult" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          <div className="anchor-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1.05fr", gap: 64, alignItems: "center" }}>
-            <div>
-              <p className="eb" style={eyebrow}>Get started</p>
-              <h2 style={{ ...h2, margin: "0 0 24px" }}>
-                Start with a <em style={em}>complimentary virtual consult.</em>
-              </h2>
-              <p style={{ ...lead, margin: "0 0 20px" }}>
-                It is a 15-minute video call with your iD Guide. Ask about your options, what the process involves, or how to pay for it. If cost is the main thing on your mind, start there.
-              </p>
-              <p style={{ ...lead, margin: "0 0 20px" }}>
-                It is not an exam, so it does not replace a visit with Dr. Gabi. We never ask for your Social Security number or your income here.
-              </p>
-              <p style={small}>
-                Prefer the phone? Call us at <a href={PHONE_HREF} style={{ color: T.navy, fontWeight: 700 }}>{PHONE_DISPLAY}</a>.
-              </p>
-            </div>
-            <ConsultStart />
-          </div>
-        </div>
-      </section>
-
       {/* COMPARING OFFICES: seven questions to ask anywhere, then the second opinion */}
       <section id="compare" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
@@ -885,7 +886,7 @@ export function ImplantPage({ variant = "full-arch" }: { variant?: ImplantVarian
                 Many of our full-arch patients come to us with a plan from another office. Dr. Gabi will go through it with you and tell you what he agrees with, what he would do differently, and why. Sometimes the first plan is the right one, and he will say so.
               </p>
             </div>
-            <a href="/book/second-opinion/" style={{ ...btn, ...ghost }}>
+            <a href="/second-opinion/" style={{ ...btn, ...ghost }}>
               Bring your treatment plan for a second opinion →
             </a>
           </div>
@@ -934,7 +935,7 @@ export function ImplantPage({ variant = "full-arch" }: { variant?: ImplantVarian
               </p>
               <p style={{ fontFamily: SANS, fontSize: 13.5, lineHeight: 1.6, color: T.onNavy, margin: 0, maxWidth: "56ch" }}>
                 The virtual consult is about 15 minutes with your iD Guide. Already have a treatment plan?{" "}
-                <a href="/book/second-opinion/" style={{ color: "#FFFFFF", textUnderlineOffset: 3 }}>Bring it in for a second opinion</a>.
+                <a href="/second-opinion/" style={{ color: "#FFFFFF", textUnderlineOffset: 3 }}>Bring it in for a second opinion</a>.
               </p>
             </div>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>

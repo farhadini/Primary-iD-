@@ -1,18 +1,12 @@
-import type { Metadata } from "next"
-export const metadata: Metadata = {
-  title: "The Five Dimensions | Primary iD",
+import { landingMetadata } from "@/lib/landing/metadata"
+
+export const metadata = landingMetadata({
+  slug: "five-dimensions",
+  title: "The Primary iD: Five Parts of Your Health",
   description:
-    "One mouth. Five dimensions of you: oral health, sleep and airway, nutrition, family history and longevity. Forty questions, about six minutes, read by Dr. Gabi before your first visit.",
-  alternates: { canonical: "https://myprimaryid.com/five-dimensions/" },
-  openGraph: {
-    title: "The Five Dimensions | Primary iD",
-    description: "Five dimensions of your health, read from your mouth. About six minutes. Directional, not a diagnosis.",
-    url: "https://myprimaryid.com/five-dimensions/",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "The Five Dimensions | Primary iD",
-    description: "Five dimensions of your health, read from your mouth. About six minutes. Directional, not a diagnosis.",
-  },
+    "The Primary iD is a short set of questions about your mouth, sleep, food, family history and habits. See where to start before you meet Dr. Gabi in Brentwood.",
+})
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return children
 }
-export default function Layout({ children }: { children: React.ReactNode }) { return children }

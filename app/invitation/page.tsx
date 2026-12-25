@@ -584,12 +584,12 @@ export default function PrimaryInvitationPage() {
                   },
                   { name: "Nutrition", desc: "Dietary impact on health", status: "Optimal", color: "emerald" },
                   {
-                    name: "Genetics & Microbiome",
-                    desc: "Your biological blueprint",
+                    name: "Family History",
+                    desc: "What runs in your family",
                     status: "Optimal",
                     color: "emerald",
                   },
-                  { name: "Lifestyle", desc: "Stress, habits, daily patterns", status: "Average", color: "amber" },
+                  { name: "Longevity", desc: "Stress, habits, daily patterns", status: "Average", color: "amber" },
                 ].map((dim, i) => (
                   <div key={i} className="flex items-center gap-4 py-3.5 border-b border-slate-100 last:border-0">
                     <div
@@ -703,8 +703,8 @@ export default function PrimaryInvitationPage() {
                 <div>
                   <h4 className="text-lg font-semibold text-white mb-2">Primary iD Assessment</h4>
                   <p className="text-sm text-white/60">
-                    Comprehensive assessment across five dimensions: Oral Health, Sleep & Airway, Nutrition, Genetics &
-                    Microbiome, and Lifestyle.
+                    Comprehensive assessment across five dimensions: Oral Health, Sleep & Airway, Nutrition,
+                    Family History, and Longevity.
                   </p>
                 </div>
               </div>

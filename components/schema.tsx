@@ -20,7 +20,7 @@ const PRACTICE = {
   telephone: "+1-310-826-8260",
   email: "hello@myprimaryid.com",
   description:
-    "Integrative, whole-body dentistry in Los Angeles. Functional prosthodontics, airway-centered care, biocompatible materials, and the Primary iD oral-systemic scoring framework.",
+    "Integrative dentistry in Brentwood, Los Angeles: preventive, cosmetic, implant and airway care, with the Primary iD.",
   priceRange: "$$$",
   address: {
     "@type": "PostalAddress",
@@ -105,7 +105,7 @@ export function PhysicianSchema() {
     name: "Tzur Gabi",
     honorificPrefix: "Dr.",
     honorificSuffix: "DMD",
-    jobTitle: "Functional Prosthodontist",
+    jobTitle: "Prosthodontist",
     medicalSpecialty: "Dentistry",
     worksFor: { "@id": `${SITE_URL}/#dentist` },
     url: `${SITE_URL}/about/`,
@@ -114,7 +114,7 @@ export function PhysicianSchema() {
       // TODO(farhad): add LinkedIn, Google Scholar, professional society pages
     ],
     description:
-      "Dr. Tzur Gabi is a functional prosthodontist with 25+ years of experience in biocompatible, airway-centered, whole-body dentistry. Founder of Primary Integrative Dentistry in Los Angeles.",
+      "Dr. Tzur Gabi is a prosthodontist in practice in Brentwood since 2012, looking after the mouth as part of the whole body. Founder of Primary Integrative Dentistry in Los Angeles.",
   }
   return <JsonLd data={data} />
 }
