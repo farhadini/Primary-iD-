@@ -939,23 +939,26 @@
   }
 
   // B1: a call window that is true for this hour and day, in Los Angeles.
-  // Mon–Thu 9–6, Fri 9–5. Holidays are not known here.
-  function laNow(){
+  // Mon–Thu 9–6, Fri 9–5. Closed days are month-day; keep the same list in
+  // lib/call-request.ts.
+  var CLOSED=["12-25","01-01"];
+  function laDay(d){
     var p={};
-    try{ new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",weekday:"short",hour:"numeric",minute:"numeric",hour12:false})
-      .formatToParts(new Date()).forEach(function(x){ p[x.type]=x.value; }); }catch(e){}
-    return { d:p.weekday||"", h:(parseInt(p.hour,10)||0)%24, m:parseInt(p.minute,10)||0 };
+    try{ new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",weekday:"short",month:"2-digit",day:"2-digit",hour:"numeric",minute:"numeric",hour12:false})
+      .formatToParts(d).forEach(function(x){ p[x.type]=x.value; }); }catch(e){}
+    var k=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday||"");
+    return { k:k, open:k>=1&&k<=5&&CLOSED.indexOf(p.month+"-"+p.day)<0, mins:((parseInt(p.hour,10)||0)%24)*60+(parseInt(p.minute,10)||0) };
   }
-  function callWindow(){
-    var t=laNow(), order=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], k=order.indexOf(t.d), mins=t.h*60+t.m;
-    if(k>=1 && k<=5){
-      var close=(k===5?17:18)*60;
-      if(mins>=540 && mins<=close-30) return "within the next hour";
-      if(mins<540) return "this morning, after 9 AM";
+  function callWindow(now){
+    now=now||new Date();
+    var t=laDay(now), at=function(n){ return laDay(new Date(now.getTime()+n*864e5)); };
+    if(t.k<0) return "on the next business morning";
+    if(t.open){
+      if(t.mins>=540 && t.mins<=(t.k===5?17:18)*60-30) return "within the next hour";
+      if(t.mins<540) return "this morning, after 9 AM";
     }
-    if(k<0) return "on the next business morning";
-    var n=k, step=0; do{ n=(n+1)%7; step++; } while(n===0||n===6);
-    return step===1 ? "tomorrow morning, after 9 AM" : "on "+["","Monday","Tuesday","Wednesday","Thursday","Friday"][n]+" morning, after 9 AM";
+    var step=1; while(step<7 && !at(step).open) step++;
+    return step===1 ? "tomorrow morning, after 9 AM" : "on "+["","Monday","Tuesday","Wednesday","Thursday","Friday"][at(step).k]+" morning, after 9 AM";
   }
 
   // P1-04: in pain now. Required, except on the pain track. Marks the request urgent.

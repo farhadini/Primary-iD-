@@ -6,6 +6,7 @@
  * the server and works without scripts, except the film and the logo fallback.
  */
 import { SiteNav } from "@/components/site-nav"
+import { getCollectivePage } from "@/components/collective/people"
 import { SiteFooter } from "@/components/site-footer"
 import { YouTubeFacade } from "@/components/youtube-facade"
 import { PartnerLogo } from "./partner-logo"
@@ -358,7 +359,7 @@ export function AboutPage() {
           </section>
         </main>
       </div>
-      <SiteFooter collective />
+      <SiteFooter collective={getCollectivePage() !== null} />
     </>
   )
 }
