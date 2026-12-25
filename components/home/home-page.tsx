@@ -636,7 +636,7 @@ export function HomePage() {
                 </h2>
                 <p>
                   That means looking after your mouth as part of your whole body. Dr. Tzur Gabi is a
-                  prosthodontist with more than 25 years in practice, and has taught thousands of other
+                  prosthodontist, in practice in Brentwood since 2012, and has taught thousands of other
                   dentists.
                 </p>
                 <blockquote>“You don’t restore a mouth the way you fix a car part.”</blockquote>
