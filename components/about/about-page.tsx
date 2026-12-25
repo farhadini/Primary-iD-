@@ -111,7 +111,9 @@ export function AboutPage() {
           </section>
 
           <section className="idea" aria-labelledby="idea">
-            <img src="/about/dr-gabi-in-the-chair.webp" width={810} height={900} alt="Dr. Gabi talking through a plan at Primary" loading="lazy" />
+            <div className="vid">
+              <YouTubeFacade id="6-PaAY5zcsI" title="Meet Dr. Gabi" poster="/images/stories/gabi-with-patient.jpg" />
+            </div>
             <div>
               <h2 id="idea">
                 We built one healthcare system for the body and another for the mouth.{" "}
@@ -254,7 +256,7 @@ export function AboutPage() {
               <h2 id="tr">
                 A specialist trained to <em>rebuild whole mouths.</em>
               </h2>
-              <YouTubeFacade id="6-PaAY5zcsI" title="Meet Dr. Gabi" poster="/images/stories/gabi-with-patient.jpg" />
+              <img src="/about/dr-gabi-in-the-chair.webp" width={810} height={900} alt="Dr. Gabi talking through a plan at Primary" loading="lazy" />
             </div>
             <ol className="yrs">
               {TRAINING.map((t) => (
