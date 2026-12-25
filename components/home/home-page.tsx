@@ -39,10 +39,13 @@ export function HomePage() {
                 <a className="pill" href="/book/">
                   Book a visit
                 </a>
-                <a href="/primary-id/">Build your Primary iD</a>
+                <a href="/five-dimensions/">See how the Primary iD works</a>
               </div>
             </div>
           </div>
+          <a className="pain" href="tel:+13108268260">
+            <span>In pain today?</span> <u>Call us now</u> <b>(310) 826-8260</b>
+          </a>
           <section className="rev" aria-labelledby="rv">
             <h2 id="rv">
               Rated <em>4.9 by 442+</em> patients on Google.
@@ -512,18 +515,21 @@ export function HomePage() {
             <div className="ways">
               <h3>
                 Three ways <em>to come in.</em>
+                <a className="tl" href="/new-patient/">
+                  See what a first visit includes
+                </a>
               </h3>
-              <a href="/book/">
+              <a href="/book/?way=insurance">
                 <b>With your insurance</b>
                 <p>We take PPO plans. The full visit is billed to your plan.</p>
                 <u>Book with insurance</u>
               </a>
-              <a href="/book/">
+              <a href="/book/?way=member">
                 <b>As a member, $499 a year</b>
                 <p>The full visit and 3D scan are included, with unlimited cleanings and exams.</p>
                 <u>Book as a member</u>
               </a>
-              <a href="/book/">
+              <a href="/book/?way=express">
                 <b>Express Visit, $99</b>
                 <p>
                   Photos, a gum check and time with Dr. Gabi, with x-rays if you need them. The 3D scan isn’t

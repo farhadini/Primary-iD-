@@ -128,7 +128,13 @@
     /* hero */
     .hero {
       min-height: 0;
-      height: var(--scr);
+      height: calc(var(--scr) - 52px);
+    }
+    .pain {
+      min-height: 52px;
+    }
+    .pain b {
+      display: none;
     }
 
     /* reviews */
@@ -360,7 +366,7 @@
       min-height: 40px;
       font-size: 14px;
     }
-    #sum .first button {
+    #sum .first :is(button, a) {
       grid-template-columns: 44px minmax(0, 1fr) 16px;
       gap: 0 12px;
       padding: 6px 0;
@@ -647,7 +653,11 @@
       font-size: clamp(25px, 7.2vw, 30px);
       padding: 0 4px 4px;
     }
-    .ways a {
+    .ways h3 .tl {
+      margin-top: 6px;
+      padding: 6px 0;
+    }
+    .ways > a {
       padding: 14px 18px 12px;
     }
     .ways p {
@@ -856,7 +866,7 @@
       padding-block: 12px 4px;
       gap: 5px;
     }
-    #sum .first button {
+    #sum .first :is(button, a) {
       padding: 4px 0;
     }
     #sum .first img {
@@ -875,6 +885,9 @@
 /* The smallest iPhones (SE): the same screens with less on each. */
 @media (max-width: 760px) and (orientation: portrait) and (max-device-height: 700px) {
   .hp {
+    .ways h3 .tl {
+      display: none;
+    }
     .open .play:not([hidden]) {
       grid-template-rows: minmax(150px, 1fr) 292px;
     }
