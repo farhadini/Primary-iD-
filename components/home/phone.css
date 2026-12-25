@@ -30,6 +30,7 @@
    steps and cards are swiped. Loaded after home.css. */
 .hp .dots,
 .hp .turn,
+.hp .brief,
 .hp .shrt {
   display: none;
 }
@@ -515,6 +516,13 @@
     .side h3 {
       font-size: 22px;
       margin: 0 0 6px;
+    }
+    .brief {
+      display: block;
+      margin: 0 0 6px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--soft);
     }
     .rows {
       margin: 0;

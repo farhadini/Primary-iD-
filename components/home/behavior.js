@@ -599,6 +599,8 @@ export function initHome() {
         "People with gum disease have heart disease more often. The link is well established. Whether one causes the other isn’t proven.",
         "Your gums around every tooth, your blood pressure and your family history.",
         "Gum care here, and a yearly longevity consultation with membership.",
+        // Phones leave the longer explanation out, so the limit of the claim is said here.
+        "It isn’t proven that one causes the other.",
       ],
       [
         "Gut",
@@ -718,10 +720,10 @@ export function initHome() {
   }
   function stop(i) {
     here = i
-    const [n, x, y, col, h, t, a, b] = S[i]
+    const [n, x, y, col, h, t, a, b, brief] = S[i]
     document.querySelectorAll(".stop").forEach((e, j) => e.setAttribute("aria-pressed", j === i))
     $("#info").innerHTML =
-      `<p class="dim" style="--c:${col}"><span class="dot"></span>${n}</p><h3>${h}</h3><p class="x">${t}</p><dl class="rows"><div><dt>What we read</dt><dd>${a}</dd></div><div><dt>Who can help here</dt><dd>${who(b)}</dd></div></dl><div class="acts" style="margin-top:22px"><a class="pill" href="${BOOK}">Book your first visit</a><button class="pill o" data-o="${(i + 1) % 6}">Next: ${S[(i + 1) % 6][0].toLowerCase()}</button><span class="dots" aria-hidden="true">${S.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</span></div>`
+      `<p class="dim" style="--c:${col}"><span class="dot"></span>${n}</p><h3>${h}</h3><p class="x">${t}</p>${brief ? `<p class="brief">${brief}</p>` : ""}<dl class="rows"><div><dt>What we read</dt><dd>${a}</dd></div><div><dt>Who can help here</dt><dd>${who(b)}</dd></div></dl><div class="acts" style="margin-top:22px"><a class="pill" href="${BOOK}">Book your first visit</a><button class="pill o" data-o="${(i + 1) % 6}">Next: ${S[(i + 1) % 6][0].toLowerCase()}</button><span class="dots" aria-hidden="true">${S.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</span></div>`
     const X = x * 300,
       Y = y * 400,
       m = [M[0] * 300, M[1] * 400],
