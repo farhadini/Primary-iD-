@@ -13,24 +13,30 @@ export const CALL_FROM = "(310) 826-8260"
 
 // A call window that is true for this hour and day in Los Angeles.
 // Mon to Thu 9 to 6, Fri 9 to 5. Same rule as the booking flow.
-export function callWindow(): string {
-  const p: Record<string, string> = {}
-  try {
-    new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short", hour: "numeric", minute: "numeric", hour12: false })
-      .formatToParts(new Date()).forEach((x) => { p[x.type] = x.value })
-  } catch {}
-  const order = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-  const k = order.indexOf(p.weekday ?? "")
-  const mins = ((parseInt(p.hour ?? "0", 10) || 0) % 24) * 60 + (parseInt(p.minute ?? "0", 10) || 0)
-  if (k >= 1 && k <= 5) {
-    const close = (k === 5 ? 17 : 18) * 60
-    if (mins >= 540 && mins <= close - 30) return "within the next hour"
-    if (mins < 540) return "this morning, after 9 AM"
+// Days the office is closed, month-day. Keep the same list in
+// public/primary-id-app.html.
+const CLOSED = ["12-25", "01-01"]
+
+export function callWindow(now = new Date()): string {
+  const la = (d: Date) => {
+    const p: Record<string, string> = {}
+    try {
+      new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short", month: "2-digit", day: "2-digit", hour: "numeric", minute: "numeric", hour12: false })
+        .formatToParts(d).forEach((x) => { p[x.type] = x.value })
+    } catch {}
+    const k = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday ?? "")
+    return { k, open: k >= 1 && k <= 5 && !CLOSED.includes(`${p.month}-${p.day}`), mins: ((parseInt(p.hour ?? "0", 10) || 0) % 24) * 60 + (parseInt(p.minute ?? "0", 10) || 0) }
   }
-  if (k < 0) return "on the next business morning"
-  let n = k, step = 0
-  do { n = (n + 1) % 7; step++ } while (n === 0 || n === 6)
-  return step === 1 ? "tomorrow morning, after 9 AM" : `on ${["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"][n]} morning, after 9 AM`
+  const t = la(now)
+  if (t.k < 0) return "on the next business morning"
+  if (t.open) {
+    if (t.mins >= 540 && t.mins <= (t.k === 5 ? 17 : 18) * 60 - 30) return "within the next hour"
+    if (t.mins < 540) return "this morning, after 9 AM"
+  }
+  let step = 1
+  while (step < 7 && !la(new Date(now.getTime() + step * 864e5)).open) step++
+  const day = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"][la(new Date(now.getTime() + step * 864e5)).k]
+  return step === 1 ? "tomorrow morning, after 9 AM" : `on ${day} morning, after 9 AM`
 }
 
 // Texting consent. These two must stay word for word identical to CONSENT_VER

@@ -13,56 +13,12 @@ import { SiteHeader, SiteFooter, PALETTE } from "@/components/site-shell"
 // (tagged source: book), and sell the oral-systemic worldview.
 //
 // Book = the why. Primary iD = the how. Two states, one flag (LAUNCHED):
-// pre-launch shows waitlist / sample-chapter capture; launch shows
-// retailer / pre-order links. Pre-launch is what renders now.
+// No email sign-up until there is somewhere for the emails to go.
 //
 // Visual design ported from the uploaded book-page HTML. Uses the site's
 // shared <SiteHeader /> + <SiteFooter /> instead of the design's own
 // nav/footer.
 // ─────────────────────────────────────────────────────────────────────────
-
-// State flag: pre-launch (waitlist / sample chapter) vs. launch (retailers).
-const LAUNCHED = false
-
-// ─── Email capture (client) ───────────────────────────────────────────────
-// Rendered wherever the design has an email / "free chapter" / "get the
-// book" CTA (the hero and the signup section).
-function EmailCapture({ buttonLabel = "Send me the chapter" }: { buttonLabel?: string }) {
-  const [email, setEmail] = useState("")
-  const [done, setDone] = useState(false)
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    // TODO(farhad): wire to GHL lead endpoint, tag source: book
-    setDone(true)
-  }
-
-  if (done) {
-    return (
-      <div className="confirm" style={{ display: "block" }}>
-        Thank you. Check your inbox for your free chapter.
-      </div>
-    )
-  }
-
-  return (
-    <form className="signup-form" onSubmit={handleSubmit}>
-      <input
-        type="email"
-        required
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        placeholder="you@email.com"
-        aria-label="Email address"
-        autoComplete="email"
-        autoCapitalize="off"
-        spellCheck={false}
-        enterKeyHint="send"
-      />
-      <button type="submit">{buttonLabel}</button>
-    </form>
-  )
-}
 
 // ─── Book JSON-LD ─────────────────────────────────────────────────────────
 const BOOK_SCHEMA = {
@@ -465,19 +421,10 @@ export default function BookPage() {
               <h1 style={{ marginTop: 24 }}>Your mouth keeps <em>the score</em>.</h1>
               <p className="lede">The most-visited part of your body is the one the rest of medicine refuses to read. A practicing clinician's case for why your mouth is the earliest, clearest window into your whole-body health, and the highest-leverage place to start.</p>
 
-              {LAUNCHED ? (
-                <div className="actions">
-                  {["Amazon", "Bookshop", "Apple Books", "Audible"].map((r) => (
-                    <a key={r} href="#" className="btn-primary">{r}</a>
-                  ))}
-                </div>
-              ) : (
-                <div style={{ marginTop: 40, maxWidth: 480 }}>
-                  <EmailCapture buttonLabel="Get notified at launch" />
-                </div>
-              )}
-
-              <div className="subnote">Free chapter for early readers · No spam, ever.</div>
+              <div className="actions">
+                <a href="#inside" className="btn-primary">See what's inside</a>
+              </div>
+              <div className="subnote">Coming soon.</div>
               <div className="byline">
                 By <a href="/about/">Dr. Tzur Gabi</a>, prosthodontist and founder of Primary Integrative Dentistry. The book behind the <Link href="/five-dimensions/">five-dimension</Link> framework.
               </div>
@@ -714,22 +661,11 @@ export default function BookPage() {
         {/* SIGNUP */}
         <section className="signup" id="notify">
           <div className="inner">
-            <span className="eyebrow center">Be first to read it</span>
-            <h2>Get the book, and a <em>free chapter</em> now.</h2>
-            <p className="lede">Join the early reader list. You'll get a chapter to read today, plus first access when the book launches.</p>
-            {LAUNCHED ? (
-              <div className="signup-form">
-                {["Amazon", "Bookshop", "Apple Books", "Audible", "Pre-order"].map((r) => (
-                  <a key={r} href="#" className="btn-primary">{r}</a>
-                ))}
-              </div>
-            ) : (
-              <>
-                <EmailCapture buttonLabel="Send me the chapter" />
-                <div className="micro">Free · Private · One email, then only when it matters.</div>
-              </>
-            )}
-            <div className="or">Already a patient? <a href="/primary-id/">Get your Primary iD score</a> while you wait.</div>
+            <span className="eyebrow center">Coming soon</span>
+            <h2>The book is <em>on its way</em>.</h2>
+            <p className="lede">Until then, start with your own mouth. A first visit reads it the way the book does.</p>
+            <a href="/book/" className="btn-primary">Book a visit</a>
+            <div className="or">Or <a href="/primary-id/">get your Primary iD score</a> now.</div>
           </div>
         </section>
       </div>
