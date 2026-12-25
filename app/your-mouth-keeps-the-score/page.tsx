@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import Link from "next/link"
 import { SiteHeader, SiteFooter, PALETTE } from "@/components/site-shell"
 
@@ -9,10 +8,9 @@ import { SiteHeader, SiteFooter, PALETTE } from "@/components/site-shell"
 // forthcoming book "Your Mouth Keeps the Score."
 //
 // Authority asset, not a product page. The book launches ~12 months out;
-// today's job is to build credibility, capture emails into the funnel
-// (tagged source: book), and sell the oral-systemic worldview.
+// today's job is to build credibility and sell the oral-systemic worldview.
 //
-// Book = the why. Primary iD = the how. Two states, one flag (LAUNCHED):
+// Book = the why. Primary iD = the how.
 // No email sign-up until there is somewhere for the emails to go.
 //
 // Visual design ported from the uploaded book-page HTML. Uses the site's
