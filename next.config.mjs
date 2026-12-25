@@ -87,11 +87,10 @@ const nextConfig = {
       { source: "/cosmetic-bonding/", destination: "/cosmetic-dentistry/", permanent: true },      // rank 4
       { source: "/periodontics/", destination: "/preventive-care/", permanent: true },             // rank 5
       { source: "/dna-testing/", destination: "/five-dimensions/", permanent: true },              // rank 11
-      { source: "/emergency-dentist-brentwood/", destination: "/new-patient/", permanent: true },  // rank 15
+      { source: "/emergency-dentist-brentwood/", destination: "/emergency-dentist/", permanent: true },  // rank 15
       { source: "/smile-makeover/", destination: "/cosmetic-dentistry/", permanent: true },        // rank 19
       { source: "/root-canals/", destination: "/wholistic-dentistry/", permanent: true },          // rank 20
-      { source: "/emergency-dentistry/", destination: "/new-patient/", permanent: true },          // rank 20
-      { source: "/emergency-dentist/", destination: "/new-patient/", permanent: true },            // old dentalogics.com ad URL; dentalogics.com forwards here keeping the path
+      { source: "/emergency-dentistry/", destination: "/emergency-dentist/", permanent: true },          // rank 20
       { source: "/crowns/", destination: "/cosmetic-dentistry/", permanent: true },                // rank 21
       { source: "/invisalign/", destination: "/clear-aligners/", permanent: true },                  // rank 21
       { source: "/veneers/", destination: "/cosmetic-dentistry/", permanent: true },               // rank 29
@@ -134,18 +133,11 @@ const nextConfig = {
       // Subscribili is gone; enrolment links out from the page once the
       // Subscribili URL is confirmed.
 
-      // ── Booking CTAs go straight into the onboarding ──────────────────────
-      // The /book/* pages were content pages whose only action was a button.
-      // Sending the CTA straight into the matching door removes a dead click and
-      // means the lead is captured at the gate instead of one page later.
-      // Not permanent (307): this is a funnel decision, and a 308 caches hard in
-      // browsers, which makes it painful to reverse.
-      { source: "/book/", destination: "/primary-id/", permanent: false },
-      { source: "/book/preventive/", destination: "/primary-id/?door=preventive", permanent: false },
-      { source: "/book/airway/",     destination: "/primary-id/?door=airway",     permanent: false },
-      { source: "/book/cosmetic/",   destination: "/primary-id/?door=cosmetic",   permanent: false },
-      { source: "/book/implants/",   destination: "/primary-id/?door=implants",   permanent: false },
-      { source: "/book/longevity/",  destination: "/primary-id/?door=longevity",  permanent: false },
+      // ── Booking ───────────────────────────────────────────────────────────
+      // /book/ and its preventive, airway, cosmetic, implants and longevity doors
+      // are the booking page (app/book/, lib/booking.ts). These doors still open
+      // the question flow, which ends in a call: aligners, second opinion, pain.
+      // Not permanent (307): a 308 caches hard and is painful to reverse.
       { source: "/book/aligners/",   destination: "/primary-id/?door=aligners",   permanent: false },
       // The aligner door was "orthofx" until 21 Oct 2026; old links and ads still land.
       { source: "/book/orthofx/",    destination: "/primary-id/?door=aligners",   permanent: false },
@@ -160,6 +152,21 @@ const nextConfig = {
       { source: "/your-first-visit/",   destination: "/new-patient/", permanent: true },
       { source: "/new-patient-special/", destination: "/new-patient/", permanent: true },
       { source: "/survey.php",          destination: "/book/",        permanent: false },
+
+      // Site audit, 25 Dec 2026: pages folded into the one that answers the same question.
+      { source: "/why-primary/",     destination: "/",               permanent: false },
+      { source: "/research/",        destination: "/oral-systemic/", permanent: false },
+      { source: "/primary-id-plus/", destination: "/longevity/",     permanent: false },
+      { source: "/whitening/",       destination: "/teeth-whitening/", permanent: true },
+      { source: "/tmj/",             destination: "/jaw-pain/",      permanent: true },
+      // Old addresses still linked from journal posts.
+      { source: "/zirconia-implants-what-are-they/", destination: "/dental-implant/zirconia/", permanent: true },
+      { source: "/subperiosteal-implants/", destination: "/dental-implant/", permanent: true },
+      { source: "/ozone-therapy/",   destination: "/blogs/ozone-therapy-for-teeth/", permanent: true },
+      { source: "/regenerative-endodontics/", destination: "/blogs/root-canal-alternatives-what-science-actually-says/", permanent: true },
+      { source: "/what-is-dna-dentistry/", destination: "/five-dimensions/", permanent: true },
+      { source: "/integrative-dentistry-vs-holistic-dentistry/", destination: "/wholistic-dentistry/", permanent: true },
+      { source: "/naturopathic-medicine/", destination: "/wholistic-dentistry/", permanent: true },
 
       // TODO(farhad): add 1:1 redirects for all 31 legacy /blogs/[slug] URLs
       // once we have the WordPress export. Until then, /blogs/[slug] routes

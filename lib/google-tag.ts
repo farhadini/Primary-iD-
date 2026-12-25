@@ -20,6 +20,10 @@ export const GOOGLE_TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "GT-NNXWS9
 
 export const CONSULT_CONVERSION = "AW-11002991578/hGeLCNqYgYUYENqn0f4o"
 
+// "Visit booked" on /book/. Google Ads has no conversion for it yet: create one
+// in the account, then put its label here. Until then nothing is counted.
+export const BOOKED_CONVERSION: string | null = null
+
 type Gtag = (...args: unknown[]) => void
 
 // Conversions count only on the live site. Vercel previews load the same tag,
@@ -30,6 +34,15 @@ const LIVE_HOST = /(^|\.)myprimaryid\.com$/
 // reference is the transaction ID, so Google drops a repeat; the session note
 // stops a second tap or a retried send from firing twice in the first place.
 export function trackConsultSubmitted(requestId: string) {
+  track(CONSULT_CONVERSION, requestId)
+}
+
+/** Fire "Visit booked" once, after the calendar confirms it. */
+export function trackVisitBooked(requestId: string) {
+  if (BOOKED_CONVERSION) track(BOOKED_CONVERSION, requestId)
+}
+
+function track(conversion: string, requestId: string) {
   if (typeof window === "undefined" || !requestId) return
   if (!LIVE_HOST.test(window.location.hostname)) return
   const gtag = (window as unknown as { gtag?: Gtag }).gtag
@@ -40,6 +53,6 @@ export function trackConsultSubmitted(requestId: string) {
     sessionStorage.setItem(key, "1")
   } catch {}
   try {
-    gtag("event", "conversion", { send_to: CONSULT_CONVERSION, transaction_id: requestId })
+    gtag("event", "conversion", { send_to: conversion, transaction_id: requestId })
   } catch {}
 }

@@ -1,0 +1,31 @@
+import type { RequestFormProps } from "@/components/landing/request-form"
+
+/** A heading in two voices: the plain part, then the part in italics. */
+export type Heading = [string, string?]
+
+export type Landing = {
+  /** Address, without slashes. */
+  slug: string
+  /** The service's plain name, for search engines and the trail. */
+  name: string
+  title: string
+  description: string
+  /** Primary iD door the lead belongs to. */
+  pathway: string
+  eyebrow: string
+  h1: Heading
+  lead: string
+  /** ob: a cut-out object. cut: a cut-out person. ph: a full photo. */
+  image: { src: string; alt: string; kind: "ob" | "cut" | "ph" }
+  book: { href: string; label: string }
+  second: string
+  /** The main button calls the office instead of opening the calendar. */
+  callFirst?: boolean
+  now?: { h: Heading; p: string; items: { t: string; p: string }[] }
+  sort?: { h: Heading; p: string; options: { a: string; r: string }[] }
+  care: { h: Heading; p?: string; items: { t: string; p: string; href?: string; link?: string }[] }
+  cost: { h: Heading; p: string; rows: { t: string; p?: string; v: string }[] }
+  who: { h: Heading; p: string; image?: string; quote?: { text: string; name: string } }
+  faq: { q: string; a: string }[]
+  ask: { h: Heading; p: string; form: Omit<RequestFormProps, "page" | "pathway"> }
+}
