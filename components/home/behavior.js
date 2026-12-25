@@ -459,16 +459,16 @@ export function initHome() {
     }
     cv.raf = requestAnimationFrame(k)
   }
-  // Eight lessons. [key, name, the question on the shelf, slider from, slider to, booking page, which part of the Primary iD, dark picture]
+  // Eight lessons. [key, name, the line on its card, slider from, slider to, booking page, which part of the Primary iD, dark picture]
   const L = [
-    ["white", "Whiter teeth", "Why do teeth lose their white?", "Stained", "White", "cosmetic/", 2],
-    ["straight", "Straighter teeth", "What moves when a tooth moves?", "Crowded", "Straight", "aligners/", 0],
-    ["breath", "Fresh breath", "Where does bad breath start?", "Dry", "Fresh", "preventive/", 2],
-    ["gums", "Healthy gums", "Why do gums bleed?", "Inflamed", "Healthy", "preventive/", 0],
-    ["airway", "Restful sleep", "What happens when you snore?", "Closed", "Open", "airway/", 1, 1],
-    ["jaw", "A calmer jaw", "Why does your jaw ache?", "Clenched", "Relaxed", "airway/", 1],
-    ["makeover", "Smile makeover", "What holds up a new smile?", "Worn", "Rebuilt", "cosmetic/", 3],
-    ["longevity", "Longevity", "What do gums have to do with your heart?", "", "", "longevity/", 4],
+    ["white", "Whiter teeth", "A brighter smile that still looks like you.", "Stained", "White", "cosmetic/", 2],
+    ["straight", "Straighter teeth", "A straighter smile, with clear aligners.", "Crowded", "Straight", "aligners/", 0],
+    ["breath", "Fresh breath", "Treat the cause, not just the smell.", "Dry", "Fresh", "preventive/", 2],
+    ["gums", "Healthy gums", "Find out why they bleed, and treat it.", "Inflamed", "Healthy", "preventive/", 0],
+    ["airway", "Restful sleep", "If you snore, we check your airway and jaw.", "Closed", "Open", "airway/", 1, 1],
+    ["jaw", "A calmer jaw", "Help for clenching, grinding and tension.", "Clenched", "Relaxed", "airway/", 1],
+    ["makeover", "Smile makeover", "A new smile, designed on your own face.", "Worn", "Rebuilt", "cosmetic/", 3],
+    ["longevity", "Longevity", "Care for your gums with your heart in mind.", "", "", "longevity/", 4],
   ]
   // Step one of each lesson: what the 3D is showing you.
   const SEE = {
@@ -598,7 +598,7 @@ export function initHome() {
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`
   $("#shelf").innerHTML = L.map(
     (x, i) =>
-      `<button class="ob" data-k="${x[0]}" aria-pressed="false"><span class="pic" style="view-transition-name:o${i}"><img src="/home/c-${x[0]}.webp" alt="" loading="lazy"></span><b>${x[1]}</b><span class="w">${x[2]}</span><span class="ar">See the answer</span></button>`,
+      `<button class="ob" data-k="${x[0]}" aria-pressed="false"><span class="pic" style="view-transition-name:o${i}"><img src="/home/c-${x[0]}.webp" alt="" loading="lazy"></span><b>${x[1]}</b><span class="w">${x[2]}</span><span class="ar">See how we help</span></button>`,
   ).join("")
   // The Primary iD fills as you go: a question fills its part, a lesson without one half fills it.
   function dims() {
@@ -612,7 +612,7 @@ export function initHome() {
     document.querySelectorAll(".ob").forEach((b) => {
       const y = done.has(b.dataset.k)
       b.classList.toggle("done", y)
-      b.querySelector(".ar").innerHTML = y ? ico(TICK) + "<span>See it again</span>" : "See the answer"
+      b.querySelector(".ar").innerHTML = y ? ico(TICK) + "<span>See it again</span>" : "See how we help"
       b.setAttribute("aria-pressed", L[w]?.[0] === b.dataset.k)
     })
   }

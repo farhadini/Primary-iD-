@@ -408,7 +408,7 @@ export function HomePage() {
           <section className="learn" id="learn" aria-labelledby="w">
             <div className="hdr">
               <h2 id="w">
-                Start with <em>what you came for.</em>
+                What do you want to <em>feel better about?</em>
               </h2>
               <div className="mine">
                 <div className="k">
