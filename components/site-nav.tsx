@@ -28,9 +28,9 @@ const NAV_LINKS = [
   { label: "Journal", href: "/blogs/" },
 ];
 
-export function SiteNav({ bookOnPhone = true }: {
-  /** The homepage turns this off: its hero and its bottom bar already carry the button on a phone. */
-  bookOnPhone?: boolean
+export function SiteNav({ callOnPhone = false }: {
+  /** Adds a tap-to-call icon beside Book a visit on phones, for pages with no bottom bar. */
+  callOnPhone?: boolean
 } = {}) {
   const [open, setOpen] = useState(false);
 
@@ -52,7 +52,8 @@ export function SiteNav({ bookOnPhone = true }: {
           .nav-burger  { display: none; }
           .nav-mobile-panel { display: none !important; }
         }
-        @media (max-width: 759px) { .nav-book-wide { display: none !important; } }
+        .nav-call { display: none; }
+        @media (min-width: 360px) and (max-width: 999px) { .nav-call { display: inline-flex; } }
       `}</style>
 
       <nav style={{
@@ -97,7 +98,16 @@ export function SiteNav({ bookOnPhone = true }: {
               (310) 826-8260
             </a>
 
-            <a href="/book/" className={bookOnPhone ? undefined : "nav-book-wide"} style={{
+            {callOnPhone && (
+              <a href="tel:+13108268260" className="nav-call" aria-label="Call Primary, (310) 826-8260" style={{
+                width: 44, height: 44, alignItems: "center", justifyContent: "center", color: B.navy,
+              }}>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </a>
+            )}
+            <a href="/book/" style={{
               background: B.navy, color: B.white, textDecoration: "none",
               borderRadius: 8, padding: "9px 18px",
               fontFamily: "Georgia,serif", fontSize: 13, fontWeight: 400,

@@ -584,6 +584,7 @@ export function initHome() {
     },
   }
   const ST = ["See it", "Your turn", "How we treat it", "What it connects to"],
+    SHORT = ["See it", "Your turn", "Treat it", "Connects"], // fits one line on a phone
     IX = Object.fromEntries(L.map((x, i) => [x[0], i]))
   let w = -1,
     step = 0,
@@ -614,6 +615,54 @@ export function initHome() {
       b.querySelector(".ar").innerHTML = ico(y ? TICK : ARR)
       b.setAttribute("aria-pressed", L[w]?.[0] === b.dataset.k)
     })
+  }
+  // Phones: one screen at a time, moved with a finger.
+  const phone = () => innerWidth <= 760
+  function swipe(el, go) {
+    let s = null
+    el.addEventListener(
+      "touchstart",
+      (e) => {
+        const t = e.touches[0]
+        s = !phone() || e.touches.length > 1 || e.target.closest("input,.opts,.tg") ? null : [t.clientX, t.clientY]
+      },
+      { passive: true },
+    )
+    el.addEventListener("touchend", (e) => {
+      if (!s) return
+      const t = e.changedTouches[0],
+        x = t.clientX - s[0],
+        y = t.clientY - s[1]
+      s = null
+      if (Math.abs(x) > 44 && Math.abs(x) > Math.abs(y) * 1.4) go(x < 0 ? 1 : -1)
+    })
+  }
+  const slide = (el, d) =>
+    still ||
+    el.animate(
+      [
+        { transform: `translateX(${d * 36}px)`, opacity: 0 },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: 380, easing: "cubic-bezier(.16,1,.3,1)" },
+    )
+  // Dots under a row that scrolls sideways.
+  function dots(row, host = row) {
+    const d = document.createElement("div")
+    d.className = "dots"
+    d.setAttribute("aria-hidden", "true")
+    host.after(d)
+    const draw = () => {
+      const n = Math.round((row.scrollWidth - 24) / row.clientWidth + 0.2) || 1,
+        kids = [...row.querySelectorAll("figure:not([aria-hidden]),li")],
+        k = kids.length || n,
+        end = row.scrollWidth - row.clientWidth,
+        i = end > 0 ? Math.round((row.scrollLeft / end) * (k - 1)) : 0
+      d.innerHTML = Array.from({ length: k }, (_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")
+    }
+    row.addEventListener("scroll", draw, { passive: true })
+    addEventListener("resize", draw)
+    draw()
   }
   const morph = (f) => (document.startViewTransition && !still ? document.startViewTransition(f) : f())
   const film = () => L[w]?.[0] === "longevity"
@@ -724,7 +773,7 @@ export function initHome() {
         : '<button class="pill" data-sum>See where we’d start</button>'
     }
     $("#tell").innerHTML =
-      `<div class="steps">${ST.map((t, n) => `<button data-g="${n}" class="${n < j ? "done" : ""}" aria-current="${n === j}">${t}</button>`).join("")}</div><p class="dim" style="--c:${D[L[w][6]].c}"><span class="dot"></span>${L[w][1]}</p><h3>${h}</h3><p class="x">${x}</p>${mid}<div class="acts">${btn}<a class="pill o" href="${book}">Book your first visit</a>${j === 3 ? `<button class="txt" data-b="${o[3][7] ?? o[3][6]}">See it in your body</button>` : `<a class="txt" href="${ID}">Start your Primary iD</a>`}</div>`
+      `<div class="steps">${ST.map((t, n) => `<button data-g="${n}" class="${n < j ? "done" : ""}" aria-current="${n === j}"><span class="lg">${t}</span><span class="shrt">${SHORT[n]}</span></button>`).join("")}</div><p class="dim" style="--c:${D[L[w][6]].c}"><span class="dot"></span>${L[w][1]}</p><h3>${h}</h3><p class="x">${x}</p>${mid}<div class="acts">${btn}<a class="pill o" href="${book}">Book your first visit</a>${j === 3 ? `<button class="txt" data-b="${o[3][7] ?? o[3][6]}">See it in your body</button>` : `<a class="txt" href="${ID}">Start your Primary iD</a>`}</div>`
   }
   const rep = () => {
     const k = L[w][0],
@@ -740,7 +789,7 @@ export function initHome() {
       tell(+t.g)
       if (+t.g === 2) to(1, 2600)
       if (+t.g === 0) to(0)
-      if (innerWidth < 861) top("#play")
+      if (innerWidth < 861) top(phone() ? "#learn" : "#play")
     } else if (t.a != null) {
       ans[k] = +t.a
       b.parentNode.querySelectorAll(".opt").forEach((x) => x.setAttribute("aria-pressed", x === b))
@@ -752,7 +801,7 @@ export function initHome() {
     else if (t.b != null) {
       const n = +t.b
       n < 0 ? tab(1) : (tab(0), stop(n))
-      $("#map").scrollIntoView({
+      $(phone() ? "#whole" : "#map").scrollIntoView({
         behavior: still ? "auto" : "smooth",
         block: innerWidth > 860 ? "center" : "start",
       })
@@ -990,7 +1039,7 @@ export function initHome() {
     const [n, x, y, col, h, t, a, b] = S[i]
     document.querySelectorAll(".stop").forEach((e, j) => e.setAttribute("aria-pressed", j === i))
     $("#info").innerHTML =
-      `<p class="dim" style="--c:${col}"><span class="dot"></span>${n}</p><h3>${h}</h3><p class="x">${t}</p><dl class="rows"><div><dt>What we read</dt><dd>${a}</dd></div><div><dt>Who can help here</dt><dd>${b}</dd></div></dl><div class="acts" style="margin-top:22px"><a class="pill" href="${BOOK}">Book your first visit</a><button class="pill o" data-o="${(i + 1) % 6}">Next: ${S[(i + 1) % 6][0].toLowerCase()}</button></div>`
+      `<p class="dim" style="--c:${col}"><span class="dot"></span>${n}</p><h3>${h}</h3><p class="x">${t}</p><dl class="rows"><div><dt>What we read</dt><dd>${a}</dd></div><div><dt>Who can help here</dt><dd>${b}</dd></div></dl><div class="acts" style="margin-top:22px"><a class="pill" href="${BOOK}">Book your first visit</a><button class="pill o" data-o="${(i + 1) % 6}">Next: ${S[(i + 1) % 6][0].toLowerCase()}</button><span class="dots" aria-hidden="true">${S.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</span></div>`
     const X = x * 300,
       Y = y * 400,
       m = [M[0] * 300, M[1] * 400],
@@ -1032,7 +1081,7 @@ export function initHome() {
     else if (d.o != null) {
       stop(+d.o)
       // On a phone the answer sits under the picture, so bring both into view.
-      if (innerWidth <= 860) $("#map").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" })
+      if (innerWidth <= 860) $(phone() ? "#whole" : "#map").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" })
     }
     else if (d.c != null) {
       const i = +d.c
@@ -1221,7 +1270,7 @@ export function initHome() {
       moment(+d.m)
       const y = $("#mom").getBoundingClientRect().top
       if (y < 0 || y > innerHeight * 0.5)
-        $("#mom").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" })
+        $(phone() ? "#inside" : "#mom").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" })
     } else if (d.w) {
       vk = d.w
       own = true
@@ -1291,6 +1340,24 @@ export function initHome() {
       ).observe(c)
     }
   }
+  swipe($("#tell"), (d) => {
+    if (step + d < 0 || step + d > 3) return
+    $(`#tell .steps [data-g="${step + d}"]`).click()
+    slide($("#tell"), d)
+  })
+  swipe($("#map"), (d) => {
+    if (mode) return
+    stop((here + d + 6) % 6)
+    slide($("#info"), d)
+  })
+  swipe($("#inside"), (d) => {
+    if (vm + d < 0 || vm + d > 3) return
+    $(`#mom [data-m="${vm + d}"]`).click()
+    slide($(".vis"), d)
+  })
+  dots($(".rail"))
+  dots($("#shelf"))
+  if ($(".ppl")) dots($(".ppl"))
   dims()
   new IntersectionObserver(
     (es, o) => {

@@ -1,0 +1,940 @@
+/* The homepage on a phone: one screen at a time. Every section fits the space between the
+   header and Safari's toolbar (svh is the height with both of Safari's bars showing), and
+   steps and cards are swiped. Loaded after home.css. */
+.hp .dots,
+.hp .shrt {
+  display: none;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  html:has(.hp) {
+    scroll-snap-type: y proximity;
+    scroll-padding-top: 65px;
+  }
+  .hp {
+    --scr: calc(100svh - 65px);
+    section[id],
+    #mom,
+    .map {
+      scroll-margin-top: 0;
+    }
+    .hero,
+    .rev,
+    .panel,
+    .learn,
+    .whole,
+    .visit,
+    .end,
+    .mem::before,
+    .mem::after,
+    .doc > div,
+    .fin {
+      scroll-snap-align: start;
+    }
+    .rev,
+    .panel,
+    .learn,
+    .whole > div,
+    .visit,
+    .end,
+    .fin {
+      min-height: var(--scr);
+      display: flex;
+      flex-direction: column;
+    }
+    h2,
+    .whole h2,
+    .visit > h2,
+    .mem h2,
+    .doc h2,
+    .fin h2,
+    .rev h2 {
+      font-size: clamp(25px, 7.2vw, 30px);
+      line-height: 1.12;
+    }
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 0 2px;
+    }
+    .dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 9px;
+      background: rgba(14, 34, 64, 0.18);
+      transition: 0.3s var(--ease);
+    }
+    .dots .on {
+      width: 20px;
+      background: var(--navy);
+    }
+    .opts,
+    .tg {
+      display: grid;
+      grid-template-rows: repeat(2, auto);
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-inline: -18px;
+      padding-inline: 18px;
+    }
+    .opt,
+    .tg .opt,
+    .vt .opt {
+      min-height: 44px;
+      padding: 0 16px;
+      font-size: 14.5px;
+      white-space: nowrap;
+    }
+    #tell,
+    #map,
+    #inside {
+      touch-action: pan-y pinch-zoom;
+    }
+    .opts,
+    .tg {
+      touch-action: auto;
+    }
+
+    /* hero */
+    .hero {
+      min-height: 0;
+      height: var(--scr);
+    }
+
+    /* reviews */
+    .rev {
+      justify-content: center;
+      padding: 16px 0;
+    }
+    .rail .trk {
+      align-items: stretch;
+    }
+    .trk figure {
+      width: 84vw;
+    }
+    .rev .all {
+      margin-top: 6px;
+    }
+
+    /* the head */
+    .panel {
+      height: var(--scr);
+      min-height: 480px;
+      margin-top: 0;
+      padding: 18px 14px 8px;
+      overflow: hidden;
+    }
+    .panel h2 {
+      margin-top: 7px;
+    }
+    .hd {
+      flex: 1 1 0;
+      min-height: 0;
+      width: auto;
+      aspect-ratio: 960 / 560;
+      align-self: center;
+      margin: 4px 0 6px;
+    }
+    .calls {
+      width: 100%;
+      margin: 0 0 12px;
+    }
+    .calls .call {
+      align-items: center;
+      padding: 6px 12px;
+      min-height: 46px;
+    }
+    .calls .dot {
+      margin-top: 0;
+    }
+    .idp {
+      display: none;
+    }
+    .panel .go {
+      width: 100%;
+      margin-top: 0;
+      gap: 2px;
+      justify-content: center;
+    }
+    .panel .go .pill {
+      width: 100%;
+    }
+
+    /* the eight lessons: four to a screen */
+    .learn {
+      padding: 18px 12px 10px;
+    }
+    .hdr {
+      gap: 10px;
+    }
+    .learn:not(.open) .shelf {
+      flex: 1 1 0;
+      min-height: 330px;
+      grid-template-columns: none;
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: column;
+      grid-auto-columns: calc(47.5% - 5px);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 0 12px;
+      scrollbar-width: none;
+      margin: 14px -12px 0;
+      padding: 0 12px;
+    }
+    .learn:not(.open) .ob {
+      height: 100%;
+      aspect-ratio: auto;
+    }
+    .learn:not(.open) .ob:nth-child(4n + 1) {
+      scroll-snap-align: start;
+    }
+    /* sits the object lower, clear of its question */
+    .learn:not(.open) .ob .pic img {
+      transform: scale(1.16);
+      transform-origin: 50% 0;
+    }
+    .learn:not(.open) .ob .pic {
+      height: 100%;
+      aspect-ratio: auto;
+    }
+    .learn:not(.open) .ob:not(.d) .pic::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 45%;
+      background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+    }
+    .open .dots {
+      display: none;
+    }
+
+    /* an open lesson: picture on top, words below, buttons always in the same place */
+    .learn.open:not(.sm) {
+      padding: 8px 10px;
+    }
+    .open .play:not([hidden]) {
+      flex: 1;
+      grid-template-rows: clamp(102px, calc(100svh - 512px), 44svh) 1fr;
+    }
+    .play .scene {
+      height: auto;
+      min-height: 0;
+      aspect-ratio: auto;
+    }
+    .back {
+      left: 10px;
+      top: 10px;
+    }
+    .tell {
+      display: flex;
+      flex-direction: column;
+      padding: 14px 18px 6px;
+    }
+    .tell > .dim {
+      display: none;
+    }
+    .steps {
+      margin-bottom: 10px;
+    }
+    .steps button {
+      font-size: 13px;
+      min-height: 36px;
+    }
+    .steps .lg {
+      display: none;
+    }
+    .steps .shrt {
+      display: inline;
+    }
+    .tell .opts {
+      grid-template-rows: auto;
+    }
+    /* once a question is answered, the answer takes the introduction's place */
+    .tell:has(.ans) > .x {
+      display: none;
+    }
+    .tell:has(.ans) h3 {
+      margin-bottom: 9px;
+    }
+    .tell h3 {
+      font-size: 22px;
+    }
+    .deep .x {
+      font-size: 16px;
+      line-height: 1.42;
+      margin: 7px 0 9px;
+    }
+    .tell .at,
+    #rep .ans {
+      font-size: 15.5px;
+      line-height: 1.4;
+    }
+    .tell .at {
+      padding: 9px 14px;
+    }
+    #rep .ans {
+      margin: 0;
+    }
+    #rep .at {
+      display: none;
+    }
+    .qq {
+      margin: 0 0 10px;
+    }
+    .qq > b {
+      font-size: 16px;
+      margin-bottom: 9px;
+    }
+    .tell .acts {
+      margin-top: auto;
+      padding-top: 8px;
+      gap: 0;
+      justify-content: space-between;
+    }
+    .tell .acts .pill:not(.o) {
+      flex: 1 0 100%;
+      min-height: 48px;
+    }
+    .tell .acts .pill.o,
+    .tell .acts .txt {
+      flex: 0 1 auto;
+      min-height: 44px;
+      padding: 0 2px;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: none;
+      border: 0;
+      box-shadow: none;
+      color: var(--navy);
+      font: 600 14px var(--sans);
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-decoration-color: rgba(14, 34, 64, 0.3);
+    }
+    .next {
+      min-height: 48px;
+    }
+    .next img {
+      width: 36px;
+      height: 36px;
+    }
+    .open.sm .shelf {
+      display: none;
+    }
+    #sum {
+      padding: 16px;
+      gap: 8px;
+      margin: auto 0;
+    }
+    .open.sm #sum {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    #sum > div,
+    #sum .go {
+      display: contents;
+    }
+    #sum p {
+      display: none;
+    }
+    #sum .first {
+      order: 1;
+      width: 100%;
+    }
+    #sum .pill {
+      order: 2;
+      width: 100%;
+    }
+    #sum .txt {
+      order: 3;
+    }
+    #sum .txt {
+      min-height: 40px;
+      font-size: 14px;
+    }
+    #sum .first button {
+      grid-template-columns: 44px minmax(0, 1fr) 16px;
+      gap: 0 12px;
+      padding: 6px 0;
+    }
+    #sum .first img {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+    }
+    #sum .first b {
+      font: 600 15px/1.25 var(--sans);
+    }
+    #sum .first .t {
+      font-size: 14.5px;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+    #sum h3 {
+      font-size: 24px;
+    }
+    .sm .hdr {
+      display: none;
+    }
+
+    /* the rest of the body */
+    .whole > div {
+      padding: 16px 16px 8px;
+    }
+    .whole > div > div {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .whole .lead {
+      display: none;
+    }
+    .map {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .fig,
+    .load .fig {
+      flex: 1 1 0;
+      min-height: 160px;
+      max-height: 320px;
+      align-self: center;
+      width: auto;
+      transform: none;
+    }
+    .load .fig {
+      flex: 0 0 24svh;
+      min-height: 130px;
+    }
+    .stop span {
+      font-size: 12.5px;
+      line-height: 25px;
+      top: 11px;
+      left: 38px;
+    }
+    .stop.l span {
+      right: 38px;
+    }
+    .side {
+      flex: none;
+      min-height: 0;
+    }
+    .load .side {
+      flex: 1;
+    }
+    /* "What you carry" needs the room: its own heading takes over */
+    .whole:has(.load) h2,
+    .load .x,
+    .load #info .acts {
+      display: none;
+    }
+    .tabs {
+      margin-bottom: 10px;
+    }
+    .tabs button {
+      min-height: 40px;
+    }
+    #info > .dim {
+      display: none;
+    }
+    .side h3 {
+      font-size: 22px;
+      margin: 0 0 6px;
+    }
+    .side .x {
+      font-size: 16px;
+      line-height: 1.42;
+    }
+    .rows div:first-child {
+      display: none;
+    }
+    .rows {
+      margin-top: 9px;
+    }
+    .rows div {
+      grid-template-columns: 92px 1fr;
+      padding: 7px 0;
+    }
+    .rows dt {
+      font-size: 13px;
+    }
+    .rows dd {
+      font-size: 15px;
+      line-height: 1.38;
+    }
+    #info .acts {
+      margin-top: 2px !important;
+      gap: 0;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #info .acts .pill:not(.o) {
+      flex: none;
+      order: 2;
+      background: none;
+      box-shadow: none;
+      color: var(--navy);
+      min-height: 44px;
+      padding: 0;
+      font-size: 14px;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-decoration-color: rgba(14, 34, 64, 0.3);
+    }
+    #info .acts .pill.o {
+      display: none;
+    }
+    #info .dots {
+      padding: 0;
+    }
+    .read {
+      padding: 13px 16px;
+      min-height: 0;
+    }
+    .read p {
+      font-size: 15.5px;
+      line-height: 1.4;
+    }
+    .tg {
+      margin-block: 10px;
+    }
+
+    /* the visit */
+    .visit {
+      padding: 16px 10px 10px;
+    }
+    .visit > .sub {
+      display: none;
+    }
+    .mom {
+      margin: 12px 0 8px;
+    }
+    .mom button {
+      min-height: 40px;
+      padding-bottom: 0;
+    }
+    .mom button::before {
+      margin-bottom: 8px;
+    }
+    .vis {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .film {
+      flex: 1 1 0;
+      height: auto;
+      min-height: 130px;
+      max-height: none;
+    }
+    .note {
+      width: auto;
+      max-width: calc(100% - 24px);
+      padding: 8px 14px 8px 9px;
+    }
+    .note .h {
+      grid-template-columns: 36px auto;
+      gap: 10px;
+    }
+    .note img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+    }
+    .note q {
+      font-size: 16px;
+    }
+    .note ul {
+      display: none;
+    }
+    .vt {
+      flex: none;
+      padding: 14px 16px 12px;
+    }
+    .vt h3 {
+      margin-bottom: 11px;
+      font-size: 22px;
+    }
+    .vt .x {
+      display: none;
+    }
+    .vt .acts {
+      padding-top: 11px;
+      gap: 0;
+      justify-content: center;
+    }
+    .vt .acts .pill {
+      min-height: 48px;
+    }
+    .vt .acts .txt {
+      display: none; /* the Welcome step above does the same */
+    }
+    .lk {
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      padding-bottom: 50px;
+      position: relative;
+    }
+    .lk button {
+      grid-template-columns: 20px 1fr;
+      gap: 9px;
+      align-items: center;
+      padding: 0 10px;
+      min-height: 46px;
+      font-size: 14px;
+      line-height: 1.2;
+      border-radius: 13px;
+    }
+    .lk i {
+      width: 20px;
+      height: 20px;
+    }
+    .lk [aria-pressed="true"] span {
+      position: absolute;
+      grid-column: auto;
+      left: 2px;
+      right: 2px;
+      bottom: 0;
+      height: 43px;
+      font-size: 15.5px;
+      line-height: 1.38;
+    }
+    .flip {
+      margin-bottom: 10px;
+    }
+    .flip button {
+      min-height: 42px;
+    }
+    .say,
+    .say.saw {
+      font-size: 18px;
+      line-height: 1.4;
+      min-height: 4.2em;
+    }
+    .pl div {
+      padding: 7px 0;
+    }
+    .pl dt {
+      font-size: 13px;
+    }
+    .pl dd {
+      margin-top: 1px;
+      font-size: 15.5px;
+      line-height: 1.36;
+    }
+
+    /* three ways to come in */
+    .end {
+      padding: 16px 12px;
+      justify-content: center;
+    }
+    .end .ways {
+      gap: 9px;
+    }
+    .ways h3 {
+      font-size: clamp(25px, 7.2vw, 30px);
+      padding: 0 4px 4px;
+    }
+    .ways a {
+      padding: 14px 18px 12px;
+    }
+    .ways p {
+      font-size: 16px;
+      line-height: 1.38;
+      margin: 4px 0 8px;
+    }
+
+    /* the membership: the card fills one screen, what else you save fills the next */
+    .mem {
+      position: relative;
+      overflow: clip; /* hidden would keep the two stops below to itself */
+      padding: 0 12px;
+      background: linear-gradient(var(--cream), #f3f6fa 12%, #f3f6fa 88%, var(--cream));
+    }
+    .mem::before,
+    .mem::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: var(--scr);
+      pointer-events: none;
+    }
+    .mem::after {
+      inset: auto 0 0;
+    }
+    .mem > div {
+      display: grid;
+      grid-template-rows: 88px minmax(calc(var(--scr) - 88px), auto) auto auto auto;
+      gap: 0;
+      align-items: start;
+    }
+    .mt1 {
+      display: contents;
+    }
+    .mem h2 {
+      order: 1;
+      padding: 16px 4px 0;
+      font-size: clamp(23px, 6.6vw, 27px);
+    }
+    .mem h2 em {
+      display: inline;
+      white-space: nowrap;
+    }
+    .halo {
+      order: 2;
+      align-self: center;
+      width: 100%;
+    }
+    .mp {
+      order: 3;
+      margin: 0 4px;
+      padding-top: calc((var(--scr) - 396px) / 2);
+    }
+    .mem .ld2 {
+      order: 4;
+      margin: 16px 4px;
+      font-size: 17px;
+    }
+    .mem .pill {
+      order: 5;
+      margin: 0 4px calc((var(--scr) - 396px) / 2);
+      width: auto;
+    }
+    .mp h3 {
+      font-size: clamp(25px, 7.2vw, 30px);
+      margin-bottom: 14px;
+    }
+    .card ul {
+      padding-top: 4px;
+    }
+    .card li {
+      padding: 5px 0;
+      gap: 12px;
+    }
+    .card li small {
+      font-size: 12.5px;
+      line-height: 1.25;
+    }
+    .card li b {
+      font-size: 15px;
+      line-height: 1.25;
+    }
+    .card li > span:last-child {
+      font-size: 16.5px;
+    }
+    .sm {
+      padding-block: 9px;
+    }
+    .card .sm b {
+      font-size: 22px;
+    }
+    .pay {
+      padding-block: 10px 11px;
+    }
+    .pay b {
+      font-size: 36px;
+    }
+
+    /* Dr. Gabi, then the Collective */
+    .doc {
+      padding: 0 10px;
+    }
+    .doc > div:first-child {
+      min-height: calc(var(--scr) - 16px);
+      margin: 8px 0;
+      display: flex;
+      flex-direction: column;
+      scroll-margin-top: 8px;
+    }
+    .doc > div:first-child > img {
+      flex: 1 1 0;
+      min-height: 170px;
+      height: 0;
+      max-height: none;
+      aspect-ratio: auto;
+    }
+    .doc .dx {
+      align-self: stretch;
+      padding: 16px 18px 16px;
+    }
+    .doc p {
+      font-size: 16px;
+      line-height: 1.42;
+      margin: 8px 0 11px;
+    }
+    .doc blockquote {
+      font-size: 17px;
+      margin-bottom: 14px;
+      padding-left: 14px;
+    }
+    .doc .col {
+      margin: 0;
+      padding: 16px 4px 10px;
+      min-height: var(--scr);
+      display: flex;
+      flex-direction: column;
+    }
+    .col > p {
+      font-size: 16px;
+      line-height: 1.42;
+      margin: 8px 0 12px;
+    }
+    .ppl {
+      flex: 1;
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 76vw;
+      margin: 0 -14px;
+      padding: 0 14px;
+    }
+    .ppl li {
+      display: flex;
+      flex-direction: column;
+    }
+    .ppl li > img {
+      flex: 1 1 0;
+      height: 0;
+      min-height: 150px;
+      width: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+      object-position: 50% 18%;
+    }
+    .ppl div {
+      padding: 12px 16px 14px;
+    }
+    .ppl span {
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    /* the close */
+    .fin {
+      justify-content: center;
+      padding: 16px 12px;
+    }
+    .fin .ply {
+      width: 100%;
+      flex: none;
+      margin: 20px 0;
+    }
+  }
+}
+
+/* Shorter phones (iPhone mini, many Androids) */
+@media (max-width: 760px) and (orientation: portrait) and (max-device-height: 830px) {
+  .hp {
+    .visit:has(.done) > h2 {
+      display: none;
+    }
+    .learn:not(.open) .shelf {
+      min-height: 290px;
+    }
+    .fig {
+      min-height: 126px;
+    }
+    .load .fig {
+      flex-basis: 104px;
+      min-height: 104px;
+    }
+    .film {
+      min-height: 84px;
+    }
+    #sum {
+      padding-block: 12px 4px;
+      gap: 5px;
+    }
+    #sum .first button {
+      padding: 4px 0;
+    }
+    #sum .first img {
+      width: 36px;
+      height: 36px;
+    }
+    #sum .first .t {
+      -webkit-line-clamp: 1;
+    }
+    .card li {
+      padding: 3px 0;
+    }
+  }
+}
+
+/* The smallest iPhones (SE): the same screens with less on each. */
+@media (max-width: 760px) and (orientation: portrait) and (max-device-height: 700px) {
+  .hp {
+    h2,
+    .whole h2,
+    .visit > h2,
+    .mem h2,
+    .doc h2,
+    .fin h2,
+    .rev h2 {
+      font-size: 24px;
+    }
+    .rev,
+    .learn,
+    .whole > div {
+      padding-top: 12px;
+    }
+    .trk figure {
+      padding: 15px 18px 13px;
+    }
+    .trk blockquote {
+      font-size: 15.5px;
+      margin: 8px 0 10px;
+    }
+    .learn:not(.open) .mine,
+    .tell .acts .pill.o,
+    .tell .acts .txt,
+    .rows,
+    .lk [aria-pressed="true"] span,
+    .card li small,
+    .doc blockquote {
+      display: none;
+    }
+    .lk {
+      padding-bottom: 0;
+    }
+    .open .play:not([hidden]) {
+      grid-template-rows: 88px 1fr;
+    }
+    .tell h3,
+    .side h3,
+    .vt h3 {
+      font-size: 20px;
+    }
+    .deep .x,
+    .side .x {
+      font-size: 15.5px;
+      line-height: 1.36;
+    }
+    .tell .acts {
+      padding-bottom: 8px;
+    }
+    #sum .txt,
+    .drag div,
+    .ill,
+    .learn:not(.open) .ob .w {
+      display: none;
+    }
+    .drag {
+      padding-top: 0;
+    }
+    .load .fig {
+      flex-basis: 76px;
+      min-height: 76px;
+    }
+  }
+}

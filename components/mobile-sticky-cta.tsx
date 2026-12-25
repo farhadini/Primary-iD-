@@ -14,30 +14,19 @@ const SANS = "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
 export default function MobileStickyCTA({
   bookHref = "/book/",
   bookLabel = "Book a visit",
-  yieldTo,
 }: {
   /** Where the right-hand button goes. Pathway pages pass their own door. */
   bookHref?: string
   bookLabel?: string
-  /** Selector for booking buttons in the page. The bar steps aside while one is on screen. */
-  yieldTo?: string
 } = {}) {
   const [shown, setShown] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => {
-      const covered =
-        !!yieldTo &&
-        [...document.querySelectorAll(yieldTo)].some((e) => {
-          const r = e.getBoundingClientRect()
-          return r.height > 0 && r.top > 64 && r.bottom < window.innerHeight
-        })
-      setShown(window.scrollY > 480 && !covered)
-    }
+    const onScroll = () => setShown(window.scrollY > 480)
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
-  }, [yieldTo])
+  }, [])
 
   return (
     <>

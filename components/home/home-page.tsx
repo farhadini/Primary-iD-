@@ -7,15 +7,15 @@
  */
 import { SiteNav } from "@/components/site-nav"
 import { SiteFooter } from "@/components/site-footer"
-import MobileStickyCTA from "@/components/mobile-sticky-cta"
 import { Collective } from "./collective"
 import { HomeBehavior } from "./home-behavior"
 import "./home.css"
+import "./phone.css"
 
 export function HomePage() {
   return (
     <>
-      <SiteNav bookOnPhone={false} />
+      <SiteNav callOnPhone />
       <div className="hp">
         <main>
           <div className="hero">
@@ -523,7 +523,7 @@ export function HomePage() {
                     All of this, in one membership. <em>$499 a year.</em>
                   </h2>
                   <p className="ld2">
-                    Everything on this list is included. If you have insurance, we bill it first.
+                    Everything on the card is included. If you have insurance, we bill it first.
                   </p>
                   <a className="pill" href="/membership/">
                     See the membership
@@ -666,7 +666,7 @@ export function HomePage() {
                 </span>
                 <span>
                   <b>Your mouth, your story</b>
-                  <small>0:41 with sound. Scripted, with AI actors.</small>
+                  <small>0:41 with sound</small>
                 </span>
               </button>
             </div>
@@ -677,7 +677,6 @@ export function HomePage() {
         </main>
       </div>
       <SiteFooter />
-      <MobileStickyCTA yieldTo=".hp a.pill[href^='/book/']" />
       <HomeBehavior />
     </>
   )
