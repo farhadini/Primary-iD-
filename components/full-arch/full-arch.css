@@ -116,7 +116,7 @@ html { scroll-behavior: smooth; }
 .fa-end-copy { position: absolute; left: 0; right: 0; top: 0; bottom: 190px; display: flex; flex-direction: column; justify-content: center; }
 .fa-end-line { max-width: 6.5em; font-family: var(--serif); font-size: clamp(48px, 6vw, 92px); line-height: 1; letter-spacing: -0.03em; color: var(--navy); }
 .fa-end-line :is(span, em) { display: block; text-wrap: balance; }
-.fa-end-sub { margin-top: 26px; max-width: 24em; font-size: 19px; line-height: 1.5; color: var(--soft); }
+.fa-end-sub { margin-top: 26px; max-width: min(24em, 40vw); font-size: 19px; line-height: 1.5; color: var(--soft); }
 .fa-end-model { position: absolute; right: 24px; bottom: 20px; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.86); font-size: 13px; color: var(--navy); }
 .fa-end-foot { position: absolute; left: 0; right: 0; bottom: 44px; pointer-events: none; }
 .fa-end-foot > * { pointer-events: auto; }
@@ -263,7 +263,7 @@ body:has(.fa-dialog[open]) { overflow: hidden; }
   .fa-end-pic, .fa-end-pic[data-film="true"], .fa-end-pic[data-turn="true"] { left: 0; bottom: auto; width: 100%; height: 50%; -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); }
   .fa-end-copy { top: 47%; bottom: 150px; justify-content: flex-start; }
   .fa-end-line { max-width: none; font-size: clamp(38px, 11vw, 46px); line-height: 1.02; }
-  .fa-end-sub { margin-top: 12px; font-size: 16px; }
+  .fa-end-sub { margin-top: 12px; max-width: none; font-size: 16px; }
   .fa-end-model { right: 14px; top: calc(50% - 44px); bottom: auto; }
   .fa-end-foot { bottom: 14px; }
   .fa-end-ctl { width: 100%; margin-top: 8px; }
