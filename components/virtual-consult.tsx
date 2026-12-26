@@ -100,7 +100,7 @@ const TRACKS: Record<TrackName, Track> = {
       },
     ],
     submit: "Request my virtual consult",
-    note: `Your ${ROLE} will call you to set a time.`,
+    note: `${CALLER} will call you to set a time.`,
     done: "to set a time for your virtual consult",
     ...IMPLANTS,
   },
@@ -164,8 +164,8 @@ export function VirtualConsult({ track = "consult", cta, place }: {
   track?: TrackName
   /** Names the button or spot for attribution, when a page has more than one card. */
   cta?: string
-  /** "band" lays the questions out sideways, for the first screen of /dental-implant/. */
-  place?: "band"
+  /** Keeps field ids apart when the page also has the card in its own section. */
+  place?: "dialog"
 }) {
   const T = TRACKS[track]
   const STEPS = T.steps
@@ -306,14 +306,6 @@ export function VirtualConsult({ track = "consult", cta, place }: {
       <style>{`
         .vc-opt:hover { border-color: ${BLUE} !important; }
         .vc-opt[aria-pressed="true"] { border-color: ${NAVY} !important; box-shadow: inset 0 0 0 1px ${NAVY}; }
-        @media (min-width: 981px) {
-          .vc-band .vc-opts { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; }
-          .vc-band .vc-opt { min-height: 78px; }
-          .vc-band form { max-width: 720px; }
-          .vc-band .vc-fields { grid-template-columns: 1fr 1fr !important; }
-          .vc-band .vc-fields > :nth-child(n+3) { grid-column: 1 / -1; }
-        }
-        @media (max-width: 980px) { .vc-band { padding: 22px 18px 18px !important; } }
         .vc button:focus-visible, .vc input:focus-visible { outline: 3px solid ${BLUE}; outline-offset: 2px; }
       `}</style>
     </div>

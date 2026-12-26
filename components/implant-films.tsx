@@ -218,7 +218,6 @@ export function ImplantFilms() {
           </ol>
           <dl>
             <div><dt>Best for</dt><dd>{film.when}</dd></div>
-            <div><dt>Made from</dt><dd>{film.made}</dd></div>
           </dl>
         </div>
       </div>
@@ -238,7 +237,7 @@ export function ImplantFilms() {
         .ifm-stage video { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
         .ifm .ifm-play { position: absolute; left: 16px; bottom: 16px; width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; background: rgba(255,255,255,0.9); color: var(--navy); box-shadow: 0 6px 18px -8px rgba(14,34,64,0.5); }
         .ifm-now { display: none; }
-        .ifm-side { padding: 28px 28px 26px; display: flex; flex-direction: column; min-height: 600px; }
+        .ifm-side { padding: 34px 32px 30px; display: flex; flex-direction: column; min-height: 520px; }
         .ifm-side h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; color: var(--navy); margin: 0 0 10px; }
         .ifm-def { font-family: var(--sans); font-size: 14.5px; line-height: 1.6; color: var(--soft); margin: 0 0 18px; }
         .ifm-steps { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 2px; }
@@ -247,6 +246,7 @@ export function ImplantFilms() {
         .ifm-n { width: 26px; height: 26px; border-radius: 999px; border: 1px solid var(--line); display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--navy); background: #FFFFFF; }
         .ifm-steps button[aria-current] .ifm-n { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
         .ifm-steps strong { display: block; font-size: 14px; font-weight: 600; line-height: 26px; color: var(--navy); }
+        .ifm-steps button:not([aria-current]) .ifm-note { display: none; }
         .ifm-note { display: block; font-size: 13px; line-height: 1.45; color: var(--soft); }
         .ifm-side dl { margin: auto 0 0; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
         .ifm-side dl div { display: grid; grid-template-columns: 84px 1fr; gap: 10px; font-family: var(--sans); font-size: 13px; line-height: 1.5; }
@@ -258,6 +258,7 @@ export function ImplantFilms() {
           .ifm-now { display: block; margin: 0; padding: 14px 20px; min-height: 72px; box-sizing: border-box; background: #E8F6FC; font-family: var(--sans); font-size: 13.5px; line-height: 1.5; color: var(--soft); }
           .ifm-now strong { display: block; font-size: 15px; font-weight: 600; color: var(--navy); }
           .ifm-side { min-height: 0; }
+          .ifm-steps { display: none; }
         }
         @media (max-width: 759px) {
           .ifm-tabs { margin: 0 -20px 18px; padding: 4px 20px; overflow-x: auto; scrollbar-width: none; }

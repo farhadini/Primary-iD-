@@ -23,9 +23,8 @@ export function HeroStory({ id, first, length, poster, alt, children }: { id: st
           <button type="button" onClick={() => setPlaying(true)} aria-label={`Play ${first}'s story, ${length}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={poster} alt={alt} fetchPriority="high" />
-            <span className="fa-hs-chip" aria-hidden="true">
-              <svg width="13" height="15" viewBox="0 0 22 24"><path d="M1 1.5 L21 12 L1 22.5 Z" fill="currentColor" /></svg>
-              Watch <b>{first}&rsquo;s story</b> <i>{length}</i>
+            <span className="fa-hs-play" aria-hidden="true">
+              <svg width="18" height="20" viewBox="0 0 22 24"><path d="M1 1.5 L21 12 L1 22.5 Z" fill="currentColor" /></svg>
             </span>
           </button>
         )}
