@@ -218,7 +218,7 @@ export const MISS_FRAMES = [
   { lead: "I missed", accent: "steak.", sub: "Restoring more than teeth.", img: "/images/campaign/twm-steak.jpg", alt: "A man laughing with his head thrown back." },
   { lead: "Stop planning your life around", accent: "your mouth.", sub: "No more hiding. No more managing.", img: "/images/campaign/twm-her.jpg", alt: "A woman laughing with her eyes closed." },
   { lead: "Some things shouldn\u2019t come out", accent: "at night.", sub: "Fixed full-arch implants. Eat, speak and live without taking your teeth out.", img: "/images/campaign/twm-night.jpg", alt: "A denture soaking in a glass of water." },
-  { lead: "You can\u2019t age well if you can\u2019t", accent: "chew well.", sub: "Built to eat. Built to last. Built for life.", img: "/images/campaign/twm-life.jpg", alt: "A man with a grey beard, smiling." },
+  { lead: "Eat well.", accent: "Chew well.", sub: "New teeth, planned in 3D by Dr. Gabi, a prosthodontist.", img: "/images/campaign/twm-life.jpg", alt: "A man with a grey beard, smiling." },
 ]
 
 // The page's sections, named the way a visitor would ask for them. Order

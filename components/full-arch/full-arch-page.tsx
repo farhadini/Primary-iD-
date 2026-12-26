@@ -12,11 +12,11 @@ import { ConsultStart } from "@/components/consult-start"
 import { SectionNav } from "@/components/section-nav"
 import { LenderPaths } from "@/components/lender-paths"
 import { HelpWithCost } from "@/components/help-with-cost"
-import { ThingsWeMiss } from "@/components/things-we-miss"
 import {
-  CHECKS, COST_FACTORS, EXPLAINER_VIDEO, FAQ_ITEMS, GOOGLE, HERO, MEET_DOCTOR_VIDEO, MISS_FRAMES,
+  CHECKS, COST_FACTORS, EXPLAINER_VIDEO, FAQ_ITEMS, GOOGLE, HERO, MEET_DOCTOR_VIDEO,
   PATIENT_STORIES, PHONE_DISPLAY, PHONE_HREF, POST_OP_VIDEO, REVIEWS, WHY_IMPLANTS,
 } from "@/components/implant-page"
+import { Closing } from "./closing"
 import { ConsultDialog } from "./consult-dialog"
 import { HeroStory } from "./hero-story"
 import { Process } from "./process"
@@ -385,17 +385,14 @@ export async function FullArchPage() {
         </div>
       </section>
 
-      <section id="things-we-miss" className="fa-sec fa-navy">
-        <div className="fa-in">
-          <h2 className="fa-sr">The Things We Miss</h2>
-          <ThingsWeMiss frames={MISS_FRAMES} />
-          <div className="fa-close"><Cta /></div>
-        </div>
+      <section id="things-we-miss">
+        <h2 className="fa-sr">The Things We Miss</h2>
+        <Closing><Cta /></Closing>
       </section>
 
       <SiteFooter />
       <ConsultDialog />
-      <MobileStickyCTA bookHref={CONSULT} bookLabel="See what fits me" hideOver="[data-consult]" />
+      <MobileStickyCTA bookHref={CONSULT} bookLabel="See what fits me" hideOver="[data-consult], .fa-end-foot" />
     </div>
   )
 }

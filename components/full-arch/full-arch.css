@@ -104,6 +104,47 @@ html { scroll-behavior: smooth; }
 .fa-vs tbody tr:last-child > * { border-bottom: 0; }
 .fa-vs tbody tr:last-child > :nth-child(2) { border-radius: 0 0 16px 16px; }
 
+/* The closing band. The active slide's --ground colors the whole thing. */
+.fa-end { position: relative; height: clamp(620px, 92vh, 860px); overflow: hidden; background: var(--ground); transition: background 900ms; }
+.fa-end-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 700ms, visibility 0s linear 700ms; }
+.fa-end-slide[data-active="true"] { opacity: 1; visibility: visible; transition: opacity 700ms, visibility 0s; }
+.fa-end-pic { position: absolute; right: 0; top: 0; bottom: 0; width: 54%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+.fa-end-pic[data-film="true"] { width: 64%; }
+.fa-end-pic[data-turn="true"] { transform: scaleX(-1); -webkit-mask-image: linear-gradient(270deg, transparent, #000 22%); mask-image: linear-gradient(270deg, transparent, #000 22%); }
+.fa-end-pic > div { position: absolute; inset: 0; transform-origin: 60% 40%; }
+.fa .fa-end-pic :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.fa-end-copy { position: absolute; left: 0; right: 0; top: 0; bottom: 190px; display: flex; flex-direction: column; justify-content: center; }
+.fa-end-line { max-width: 6.5em; font-family: var(--serif); font-size: clamp(48px, 6vw, 92px); line-height: 1; letter-spacing: -0.03em; color: var(--navy); }
+.fa-end-line :is(span, em) { display: block; text-wrap: balance; }
+.fa-end-sub { margin-top: 26px; max-width: 24em; font-size: 19px; line-height: 1.5; color: var(--soft); }
+.fa-end-model { position: absolute; right: 24px; bottom: 20px; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.86); font-size: 13px; color: var(--navy); }
+.fa-end-foot { position: absolute; left: 0; right: 0; bottom: 44px; pointer-events: none; }
+.fa-end-foot > * { pointer-events: auto; }
+.fa-end-foot .fa-btn { margin: 0; }
+.fa-end-ctl { display: flex; align-items: center; gap: 8px; width: min(100%, 440px, 42vw); margin-top: 28px; color: var(--navy); }
+.fa-end-ctl button { flex: 1; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.fa-end-ctl i { display: block; height: 5px; border-radius: 999px; overflow: hidden; background: rgba(14, 34, 64, 0.2); }
+.fa-end-ctl b { display: block; width: 0; height: 100%; border-radius: 999px; background: var(--blue); }
+.fa-end-ctl [aria-current] b { width: 100%; }
+.fa-end-ctl .fa-end-pause { flex: 0 0 44px; display: grid; place-items: center; }
+.fa-end[data-navy="true"] :is(.fa-end-line, .fa-end-ctl) { color: #FFFFFF; }
+.fa-end[data-navy="true"] .fa-end-line em { color: var(--blue-soft); }
+.fa-end[data-navy="true"] .fa-end-sub { color: rgba(255, 255, 255, 0.82); }
+.fa-end[data-navy="true"] .fa-end-ctl i { background: rgba(255, 255, 255, 0.28); }
+.fa-end[data-navy="true"] .fa-btn { background: #FFFFFF; color: var(--navy); }
+@media (prefers-reduced-motion: no-preference) {
+  .fa-end-ctl [aria-current] b { animation: fa-fill 6.4s linear both; }
+  .fa-end-slide[data-active="true"] .fa-end-pic > div { animation: fa-push 8s ease-out both; }
+  .fa-end-slide[data-active="true"] .fa-end-line span { animation: fa-rise 800ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .fa-end-slide[data-active="true"] .fa-end-line em { animation: fa-wipe 900ms 450ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .fa-end-slide[data-active="true"] .fa-end-sub { animation: fa-rise 800ms 800ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .fa-end[data-playing="false"] :is(.fa-end-ctl b, .fa-end-pic > div, .fa-end-line *, .fa-end-sub) { animation-play-state: paused !important; }
+}
+@keyframes fa-fill { from { width: 0; } to { width: 100%; } }
+@keyframes fa-push { from { transform: scale(1.14); } to { transform: scale(1); } }
+@keyframes fa-rise { from { opacity: 0; transform: translateY(36px); } }
+@keyframes fa-wipe { from { clip-path: inset(-20% 100% -20% -5%); } to { clip-path: inset(-20% -10% -20% -5%); } }
+
 /* Materials: the rows line up across the three */
 .fa-mats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
 .fa-mats > li, .fa-mats > li > div, .fa-mats dl { display: grid; grid-template-rows: subgrid; }
@@ -218,6 +259,14 @@ body:has(.fa-dialog[open]) { overflow: hidden; }
   .fa-vs tbody th:first-child { grid-column: 1 / -1; width: auto; padding: 14px 14px 0; border-top: 1px solid var(--line); background: linear-gradient(90deg, #FFFFFF 50%, transparent 50%); font-family: var(--sans); font-size: 14px; font-weight: 600; color: #1378A8; }
   .fa-vs tbody :is(th, td):nth-child(2) { font-size: 16px; }
   .fa-vs tbody :is(th, td):nth-child(3) { font-size: 15.5px; }
+  .fa-end { height: max(640px, 100svh); max-height: 780px; }
+  .fa-end-pic, .fa-end-pic[data-film="true"], .fa-end-pic[data-turn="true"] { left: 0; bottom: auto; width: 100%; height: 50%; -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); }
+  .fa-end-copy { top: 47%; bottom: 150px; justify-content: flex-start; }
+  .fa-end-line { max-width: none; font-size: clamp(38px, 11vw, 46px); line-height: 1.02; }
+  .fa-end-sub { margin-top: 12px; font-size: 16px; }
+  .fa-end-model { right: 14px; top: calc(50% - 44px); bottom: auto; }
+  .fa-end-foot { bottom: 14px; }
+  .fa-end-ctl { width: 100%; margin-top: 8px; }
   .fa-zr { display: block; margin-top: 32px; padding: 26px 22px 18px; border-radius: 16px; }
   .fa-zr .fa-link { margin-top: 10px; }
   .fa-watch { grid-template-columns: 1fr; gap: 22px; margin-top: 40px; padding: 12px 12px 22px; border-radius: 16px; }

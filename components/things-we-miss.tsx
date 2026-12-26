@@ -20,7 +20,7 @@ import { useEffect, useRef, useState } from "react"
 // ─────────────────────────────────────────────────────────────────────────
 
 export type MissFrame = {
-  /** The line, split so one phrase can be set in gold italic. */
+  /** The line, split so one phrase can be set in blue italic. */
   lead: string
   accent: string
   /** One supporting line. */
@@ -105,7 +105,7 @@ export function ThingsWeMiss({ frames, interval = 7000 }: { frames: MissFrame[];
         .twm-copy { transform: translateY(14px); transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1); }
         .twm-frame[data-active="true"] .twm-copy { transform: none; }
         .twm-line { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(40px, 5.6vw, 76px); font-weight: 400; line-height: 1.04; letter-spacing: -0.025em; color: #FFFFFF; margin: 0 0 24px; text-wrap: balance; }
-        .twm-line em { font-style: italic; color: #D4B584; }
+        .twm-line em { font-style: italic; color: #5BC0EC; }
         .twm-sub { font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.74); margin: 0; max-width: 40ch; }
         .twm-pic { position: relative; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: #0E2240; }
         .twm-pic img { position: absolute; inset: 0; width: 100%; height: 100% !important; max-width: none; object-fit: cover; transform: scale(1.03); transition: transform 7000ms cubic-bezier(0.2, 0.6, 0.2, 1); }
@@ -115,7 +115,7 @@ export function ThingsWeMiss({ frames, interval = 7000 }: { frames: MissFrame[];
         .twm-dots { display: flex; gap: 8px; }
         .twm-dot { position: relative; width: 44px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
         .twm-dot::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: rgba(255,255,255,0.24); transition: background 300ms ease; }
-        .twm-dot[aria-current="true"]::before { background: #D4B584; }
+        .twm-dot[aria-current="true"]::before { background: #5BC0EC; }
         .twm-pause { font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.74); background: none; border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
         .twm-pause:hover { color: #FFFFFF; border-color: rgba(255,255,255,0.6); }
         .twm-dot:focus-visible, .twm-pause:focus-visible { outline: 3px solid #5BC0EC; outline-offset: 2px; }
