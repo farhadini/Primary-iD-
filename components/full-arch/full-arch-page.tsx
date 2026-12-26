@@ -15,7 +15,7 @@ import { HelpWithCost } from "@/components/help-with-cost"
 import { ThingsWeMiss } from "@/components/things-we-miss"
 import {
   CHECKS, COST_FACTORS, EXPLAINER_VIDEO, FAQ_ITEMS, GOOGLE, HERO, MEET_DOCTOR_VIDEO, MISS_FRAMES,
-  PATIENT_STORIES, PHONE_DISPLAY, PHONE_HREF, POST_OP_VIDEO, QUESTIONS, REVIEWS, WHY_IMPLANTS,
+  PATIENT_STORIES, PHONE_DISPLAY, PHONE_HREF, POST_OP_VIDEO, REVIEWS, WHY_IMPLANTS,
 } from "@/components/implant-page"
 import { ConsultDialog } from "./consult-dialog"
 import { HeroStory } from "./hero-story"
@@ -80,6 +80,23 @@ const TRAINING = [
   { head: "Years more training", body: "After dental school came a fellowship at Columbia University Presbyterian Hospital, rebuilding whole mouths. Then a specialty residency in prosthodontics at USC." },
   { head: "Difficult cases", body: "People come to him with very little bone, or with implants that failed somewhere else. His full-arch work includes zygomatic implants, which anchor in the cheekbone." },
   { head: "He teaches other dentists", body: "For more than fifteen years he has taught dentists how to handle complex cases, in the U.S. and abroad." },
+]
+
+// One doctor here, next to the split many patients meet elsewhere. Farhad,
+// 26 Dec 2026: a simple comparison that could also run as an ad.
+// California (B&P 651(c)) wants comparisons based on data we can show, so the
+// right-hand column describes a way of working, never "other dentists":
+//   surgeon places, dentist makes the teeth and does follow-up: AAOMS, "Dental
+//   implant surgery" (2024). One in three: 32.8% of 356 U.S. general dentists
+//   place implants, Compendium, Jan 2018. Separate fees: MedBound Times.
+// Left out on purpose: 3D scans (most offices use them for several implants).
+// Dr. Gabi to check that he fits the final teeth himself.
+const SPLIT = [
+  { part: "The plan", us: "Dr. Gabi, a prosthodontist", them: "A surgeon and a dentist, together" },
+  { part: "The surgery", us: "Dr. Gabi", them: "A surgeon" },
+  { part: "Your new teeth", us: "Dr. Gabi", them: "A dentist, often in another office" },
+  { part: "The price", us: "One written plan, with the full cost", them: "Often a separate fee for each part" },
+  { part: "Checkups after", us: "The same team, in the same office", them: "Your dentist, not the surgeon" },
 ]
 
 // What the final teeth can be made of. The first line of each comes from
@@ -214,6 +231,34 @@ export async function FullArchPage() {
         </figure>
       </section>
 
+      <section id="compare" className="fa-sec">
+        <div className="fa-in">
+          <h2>One doctor, <em>from the plan to your new teeth.</em></h2>
+          <p className="fa-lead fa-under">Implant care is often split between two offices. Here, it stays in one.</p>
+          <table className="fa-vs" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <td role="cell"><span className="fa-sr">Part of your care</span></td>
+                <th scope="col" role="columnheader">At Primary</th>
+                <th scope="col" role="columnheader">Split between two offices</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              {SPLIT.map(s => (
+                <tr key={s.part} role="row">
+                  <th scope="row" role="rowheader">{s.part}</th>
+                  <td role="cell">{s.us}</td>
+                  <td role="cell">{s.them}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="fa-fine fa-after">
+            Two offices can work well together, and many do. In a 2016 survey of U.S. general dentists, about one in three said they place implants (Compendium, 2018). How a surgeon and a dentist share the work: American Association of Oral and Maxillofacial Surgeons.
+          </p>
+        </div>
+      </section>
+
       <section id="options" className="fa-sec fa-navy">
         <div className="fa-in">
           <ImplantIllustrationStyles />
@@ -333,11 +378,6 @@ export async function FullArchPage() {
             <details className="fa-rest">
               <summary>More questions</summary>
               {FAQ.slice(5).map(f => <Fold key={f.q} q={f.q}><p>{f.a}</p></Fold>)}
-              <div id="compare">
-                <Fold q="What should I ask any office before I choose?">
-                  <dl>{QUESTIONS.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
-                </Fold>
-              </div>
             </details>
           </div>
         </div>

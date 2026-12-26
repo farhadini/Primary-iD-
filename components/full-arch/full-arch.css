@@ -92,6 +92,18 @@ html { scroll-behavior: smooth; }
 .fa-ask ol { margin: 0; padding: 0 0 0 26px; list-style: decimal; font-size: 17px; font-weight: 500; line-height: 1.5; color: var(--navy); }
 .fa-ask li + li { margin-top: 8px; }
 
+/* One doctor, or two offices. Side by side on every screen, nothing to open. */
+.fa-vs { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; text-align: left; }
+.fa-vs :is(th, td) { padding: 24px 32px; border-bottom: 1px solid var(--line); vertical-align: middle; font-weight: 400; line-height: 1.4; }
+.fa-vs :is(th, td):first-child { width: 24%; padding-left: 0; }
+.fa-vs tbody th { font-family: var(--serif); font-size: 22px; color: var(--navy); }
+.fa-vs :is(th, td):nth-child(2) { background: #FFFFFF; font-size: 18px; font-weight: 600; color: var(--navy); }
+.fa-vs :is(th, td):nth-child(3) { color: #5d6a7a; }
+.fa-vs thead th { font-size: 16px; }
+.fa-vs thead th:nth-child(2) { border-top: 4px solid var(--blue); border-radius: 16px 16px 0 0; font-size: 20px; }
+.fa-vs tbody tr:last-child > * { border-bottom: 0; }
+.fa-vs tbody tr:last-child > :nth-child(2) { border-radius: 0 0 16px 16px; }
+
 /* Materials: the rows line up across the three */
 .fa-mats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
 .fa-mats > li, .fa-mats > li > div, .fa-mats dl { display: grid; grid-template-rows: subgrid; }
@@ -197,6 +209,15 @@ body:has(.fa-dialog[open]) { overflow: hidden; }
   .fa-few strong { font-size: 27px; }
   .fa-doc { gap: 32px; margin-top: 52px; }
   .fa-ask { grid-template-columns: 1fr; margin-top: 48px; padding: 26px 22px; border-radius: 16px; }
+  .fa-vs, .fa-vs :is(thead, tbody) { display: block; }
+  .fa-vs tr { display: grid; grid-template-columns: 1fr 1fr; }
+  .fa-vs :is(th, td) { padding: 6px 14px 20px; border: 0; }
+  .fa-vs thead td { display: none; }
+  .fa-vs thead th { padding: 16px 14px 12px; font-size: 14.5px; font-weight: 600; align-content: end; }
+  .fa-vs thead th:nth-child(2) { font-size: 17px; }
+  .fa-vs tbody th:first-child { grid-column: 1 / -1; width: auto; padding: 14px 14px 0; border-top: 1px solid var(--line); background: linear-gradient(90deg, #FFFFFF 50%, transparent 50%); font-family: var(--sans); font-size: 14px; font-weight: 600; color: #1378A8; }
+  .fa-vs tbody :is(th, td):nth-child(2) { font-size: 16px; }
+  .fa-vs tbody :is(th, td):nth-child(3) { font-size: 15.5px; }
   .fa-zr { display: block; margin-top: 32px; padding: 26px 22px 18px; border-radius: 16px; }
   .fa-zr .fa-link { margin-top: 10px; }
   .fa-watch { grid-template-columns: 1fr; gap: 22px; margin-top: 40px; padding: 12px 12px 22px; border-radius: 16px; }
