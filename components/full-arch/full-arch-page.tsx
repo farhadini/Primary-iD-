@@ -15,11 +15,12 @@ import { HelpWithCost } from "@/components/help-with-cost"
 import { ThingsWeMiss } from "@/components/things-we-miss"
 import {
   CHECKS, COST_FACTORS, EXPLAINER_VIDEO, FAQ_ITEMS, GOOGLE, HERO, MEET_DOCTOR_VIDEO, MISS_FRAMES,
-  PATIENT_STORIES, PHONE_DISPLAY, PHONE_HREF, POST_OP_VIDEO, QUESTIONS, REVIEWS, TEETH_MATERIALS, WHY_IMPLANTS,
+  PATIENT_STORIES, PHONE_DISPLAY, PHONE_HREF, POST_OP_VIDEO, QUESTIONS, REVIEWS, WHY_IMPLANTS,
 } from "@/components/implant-page"
 import { ConsultDialog } from "./consult-dialog"
 import { HeroStory } from "./hero-story"
 import { Process } from "./process"
+import { Swipe } from "./swipe"
 import { Watch } from "./watch"
 import "./full-arch.css"
 
@@ -45,9 +46,10 @@ const jordan = PATIENT_STORIES.find(s => s.first === "Jordan")!
 
 const NAV_ITEMS = [
   { id: "patient-stories", label: "Stories" },
+  { id: "dr-gabi", label: "Dr. Gabi" },
   { id: "options", label: "Your options" },
   { id: "teeth-in-a-day", label: "Teeth in a day" },
-  { id: "dr-gabi", label: "Dr. Gabi" },
+  { id: "materials", label: "Materials" },
   { id: "paying-for-it", label: "Cost" },
   { id: "faq", label: "Questions" },
 ]
@@ -67,6 +69,28 @@ const STEPS = [
   { when: "Once you have healed", name: "Your final teeth go on", body: "They are made to match your bite, in the material you chose with Dr. Gabi.", alt: "The finished teeth in place on healed implants, top and bottom." },
 ]
 
+// Farhad, 26 Dec 2026: show that Dr. Gabi is a trained prosthodontist and that
+// not all doctors are equal for full arch. California (B&P 651) does not let a
+// dentist claim to be better than others without proof, so the page makes the
+// point with facts: how few dentists hold the training, what his was, and what
+// to ask any office. Training is from /about/. Never write "board-certified".
+// The count: 3,540 prosthodontists among about 205,000 dentists, ADA Health
+// Policy Institute (read 26 Dec 2026).
+const TRAINING = [
+  { head: "Years more training", body: "After dental school came a fellowship at Columbia University Presbyterian Hospital, rebuilding whole mouths. Then a specialty residency in prosthodontics at USC." },
+  { head: "Difficult cases", body: "People come to him with very little bone, or with implants that failed somewhere else. His full-arch work includes zygomatic implants, which anchor in the cheekbone." },
+  { head: "He teaches other dentists", body: "For more than fifteen years he has taught dentists how to handle complex cases, in the U.S. and abroad." },
+]
+
+// What the final teeth can be made of. The first line of each comes from
+// TEETH_MATERIALS in implant-page.tsx. "Good to know" is new: Dr. Gabi to check.
+// Behind it: Menini et al., Materials 2021, a review of 11 full-arch studies.
+const MATERIALS = [
+  { id: "acrylic", name: "Acrylic", made: "Acrylic teeth on a gum-colored base.", good: "The lightest, and simple to repair or adjust.", know: "It wears down sooner than ceramic.", alt: "A full upper set of teeth in acrylic, with a gum-colored base." },
+  { id: "hybrid", name: "Hybrid", made: "Acrylic teeth on a titanium frame.", good: "The frame adds strength, and a chipped tooth can be repaired.", know: "The teeth are still acrylic, so they can wear or chip.", alt: "The same set of teeth, with the titanium frame that sits inside it shown above." },
+  { id: "zirconia", name: "Zirconia", made: "Milled from one piece of white ceramic, then colored.", good: "The hardest-wearing of the three.", know: "It costs more, and it is harder to repair if it breaks.", alt: "The same set in zirconia. One half is plain white ceramic, the other half has its tooth and gum color added." },
+]
+
 // Farhad, 26 Dec 2026: several ways to pay, so nobody is turned away. Written
 // as why we built them, not as a promise that everyone is approved.
 const WAYS = [
@@ -80,7 +104,6 @@ const FAQ = [
   { q: "Are teeth in a day my final teeth?", a: "No. The set you go home with is temporary. It is fixed in place, and you wear it for the few months your implants take to heal. Then your final teeth are made and attached. Not everyone can have teeth the same day. It depends on your bone and your health, and Dr. Gabi tells you before you decide." },
   ...FAQ_ITEMS,
   { q: "Why implants instead of a regular denture?", a: WHY_IMPLANTS.slice(0, 3).map(w => w.body).join(" ") },
-  { q: "What are the new teeth made of?", a: `For a full set of teeth there are three common choices, and Dr. Gabi will recommend one for your case. ${TEETH_MATERIALS.map(m => `${m.name}: ${m.body.charAt(0).toLowerCase()}${m.body.slice(1)}`).join(" ")}` },
 ]
 
 function Cta({ children = "See what fits me", cta, track }: { children?: React.ReactNode; cta?: string; track?: "financing" }) {
@@ -135,7 +158,7 @@ export async function FullArchPage() {
         <div className="fa-in">
           <div>
             <h1>{H.h1}<em>{H.h1em}</em></h1>
-            <p className="fa-lead">We replace missing and failing teeth with new ones that stay put. Dr. Gabi plans it and does the surgery himself.</p>
+            <p className="fa-lead">We replace missing and failing teeth with new ones that stay put. Dr. Gabi, a specialist in rebuilding teeth, plans it and does the surgery himself.</p>
             <Cta cta="first-screen" />
             <p className="fa-fine fa-next">Three quick questions, then a complimentary call from our team.</p>
             <a href={GOOGLE.url} target="_blank" rel="noopener" className="fa-rating">
@@ -157,6 +180,38 @@ export async function FullArchPage() {
         <p className="fa-in fa-fine">
           Actual patients, photographed after fixed full-arch implant treatment. Each tablet shows the same patient before treatment. Results may not occur for all patients.
         </p>
+      </section>
+
+      <section id="dr-gabi" className="fa-sec fa-white">
+        <div className="fa-in fa-two">
+          <div>
+            <h2>Not every dentist is a <em>prosthodontist.</em></h2>
+            <p className="fa-lead">A prosthodontist is a dentist with about three more years of training in one thing: replacing and rebuilding teeth. Dr. Gabi is one, and he does your surgery himself.</p>
+            <Link href="/about/" className="fa-link">Meet Dr. Gabi</Link>
+          </div>
+          <figure className="fa-few">
+            <div aria-hidden="true">{Array.from({ length: 100 }, (_, i) => <i key={i} data-on={i === 44 || i === 45} />)}</div>
+            <figcaption><strong>About 2 in every 100</strong> U.S. dentists are prosthodontists. <span>American Dental Association, Health Policy Institute</span></figcaption>
+          </figure>
+        </div>
+        <div className="fa-in fa-doc">
+          <YouTubeFacade id={MEET_DOCTOR_VIDEO.id} title={MEET_DOCTOR_VIDEO.title} poster={MEET_DOCTOR_VIDEO.poster} />
+          <ul>{TRAINING.map(t => <li key={t.head}><h3>{t.head}</h3><p>{t.body}</p></li>)}</ul>
+        </div>
+        <div className="fa-in">
+          <div className="fa-ask">
+            <h3>Three questions to ask any office</h3>
+            <ol>
+              <li>Are you a prosthodontist?</li>
+              <li>Who does my surgery, and who designs my teeth?</li>
+              <li>Who do I see if something goes wrong?</li>
+            </ol>
+          </div>
+        </div>
+        <figure className="fa-in fa-quote">
+          <blockquote>&ldquo;{review.quote}&rdquo;</blockquote>
+          <figcaption>{review.name}, Google review. Results may not occur for all patients.</figcaption>
+        </figure>
       </section>
 
       <section id="options" className="fa-sec fa-navy">
@@ -191,19 +246,31 @@ export async function FullArchPage() {
         </div>
       </section>
 
-      <section id="dr-gabi" className="fa-sec fa-white">
-        <div className="fa-in fa-two">
-          <YouTubeFacade id={MEET_DOCTOR_VIDEO.id} title={MEET_DOCTOR_VIDEO.title} poster={MEET_DOCTOR_VIDEO.poster} />
-          <div>
-            <h2>One doctor, <em>start to finish.</em></h2>
-            <p className="fa-lead">Dr. Gabi plans your case and does the surgery himself. As a prosthodontist, he trained for years in replacing and rebuilding teeth.</p>
-            <Link href="/about/" className="fa-link">Meet Dr. Gabi</Link>
+      <section id="materials" className="fa-sec fa-white">
+        <div className="fa-in">
+          <h2>What your final teeth <em>are made of.</em></h2>
+          <p className="fa-lead fa-under">There are three common choices. Dr. Gabi recommends one for your bite, and you decide together.</p>
+          <Swipe className="fa-mats" label="Materials for a full set of teeth">
+            {MATERIALS.map(m => (
+              <div key={m.id}>
+                <img src={`/images/implant-materials/${m.id}.webp`} width={900} height={500} loading="lazy" alt={m.alt} />
+                <h3>{m.name}</h3>
+                <p>{m.made}</p>
+                <dl>
+                  <div><dt>Why people choose it</dt><dd>{m.good}</dd></div>
+                  <div><dt>Good to know</dt><dd>{m.know}</dd></div>
+                </dl>
+              </div>
+            ))}
+          </Swipe>
+          <div className="fa-zr">
+            <div>
+              <h3>Asking about zirconia?</h3>
+              <p>It can mean the teeth you see, or the implants in the jaw. They are two separate choices. If you want to avoid metal, start with the implants.</p>
+            </div>
+            <Link href="/dental-implant/zirconia/" className="fa-link">See zirconia implants</Link>
           </div>
         </div>
-        <figure className="fa-in fa-quote">
-          <blockquote>&ldquo;{review.quote}&rdquo;</blockquote>
-          <figcaption>{review.name}, Google review. Results may not occur for all patients.</figcaption>
-        </figure>
       </section>
 
       {/* No treatment prices. */}
