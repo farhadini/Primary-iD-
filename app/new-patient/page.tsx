@@ -54,9 +54,9 @@ export default function NewPatientPage() {
             <p className="proof"><i aria-hidden="true">★★★★★</i> <GoogleProof /></p>
           </div>
           <div className="pic">
-            <img className="ph" src="/images/stories/first-visit.jpg" alt="Photo illustration: Dr. Gabi and a patient smiling over a tablet" style={{ objectPosition: "50% 28%" }} fetchPriority="high" />
+            <img className="ph" src="/images/stories/first-visit.jpg" alt="Edited photo: Dr. Gabi and a patient smiling over a tablet" style={{ objectPosition: "50% 28%" }} fetchPriority="high" />
             {/* California (B&P 651): an altered image, or one of a model, has to say so in readable type. */}
-            <span className="mdl">Photo illustration</span>
+            <span className="mdl">Edited photo</span>
           </div>
         </div>
       </section>
