@@ -32,7 +32,7 @@ const BOOK_SCHEMA = {
   author: {
     "@type": "Person",
     name: "Dr. Tzur Gabi",
-    jobTitle: "Functional Prosthodontist",
+    jobTitle: "Prosthodontist",
     url: "https://myprimaryid.com/about/",
   },
 }
@@ -497,7 +497,7 @@ export default function BookPage() {
             </Link>
             <Link href="/five-dimensions/" className="dim" style={{ "--c": "var(--genetics)" } as React.CSSProperties}>
               <span className="bar"></span>
-              <div className="num">04 · GENETICS</div>
+              <div className="num">04 · FAMILY HISTORY</div>
               <h3>Your biology, not a template.</h3>
               <p>Salivary diagnostics and genetic risk are turning dentistry personal. Your DNA shapes how you inflame, heal, and respond to care.</p>
               <div className="ch">Part Two · Ch. 6</div>

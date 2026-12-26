@@ -138,7 +138,7 @@ export default function SecondOpinionPage() {
             If something about your quote felt off, like pace, pressure, vagueness about materials, or no mention of your medical history, that&apos;s a signal worth honoring.
           </p>
           <div style={{ fontFamily: SANS, fontSize: 13, color: PALETTE.muted, letterSpacing: "0.04em" }}>
-            Dr. Tzur Gabi, Functional Prosthodontist
+            Dr. Tzur Gabi, Prosthodontist
           </div>
         </div>
       </section>

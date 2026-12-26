@@ -136,7 +136,7 @@ function Hero() {
           <div style={{ lineHeight: 1.4 }}>
             <div style={{ fontFamily: SERIF, fontSize: 17, color: B.navy, fontStyle: "italic" }}>Dr. Tzur Gabi</div>
             <div style={{ fontFamily: SANS, fontSize: 11.5, color: B.muted, letterSpacing: "0.06em", textTransform: "uppercase", marginTop: 4 }}>
-              Functional Prosthodontist · Founder, Primary Integrative Dentistry
+              Prosthodontist · Founder, Primary Integrative Dentistry
             </div>
           </div>
         </div>

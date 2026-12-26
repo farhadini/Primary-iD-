@@ -30,6 +30,7 @@ export default function SafeMercuryRemovalPage() {
           eyebrow="Biological Dentistry"
           title="Safe Mercury Filling Removal."
           subtitle="IAOMT-trained removal of amalgam fillings using the SMART Protocol: rubber dam, high-volume evacuation, separate air supply for the patient, and mercury vapor capture."
+          action={{ label: "Book a visit", href: "/book/" }}
         />
 
         <p>
@@ -120,7 +121,7 @@ export default function SafeMercuryRemovalPage() {
 
         <CTAGroup
           primary={{ label: "Book a SMART removal consultation", href: "/book/" }}
-          secondary={{ label: "Learn about our diagnostics", href: "/primary-id/" }}
+          secondary={{ label: "See your first visit", href: "/new-patient/" }}
         />
 
         <H2>Common questions</H2>

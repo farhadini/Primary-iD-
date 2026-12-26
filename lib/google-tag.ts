@@ -24,6 +24,11 @@ export const CONSULT_CONVERSION = "AW-11002991578/hGeLCNqYgYUYENqn0f4o"
 // in the account, then put its label here. Until then nothing is counted.
 export const BOOKED_CONVERSION: string | null = null
 
+// "Visit requested": every other request for a call, from the landing pages, the
+// aligner page, /book/ and the Primary iD questions. Same as above: create it in
+// Google Ads, put its label here, and all of them count.
+export const REQUEST_CONVERSION: string | null = null
+
 type Gtag = (...args: unknown[]) => void
 
 // Conversions count only on the live site. Vercel previews load the same tag,
@@ -35,6 +40,14 @@ const LIVE_HOST = /(^|\.)myprimaryid\.com$/
 // stops a second tap or a retried send from firing twice in the first place.
 export function trackConsultSubmitted(requestId: string) {
   track(CONSULT_CONVERSION, requestId)
+}
+
+/** Count a request that /api/lead/ has confirmed, under the conversion it belongs to. */
+export function countRequest(body: unknown) {
+  const r = body as { phase?: string; assessmentId?: string; visit?: string; leadSource?: { from?: string } } | null
+  if (!r?.assessmentId || r.phase !== "request") return
+  if (r.visit === "Virtual consult" && r.leadSource?.from === "dental-implant") trackConsultSubmitted(r.assessmentId)
+  else if (REQUEST_CONVERSION) track(REQUEST_CONVERSION, r.assessmentId)
 }
 
 /** Fire "Visit booked" once, after the calendar confirms it. */

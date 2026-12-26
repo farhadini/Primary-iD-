@@ -5,6 +5,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { touchForLead } from "@/lib/click-ids"
+import { countRequest } from "@/lib/google-tag"
 import { CALL_FROM, CALLER, CONSENT_TEXT, CONSENT_VER, ROLE, callWindow, flush, hold, isMobile, newId, send } from "@/lib/call-request"
 
 export type RequestFormProps = {
@@ -32,7 +33,7 @@ export function RequestForm({ page, pathway, reason, visit, question, heading, s
   const id = useRef("")
   const box = useRef<HTMLDivElement>(null)
 
-  useEffect(() => { void flush() }, [])
+  useEffect(() => { void flush(countRequest) }, [])
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -63,7 +64,10 @@ export function RequestForm({ page, pathway, reason, visit, question, heading, s
       context: "web",
     }
     setBusy(true)
-    try { await send(body) } catch { hold(body) }
+    // Counted only once /api/lead/ confirms it. A held one counts when flush() delivers it.
+    let sent = false
+    try { await send(body); sent = true } catch { hold(body) }
+    if (sent) countRequest(body)
     setBusy(false)
     setDone({ who: firstName, when: callWindow() })
     box.current?.scrollIntoView({ block: "nearest" })

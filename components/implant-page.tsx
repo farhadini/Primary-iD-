@@ -84,13 +84,10 @@ const CONSULT = "#virtual-consult"
 // Profile the ads link to (C130). Home and About still say 442+.
 const GOOGLE = { rating: "4.9", count: "450+", url: "https://maps.app.goo.gl/oQoaV1MrCoMEQ1CS8" }
 
-// Written reviews. These three are the ones already published on the home
-// page (components/testimonials.tsx). Swap in implant-specific Google reviews
-// when chosen: quote them word for word, and prefer ones about the experience.
+// Written reviews, word for word from Google. Only reviews that mention implants
+// belong here. Add more as they are chosen; from three up they scroll.
 const REVIEWS = [
   { name: "Ali D., MD", quote: "I have been treated by Dr. Gabi and his team for two years, for everything from cleanings to crowns and implants, with excellent results. As a physician myself, I highly recommend Dr. Gabi and his team for any work, regardless of complexity." },
-  { name: "Sarah H.", quote: "I really enjoyed how personable Dr. Gabi is. He genuinely listens and is never rushed. He gave me the most thorough cleaning I have ever had, and his office and staff are lovely." },
-  { name: "Sivan T.", quote: "I called for an emergency and Dr. Tzur saw me right away. He was so comforting through the whole experience and completely changed how I feel about going in. I could not recommend a better doctor and team to take care of your smile." },
 ]
 
 // ─── YouTube videos ───────────────────────────────────────────────────────
@@ -281,6 +278,59 @@ function Stars({ size = 16 }: { size?: number }) {
   )
 }
 
+// The zirconia page only. Dr. Gabi to check the clinical lines.
+const ZIRCONIA_FAQ = [
+  { q: "Is a zirconia implant metal-free?", a: "The implant itself is ceramic, with no metal in it. Some designs use a small metal screw to hold the tooth on. Ask us which design is planned for you, and we will tell you exactly what is in it." },
+  { q: "Could I be allergic to titanium?", a: "A true titanium allergy is uncommon. If your skin has reacted to jewelry or other metals, tell us. We can test before you choose a material." },
+  { q: "Is zirconia as strong as titanium?", a: "Titanium has been used and studied for much longer. Zirconia is strong, but it has fewer years of results behind it and can break if it is too thin for the bite. Where the tooth sits and how hard you bite both matter to the choice." },
+  { q: "Can a full set of teeth be zirconia?", a: "The posts and the teeth are two separate choices. The teeth can be zirconia on titanium posts. Whether zirconia posts would suit your jaw depends on your bone and your bite, which Dr. Gabi looks at first." },
+]
+const COMPARE_MATERIALS: [string, string, string][] = [
+  ["What it is", "A white ceramic", "A metal, used for most implants"],
+  ["Color", "White, like a tooth root", "Gray, hidden under the gum"],
+  ["Track record", "Newer, with fewer years of results", "The long-established standard"],
+  ["Often chosen by", "People who want no metal, or have reacted to metals", "People who want the longest track record"],
+]
+
+function ZirconiaOrTitanium() {
+  return (
+    <section id="materials" className="imp-sec">
+      <div style={{ maxWidth: 860, margin: "0 auto" }}>
+        <p className="eb" style={eyebrow}>Zirconia or titanium</p>
+        <h2 style={h2}>Two good materials. <em style={em}>One choice that fits you.</em></h2>
+        <p style={{ ...lead, margin: "0 0 28px" }}>We place both, so nobody has a reason to push you toward one.</p>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: SANS, fontSize: 15, lineHeight: 1.45, color: T.inkSoft }}>
+          <thead>
+            <tr>
+              <td />
+              {["Zirconia", "Titanium"].map(m => <th key={m} scope="col" style={{ ...h3, textAlign: "left", fontSize: 20, padding: "0 0 12px 12px" }}>{m}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {COMPARE_MATERIALS.map(([row, zr, ti]) => (
+              <tr key={row} style={{ borderTop: `1px solid ${T.line}` }}>
+                <th scope="row" style={{ textAlign: "left", verticalAlign: "top", fontWeight: 600, color: T.navy, padding: "14px 0", width: "24%" }}>{row}</th>
+                <td style={{ verticalAlign: "top", padding: "14px 0 14px 12px", width: "38%" }}>{zr}</td>
+                <td style={{ verticalAlign: "top", padding: "14px 0 14px 12px", width: "38%" }}>{ti}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div className="imp-faq" style={{ marginTop: 40 }}>
+          {ZIRCONIA_FAQ.map((f, i) => (
+            <details key={f.q} style={{ borderTop: i === 0 ? `1px solid ${T.line}` : "none", borderBottom: `1px solid ${T.line}`, padding: "20px 0" }}>
+              <summary style={{ ...h3, fontSize: 17, cursor: "pointer" }}>{f.q}</summary>
+              <p style={{ ...small, marginTop: 14 }}>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const ZIRCONIA_NAV = [{ id: "materials", label: "Zirconia or titanium" }, { id: "options", label: "Options" }, ...NAV_ITEMS.filter(n => n.id !== "options")]
+
 // The first screen for each route. Every line restates something already on
 // this page or on /about/ (the materials picker, the FAQ, the doctor facts).
 export type ImplantVariant = "full-arch" | "zirconia"
@@ -308,244 +358,8 @@ const HERO: Record<ImplantVariant, { eyebrow: string; h1: string; h1em: string; 
 export function ImplantPage({ variant = "full-arch" }: { variant?: ImplantVariant }) {
   const H = HERO[variant]
   const isMain = variant === "full-arch"
-  return (
-    <div className="imp-page" style={{ fontFamily: SANS, color: T.inkSoft, background: `radial-gradient(115vmax 78vmax at 82% 4%, rgba(36,167,224,0.13), transparent 58%), radial-gradient(95vmax 66vmax at 6% 96%, rgba(36,167,224,0.08), transparent 56%), ${T.cream}`, backgroundAttachment: "fixed" }}>
-      <SiteHeader />
-      <ServiceSchema
-        serviceType="Dental Implants & Full Arch Restoration"
-        description="Single-tooth implants, implant bridges, implant-supported dentures, and fixed full-arch (All-on-4/6) cases. Zirconia and titanium options, 3D-guided placement, biocompatible materials. Dr. Tzur Gabi, functional prosthodontist."
-        url={H.url}
-      />
-      {/* The FAQ and video schema belong to the main page only, so the same
-          questions and videos are not marked up on two addresses. */}
-      {isMain && <FAQPageSchema questions={FAQ_ITEMS.map(f => ({ question: f.q, answer: f.a }))} />}
-      <BreadcrumbSchema items={[
-        { name: "Home", url: "https://myprimaryid.com/" },
-        { name: "Dental Implants & Full Arch", url: "https://myprimaryid.com/dental-implant/" },
-        ...(isMain ? [] : [{ name: H.crumb, url: H.url }]),
-      ]} />
-      {isMain && PATIENT_STORIES.map(v => (
-        <VideoObjectSchema
-          key={v.id}
-          youtubeId={v.id}
-          name={`${v.name}, full-arch patient story`}
-          description={`${v.name} talks about full-arch dental implant treatment with Dr. Tzur Gabi at Primary Integrative Dentistry in Los Angeles.`}
-          uploadDate={v.uploaded}
-          duration={v.iso}
-        />
-      ))}
-      {isMain && <VideoObjectSchema
-        youtubeId={EXPLAINER_VIDEO.id}
-        name="What is All-on-4 and what to expect"
-        description="A short walkthrough of fixed full-arch (All-on-4) dental implants and same-day teeth at Primary Integrative Dentistry in Los Angeles."
-        uploadDate={EXPLAINER_VIDEO.uploaded}
-        duration={EXPLAINER_VIDEO.iso}
-      />}
-      {isMain && <VideoObjectSchema
-        youtubeId={POST_OP_VIDEO.id}
-        name="Full-arch (All-on-X) post-op care guide"
-        description="What to do in the days after full-arch dental implant surgery, from Primary Integrative Dentistry in Los Angeles."
-        uploadDate={POST_OP_VIDEO.uploaded}
-        duration={POST_OP_VIDEO.iso}
-      />}
-
-      {/* HERO: light, two columns, as on /membership/ */}
-      <section className="imp-hero" style={{ padding: "64px 28px 96px" }}>
-        <div className="hero-grid" style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 56, alignItems: "center" }}>
-          <div>
-            <p style={{ display: "inline-flex", alignItems: "center", gap: 10, fontFamily: SANS, fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: T.blue, background: "rgba(36,167,224,0.10)", border: "1px solid rgba(36,167,224,0.28)", borderRadius: R.pill, padding: "8px 14px", margin: 0 }}>
-              <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: R.pill, background: T.blue, flexShrink: 0 }} />
-              {H.eyebrow}
-            </p>
-            <h1 style={{ fontFamily: SERIF, fontSize: "clamp(40px, 5.4vw, 66px)", fontWeight: 400, lineHeight: 1.06, letterSpacing: "-0.02em", color: T.navy, margin: "24px 0 0" }}>
-              {H.h1}<em style={em}>{H.h1em}</em>
-            </h1>
-            <p style={{ ...lead, fontSize: 19, color: T.navy, margin: "26px 0 0", maxWidth: 520 }}>
-              {H.lead1}
-            </p>
-            <p style={{ ...lead, margin: "12px 0 0", maxWidth: 460 }}>
-              {H.lead2}
-            </p>
-            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 32 }}>
-              <a href={CONSULT} style={{ ...btn, background: T.navy, color: "#FFFFFF" }}>
-                Book a complimentary virtual consult
-              </a>
-              <a href={PHONE_HREF} style={{ ...btn, ...ghost }}>
-                Call {PHONE_DISPLAY}
-              </a>
-            </div>
-            <p style={{ margin: "20px 0 0", fontSize: 12.5, color: T.muted, fontFamily: SANS }}>
-              Complimentary · About 15 minutes · With your iD Guide
-            </p>
-            <a href={GOOGLE.url} target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", gap: 10, marginTop: 22, fontFamily: SANS, fontSize: 13.5, fontWeight: 600, color: T.navy, textDecoration: "none" }}>
-              <Stars />
-              <span>{GOOGLE.rating} on Google</span>
-              <span style={{ fontWeight: 400, color: T.inkSoft, textDecoration: "underline", textUnderlineOffset: 3 }}>{GOOGLE.count} reviews</span>
-            </a>
-          </div>
-          <div className="hero-media" style={{ borderRadius: R.panel, overflow: "hidden", aspectRatio: "5 / 4", background: T.navy, boxShadow: "0 30px 70px -30px rgba(14,34,64,0.38)" }}>
-            <video autoPlay muted loop playsInline poster="/primary-hero-poster.jpg" aria-hidden="true" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}>
-              <source src="/primary-hero.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
-      </section>
-
-      <SectionNav items={NAV_ITEMS} ctaHref={CONSULT} ctaLabel="Complimentary consult" />
-
-      {/* WHY IMPLANTS: what a fixed full arch changes. Answers "why this, and not
-          another patch or a denture" before any proof or process. */}
-      <section id="why-implants" className="imp-sec">
-        <div className="why-grid" style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "0.85fr 1.15fr", gap: 72, alignItems: "start" }}>
-          <div className="why-head">
-            <p className="eb" style={eyebrow}>Why implants</p>
-            <h2 style={h2}>
-              What fixed teeth <em style={em}>give you back.</em>
-            </h2>
-            <p style={{ ...lead, margin: "0 0 28px" }}>
-              A fixed full arch is a full set of teeth attached to four to six implants. They stay in. Here is what that means day to day.
-            </p>
-            <a href={CONSULT} style={{ ...btn, background: T.navy, color: "#FFFFFF" }}>Book a complimentary virtual consult</a>
-          </div>
-          <dl style={{ margin: 0 }}>
-            {WHY_IMPLANTS.map((w, i) => (
-              <div key={i} className="why-row" style={{ display: "grid", gridTemplateColumns: "0.8fr 1.2fr", gap: 28, padding: "22px 0", borderTop: `1px solid ${i === 0 ? T.navy : T.line}` }}>
-                <dt style={{ ...h3, fontSize: 21 }}>{w.head}</dt>
-                <dd style={{ ...small, fontSize: 15.5, lineHeight: 1.62, margin: 0 }}>{w.body}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* PATIENT STORIES */}
-      <section id="patient-stories" className="imp-sec" style={{ borderTop: `1px solid ${T.line}`, paddingLeft: 0, paddingRight: 0 }}>
-        <div className="imp-gutter" style={{ maxWidth: 1156, margin: "0 auto", padding: "0 28px" }}>
-          <div style={{ maxWidth: 720, marginBottom: 34 }}>
-            <p className="eb" style={eyebrow}>Smile and life stories</p>
-            <h2 style={h2}>
-              Meet Peter, Dorothy <em style={em}>and Jordan.</em>
-            </h2>
-            <p style={lead}>
-              Each of them had full-arch implants with Dr. Gabi. Each tells the story in about a minute.
-            </p>
-          </div>
-        </div>
-
-        {/* One story at a time, full width. Swipe, scroll sideways or use the arrows. */}
-        <StoryReel stories={PATIENT_STORIES} />
-
-        <div className="imp-gutter" style={{ maxWidth: 1156, margin: "0 auto", padding: "0 28px" }}>
-          <p style={{ fontFamily: SANS, fontSize: 12, lineHeight: 1.6, color: T.muted, margin: "26px 0 0", maxWidth: 760 }}>
-            Actual patients of Primary Integrative Dentistry, photographed after fixed full-arch implant treatment. The tablet each one holds shows the same patient before treatment. Results may not occur for all patients.
-          </p>
-
-          <div className="reviews-head" style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: "10px 24px", margin: "84px 0 26px" }}>
-            <h3 style={{ ...h3, fontSize: 24, display: "inline-flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-              <Stars size={18} />
-              <span>{GOOGLE.rating} from {GOOGLE.count} Google reviews</span>
-            </h3>
-            <a href={GOOGLE.url} target="_blank" rel="noopener" style={{ fontFamily: SANS, fontSize: 14, fontWeight: 600, color: T.navy, textDecoration: "underline", textDecorationColor: "rgba(14,34,64,0.3)", textUnderlineOffset: 4 }}>
-              Read them all on Google →
-            </a>
-          </div>
-        </div>
-
-        {/* Reviews scroll slowly from right to left. They pause on hover, on
-            keyboard focus and with the Pause control, and hold still (and can
-            be swiped) for visitors who ask for reduced motion. The second copy
-            of the cards exists only to make the loop seamless. */}
-        <div className="rv">
-          <div className="rv-wrap">
-            <div className="rv-track">
-              {[0, 1].map(copy => (
-                <div key={copy} className="rv-set" aria-hidden={copy === 1}>
-                  {REVIEWS.map(rv => (
-                    <figure key={rv.name} className="rv-card" style={{ ...card, margin: 0, padding: "24px 26px 22px", display: "flex", flexDirection: "column", gap: 14 }}>
-                      <Stars />
-                      <blockquote style={{ margin: 0, fontFamily: SERIF, fontSize: 17, lineHeight: 1.55, color: T.navy }}>
-                        &ldquo;{rv.quote}&rdquo;
-                      </blockquote>
-                      <figcaption style={{ marginTop: "auto", fontFamily: SANS, fontSize: 13, fontWeight: 600, color: T.navy }}>
-                        {rv.name} <span style={{ fontWeight: 400, color: T.muted }}>· Google review</span>
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="imp-gutter" style={{ maxWidth: 1156, margin: "0 auto", padding: "0 28px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "10px 24px", marginTop: 22 }}>
-            <p style={{ fontFamily: SANS, fontSize: 12, color: T.muted, margin: 0 }}>
-              Reviews from our Google profile, shown as written. Results may not occur for all patients.
-            </p>
-            <label htmlFor="rv-pause" className="rv-pause" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: SANS, fontSize: 12.5, fontWeight: 600, color: T.inkSoft, cursor: "pointer" }}>
-              <input id="rv-pause" type="checkbox" style={{ width: 15, height: 15 }} />
-              Pause the reviews
-            </label>
-          </div>
-        </div>
-      </section>
-
-      {/* DR. GABI: who does the work. His note and his credentials in one place,
-          after the stories: they are the promise, he is the reason to believe. */}
-      <section id="dr-gabi" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
-        <div className="doc-grid" style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }}>
-          <figure style={{ margin: 0 }}>
-            <YouTubeFacade id={MEET_DOCTOR_VIDEO.id} title={MEET_DOCTOR_VIDEO.title} poster={MEET_DOCTOR_VIDEO.poster} />
-            <figcaption style={{ fontFamily: SANS, fontSize: 12.5, lineHeight: 1.55, color: T.muted, marginTop: 14 }}>
-              Dr. Gabi with Dorothy, whose story is above. Press play to meet him.
-            </figcaption>
-          </figure>
-
-          <div>
-            <p className="eb" style={eyebrow}>Your doctor</p>
-            <h2 style={h2}>
-              Meet Dr.&nbsp;Gabi, <em style={em}>the prosthodontist who does your surgery.</em>
-            </h2>
-            <p style={{ ...lead, margin: "0 0 16px" }}>
-              Replacing a full arch of teeth is surgery, a new bite and a new set of teeth, and all three have to work together for years. That is what a prosthodontist is trained to do.
-            </p>
-            <p style={{ ...lead, margin: 0 }}>
-              People with harder cases come to him for the same reason: very little bone, diabetes, an autoimmune condition, bone-density medication, or implants that failed somewhere else. He will also tell you if implants are not the right call for you.
-            </p>
-          </div>
-        </div>
-
-        <div className="doc-facts" style={{ maxWidth: 1100, margin: "64px auto 0", display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 32 }}>
-          {DOCTOR_FACTS.map((f, i) => (
-            <div key={i} style={{ borderTop: `1px solid ${T.navy}`, paddingTop: 18 }}>
-              <div style={{ ...h3, fontSize: 23, lineHeight: 1.18, marginBottom: 10 }}>{f.head}</div>
-              <div style={{ ...small, fontSize: 14.5, lineHeight: 1.6 }}>{f.body}</div>
-            </div>
-          ))}
-        </div>
-
-        <figure className="doc-note" style={{ ...card, borderRadius: R.panel, maxWidth: 1100, margin: "56px auto 0", padding: "36px 40px", display: "grid", gridTemplateColumns: "88px 1fr", gap: 32, alignItems: "start" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/image.png"
-            alt="Dr. Tzur Gabi"
-            loading="lazy"
-            style={{ width: 88, height: 88, borderRadius: "50%", objectFit: "cover", objectPosition: "50% 18%", display: "block" }}
-          />
-          <div>
-            <blockquote style={{ margin: 0 }}>
-              <p style={{ fontFamily: SERIF, fontSize: 20, lineHeight: 1.55, color: T.inkSoft, margin: "0 0 14px" }}>
-                If you&apos;re reading this, you have probably been putting up with your teeth for longer than you wanted to. You chew on one side and think before you smile. You may already have a treatment plan from another office that felt overwhelming.
-              </p>
-              <p style={{ fontFamily: SERIF, fontSize: 20, lineHeight: 1.55, color: T.navy, margin: "0 0 18px" }}>
-                It is usually simpler than it looks, and you have more say in it than you may have been told. Come in and I&apos;ll show you where you stand.
-              </p>
-            </blockquote>
-            <figcaption style={{ fontFamily: SANS, fontSize: 13, fontWeight: 600, color: T.muted, letterSpacing: "0.04em" }}>
-              Dr. Tzur Gabi, prosthodontist and founder
-            </figcaption>
-          </div>
-        </figure>
-      </section>
-
-      {/* FOUR OPTIONS */}
+  // On the zirconia page the materials come first; on the main page, after Dr. Gabi.
+  const options = (
       <section id="options" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
         <div className="opt-wrap" style={{ maxWidth: 1100, margin: "0 auto" }}>
           <ImplantIllustrationStyles />
@@ -571,8 +385,8 @@ export function ImplantPage({ variant = "full-arch" }: { variant?: ImplantVarian
               See the implant post in
             </legend>
             <span className="mat-seg" style={{ display: "inline-flex", background: T.warm, border: `1px solid ${T.line}`, borderRadius: R.pill, padding: 3 }}>
-              <label htmlFor="mat-ti" className="mat-opt"><input id="mat-ti" type="radio" name="post-material" defaultChecked /><span><i style={{ background: MAT.ti.fill }} />Titanium</span></label>
-              <label htmlFor="mat-zr" className="mat-opt"><input id="mat-zr" type="radio" name="post-material" /><span><i style={{ background: MAT.zr.fill }} />Zirconia</span></label>
+              <label htmlFor="mat-ti" className="mat-opt"><input id="mat-ti" type="radio" name="post-material" defaultChecked={isMain} /><span><i style={{ background: MAT.ti.fill }} />Titanium</span></label>
+              <label htmlFor="mat-zr" className="mat-opt"><input id="mat-zr" type="radio" name="post-material" defaultChecked={!isMain} /><span><i style={{ background: MAT.zr.fill }} />Zirconia</span></label>
             </span>
             <span className="mat-note mat-note-ti" style={{ ...small, fontSize: 14 }}>The long-established standard for implant posts.</span>
             <span className="mat-note mat-note-zr" style={{ ...small, fontSize: 14 }}>A white ceramic, for a metal-free implant.</span>
@@ -651,6 +465,248 @@ export function ImplantPage({ variant = "full-arch" }: { variant?: ImplantVarian
           </div>
         </div>
       </section>
+  )
+  return (
+    <div className="imp-page" style={{ fontFamily: SANS, color: T.inkSoft, background: `radial-gradient(115vmax 78vmax at 82% 4%, rgba(36,167,224,0.13), transparent 58%), radial-gradient(95vmax 66vmax at 6% 96%, rgba(36,167,224,0.08), transparent 56%), ${T.cream}`, backgroundAttachment: "fixed" }}>
+      <SiteHeader />
+      <ServiceSchema
+        serviceType="Dental Implants & Full Arch Restoration"
+        description="Single-tooth implants, implant bridges, implant-supported dentures, and fixed full-arch (All-on-4/6) cases. Zirconia and titanium options, 3D-guided placement, biocompatible materials. Dr. Tzur Gabi, prosthodontist."
+        url={H.url}
+      />
+      {/* Each page marks up its own questions, and only the main page its
+          videos, so nothing is marked up on two addresses. */}
+      <FAQPageSchema questions={(isMain ? FAQ_ITEMS : ZIRCONIA_FAQ).map(f => ({ question: f.q, answer: f.a }))} />
+      <BreadcrumbSchema items={[
+        { name: "Home", url: "https://myprimaryid.com/" },
+        { name: "Dental Implants & Full Arch", url: "https://myprimaryid.com/dental-implant/" },
+        ...(isMain ? [] : [{ name: H.crumb, url: H.url }]),
+      ]} />
+      {isMain && PATIENT_STORIES.map(v => (
+        <VideoObjectSchema
+          key={v.id}
+          youtubeId={v.id}
+          name={`${v.name}, full-arch patient story`}
+          description={`${v.name} talks about full-arch dental implant treatment with Dr. Tzur Gabi at Primary Integrative Dentistry in Los Angeles.`}
+          uploadDate={v.uploaded}
+          duration={v.iso}
+        />
+      ))}
+      {isMain && <VideoObjectSchema
+        youtubeId={EXPLAINER_VIDEO.id}
+        name="What is All-on-4 and what to expect"
+        description="A short walkthrough of fixed full-arch (All-on-4) dental implants and same-day teeth at Primary Integrative Dentistry in Los Angeles."
+        uploadDate={EXPLAINER_VIDEO.uploaded}
+        duration={EXPLAINER_VIDEO.iso}
+      />}
+      {isMain && <VideoObjectSchema
+        youtubeId={POST_OP_VIDEO.id}
+        name="Full-arch (All-on-X) post-op care guide"
+        description="What to do in the days after full-arch dental implant surgery, from Primary Integrative Dentistry in Los Angeles."
+        uploadDate={POST_OP_VIDEO.uploaded}
+        duration={POST_OP_VIDEO.iso}
+      />}
+
+      {/* HERO: light, two columns, as on /membership/ */}
+      <section className="imp-hero" style={{ padding: "64px 28px 96px" }}>
+        <div className="hero-grid" style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 56, alignItems: "center" }}>
+          <div>
+            <p style={{ display: "inline-flex", alignItems: "center", gap: 10, fontFamily: SANS, fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: T.blue, background: "rgba(36,167,224,0.10)", border: "1px solid rgba(36,167,224,0.28)", borderRadius: R.pill, padding: "8px 14px", margin: 0 }}>
+              <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: R.pill, background: T.blue, flexShrink: 0 }} />
+              {H.eyebrow}
+            </p>
+            <h1 style={{ fontFamily: SERIF, fontSize: "clamp(40px, 5.4vw, 66px)", fontWeight: 400, lineHeight: 1.06, letterSpacing: "-0.02em", color: T.navy, margin: "24px 0 0" }}>
+              {H.h1}<em style={em}>{H.h1em}</em>
+            </h1>
+            <p style={{ ...lead, fontSize: 19, color: T.navy, margin: "26px 0 0", maxWidth: 520 }}>
+              {H.lead1}
+            </p>
+            <p style={{ ...lead, margin: "12px 0 0", maxWidth: 460 }}>
+              {H.lead2}
+            </p>
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 32 }}>
+              <a href={CONSULT} style={{ ...btn, background: T.navy, color: "#FFFFFF" }}>
+                Book a complimentary virtual consult
+              </a>
+              <a href={PHONE_HREF} style={{ ...btn, ...ghost }}>
+                Call {PHONE_DISPLAY}
+              </a>
+            </div>
+            <p style={{ margin: "20px 0 0", fontSize: 12.5, color: T.muted, fontFamily: SANS }}>
+              Complimentary · About 15 minutes · With your iD Guide
+            </p>
+            <a href={GOOGLE.url} target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", gap: 10, marginTop: 22, fontFamily: SANS, fontSize: 13.5, fontWeight: 600, color: T.navy, textDecoration: "none" }}>
+              <Stars />
+              <span>{GOOGLE.rating} on Google</span>
+              <span style={{ fontWeight: 400, color: T.inkSoft, textDecoration: "underline", textUnderlineOffset: 3 }}>{GOOGLE.count} reviews</span>
+            </a>
+          </div>
+          <div className="hero-media" style={{ borderRadius: R.panel, overflow: "hidden", aspectRatio: "5 / 4", background: T.navy, boxShadow: "0 30px 70px -30px rgba(14,34,64,0.38)" }}>
+            <video autoPlay muted loop playsInline poster="/primary-hero-poster.jpg" aria-hidden="true" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}>
+              <source src="/primary-hero.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <SectionNav items={isMain ? NAV_ITEMS : ZIRCONIA_NAV} ctaHref={CONSULT} ctaLabel="Complimentary consult" />
+
+      {!isMain && <ZirconiaOrTitanium />}
+      {!isMain && options}
+
+      {/* WHY IMPLANTS: what a fixed full arch changes. Answers "why this, and not
+          another patch or a denture" before any proof or process. */}
+      <section id="why-implants" className="imp-sec">
+        <div className="why-grid" style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "0.85fr 1.15fr", gap: 72, alignItems: "start" }}>
+          <div className="why-head">
+            <p className="eb" style={eyebrow}>Why implants</p>
+            <h2 style={h2}>
+              What fixed teeth <em style={em}>give you back.</em>
+            </h2>
+            <p style={{ ...lead, margin: "0 0 28px" }}>
+              A fixed full arch is a full set of teeth attached to four to six implants. They stay in. Here is what that means day to day.
+            </p>
+            <a href={CONSULT} style={{ ...btn, background: T.navy, color: "#FFFFFF" }}>Book a complimentary virtual consult</a>
+          </div>
+          <dl style={{ margin: 0 }}>
+            {WHY_IMPLANTS.map((w, i) => (
+              <div key={i} className="why-row" style={{ display: "grid", gridTemplateColumns: "0.8fr 1.2fr", gap: 28, padding: "22px 0", borderTop: `1px solid ${i === 0 ? T.navy : T.line}` }}>
+                <dt style={{ ...h3, fontSize: 21 }}>{w.head}</dt>
+                <dd style={{ ...small, fontSize: 15.5, lineHeight: 1.62, margin: 0 }}>{w.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* PATIENT STORIES */}
+      <section id="patient-stories" className="imp-sec" style={{ borderTop: `1px solid ${T.line}`, paddingLeft: 0, paddingRight: 0 }}>
+        <div className="imp-gutter" style={{ maxWidth: 1156, margin: "0 auto", padding: "0 28px" }}>
+          <div style={{ maxWidth: 720, marginBottom: 34 }}>
+            <p className="eb" style={eyebrow}>Smile and life stories</p>
+            <h2 style={h2}>
+              Meet Peter, Dorothy <em style={em}>and Jordan.</em>
+            </h2>
+            <p style={lead}>
+              Each of them had full-arch implants with Dr. Gabi. Each tells the story in about a minute.
+            </p>
+          </div>
+        </div>
+
+        {/* One story at a time, full width. Swipe, scroll sideways or use the arrows. */}
+        <StoryReel stories={PATIENT_STORIES} />
+
+        <div className="imp-gutter" style={{ maxWidth: 1156, margin: "0 auto", padding: "0 28px" }}>
+          <p style={{ fontFamily: SANS, fontSize: 12, lineHeight: 1.6, color: T.muted, margin: "26px 0 0", maxWidth: 760 }}>
+            Actual patients of Primary Integrative Dentistry, photographed after fixed full-arch implant treatment. The tablet each one holds shows the same patient before treatment. Results may not occur for all patients.
+          </p>
+
+          <div className="reviews-head" style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: "10px 24px", margin: "84px 0 26px" }}>
+            <h3 style={{ ...h3, fontSize: 24, display: "inline-flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+              <Stars size={18} />
+              <span>{GOOGLE.rating} from {GOOGLE.count} Google reviews</span>
+            </h3>
+            <a href={GOOGLE.url} target="_blank" rel="noopener" style={{ fontFamily: SANS, fontSize: 14, fontWeight: 600, color: T.navy, textDecoration: "underline", textDecorationColor: "rgba(14,34,64,0.3)", textUnderlineOffset: 4 }}>
+              Read them all on Google →
+            </a>
+          </div>
+        </div>
+
+        {/* Reviews scroll slowly from right to left. They pause on hover, on
+            keyboard focus and with the Pause control, and hold still (and can
+            be swiped) for visitors who ask for reduced motion. The second copy
+            of the cards exists only to make the loop seamless. */}
+        <div className="rv">
+          <div className="rv-wrap">
+            <div className={REVIEWS.length > 2 ? "rv-track" : "rv-still"}>
+              {(REVIEWS.length > 2 ? [0, 1] : [0]).map(copy => (
+                <div key={copy} className="rv-set" aria-hidden={copy === 1}>
+                  {REVIEWS.map(rv => (
+                    <figure key={rv.name} className="rv-card" style={{ ...card, margin: 0, padding: "24px 26px 22px", display: "flex", flexDirection: "column", gap: 14 }}>
+                      <Stars />
+                      <blockquote style={{ margin: 0, fontFamily: SERIF, fontSize: 17, lineHeight: 1.55, color: T.navy }}>
+                        &ldquo;{rv.quote}&rdquo;
+                      </blockquote>
+                      <figcaption style={{ marginTop: "auto", fontFamily: SANS, fontSize: 13, fontWeight: 600, color: T.navy }}>
+                        {rv.name} <span style={{ fontWeight: 400, color: T.muted }}>· Google review</span>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="imp-gutter" style={{ maxWidth: 1156, margin: "0 auto", padding: "0 28px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "10px 24px", marginTop: 22 }}>
+            <p style={{ fontFamily: SANS, fontSize: 12, color: T.muted, margin: 0 }}>
+              Reviews from our Google profile, shown as written. Results may not occur for all patients.
+            </p>
+            {REVIEWS.length > 2 && <label htmlFor="rv-pause" className="rv-pause" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: SANS, fontSize: 12.5, fontWeight: 600, color: T.inkSoft, cursor: "pointer" }}>
+              <input id="rv-pause" type="checkbox" style={{ width: 15, height: 15 }} />
+              Pause the reviews
+            </label>}
+          </div>
+        </div>
+      </section>
+
+      {/* DR. GABI: who does the work. His note and his credentials in one place,
+          after the stories: they are the promise, he is the reason to believe. */}
+      <section id="dr-gabi" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
+        <div className="doc-grid" style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }}>
+          <figure style={{ margin: 0 }}>
+            <YouTubeFacade id={MEET_DOCTOR_VIDEO.id} title={MEET_DOCTOR_VIDEO.title} poster={MEET_DOCTOR_VIDEO.poster} />
+            <figcaption style={{ fontFamily: SANS, fontSize: 12.5, lineHeight: 1.55, color: T.muted, marginTop: 14 }}>
+              Dr. Gabi with Dorothy, whose story is above. Press play to meet him.
+            </figcaption>
+          </figure>
+
+          <div>
+            <p className="eb" style={eyebrow}>Your doctor</p>
+            <h2 style={h2}>
+              Meet Dr.&nbsp;Gabi, <em style={em}>the prosthodontist who does your surgery.</em>
+            </h2>
+            <p style={{ ...lead, margin: "0 0 16px" }}>
+              Replacing a full arch of teeth is surgery, a new bite and a new set of teeth, and all three have to work together for years. That is what a prosthodontist is trained to do.
+            </p>
+            <p style={{ ...lead, margin: 0 }}>
+              People with harder cases come to him for the same reason: very little bone, diabetes, an autoimmune condition, bone-density medication, or implants that failed somewhere else. He will also tell you if implants are not the right call for you.
+            </p>
+          </div>
+        </div>
+
+        <div className="doc-facts" style={{ maxWidth: 1100, margin: "64px auto 0", display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 32 }}>
+          {DOCTOR_FACTS.map((f, i) => (
+            <div key={i} style={{ borderTop: `1px solid ${T.navy}`, paddingTop: 18 }}>
+              <div style={{ ...h3, fontSize: 23, lineHeight: 1.18, marginBottom: 10 }}>{f.head}</div>
+              <div style={{ ...small, fontSize: 14.5, lineHeight: 1.6 }}>{f.body}</div>
+            </div>
+          ))}
+        </div>
+
+        <figure className="doc-note" style={{ ...card, borderRadius: R.panel, maxWidth: 1100, margin: "56px auto 0", padding: "36px 40px", display: "grid", gridTemplateColumns: "88px 1fr", gap: 32, alignItems: "start" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/image.png"
+            alt="Dr. Tzur Gabi"
+            loading="lazy"
+            style={{ width: 88, height: 88, borderRadius: "50%", objectFit: "cover", objectPosition: "50% 18%", display: "block" }}
+          />
+          <div>
+            <blockquote style={{ margin: 0 }}>
+              <p style={{ fontFamily: SERIF, fontSize: 20, lineHeight: 1.55, color: T.inkSoft, margin: "0 0 14px" }}>
+                If you&apos;re reading this, you have probably been putting up with your teeth for longer than you wanted to. You chew on one side and think before you smile. You may already have a treatment plan from another office that felt overwhelming.
+              </p>
+              <p style={{ fontFamily: SERIF, fontSize: 20, lineHeight: 1.55, color: T.navy, margin: "0 0 18px" }}>
+                It is usually simpler than it looks, and you have more say in it than you may have been told. Come in and I&apos;ll show you where you stand.
+              </p>
+            </blockquote>
+            <figcaption style={{ fontFamily: SANS, fontSize: 13, fontWeight: 600, color: T.muted, letterSpacing: "0.04em" }}>
+              Dr. Tzur Gabi, prosthodontist and founder
+            </figcaption>
+          </div>
+        </figure>
+      </section>
+
+      {isMain && options}
 
       {/* COST. No treatment prices. Three parts: what decides the price (the
           written plan, drawn as a page with five lines), monthly payments
@@ -980,6 +1036,8 @@ export function ImplantPage({ variant = "full-arch" }: { variant?: ImplantVarian
         /* scrolling reviews */
         .rv-wrap { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
         .rv-track { display: flex; width: max-content; animation: rv-scroll 60s linear infinite; }
+        .rv-still .rv-set { justify-content: center; padding: 0 28px; }
+        .rv-still .rv-card { width: min(560px, 100%); flex-shrink: 1; }
         .rv-set { display: flex; gap: 20px; padding-right: 20px; }
         .rv-card { width: 400px; flex-shrink: 0; }
         .rv-wrap:hover .rv-track, .rv-wrap:focus-within .rv-track, .rv:has(#rv-pause:checked) .rv-track { animation-play-state: paused; }

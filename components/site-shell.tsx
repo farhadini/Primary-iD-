@@ -67,10 +67,13 @@ export function Hero({
   eyebrow,
   title,
   subtitle,
+  action,
 }: {
   eyebrow?: string
   title: string
   subtitle?: string
+  /** A button and proof in the first screen, for pages people land on from Google. */
+  action?: { label: string; href: string }
 }) {
   return (
     <header
@@ -112,6 +115,18 @@ export function Hero({
         <p style={{ fontSize: 19, lineHeight: 1.55, color: PALETTE.body, margin: 0, maxWidth: 640 }}>
           {subtitle}
         </p>
+      )}
+      {action && (
+        <>
+          <CTAGroup primary={action} secondary={{ label: "Call (310) 826-8260", href: "tel:+13108268260" }} />
+          <p style={{ margin: 0, fontSize: 15 }}>
+            <span aria-hidden="true" style={{ color: "#D98B4F", letterSpacing: "0.1em" }}>★★★★★</span> 4.9 from 442+ patients on Google
+          </p>
+          <blockquote style={{ margin: "18px 0 0", paddingLeft: 18, borderLeft: `2px solid ${PALETTE.blue}`, fontFamily: SERIF, fontSize: 18, lineHeight: 1.5, color: PALETTE.navy }}>
+            “As a physician myself, I highly recommend Dr. Gabi and his team for any work, regardless of complexity.”
+            <cite style={{ display: "block", marginTop: 6, fontFamily: SANS, fontSize: 14, fontStyle: "normal", color: PALETTE.body }}>Ali D., MD, on Google</cite>
+          </blockquote>
+        </>
       )}
     </header>
   )
@@ -212,11 +227,11 @@ export function CTAGroup({
 export function FAQ({
   items,
 }: {
-  items: Array<{ q: string; a: string }>
+  items: Array<{ q: string; a: string; link?: { label: string; href: string } }>
 }) {
   return (
     <div style={{ marginTop: 36 }}>
-      {items.map(({ q, a }, i) => (
+      {items.map(({ q, a, link }, i) => (
         <details
           key={i}
           style={{
@@ -237,6 +252,7 @@ export function FAQ({
             {q}
           </summary>
           <p style={{ marginTop: 12, color: PALETTE.body, lineHeight: 1.7 }}>{a}</p>
+          {link ? <a href={link.href} style={{ display: "inline-block", padding: "10px 0", color: PALETTE.navy, fontSize: 15.5, fontWeight: 600 }}>{link.label}</a> : null}
         </details>
       ))}
     </div>

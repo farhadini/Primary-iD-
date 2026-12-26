@@ -510,6 +510,13 @@
       ]}
   ];
 
+  // Someone who tapped one part of their health starts with that part.
+  // (?dim= on the link; kept in S.first so a resumed run has the same order.)
+  var DIM_KEY={ oral:"oral", sleep:"sleep", nutrition:"nutri", genetics:"family", family:"family", longevity:"long" };
+  function startWith(key){
+    for(var i=1;i<DIMS.length;i++) if(DIMS[i].key===key){ DIMS.unshift(DIMS.splice(i,1)[0]); return; }
+  }
+
   var GOALS = [
     {k:"longevity", t:"Age with strength", d:"Add healthy years, not just years"},
     {k:"energy", t:"More energy", d:"End the afternoon crash"},
@@ -522,8 +529,8 @@
   // ---- entry doors (the site's "Choose your pathway"; each augments the same engine) ----
   var DOORS = {
     preventive: { label:"Preventive", pathway:"your first preventive visit",
-      desc:"Comprehensive 90-minute intake with the full Primary iD score.",
-      includes:["Comprehensive health history","3D CBCT imaging","Salivary microbiome diagnostics","Airway & STOP-BANG screening","Periodontal staging (AAP/EFP)","Your Primary iD score & roadmap"],
+      desc:"A full first visit, with your Primary iD score.",
+      includes:["Comprehensive health history","3D CBCT imaging","Airway & STOP-BANG screening","Periodontal staging (AAP/EFP)","Your Primary iD score & roadmap"],
       heroH:"Wellbeing starts <em>with your mouth</em>.",
       heroSub:"We look at the whole picture — how you sleep, eat, breathe, and carry stress — and it all traces back to the one place most care overlooks. No forms, no repeating yourself. Just build your baseline with me.",
       reason:"prevent", track:null, rec:"first" },
@@ -545,8 +552,8 @@
       heroH:"Get your function <em>back</em>.",
       heroSub:"Replacing what's missing — planned around your whole health, not just the gap. We start with what makes it last.",
       reason:"fix", track:"restorative", rec:"implant" },
-    longevity: { label:"Longevity", pathway:"your Primary iD Plus baseline",
-      desc:"Primary iD Plus: biomarker labs, nutrition, sleep, and oral microbiome integrated.",
+    longevity: { label:"Longevity", pathway:"your longevity baseline",
+      desc:"Your gums, sleep and family history, read together with your health picture.",
       includes:["Biomarker lab integration","Nutrition & sleep baseline","Oral microbiome read","Full Primary iD score, tracked over time"],
       heroH:"One score that <em>moves over time</em>.",
       heroSub:"The habits and markers that shape your next decades — baselined today, tracked from here. We start at your mouth and follow what runs through it.",
@@ -874,7 +881,7 @@
     var d=doorCfg();
     show(
       staffBar()
-      + coach("<p>This is a conversation about you, not a form. Nothing here is a diagnosis.</p>")
+      + coach("<p>This is a conversation about you, not a form. Nothing here is a diagnosis.</p>"+(S.first?"<p>When you get to the questions, we start with "+esc(DIMS[0].name).toLowerCase()+".</p>":""))
       + '<h1 class="head">'+d.heroH+'</h1>'
       + '<div class="promise">'
         + '<div><b>1</b>About two minutes to request your visit. A person from our team then calls you to confirm it.</div>'
@@ -1453,8 +1460,11 @@
   function post(body){
     return fetch("/api/lead/",{ method:"POST", keepalive:true, headers:{"Content-Type":"application/json"}, body:JSON.stringify(body) })
       .then(function(r){ return r.json(); })
-      .then(function(j){ if(!j || j.success===false) throw new Error("not captured"); return j; });
+      .then(function(j){ if(!j || j.success===false) throw new Error("not captured"); told(body); return j; });
   }
+  // The page around us holds the Google tag. It hears that a request landed and
+  // which one, never a name, a number or an answer.
+  function told(b){ try{ if(parent!==window) parent.postMessage({ type:"pid:sent", request:{ phase:b.phase, assessmentId:b.assessmentId, visit:b.visit, leadSource:{ from:(b.leadSource||{}).from } } }, location.origin); }catch(e){} }
   function hold(body){ try{ var q=JSON.parse(localStorage.getItem(OUTBOX)||"[]"); q.push(body); localStorage.setItem(OUTBOX, JSON.stringify(q.slice(-5))); }catch(e){} }
   function flushOutbox(){
     var q; try{ q=JSON.parse(localStorage.getItem(OUTBOX)||"[]"); }catch(e){ q=[]; }
@@ -1514,6 +1524,7 @@
     try{
       var o=JSON.parse(raw); Object.keys(o).forEach(function(k){ S[k]=o[k]; });
       DIMS.forEach(function(d){ if(!S.scores[d.key]) S.scores[d.key]=[]; });
+      if(S.first) startWith(S.first);
       PID_ID=m[1]; _pidSig="";
       updateTwin("Welcome back, "+esc((S.name||"").split(" ")[0])+".");
       var at=S.at;
@@ -1896,10 +1907,10 @@
         + '<div style="flex:1"><h4>'+esc(d.name)+'</h4><p>'+d.intro.replace(/ Eight questions\.?$/,"")+'</p></div></div>';
     }).join("");
     show(
-      coach("<p>Most care looks everywhere but here. Your mouth is the front door to the rest of your body — closest to your heart and brain, and where inflammation begins.</p><p>We start there, then follow what runs through it. You'll leave with your <em>Primary iD</em> — a living record you own.</p>")
+      coach("<p>Most care looks everywhere but here. Your mouth is the front door to the rest of your body — closest to your heart and brain, and where inflammation begins.</p><p>"+(S.first?"We start with what you picked, then look at the rest.":"We start there, then follow what runs through it.")+" You'll leave with your <em>Primary iD</em> — a living record you own.</p>")
       + '<h1 class="head">Five dimensions. <em>One you.</em></h1>'
       + '<div class="steps">'+rows+'</div>'
-      + '<div class="actions"><button class="cta blue" id="go">Start with my mouth</button><span class="hint">You\'ll see your foundation and your clearest next step</span></div>',
+      + '<div class="actions"><button class="cta blue" id="go">'+(DIMS[0].key==="oral"?"Start with my mouth":"Start with "+esc(DIMS[0].name).toLowerCase())+'</button><span class="hint">You\'ll see your foundation and your clearest next step</span></div>',
       2);
     document.getElementById("go").onclick=function(){
       S.di=0; S.qi=0; scrDimIntro();
@@ -2203,13 +2214,13 @@
         + (S.align&&S.align.wear_tolerance==="This is why I've put treatment off"?" You told us wear time is what held you back. Dr. Gabi prescribes your hours, so the plan is one you can keep.":"")
         + " We'll start your foundation at <b>"+esc(lever.d.name)+"</b> ("+lever.v+") in the same visit."+flagNote; }
     else if(rec==="implant"){ nowTitle="Your Implant & Longevity Assessment";
-      nowBody="A 90-minute Implant & Longevity Assessment — bone, gums and bite mapped around <b>"+esc(S.pf.what||"your situation")+"</b> and planned for your whole health, not just the gap. We'll baseline <b>"+esc(lever.d.name)+"</b> ("+lever.v+") in the same visit."+flagNote; }
+      nowBody="An implant and longevity assessment — bone, gums and bite mapped around <b>"+esc(S.pf.what||"your situation")+"</b> and planned for your whole health, not just the gap. We'll baseline <b>"+esc(lever.d.name)+"</b> ("+lever.v+") in the same visit."+flagNote; }
     else if(rec==="airway"){ nowTitle="Your airway & sleep workup";
       nowBody="A sleep & airway workup that starts from what we just saw, alongside your foundation at <b>"+esc(lever.d.name)+"</b> ("+lever.v+")."+flagNote; }
     else if(rec==="cosmetic"){ nowTitle="Your cosmetic consult";
       nowBody="A smile-design consult mapped to <b>"+esc(S.pf.what||"your smile")+"</b>, built on a foundation we set at <b>"+esc(lever.d.name)+"</b> ("+lever.v+")."+flagNote; }
-    else if(rec==="longevity"){ nowTitle="Your Primary iD Plus baseline";
-      nowBody="A Primary iD Plus baseline — labs, nutrition, sleep and oral microbiome integrated with your score. Your first lever: <b>"+esc(lever.d.name)+"</b> ("+lever.v+")."+flagNote; }
+    else if(rec==="longevity"){ nowTitle="Your longevity baseline";
+      nowBody="A longevity baseline: your gums, sleep, food and family history, read with your score. Your first lever: <b>"+esc(lever.d.name)+"</b> ("+lever.v+")."+flagNote; }
     else if(rec==="emergency"){ nowTitle="Your emergency visit — we'll get you seen";
       nowBody="We get you seen and out of pain first"+(S.reasonDetail?" — “"+esc(S.reasonDetail)+"”":"")+", then baseline <b>"+esc(lever.d.name)+"</b> ("+lever.v+") once you're comfortable."+flagNote; }
     show(
@@ -2360,6 +2371,8 @@
       } else {
         applyDoor(dp || "general");
         applyPreview();
+        var dim=(new URLSearchParams(location.search||"")).get("dim")||"", first=Object.prototype.hasOwnProperty.call(DIM_KEY,dim)?DIM_KEY[dim]:"";
+        if(first && first!=="oral"){ S.first=first; startWith(first); }
         scrWelcome();
       }
     }

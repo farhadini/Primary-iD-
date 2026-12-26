@@ -47,6 +47,12 @@ export function SiteNav({ callOnPhone = false }: {
 } = {}) {
   const [open, setOpen] = useState(false);
   const [care, setCare] = useState(false);
+  // People who come from an ad see the logo, call and one button, so they stay on the page they came for.
+  const [fromAd, setFromAd] = useState(false);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    setFromAd(["gclid", "gbraid", "wbraid"].some(k => q.has(k)) || /^(cpc|ppc|paid)/i.test(q.get("utm_medium") ?? ""));
+  }, []);
   const careBox = useRef<HTMLDivElement>(null);
 
   // The laptop list closes on Escape or a click anywhere else.
@@ -106,7 +112,7 @@ export function SiteNav({ callOnPhone = false }: {
           </a>
 
           {/* Desktop nav links */}
-          <div className="nav-desktop" style={{ alignItems: "center", gap: 22 }}>
+          {!fromAd && <div className="nav-desktop" style={{ alignItems: "center", gap: 22 }}>
             <div ref={careBox} style={{ position: "relative" }}>
               <button type="button" className="nav-link" aria-expanded={care} onClick={() => setCare(v => !v)}>
                 What brings you in <span aria-hidden="true" style={{ fontSize: 10, marginLeft: 3 }}>▾</span>
@@ -118,7 +124,7 @@ export function SiteNav({ callOnPhone = false }: {
               )}
             </div>
             {NAV_LINKS.map(item => <a key={item.href} className="nav-link" href={item.href}>{item.label}</a>)}
-          </div>
+          </div>}
 
           {/* Right cluster: phone (desktop) + Book CTA + hamburger (mobile) */}
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -138,7 +144,7 @@ export function SiteNav({ callOnPhone = false }: {
               (310) 826-8260
             </a>
 
-            {callOnPhone && (
+            {(callOnPhone || fromAd) && (
               <a href="tel:+13108268260" className="nav-call" aria-label="Call Primary, (310) 826-8260" style={{
                 width: 44, height: 44, alignItems: "center", justifyContent: "center", color: B.navy,
               }}>
@@ -162,7 +168,7 @@ export function SiteNav({ callOnPhone = false }: {
             </a>
 
             {/* Hamburger (mobile only) */}
-            <button
+            {!fromAd && <button
               className="nav-burger"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
@@ -179,7 +185,7 @@ export function SiteNav({ callOnPhone = false }: {
               ) : (
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
               )}
-            </button>
+            </button>}
           </div>
         </div>
 

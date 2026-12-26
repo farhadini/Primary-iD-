@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 import { headers } from "next/headers"
+import { PrimaryIdFrame } from "@/components/primary-id-frame"
 import { SiteNav } from "@/components/site-nav"
 
 export const metadata: Metadata = {
   title: "Your Primary iD",
   description:
-    "A six-minute conversation across five dimensions of your health. Private, and yours to keep.",
+    "Questions about five parts of your health, in about eight minutes. Private, and yours to keep.",
   robots: { index: false, follow: false },
 }
 
@@ -74,7 +75,7 @@ export default async function PrimaryIdPage({
 
       <SiteNav />
 
-      <iframe className="pid-frame" src={src} title="Primary iD onboarding" />
+      <PrimaryIdFrame src={src} />
     </div>
   )
 }

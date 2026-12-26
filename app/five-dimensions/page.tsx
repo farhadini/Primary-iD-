@@ -51,6 +51,7 @@ export default function PrimaryIdExplainedPage() {
               <a className="pill" href="/primary-id/">Build my Primary iD</a>
               <a className="txt" href="#try">Try five questions first</a>
             </div>
+            <p className="note">Request your visit, then answer 40 questions. About eight minutes. We ask for your name and number before you see your score.</p>
           </div>
           <div className="pic"><img className="ph" src="/home/body-b.webp" alt="A woman in profile with her mouth, heart, lungs and gut lightly drawn over her" style={{ objectPosition: "50% 12%", mixBlendMode: "multiply" }} fetchPriority="high" /></div>
         </div>
@@ -78,6 +79,7 @@ export default function PrimaryIdExplainedPage() {
             ))}
           </ul>
         </figure>
+        <div className="acts"><a className="pill" href="/primary-id/">Build mine</a></div>
       </section>
 
       <section className="sec">

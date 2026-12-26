@@ -20,6 +20,7 @@ export default function WholisticDentistryPage() {
           eyebrow="Integrative Care"
           title="Wholistic Dentistry in Los Angeles."
           subtitle="Dentistry that sees the whole you: your airway, your microbiome, your sleep, your metabolism, not just your teeth."
+          action={{ label: "Book a visit", href: "/book/" }}
         />
 
         <p>

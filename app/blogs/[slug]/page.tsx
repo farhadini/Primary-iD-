@@ -1,3 +1,4 @@
+import { careFor } from "@/lib/blog/care"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { POSTS, getPostBySlug } from "@/lib/blog/posts"
@@ -43,6 +44,7 @@ export default async function BlogPostPage({
   const { slug } = await params
   const post = getPostBySlug(slug)
   if (!post) notFound()
+  const care = careFor(post)
 
   const url = `https://myprimaryid.com/blogs/${post.slug}/`
 
@@ -89,6 +91,10 @@ export default async function BlogPostPage({
             </p>
           </div>
         )}
+        <p style={{ margin: "40px 0 0", fontSize: 18 }}>
+          Next: <a href={care.href} style={{ color: PALETTE.navy, fontWeight: 600 }}>{care.label}</a>
+        </p>
+
         {/* Conversion footer : appears at the bottom of every blog post */}
         <div
           style={{
@@ -127,8 +133,8 @@ export default async function BlogPostPage({
             Want this evaluated for your mouth?
           </h3>
           <p style={{ fontSize: 16, lineHeight: 1.6, opacity: 0.85, margin: 0 }}>
-            Start with the 6-minute Primary iD assessment, your scored health
-            roadmap across five dimensions. Or talk to us directly.
+            Build your Primary iD at home in about eight minutes, or talk to
+            us directly.
           </p>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 8 }}>
             <a

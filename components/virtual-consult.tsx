@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { trackConsultSubmitted } from "@/lib/google-tag"
+import { countRequest } from "@/lib/google-tag"
 import { touchForLead } from "@/lib/click-ids"
 import { CALLER, CALL_FROM, CONSENT_TEXT, CONSENT_VER, ROLE, callWindow, flush, hold, isMobile, newId, send } from "@/lib/call-request"
 
@@ -160,15 +160,6 @@ const TRACKS: Record<TrackName, Track> = {
   },
 }
 
-// The outbox is shared with the booking flow, so a held request only counts
-// as "Consult card submitted" when it came from this card.
-function countIfConsultCard(b: unknown) {
-  const r = b as { assessmentId?: string; visit?: string; leadSource?: { from?: string } } | null
-  if (r && r.visit === "Virtual consult" && r.leadSource?.from === "dental-implant" && r.assessmentId) {
-    trackConsultSubmitted(r.assessmentId)
-  }
-}
-
 export function VirtualConsult({ track = "consult" }: { track?: TrackName }) {
   const T = TRACKS[track]
   const STEPS = T.steps
@@ -185,7 +176,7 @@ export function VirtualConsult({ track = "consult" }: { track?: TrackName }) {
   // updates the same contact instead of making another (G5).
   const assessmentId = useRef("")
 
-  useEffect(() => { void flush(countIfConsultCard) }, [])
+  useEffect(() => { void flush(countRequest) }, [])
 
   const choose = (key: string, value: string) => {
     setAnswers(a => ({ ...a, [key]: value }))
@@ -227,7 +218,7 @@ export function VirtualConsult({ track = "consult" }: { track?: TrackName }) {
     // (OPS-18 section 4). A held request counts when flush() delivers it.
     let sent = false
     try { await send(body); sent = true } catch { hold(body) }
-    if (sent) countIfConsultCard(body)
+    if (sent) countRequest(body)
     setBusy(false)
     // The patient sees the confirmation either way (G6).
     setWhen(callWindow())
