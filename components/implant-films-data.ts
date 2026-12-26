@@ -1,7 +1,8 @@
-// The five treatments: film steps and facts. Used by the films (client) and by
-// the side-by-side table on /dental-implant/ (server).
+// The four choices on /dental-implant/: the words on each card, the facts and
+// the film steps. All-on-4 and All-on-6 are one choice, because Dr. Gabi picks
+// the number of implants from the 3D scan. The film shows four.
 type Step = { at: number; name: string; note: string }
-export type ImplantFilm = { id: string; tab: string; name: string; def: string; when: string; out: string; count: string; made: string; note: string; steps: Step[] }
+export type ImplantFilm = { id: string; close?: "upper" | "lower"; miss: string; line: string; name: string; def: string; out: string; count: string; made: string; note: string; steps: Step[] }
 
 const OUT: Step[] = [
   { at: 0, name: "Where it starts", note: "Teeth that can no longer be saved, top and bottom." },
@@ -10,13 +11,13 @@ const OUT: Step[] = [
 
 export const IMPLANT_FILMS: ImplantFilm[] = [
   {
-    id: "all-on-4", tab: "All-on-4", name: "All-on-4",
-    def: "A full set of teeth fixed to four implants in each jaw. They stay in, and only your dentist takes them off.",
-    when: "All the teeth in one jaw or both, if you want teeth that stay in",
+    id: "all-on-4", miss: "All your teeth, fixed", name: "All-on-4 or All-on-6",
+    line: "A full set that stays in, on four to six implants in each jaw.",
+    def: "A full set of teeth fixed to four to six implants in each jaw. They stay in, and only your dentist takes them off.",
     out: "Only by your dentist",
-    count: "Four in each jaw",
+    count: "Four to six in each jaw. Dr. Gabi picks the number from your 3D scan.",
     made: "Acrylic, acrylic on a titanium frame, or zirconia",
-    note: "The back two implants lean to reach solid bone, which can avoid a bone graft.",
+    note: "With four, the back two implants lean to reach solid bone, which can avoid a bone graft.",
     steps: [...OUT,
       { at: 5.3, name: "Four implants in the upper jaw", note: "The back two lean, to reach more solid bone." },
       { at: 9.6, name: "Four implants in the lower jaw", note: "Each one works like a new root." },
@@ -25,24 +26,9 @@ export const IMPLANT_FILMS: ImplantFilm[] = [
     ],
   },
   {
-    id: "all-on-6", tab: "All-on-6", name: "All-on-6",
-    def: "The same fixed teeth, held by six implants in each jaw instead of four. It needs enough healthy bone for the extra two.",
-    when: "All the teeth in one jaw or both, when there is bone for six implants",
-    out: "Only by your dentist",
-    count: "Six in each jaw",
-    made: "Acrylic, acrylic on a titanium frame, or zirconia",
-    note: "Two more implants share the load. Dr. Gabi chooses four or six from your 3D scan.",
-    steps: [...OUT,
-      { at: 5.3, name: "Six implants in the upper jaw", note: "Two more than All-on-4, to share the load." },
-      { at: 10.3, name: "Six implants in the lower jaw", note: "Each one works like a new root." },
-      { at: 14.6, name: "Connectors go on", note: "One on each implant." },
-      { at: 16.6, name: "Your new teeth are attached", note: "One full set on top, one below." },
-    ],
-  },
-  {
-    id: "snap-on-denture", tab: "Snap-on denture", name: "Implant-supported denture",
+    id: "snap-on-denture", miss: "All your teeth, removable", name: "Snap-on denture",
+    line: "A full denture that clicks onto implants. You take it out to clean it.",
     def: "A full denture that snaps onto two to four implants. It stays put while you eat and talk, and you take it out to clean it.",
-    when: "All the teeth in one jaw, if you are comfortable with removable teeth",
     out: "Yes, by you, to clean it",
     count: "Two to four in a jaw",
     made: "Acrylic",
@@ -55,9 +41,9 @@ export const IMPLANT_FILMS: ImplantFilm[] = [
     ],
   },
   {
-    id: "implant-bridge", tab: "Implant bridge", name: "Implant bridge",
+    id: "implant-bridge", close: "lower", miss: "A few in a row", name: "Implant bridge",
+    line: "Two implants hold three or four new teeth. They stay in.",
     def: "Two implants hold a bridge of three or four teeth. The teeth next to the gap don’t have to be ground down to support it.",
-    when: "Three or four missing teeth in a row",
     out: "Only by your dentist",
     count: "Two",
     made: "Ceramic",
@@ -70,9 +56,9 @@ export const IMPLANT_FILMS: ImplantFilm[] = [
     ],
   },
   {
-    id: "single-tooth", tab: "Single tooth", name: "Single-tooth implant",
+    id: "single-tooth", close: "upper", miss: "One tooth", name: "Single-tooth implant",
+    line: "One implant and one crown. The teeth beside it are left alone.",
     def: "One post with a crown on top. It replaces a single missing tooth and leaves the teeth on either side alone.",
-    when: "One missing tooth",
     out: "Only by your dentist",
     count: "One",
     made: "Ceramic",

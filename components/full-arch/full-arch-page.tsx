@@ -7,8 +7,7 @@ import { StoryReel } from "@/components/story-reel"
 import { YouTubeFacade } from "@/components/youtube-facade"
 import MobileStickyCTA from "@/components/mobile-sticky-cta"
 import { ImplantIllustrationStyles, VideoCover } from "@/components/implant-illustrations"
-import { ImplantFilms } from "@/components/implant-films"
-import { IMPLANT_FILMS } from "@/components/implant-films-data"
+import { ImplantOptions } from "@/components/implant-films"
 import { ConsultStart } from "@/components/consult-start"
 import { SectionNav } from "@/components/section-nav"
 import { LenderPaths } from "@/components/lender-paths"
@@ -20,7 +19,7 @@ import {
 } from "@/components/implant-page"
 import { ConsultDialog } from "./consult-dialog"
 import { HeroStory } from "./hero-story"
-import { Swipe } from "./swipe"
+import { Process } from "./process"
 import "./full-arch.css"
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -50,24 +49,19 @@ const NAV_ITEMS = [
   { id: "faq", label: "Questions" },
 ]
 
-// The steps from JOURNEY in implant-page.tsx, one or two sentences each.
+// How the teeth are planned and made, one picture a step. Farhad, 26 Dec 2026:
+// show "how the cake is baked". Only steps the site already described. Printing
+// teeth in the office and camera measuring (photogrammetry) wait for Dr. Gabi.
 // Never write "teeth in a day" without saying the first set is temporary
 // (launch plan, section 4). "Within 24 hours" is not confirmed by Dr. Gabi.
 const STEPS = [
-  { when: "Before", name: "You see the plan", body: "A 3D scan, an exam and time with Dr. Gabi. You see your new teeth on screen and agree on the cost first." },
-  { when: "Surgery day", name: "You go home with teeth", body: "Dr. Gabi places the implants while you are under IV sedation. In same-day cases, a temporary set is attached before you go home." },
-  { when: "The next few months", name: "You heal", body: "Your bone grows around the implants. You eat soft foods at first, and the temporary teeth stay in." },
-  { when: "Once you have healed", name: "Your final teeth go on", body: "They are made to match your bite, in the material you chose with Dr. Gabi." },
-]
-
-// What we use to plan a case, and what it does for the patient. Only what the
-// site already said on 26 Dec 2026. Printing teeth in the office and camera
-// measuring (photogrammetry) wait for Dr. Gabi to confirm how they are used.
-const TECH = [
-  { name: "A 3D scan of your jaw", body: "It shows where you have bone, and where the nerves and sinuses are." },
-  { name: "A digital scan of your mouth", body: "It gives us a digital model of your teeth and gums." },
-  { name: "Your teeth, designed on screen", body: "You see the design before anything is made." },
-  { name: "A surgical guide", body: "It is made from your scan, and it guides each implant to its planned spot." },
+  { when: "On screen", name: "We scan your jaw", body: "A 3D scan shows your bone, your nerves and your sinuses.", alt: "A 3D scan of both jaws on a dark screen, showing the teeth and their roots." },
+  { when: "On screen", name: "We scan your mouth", body: "A digital scan makes a model of your teeth and gums.", alt: "A digital model of the same teeth and gums." },
+  { when: "On screen", name: "We plan each implant", body: "Dr. Gabi sets the place and the angle of every implant, using your scan.", alt: "Four planned implants in each jaw, each with a line through it showing its angle." },
+  { when: "On screen", name: "We design your teeth", body: "You see the design before anything is made.", alt: "A full set of new teeth designed over the planned implants." },
+  { when: "Before surgery", name: "Your guide is made", body: "It comes from your scan, and it guides each implant to its planned place.", alt: "A clear guide resting on the gums, with a metal ring where each implant will go." },
+  { when: "Surgery day", name: "Implants in, teeth on", body: "You are under IV sedation. In same-day cases, you go home with a temporary set of teeth.", alt: "Implants in both jaws, with a full set of teeth being attached to them." },
+  { when: "Once you have healed", name: "Your final teeth go on", body: "They are made to match your bite, in the material you chose with Dr. Gabi.", alt: "The finished teeth in place on healed implants, top and bottom." },
 ]
 
 // Farhad, 26 Dec 2026: several ways to pay, so nobody is turned away. Written
@@ -164,30 +158,17 @@ export async function FullArchPage() {
       <section id="options" className="fa-sec fa-navy">
         <div className="fa-in">
           <ImplantIllustrationStyles />
-          <h2>Which one <em>fits you?</em></h2>
-          <ImplantFilms />
-          <details className="fa-cmp">
-            <summary>Compare all five side by side</summary>
-            <table>
-              <thead><tr><th scope="col">Treatment</th><th scope="col">Best for</th><th scope="col">Do they come out?</th><th scope="col">Implants</th><th scope="col">Teeth made of</th></tr></thead>
-              <tbody>
-                {IMPLANT_FILMS.map(f => (
-                  <tr key={f.id}><th scope="row">{f.name}</th><td data-l="Best for:">{f.when}</td><td data-l="Do they come out?">{f.out}</td><td data-l="Implants:">{f.count}</td><td data-l="Teeth made of:">{f.made}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </details>
+          <h2>What are you <em>missing?</em></h2>
+          <ImplantOptions />
         </div>
       </section>
 
       <section id="teeth-in-a-day" className="fa-sec">
         <div className="fa-in">
-          <h2>Teeth <em>in a day.</em></h2>
-          <p className="fa-lead fa-under">In same-day cases, you go home with new teeth on the day of surgery. That first set is temporary, and your final teeth follow once you heal.</p>
-          <Swipe className="fa-steps" label="What happens, in order">
-            {STEPS.map(s => <div key={s.when}><b>{s.when}</b><h3>{s.name}</h3><p>{s.body}</p></div>)}
-          </Swipe>
-          <p className="fa-fine fa-after">Same-day teeth depend on your bone and your health. Dr. Gabi tells you which applies to you before you decide.</p>
+          <h2>Teeth in a day, <em>and how we make them.</em></h2>
+          <p className="fa-lead fa-under">It starts on a screen, before surgery.</p>
+          <Process steps={STEPS} />
+          <p className="fa-fine fa-after">These pictures are illustrations. Same-day teeth depend on your bone and your health. Dr. Gabi tells you which applies to you before you decide.</p>
           <div className="fa-videos">
             <figure>
               <YouTubeFacade
@@ -207,19 +188,6 @@ export async function FullArchPage() {
                 cover={<VideoCover kicker="Care guide" scene="fixed" />}
               />
             </figure>
-          </div>
-        </div>
-      </section>
-
-      <section id="technology" className="fa-sec fa-sky">
-        <div className="fa-in fa-two">
-          <figure className="fa-plan">
-            <img src="/videos/implants/plan.webp" width={1080} height={810} loading="lazy" alt="A see-through lower jaw with a dashed line marking the planned angle of each of its four implants." />
-            <figcaption className="fa-fine">Illustration of an implant plan.</figcaption>
-          </figure>
-          <div>
-            <h2>Planned on screen, <em>before surgery.</em></h2>
-            <ul className="fa-tech">{TECH.map(t => <li key={t.name}><h3>{t.name}</h3><p>{t.body}</p></li>)}</ul>
           </div>
         </div>
       </section>
