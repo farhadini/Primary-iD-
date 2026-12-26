@@ -67,7 +67,7 @@ const nextConfig = {
       { source: "/3-d-scanning/", destination: "/blogs/3d-dental-scan-cbct/", permanent: true },
       { source: "/3d-scanning/", destination: "/blogs/3d-dental-scan-cbct/", permanent: true },
       { source: "/dr-gabi/", destination: "/about/", permanent: true },
-      { source: "/our-team/", destination: "/about/", permanent: true },
+      { source: "/our-team/", destination: "/team/", permanent: true },
       { source: "/insurance/", destination: "/new-patient/", permanent: true },
       { source: "/new-patients/", destination: "/new-patient/", permanent: true },
       { source: "/new-patient-experience/", destination: "/new-patient/", permanent: true },

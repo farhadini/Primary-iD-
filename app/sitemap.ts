@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${SITE}/`,                       lastModified: now, changeFrequency: "weekly",  priority: 1.0 },
     { url: `${SITE}/oral-systemic/`,         lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE}/team/`,                  lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/about/`,                 lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/new-patient/`,           lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE}/five-dimensions/`,       lastModified: now, changeFrequency: "monthly", priority: 0.9 },
