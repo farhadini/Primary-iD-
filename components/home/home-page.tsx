@@ -523,6 +523,7 @@ export function HomePage() {
             </h2>
             <p className="sub">Tell us one thing, and follow it through your first visit.</p>
             <div className="mom" id="mom" />
+            <div className="eg" id="eg" />
             <div className="vis">
               <div className="film" id="film" />
               <div className="vt" id="vt" aria-live="polite" />

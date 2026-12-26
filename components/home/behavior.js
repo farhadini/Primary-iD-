@@ -872,7 +872,7 @@ export function initHome() {
       "50% 50%",
     ],
   ]
-  const MO = ["Welcome", "Look", "Read", "Plan"]
+  const MO = ["Tell us", "We look", "We explain", "Your plan"]
   let vm = 0,
     vk = null,
     vn = new Set(),
@@ -924,27 +924,29 @@ export function initHome() {
           '<div class="ry"><canvas width="960" height="720"></canvas></div><i class="bm"></i>',
       )
       draw($("#film canvas"), vk, 0)
+      sweep($("#film .xr"), 900)
     }
-    if (m === 3) film2(clip("v-plan", "56% 50%"))
+    if (m === 3) film2(clip("v-plan", phone() ? "56% 14%" : "56% 50%"))
     panel()
   }
   function look(i) {
-    film2(clip(LOOK[i][2], LOOK[i][3]))
+    film2(clip(LOOK[i][2], phone() && !i ? "66% 62%" : LOOK[i][3]))
     vs = i
   }
   function panel() {
     const y = vk && WHY[vk]
+    $("#eg").innerHTML = vm ? `<span>Sample visit: <q>${y[0]}</q></span><button data-m="0">Change</button>` : ""
     $("#vt").innerHTML = [
       () =>
-        `<h3>We know your name, <em>and why you’re here.</em></h3><p class="x">What you tell us online is read before you arrive, so you never start from zero.</p><div class="qq"><b>What would you tell us?</b><div class="opts">${Object.entries(
+        `<h3>Tell us <em>why you’re coming in.</em></h3><p class="x">We read it before you arrive, so you never start from zero.</p><div class="qq"><b>Pick one to follow a sample visit</b><div class="opts">${Object.entries(
           WHY,
         )
           .map(([k, w]) => `<button class="opt" data-w="${k}" aria-pressed="${k === vk}">${w[0]}</button>`)
-          .join("")}</div></div>${vk ? nxt("Next: the look") : ""}`,
+          .join("")}</div></div>${vk ? nxt("Next: we look") : ""}`,
       () =>
-        `<h3>We look properly, <em>and you see it too.</em></h3><p class="x">Tap to see what we use.</p><div class="lk">${LOOK.map((l, i) => `<button data-l="${i}" class="${vn.has(i) ? "on" : ""}" aria-pressed="${i === vs}"><i>✓</i>${l[0]}<span>${l[1]}</span></button>`).join("")}</div>${nxt("Next: the read")}`,
+        `<h3>We look closely, <em>and you see it too.</em></h3><p class="x">Tap to see what we use.</p><div class="lk">${LOOK.map((l, i) => `<button data-l="${i}" class="${vn.has(i) ? "on" : ""}" aria-pressed="${i === vs}"><i>✓</i>${l[0]}<span>${l[1]}</span></button>`).join("")}</div>${nxt("Next: we explain")}`,
       () =>
-        `<h3>Dr. Gabi starts <em>with your words.</em></h3><p class="x">Then shows you, on the screen, what’s really there.</p><div class="flip"><button data-s="0" aria-pressed="${!vs}">What you thought</button><button data-s="1" aria-pressed="${!!vs}">What we see</button></div><p class="say ${vs ? "saw" : ""}">${vs ? y[2] : `“${y[1]}”`}</p>${vs ? nxt("Next: the plan") : '<div class="acts"><button class="pill" data-s="1">Show me</button></div>'}`,
+        `<h3>Dr. Gabi shows you <em>what’s going on.</em></h3><p class="x">On the screen beside you, in plain words.</p><dl class="pl two"><div><dt>You might think</dt><dd><q>${y[1]}</q></dd></div><div><dt>What Dr. Gabi sees</dt><dd>${y[2]}</dd></div></dl>${nxt("Next: your plan")}`,
       () =>
         `<h3>You leave with <em>one clear plan.</em></h3><p class="x">What to do first, what can wait, and what we watch.</p><dl class="pl">${[
           ["First", "#24A7E0"],
@@ -980,12 +982,6 @@ export function initHome() {
     } else if (d.l != null) {
       vn.add(+d.l)
       look(+d.l)
-      panel()
-    } else if (d.s != null) {
-      vs = +d.s
-      const x = $("#film .xr")
-      $("#ex")?.remove()
-      vs ? sweep(x) : x.classList.remove("go")
       panel()
     }
   })
