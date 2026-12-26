@@ -477,6 +477,8 @@ export function HomePage() {
                 Your mouth is connected to <em>the rest of you.</em>
               </h2>
               <p className="lead">Tap a place to see how, and who here can help.</p>
+              <p className="cue">Swipe to see each connection.</p>
+              <ul className="deck" id="places" tabIndex={0} aria-labelledby="b" />
               <div className="map" id="map">
                 <div className="fig">
                   <div className="in">
@@ -485,23 +487,6 @@ export function HomePage() {
                     <svg viewBox="0 0 300 400" preserveAspectRatio="none" id="thread" aria-hidden="true" />
                     <div id="stops" />
                   </div>
-                  {[-1, 1].map((d) => (
-                    <button key={d} className="turn" data-d={d} aria-label={d < 0 ? "Previous place" : "Next place"}>
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth={2.2}
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d={d < 0 ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
-                      </svg>
-                    </button>
-                  ))}
                 </div>
                 <div className="side">
                   <div className="tabs">
@@ -522,8 +507,71 @@ export function HomePage() {
               What happens <em>when you come in.</em>
             </h2>
             <p className="sub">Tell us one thing, and follow it through your first visit.</p>
+            <p className="cue">Swipe through your first visit.</p>
+            <ul className="deck" id="visit-steps" tabIndex={0} aria-labelledby="v">
+              <li>
+                <img src="/home/hero-wide.webp" alt="" loading="lazy" style={{ objectPosition: "74% 50%" }} />
+                <div>
+                  <small>Step 1 of 4</small>
+                  <h3>
+                    Tell us <em>why you’re coming in.</em>
+                  </h3>
+                  <p>
+                    It can be as simple as “my gums bleed.” We read it before you arrive, so you never start from
+                    zero.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <img src="/home/visit-scan.webp" alt="" loading="lazy" style={{ objectPosition: "50% 45%" }} />
+                <div>
+                  <small>Step 2 of 4</small>
+                  <h3>
+                    We look closely, <em>and you see it too.</em>
+                  </h3>
+                  <p>
+                    Close-up photos, a gum check, an oral cancer check, and a 3D scan with the full visit.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <img
+                  src="/images/stories/gabi-with-patient.jpg"
+                  alt=""
+                  loading="lazy"
+                  style={{ objectPosition: "42% 50%" }}
+                />
+                <div>
+                  <small>Step 3 of 4</small>
+                  <h3>
+                    Dr. Gabi shows you <em>what’s going on.</em>
+                  </h3>
+                  <p>
+                    For example, you might think you brush too hard. Dr. Gabi may see deeper gaps around your back
+                    teeth, where the bleeding starts.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <img
+                  src="/images/stories/story-peter.jpg"
+                  alt=""
+                  loading="lazy"
+                  style={{ objectPosition: "56% 14%" }}
+                />
+                <div>
+                  <small>Step 4 of 4</small>
+                  <h3>
+                    You leave with <em>one clear plan.</em>
+                  </h3>
+                  <p>What to do first, what can wait, and what we keep an eye on.</p>
+                  <a className="pill" href="/book/">
+                    Book your first visit
+                  </a>
+                </div>
+              </li>
+            </ul>
             <div className="mom" id="mom" />
-            <div className="eg" id="eg" />
             <div className="vis">
               <div className="film" id="film" />
               <div className="vt" id="vt" aria-live="polite" />

@@ -599,8 +599,6 @@ export function initHome() {
         "People with gum disease have heart disease more often. The link is well established. Whether one causes the other isn’t proven.",
         "Your gums around every tooth, your blood pressure and your family history.",
         "Gum care here, and a yearly longevity consultation with membership.",
-        // Phones leave the longer explanation out, so the limit of the claim is said here.
-        "It isn’t proven that one causes the other.",
       ],
       [
         "Gut",
@@ -691,16 +689,6 @@ export function initHome() {
     [0.47, 0.1],
     [0.46, 0.76],
   ]
-  // Phones: how close the picture comes, and the point at its center, for each place.
-  const VIEW = [
-      [2, 0.44, 0.25],
-      [1.35, 0.44, 0.42],
-      [1.1, 0.44, 0.54],
-      [1.8, 0.42, 0.31],
-      [1.8, 0.46, 0.31],
-      [1.25, 0.44, 0.45],
-    ],
-    aim = ([k, x, y]) => ["--k", "--fx", "--fy"].forEach((n, i) => $(".fig").style.setProperty(n, [k, x, y][i]))
   const light = (a) => {
     $("#lits").innerHTML = ""
     a.forEach(([x, y, z]) =>
@@ -713,21 +701,35 @@ export function initHome() {
       requestAnimationFrame(() => document.querySelectorAll(".lit").forEach((e) => e.classList.add("on"))),
     )
   }
-  const carried = () => {
-    light([...on].map((i) => LIT[i]))
-    const p = on.has(last) && LIT[last]
-    aim(!p ? [1, 0.5, 0.5] : p[1] > 0.5 ? [1.4, 0.44, 0.62] : [2, 0.42, 0.29])
+  const carried = () => light([...on].map((i) => LIT[i]))
+  // The line from the mouth to a place, in the picture's own 300 by 400.
+  const line = (i) => {
+    const X = S[i][1] * 300,
+      Y = S[i][2] * 400,
+      m = [M[0] * 300, M[1] * 400]
+    return `M${m} C${m[0] + 26} ${m[1] + (Y - m[1]) * 0.12 - (i ? 0 : 20)},${X + (i ? -14 : -20)} ${m[1] + (Y - m[1]) * 0.6},${X} ${Y}`
   }
+  // Phones: one card per place, swiped.
+  // [place, how close the picture comes, the point at its center, the one thing to know, how we help]
+  const PLACES = [
+    [1, 0.94, 0.45, 0.44, "People with gum disease have heart disease more often. It isn’t proven that one causes the other.", "Gum care and a longevity consultation"],
+    [0, 1.3, 0.43, 0.2, "Many people clench, and don’t know it until a tooth cracks.", "Acupuncture and craniosacral therapy"],
+    [3, 1.3, 0.43, 0.28, "A dry mouth and worn teeth can both point to a rough night.", "A home sleep test, read by a physician"],
+    [4, 1.3, 0.45, 0.26, "Jaw pain often comes with headaches and a sore neck.", "A night guard, chiropractic, acupuncture"],
+    [5, 0.94, 0.45, 0.62, "Each one can make the other harder to control.", "Gum care, and blood work if you want it"],
+    [2, 0.94, 0.45, 0.72, "You swallow your saliva all day, along with the bacteria in it.", "Advice on food, water and acid wear"],
+  ]
+  $("#places").innerHTML = PLACES.map(([i, k, fx, fy, t, b]) => {
+    const [n, x, y, c, h] = S[i]
+    return `<li style="--c:${c}"><div class="spot"><div style="--k:${k};--fx:${fx};--fy:${fy}"><img src="/home/body-b.webp" alt="" loading="lazy"><span class="lit on" style="--x:${x * 100}%;--y:${y * 100}%;--w:30%"></span><svg viewBox="0 0 300 400" aria-hidden="true"><path d="${line(i)}"/><path d="${line(i)}"/></svg><i style="--x:${x * 100}%;--y:${y * 100}%"></i></div></div><div><small>${n}</small><h3>${h}</h3><p>${t}</p><p class="by"><b>How we help</b>${b}</p></div></li>`
+  }).join("")
   function stop(i) {
     here = i
-    const [n, x, y, col, h, t, a, b, brief] = S[i]
+    const [n, x, y, col, h, t, a, b] = S[i]
     document.querySelectorAll(".stop").forEach((e, j) => e.setAttribute("aria-pressed", j === i))
     $("#info").innerHTML =
-      `<p class="dim" style="--c:${col}"><span class="dot"></span>${n}</p><h3>${h}</h3><p class="x">${t}</p>${brief ? `<p class="brief">${brief}</p>` : ""}<dl class="rows"><div><dt>What we read</dt><dd>${a}</dd></div><div><dt>Who can help here</dt><dd>${who(b)}</dd></div></dl><div class="acts" style="margin-top:22px"><a class="pill" href="${BOOK}">Book your first visit</a><button class="pill o" data-o="${(i + 1) % 6}">Next: ${S[(i + 1) % 6][0].toLowerCase()}</button><span class="dots" aria-hidden="true">${S.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</span></div>`
-    const X = x * 300,
-      Y = y * 400,
-      m = [M[0] * 300, M[1] * 400],
-      d = `M${m} C${m[0] + 26} ${m[1] + (Y - m[1]) * 0.12 - (i ? 0 : 20)},${X + (i ? -14 : -20)} ${m[1] + (Y - m[1]) * 0.6},${X} ${Y}`,
+      `<p class="dim" style="--c:${col}"><span class="dot"></span>${n}</p><h3>${h}</h3><p class="x">${t}</p><dl class="rows"><div><dt>What we read</dt><dd>${a}</dd></div><div><dt>Who can help here</dt><dd>${who(b)}</dd></div></dl><div class="acts" style="margin-top:22px"><a class="pill" href="${BOOK}">Book your first visit</a><button class="pill o" data-o="${(i + 1) % 6}">Next: ${S[(i + 1) % 6][0].toLowerCase()}</button></div>`
+    const d = line(i),
       th = $("#thread")
     th.style.setProperty("--c", col)
     th.innerHTML = `<path d="${d}"/><path d="${d}"/>`
@@ -741,11 +743,6 @@ export function initHome() {
         })
       })
     light([[x, y, 30]])
-    aim(VIEW[i])
-  }
-  function turn(d) {
-    stop((here + d + 6) % 6)
-    slide($("#info"), d)
   }
   function carry() {
     const n = on.size,
@@ -767,11 +764,10 @@ export function initHome() {
     if (!b) return
     const d = b.dataset
     if (d.t != null) tab(+d.t)
-    else if (d.d != null) turn(+d.d)
     else if (d.o != null) {
       stop(+d.o)
       // On a phone the answer sits under the picture, so bring both into view.
-      if (innerWidth <= 860) $(phone() ? "#whole" : "#map").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" })
+      if (innerWidth <= 860) $("#map").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" })
     }
     else if (d.c != null) {
       const i = +d.c
@@ -926,16 +922,15 @@ export function initHome() {
       draw($("#film canvas"), vk, 0)
       sweep($("#film .xr"), 900)
     }
-    if (m === 3) film2(clip("v-plan", phone() ? "56% 14%" : "56% 50%"))
+    if (m === 3) film2(clip("v-plan", "56% 50%"))
     panel()
   }
   function look(i) {
-    film2(clip(LOOK[i][2], phone() && !i ? "66% 62%" : LOOK[i][3]))
+    film2(clip(LOOK[i][2], LOOK[i][3]))
     vs = i
   }
   function panel() {
     const y = vk && WHY[vk]
-    $("#eg").innerHTML = vm ? `<span>Sample visit: <q>${y[0]}</q></span><button data-m="0">Change</button>` : ""
     $("#vt").innerHTML = [
       () =>
         `<h3>Tell us <em>why you’re coming in.</em></h3><p class="x">We read it before you arrive, so you never start from zero.</p><div class="qq"><b>Pick one to follow a sample visit</b><div class="opts">${Object.entries(
@@ -972,7 +967,7 @@ export function initHome() {
       moment(+d.m)
       const y = $("#mom").getBoundingClientRect().top
       if (y < 0 || y > innerHeight * 0.5)
-        $(phone() ? "#inside" : "#mom").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" })
+        $("#mom").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" })
     } else if (d.w) {
       vk = d.w
       own = true
@@ -1041,13 +1036,9 @@ export function initHome() {
     $(`#tell .steps [data-g="${step + d}"]`).click()
     slide($("#tell"), d)
   })
-  swipe($("#map"), (d) => mode || turn(d))
-  swipe($("#inside"), (d) => {
-    if (vm + d < 0 || vm + d > 3) return
-    $(`#mom [data-m="${vm + d}"]`).click()
-    slide($(".vis"), d)
-  })
   dots($(".rail"))
+  dots($("#places"))
+  dots($("#visit-steps"))
   // The row of names: jumps to a card, and follows the cards as they are swiped.
   {
     const s = $("#shelf"),
