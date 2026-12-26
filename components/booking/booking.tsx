@@ -28,6 +28,12 @@ const BY_CALL: Record<Way, { h: string; p: string; reason: string; visit: string
   express: { h: "Book your $99 Express Visit", p: "We’ll call to find a time. You pay the $99 when you come in, never by phone.", reason: "Express Visit", visit: "Express Visit", submit: "Call me to book", purpose: "to find you a time" },
 }
 
+// Said above the calendar when something still has to happen after the time is picked.
+const AFTER_PICKING: Partial<Record<Way, string>> = {
+  member: "Pick your time first. Then we’ll contact you to start your membership before your visit. We never take card numbers by phone.",
+  express: "Pick your time first. Then we’ll contact you to arrange the $99 before your visit. We never take card numbers by phone.",
+}
+
 const fromAddress = (): View => {
   const w = new URLSearchParams(window.location.search).get("way")
   return w === "insurance" || w === "member" || w === "express" || w === "existing" ? w : "choose"
@@ -101,6 +107,7 @@ export function Booking({ door }: { door?: string }) {
           <h1>{view === "existing" ? "Welcome back" : WAYS.find((w) => w.way === view)?.name}</h1>
           <button type="button" className="txt" onClick={() => go("choose")}>Change</button>
         </div>
+        {view !== "existing" && AFTER_PICKING[view] ? <p className="note">{AFTER_PICKING[view]}</p> : null}
         <div className="frame">
           {!loaded ? (
             <div className="wait">

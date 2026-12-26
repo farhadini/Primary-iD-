@@ -20,8 +20,8 @@ export const SCHEDULER_ORIGIN = "https://myprimaryid.subscribili.com"
 
 export const visits: Record<Way, string | null> = {
   insurance: "New Patient Visit",
-  member: null, // waiting on Subscribili to add it
-  express: null, // waiting on Subscribili to add it, with the $99 payment
+  member: "Member New Patient Visit",
+  express: "Express Visit", // the $99 isn't taken at booking yet; the team arranges it before the visit
 }
 
 // The doors that share the booking page. Aligners, second opinion and pain keep

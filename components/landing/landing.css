@@ -643,6 +643,13 @@
   font: 600 15px/1.3 var(--sans);
   letter-spacing: 0;
 }
+.lp .cal .note {
+  margin: 0;
+  padding: 0 24px 12px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
 .lp .cal .frame {
   position: relative;
   height: calc(100vh - 190px);
@@ -874,6 +881,7 @@
     margin-top: 12px;
   }
   .lp .cal .bar,
+  .lp .cal .note,
   .lp .cal .after {
     padding-inline: 16px;
   }
