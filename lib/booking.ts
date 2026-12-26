@@ -22,7 +22,18 @@ export const SCHEDULER_ORIGIN = "https://myprimaryid.subscribili.com"
 export const visits: Record<Way, string | null> = {
   insurance: "uNdSy4l9", // New Patient Visit, 60 min
   member: "tP3gLZyt", // Member New Patient Visit, 90 min
-  express: "u4Ir6FHs", // Express Visit, 40 min. The $99 isn't taken at booking yet; the team arranges it before the visit
+  express: "u4Ir6FHs", // Express Visit, 40 min
+}
+
+// The calendar can't take a payment yet, so paying is its own step after booking:
+// Subscribili's checkout, on their page, where the patient picks the plan. It has
+// no address that opens on a plan, so we say which one to choose. A card number
+// never passes through this site.
+export const CHECKOUT = `${SCHEDULER_ORIGIN}/checkout`
+
+export const pay: Partial<Record<Way, { plan: string; h: string; line: string; go: string }>> = {
+  member: { plan: "Primary Membership", h: "start your membership.", line: "The $499 covers your first year, this visit included.", go: "Join for $499" },
+  express: { plan: "New Patient", h: "pay the $99.", line: "It covers your whole Express Visit.", go: "Pay the $99" },
 }
 
 // The doors that share the booking page. Aligners, second opinion and pain keep
