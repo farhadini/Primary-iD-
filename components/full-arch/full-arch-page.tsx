@@ -6,7 +6,7 @@ import { ServiceSchema, FAQPageSchema, BreadcrumbSchema, VideoObjectSchema } fro
 import { StoryReel } from "@/components/story-reel"
 import { YouTubeFacade } from "@/components/youtube-facade"
 import MobileStickyCTA from "@/components/mobile-sticky-cta"
-import { ImplantIllustrationStyles, VideoCover } from "@/components/implant-illustrations"
+import { ImplantIllustrationStyles } from "@/components/implant-illustrations"
 import { ImplantOptions } from "@/components/implant-films"
 import { ConsultStart } from "@/components/consult-start"
 import { SectionNav } from "@/components/section-nav"
@@ -20,17 +20,20 @@ import {
 import { ConsultDialog } from "./consult-dialog"
 import { HeroStory } from "./hero-story"
 import { Process } from "./process"
+import { Watch } from "./watch"
 import "./full-arch.css"
 
 // ─────────────────────────────────────────────────────────────────────────
 // /dental-implant/ : the full-arch page. Spec P1-01 (L3, L4).
 //
-// Laid out 26 Dec 2026 to get a visitor to ask for the complimentary virtual
-// consult. Farhad called the first version messy, so the rule for this page is:
+// Laid out 26 Dec 2026 to get a visitor to ask for the complimentary call. Farhad called the first version messy, so the rule for this page is:
 // one idea per section, one line under a headline, one button. Before adding
 // something, take something away, or fold it under a line people can open.
 //
-// Every consult button opens the three questions in place (consult-dialog.tsx).
+// ONE WAY FORWARD. Every button opens the same three Primary iD questions in
+// place (consult-dialog.tsx): questions, then a call from the team, then the
+// full Primary iD with those answers already in it. It is a phone call, not a
+// video call (Farhad, 26 Dec 2026).
 //
 // Facts, videos and answers come from the lists in implant-page.tsx, which the
 // zirconia page shares. The rules at the top of that file (no treatment prices,
@@ -55,11 +58,11 @@ const NAV_ITEMS = [
 // Never write "teeth in a day" without saying the first set is temporary
 // (launch plan, section 4). "Within 24 hours" is not confirmed by Dr. Gabi.
 const STEPS = [
-  { when: "On screen", name: "We scan your jaw", body: "A 3D scan shows your bone, your nerves and your sinuses.", alt: "A 3D scan of both jaws on a dark screen, showing the teeth and their roots." },
-  { when: "On screen", name: "We scan your mouth", body: "A digital scan makes a model of your teeth and gums.", alt: "A digital model of the same teeth and gums." },
-  { when: "On screen", name: "We plan each implant", body: "Dr. Gabi sets the place and the angle of every implant, using your scan.", alt: "Four planned implants in each jaw, each with a line through it showing its angle." },
-  { when: "On screen", name: "We design your teeth", body: "You see the design before anything is made.", alt: "A full set of new teeth designed over the planned implants." },
-  { when: "Before surgery", name: "Your guide is made", body: "It comes from your scan, and it guides each implant to its planned place.", alt: "A clear guide resting on the gums, with a metal ring where each implant will go." },
+  { when: "CBCT scan", name: "We see your jaw in 3D", body: "A CBCT is a 3D x-ray. It shows your bone, your nerves and your sinuses.", alt: "A CBCT scan of both jaws on a dark screen. A line of light passes over the teeth, their roots and the bone." },
+  { when: "Digital scan", name: "We map your teeth and gums", body: "A second scan makes an exact model of the surface, to sit on top of the first.", alt: "A digital model of the same teeth and gums." },
+  { when: "Implant plan", name: "We place each implant on screen", body: "Dr. Gabi sets the spot and the angle of every one, in your own CBCT scan.", alt: "Four planned implants in each jaw, each with a line through it showing its angle." },
+  { when: "Smile design", name: "We design your teeth", body: "You see the design before anything is made.", alt: "A full set of new teeth designed over the planned implants." },
+  { when: "Surgical guide", name: "The plan becomes a guide", body: "It fits over your gums and leads each implant to its planned spot.", alt: "A clear guide resting on the gums, with a metal ring where each implant will go." },
   { when: "Surgery day", name: "Implants in, teeth on", body: "You are under IV sedation. In same-day cases, you go home with a temporary set of teeth.", alt: "Implants in both jaws, with a full set of teeth being attached to them." },
   { when: "Once you have healed", name: "Your final teeth go on", body: "They are made to match your bite, in the material you chose with Dr. Gabi.", alt: "The finished teeth in place on healed implants, top and bottom." },
 ]
@@ -80,7 +83,7 @@ const FAQ = [
   { q: "What are the new teeth made of?", a: `For a full set of teeth there are three common choices, and Dr. Gabi will recommend one for your case. ${TEETH_MATERIALS.map(m => `${m.name}: ${m.body.charAt(0).toLowerCase()}${m.body.slice(1)}`).join(" ")}` },
 ]
 
-function Cta({ children = "Book a complimentary virtual consult", cta, track }: { children?: React.ReactNode; cta?: string; track?: "financing" }) {
+function Cta({ children = "See what fits me", cta, track }: { children?: React.ReactNode; cta?: string; track?: "financing" }) {
   return <a href={CONSULT} data-consult-track={track ?? "consult"} data-consult-cta={cta} className="fa-btn">{children}</a>
 }
 
@@ -132,8 +135,9 @@ export async function FullArchPage() {
         <div className="fa-in">
           <div>
             <h1>{H.h1}<em>{H.h1em}</em></h1>
-            <p className="fa-lead">Fixed teeth on implants, planned and placed by Dr. Gabi, a prosthodontist.</p>
+            <p className="fa-lead">We replace missing and failing teeth with new ones that stay put. Dr. Gabi plans it and does the surgery himself.</p>
             <Cta cta="first-screen" />
+            <p className="fa-fine fa-next">Three quick questions, then a complimentary call from our team.</p>
             <a href={GOOGLE.url} target="_blank" rel="noopener" className="fa-rating">
               <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.8 1-5.9L1.5 7.8l5.9-.8z" fill="#D4B584" /></svg>
               {google.rating} from {google.count} Google reviews
@@ -145,7 +149,7 @@ export async function FullArchPage() {
         </div>
       </section>
 
-      <SectionNav items={NAV_ITEMS} ctaHref={CONSULT} ctaLabel="Complimentary consult" />
+      <SectionNav items={NAV_ITEMS} ctaHref={CONSULT} ctaLabel="See what fits me" />
 
       <section id="patient-stories" className="fa-sec">
         <div className="fa-in"><h2>Hear it from <em>our patients.</em></h2></div>
@@ -158,37 +162,32 @@ export async function FullArchPage() {
       <section id="options" className="fa-sec fa-navy">
         <div className="fa-in">
           <ImplantIllustrationStyles />
-          <h2>What are you <em>missing?</em></h2>
+          <h2>Four ways to <em>replace teeth.</em></h2>
+          <p className="fa-lead fa-under">From a full set to a single tooth. Dr. Gabi helps you choose.</p>
           <ImplantOptions />
+          <Watch
+            id={EXPLAINER_VIDEO.id} title={EXPLAINER_VIDEO.title} length={EXPLAINER_VIDEO.length}
+            image="/videos/implants/all-on-4-preview.webp"
+            heading="New to All-on-4? Start here."
+          >
+            What it is and what to expect, explained in plain words.
+          </Watch>
         </div>
       </section>
 
       <section id="teeth-in-a-day" className="fa-sec">
         <div className="fa-in">
           <h2>Teeth in a day, <em>and how we make them.</em></h2>
-          <p className="fa-lead fa-under">It starts on a screen, before surgery.</p>
+          <p className="fa-lead fa-under">It starts with a CBCT scan, a 3D x-ray of your jaw. We plan the whole thing on screen before surgery.</p>
           <Process steps={STEPS} />
           <p className="fa-fine fa-after">These pictures are illustrations. Same-day teeth depend on your bone and your health. Dr. Gabi tells you which applies to you before you decide.</p>
-          <div className="fa-videos">
-            <figure>
-              <YouTubeFacade
-                id={EXPLAINER_VIDEO.id}
-                title={EXPLAINER_VIDEO.title}
-                duration={EXPLAINER_VIDEO.length}
-                label="What to expect"
-                cover={<VideoCover kicker="All-on-4" scene="fixed" image="/videos/implants/all-on-4.webp" />}
-              />
-            </figure>
-            <figure>
-              <YouTubeFacade
-                id={POST_OP_VIDEO.id}
-                title={POST_OP_VIDEO.title}
-                duration={POST_OP_VIDEO.length}
-                label="The first days after"
-                cover={<VideoCover kicker="Care guide" scene="fixed" />}
-              />
-            </figure>
-          </div>
+          <Watch
+            id={POST_OP_VIDEO.id} title={POST_OP_VIDEO.title} length={POST_OP_VIDEO.length}
+            image="/videos/implants/process-7.webp"
+            heading="What are the first days after surgery like?"
+          >
+            Our care guide shows you what to do once you are home.
+          </Watch>
         </div>
       </section>
 
@@ -235,9 +234,9 @@ export async function FullArchPage() {
       <section id="virtual-consult" className="fa-sec fa-white">
         <div className="fa-in fa-two">
           <div>
-            <h2>Start with a <em><span className="fa-nb">15-minute</span> video call.</em></h2>
-            <p className="fa-lead">It is complimentary. Answer three questions, and {CALLER} from our team calls you to set a time.</p>
-            <p className="fa-fine">It is not an exam, so it does not replace a visit with Dr. Gabi. We never ask for your Social Security number or your income here.</p>
+            <h2>Three questions. <em>Then we call you.</em></h2>
+            <p className="fa-lead">Tap the answers that sound like you. {CALLER} from our team calls to talk through your options. It is complimentary.</p>
+            <p className="fa-fine">The call is not an exam, so it does not replace a visit with Dr. Gabi. We never ask for your Social Security number or your income here.</p>
           </div>
           <ConsultStart />
         </div>
@@ -287,7 +286,7 @@ export async function FullArchPage() {
 
       <SiteFooter />
       <ConsultDialog />
-      <MobileStickyCTA bookHref={CONSULT} bookLabel="Complimentary consult" hideOver="[data-consult]" />
+      <MobileStickyCTA bookHref={CONSULT} bookLabel="See what fits me" hideOver="[data-consult]" />
     </div>
   )
 }

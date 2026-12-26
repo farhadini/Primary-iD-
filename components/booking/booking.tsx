@@ -157,7 +157,7 @@ export function Booking({ door }: { door?: string }) {
         ))}
       </div>
       <div className="else">
-        {door === "implants" ? <a className="txt" href="/dental-implant/#virtual-consult">Start with a complimentary virtual consult</a> : null}
+        {door === "implants" ? <a className="txt" href="/dental-implant/#virtual-consult">Start with a complimentary call</a> : null}
         <a className="txt" href="/emergency-dentist/">Something hurts</a>
         <button type="button" className="txt" onClick={() => go("existing")}>I’m already a patient</button>
       </div>

@@ -2,7 +2,7 @@
 // the film steps. All-on-4 and All-on-6 are one choice, because Dr. Gabi picks
 // the number of implants from the 3D scan. The film shows four.
 type Step = { at: number; name: string; note: string }
-export type ImplantFilm = { id: string; close?: "upper" | "lower"; miss: string; line: string; name: string; def: string; out: string; count: string; made: string; note: string; steps: Step[] }
+export type ImplantFilm = { id: string; title: string; line: string; name: string; def: string; out: string; count: string; made: string; note: string; steps: Step[] }
 
 const OUT: Step[] = [
   { at: 0, name: "Where it starts", note: "Teeth that can no longer be saved, top and bottom." },
@@ -11,8 +11,8 @@ const OUT: Step[] = [
 
 export const IMPLANT_FILMS: ImplantFilm[] = [
   {
-    id: "all-on-4", miss: "All your teeth, fixed", name: "All-on-4 or All-on-6",
-    line: "A full set that stays in, on four to six implants in each jaw.",
+    id: "all-on-4", title: "A full set that stays in", name: "All-on-4 or All-on-6",
+    line: "Four to six implants hold a full set in each jaw. Only your dentist takes them out.",
     def: "A full set of teeth fixed to four to six implants in each jaw. They stay in, and only your dentist takes them off.",
     out: "Only by your dentist",
     count: "Four to six in each jaw. Dr. Gabi picks the number from your 3D scan.",
@@ -26,8 +26,8 @@ export const IMPLANT_FILMS: ImplantFilm[] = [
     ],
   },
   {
-    id: "snap-on-denture", miss: "All your teeth, removable", name: "Snap-on denture",
-    line: "A full denture that clicks onto implants. You take it out to clean it.",
+    id: "snap-on-denture", title: "A full set that clicks on", name: "Snap-on denture",
+    line: "A denture that holds onto implants. You take it out yourself to clean it.",
     def: "A full denture that snaps onto two to four implants. It stays put while you eat and talk, and you take it out to clean it.",
     out: "Yes, by you, to clean it",
     count: "Two to four in a jaw",
@@ -41,7 +41,7 @@ export const IMPLANT_FILMS: ImplantFilm[] = [
     ],
   },
   {
-    id: "implant-bridge", close: "lower", miss: "A few in a row", name: "Implant bridge",
+    id: "implant-bridge", title: "A few teeth in a row", name: "Implant bridge",
     line: "Two implants hold three or four new teeth. They stay in.",
     def: "Two implants hold a bridge of three or four teeth. The teeth next to the gap don’t have to be ground down to support it.",
     out: "Only by your dentist",
@@ -56,7 +56,7 @@ export const IMPLANT_FILMS: ImplantFilm[] = [
     ],
   },
   {
-    id: "single-tooth", close: "upper", miss: "One tooth", name: "Single-tooth implant",
+    id: "single-tooth", title: "One tooth", name: "Single-tooth implant",
     line: "One implant and one crown. The teeth beside it are left alone.",
     def: "One post with a crown on top. It replaces a single missing tooth and leaves the teeth on either side alone.",
     out: "Only by your dentist",

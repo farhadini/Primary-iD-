@@ -31,7 +31,7 @@ import { ThingsWeMiss } from "@/components/things-we-miss"
 //   are YouTube-hosted (Primary Integrative Dentistry channel) and render
 //   through <YouTubeFacade>, which loads the player only on click. To swap a
 //   video, change its `id` in the VIDEOS block below.
-// - ONE ACTION. Every button goes to the complimentary virtual consult form on this
+// - ONE ACTION. Every button goes to the complimentary call form on this
 //   page (#virtual-consult) or to the phone. The form is in
 //   components/virtual-consult.tsx and is NOT WIRED to the lead flow yet.
 // - CLAIMS. Survival statistics carry a citation and appear once. Painless and
@@ -375,7 +375,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 32 }}>
               <a href={CONSULT} style={{ ...btn, background: T.navy, color: "#FFFFFF" }}>
-                Book a complimentary virtual consult
+                Ask for a complimentary call
               </a>
               <a href={PHONE_HREF} style={{ ...btn, ...ghost }}>
                 Call {PHONE_DISPLAY}
@@ -412,7 +412,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
             <p style={{ ...lead, margin: "0 0 28px" }}>
               A fixed full arch is a full set of teeth attached to four to six implants. They stay in. Here is what that means day to day.
             </p>
-            <a href={CONSULT} style={{ ...btn, background: T.navy, color: "#FFFFFF" }}>Book a complimentary virtual consult</a>
+            <a href={CONSULT} style={{ ...btn, background: T.navy, color: "#FFFFFF" }}>Ask for a complimentary call</a>
           </div>
           <dl style={{ margin: 0 }}>
             {WHY_IMPLANTS.map((w, i) => (
@@ -769,10 +769,10 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
             <div>
               <p className="eb" style={eyebrow}>Get started</p>
               <h2 style={{ ...h2, margin: "0 0 24px" }}>
-                Start with a <em style={em}>complimentary virtual consult.</em>
+                Start with a <em style={em}>complimentary call.</em>
               </h2>
               <p style={{ ...lead, margin: "0 0 20px" }}>
-                It is a 15-minute video call with your iD Guide. Ask about your options, what the process involves, or how to pay for it. If cost is the main thing on your mind, start there.
+                It is about 15 minutes on the phone with your iD Guide. Ask about your options, what the process involves, or how to pay for it. If cost is the main thing on your mind, start there.
               </p>
               <p style={{ ...lead, margin: "0 0 20px" }}>
                 It is not an exam, so it does not replace a visit with Dr. Gabi. We never ask for your Social Security number or your income here.
@@ -941,13 +941,13 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
                 Find out where you stand, <em style={{ ...em, color: T.blueSoft }}>from home.</em>
               </p>
               <p style={{ fontFamily: SANS, fontSize: 13.5, lineHeight: 1.6, color: T.onNavy, margin: 0, maxWidth: "56ch" }}>
-                The virtual consult is about 15 minutes with your iD Guide. Already have a treatment plan?{" "}
+                The call is about 15 minutes with your iD Guide. Already have a treatment plan?{" "}
                 <a href="/second-opinion/" style={{ color: "#FFFFFF", textUnderlineOffset: 3 }}>Bring it in for a second opinion</a>.
               </p>
             </div>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <a href={CONSULT} style={{ ...btn, background: T.blue, color: "#FFFFFF" }}>
-                Book a complimentary virtual consult
+                Ask for a complimentary call
               </a>
               <a href={PHONE_HREF} style={{ ...btn, background: "#FFFFFF", color: T.navy }}>
                 Call {PHONE_DISPLAY}

@@ -24,6 +24,7 @@ html { scroll-behavior: smooth; }
 .fa-navy { background: var(--navy); }
 .fa-sec.fa-navy h2 { color: #FFFFFF; }
 .fa-navy em { color: var(--blue-soft); }
+.fa-navy > .fa-in > .fa-lead { color: rgba(255, 255, 255, 0.82); }
 .fa-lead { font-size: 19px; line-height: 1.55; margin-top: 22px; max-width: 26em; }
 .fa-lead a, .fa-fold p a { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .fa-fine { font-size: 13px; line-height: 1.55; color: #5d6a7a; }
@@ -41,6 +42,7 @@ html { scroll-behavior: smooth; }
 .fa-hero .fa-in { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
 .fa-hero h1 { font-size: clamp(46px, 6.2vw, 78px); line-height: 1.02; letter-spacing: -0.025em; }
 .fa-hero .fa-lead { margin-top: 28px; max-width: 22em; }
+.fa-next { margin-top: 14px; font-size: 14.5px; }
 .fa-rating { display: flex; align-items: center; gap: 8px; width: fit-content; min-height: 44px; margin-top: 14px; font-size: 14.5px; color: var(--soft); text-decoration: none; }
 .fa-rating:hover { text-decoration: underline; }
 .fa-hs-frame { position: relative; aspect-ratio: 1 / 0.92; border-radius: 24px; overflow: hidden; background: #07142A; }
@@ -55,9 +57,24 @@ html { scroll-behavior: smooth; }
 #patient-stories .sr-kicker, #patient-stories .sr-tap { display: none; }
 #patient-stories .fa-fine { margin-top: 24px; }
 
-/* What are you missing */
-.fa-navy .ifm-fine { color: rgba(255, 255, 255, 0.72); }
+/* Short silent films, over a still of their last frame */
+.fa-clip { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #EEF3F7; }
+.fa .fa-clip img, .fa .fa-clip video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.fa-clip video { opacity: 0; }
+.fa-clip video[data-on="true"] { opacity: 1; }
 
+/* A longer video, and why to watch it */
+.fa-watch { display: grid; grid-template-columns: 340px 1fr; gap: 44px; align-items: center; margin-top: 72px; padding: 20px; border-radius: 24px; background: #FFFFFF; }
+.fa-watch-pic { position: relative; display: block; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #EEF3F7; cursor: pointer; }
+.fa-watch-pic img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.fa-watch-pic span { position: absolute; inset: 0; display: grid; place-items: center; width: 66px; height: 66px; margin: auto; padding-left: 4px; box-sizing: border-box; border-radius: 50%; background: var(--navy); color: #FFFFFF; box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.55); }
+.fa-watch h3 { font-size: 29px; line-height: 1.2; }
+.fa-watch p { margin-top: 10px; max-width: 30em; }
+.fa-watch-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 54px; margin-top: 24px; padding: 8px 28px; border: 0; border-radius: 999px; background: var(--navy); color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.fa-watch-btn span { font-weight: 500; opacity: 0.72; }
+.fa-watch-dialog { width: min(1120px, calc(100vw - 24px), calc((100dvh - 96px) * 16 / 9)); background: none; overflow: visible; }
+.fa-watch-dialog iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; background: #07142A; }
+.fa-watch-x { display: block; min-height: 44px; margin: 0 0 6px auto; padding: 8px 4px; border: 0; background: none; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
 
 /* Doctor */
 .fa-quote { margin-top: 104px !important; text-align: center; }
@@ -104,18 +121,19 @@ body:has(.fa-dialog[open]) { overflow: hidden; }
    steps scroll past it, so there is nothing to press. */
 .fa-made { display: grid; grid-template-columns: 1.25fr 1fr; gap: 72px; align-items: start; }
 .fa-made-pic { position: sticky; top: max(84px, calc(50vh - 240px)); aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; background: var(--navy); }
-.fa-made-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 100% 0 0); transition: clip-path 0.9s cubic-bezier(0.6, 0, 0.2, 1); }
-.fa-made-pic img[data-on="true"] { clip-path: inset(0); }
+.fa-made-pic img, .fa-made-pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.fa-made-pic [data-on="true"] { opacity: 1; }
+.fa-made-count { position: absolute; left: 24px; right: 24px; bottom: 20px; display: flex; gap: 6px; }
+.fa-made-count i { flex: 1; height: 4px; border-radius: 999px; background: rgba(120, 150, 190, 0.35); opacity: 1; transition: background 0.4s; }
+.fa-made-count i[data-on="true"] { background: var(--blue); }
 .fa-made-steps > li { box-sizing: border-box; min-height: 212px; padding-left: 28px; border-left: 3px solid var(--line); transition: border-color 0.4s; }
 .fa-made-steps > li:has([data-now="true"]) { border-color: var(--blue); }
-.fa-made-steps img { display: none; }
+.fa-made-steps .fa-clip { display: none; }
 .fa-made-steps b { display: block; font-size: 14.5px; font-weight: 600; color: #1378A8; }
 .fa-made-steps h3 { margin-top: 6px; font-size: 27px; color: #5d6a7a; transition: color 0.4s; }
 .fa-made-steps [data-now="true"] h3 { color: var(--navy); }
 .fa-made-steps p { margin-top: 8px; max-width: 24em; }
 .fa-dots { display: none; }
-.fa-videos { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 88px; }
-
 
 @media (max-width: 980px) {
   .fa-made { grid-template-columns: 1fr 1fr; gap: 36px; }
@@ -133,7 +151,8 @@ body:has(.fa-dialog[open]) { overflow: hidden; }
   .fa-hero h1 { font-size: 47px; }
   .fa-hero .fa-lead { margin-top: 18px; }
   .fa-btn { width: 100%; margin-top: 26px; padding: 8px 18px; }
-  .fa-rating { margin: 8px auto 0; }
+  .fa-next { text-align: center; }
+  .fa-rating { margin: 4px auto 0; }
   .fa-hs-frame { border-radius: 16px; }
   .fa-hs-play { left: 14px; bottom: 14px; width: 52px; height: 52px; }
   .fa-split { gap: 24px; }
@@ -143,7 +162,10 @@ body:has(.fa-dialog[open]) { overflow: hidden; }
   .fa-ways { grid-template-columns: 1fr; gap: 26px; }
   .fa-ways + div .fa-btn { margin-top: 32px; }
   .fa-quote { margin-top: 64px !important; text-align: left; }
-  .fa-videos { grid-template-columns: 1fr; gap: 16px; margin-top: 52px; }
+  .fa-watch { grid-template-columns: 1fr; gap: 22px; margin-top: 40px; padding: 12px 12px 22px; border-radius: 16px; }
+  .fa-watch > div { padding: 0 10px; }
+  .fa-watch h3 { font-size: 25px; }
+  .fa-watch-btn { width: 100%; justify-content: center; }
   .fa-dialog .vc { padding: 30px 20px 24px !important; }
 
   /* The options and the steps swipe. The next card shows at the edge. */
@@ -153,7 +175,7 @@ body:has(.fa-dialog[open]) { overflow: hidden; }
   .fa-track::-webkit-scrollbar { display: none; }
   .fa-track > li { flex: 0 0 84%; scroll-snap-align: start; }
   .fa-made-steps > li { min-height: 0; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #FFFFFF; }
-  .fa-made-steps img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  .fa-made-steps .fa-clip { display: block; }
   .fa-made-steps b { margin: 20px 20px 0; }
   .fa-made-steps h3 { margin: 6px 20px 0; font-size: 24px; color: var(--navy); }
   .fa-made-steps p { margin: 8px 20px 24px; font-size: 16px; }
@@ -163,4 +185,4 @@ body:has(.fa-dialog[open]) { overflow: hidden; }
   .fa-navy .fa-dots i { background: rgba(255, 255, 255, 0.34); }
   .fa-navy .fa-dots i[data-on="true"] { background: #FFFFFF; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .fa-made-pic img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

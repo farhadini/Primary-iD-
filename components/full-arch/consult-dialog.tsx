@@ -30,7 +30,7 @@ export function ConsultDialog() {
     <dialog
       ref={box}
       className="fa-dialog"
-      aria-label="Request a complimentary virtual consult"
+      aria-label="Three quick questions, then a complimentary call"
       onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }}
     >
       <div className="fa-dialog-in">
