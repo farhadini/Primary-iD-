@@ -82,21 +82,23 @@ const TRAINING = [
   { head: "He teaches other dentists", body: "For more than fifteen years he has taught dentists how to handle complex cases, in the U.S. and abroad." },
 ]
 
-// One doctor here, next to the split many patients meet elsewhere. Farhad,
-// 26 Dec 2026: a simple comparison that could also run as an ad.
-// California (B&P 651(c)) wants comparisons based on data we can show, so the
-// right-hand column describes a way of working, never "other dentists":
-//   surgeon places, dentist makes the teeth and does follow-up: AAOMS, "Dental
-//   implant surgery" (2024). One in three: 32.8% of 356 U.S. general dentists
-//   place implants, Compendium, Jan 2018. Separate fees: MedBound Times.
-// Left out on purpose: 3D scans (most offices use them for several implants).
-// Dr. Gabi to check that he fits the final teeth himself.
-const SPLIT = [
-  { part: "The plan", us: "Dr. Gabi, a prosthodontist", them: "A surgeon and a dentist, together" },
-  { part: "The surgery", us: "Dr. Gabi", them: "A surgeon" },
-  { part: "Your new teeth", us: "Dr. Gabi", them: "A dentist, often in another office" },
-  { part: "The price", us: "One written plan, with the full cost", them: "Often a separate fee for each part" },
-  { part: "Checkups after", us: "The same team, in the same office", them: "Your dentist, not the surgeon" },
+// Primary next to another office. Farhad, 26 Dec 2026: a simple comparison that
+// could also run as an ad, built on whole-body health, a specialist, and the
+// technology. California (B&P 651(c)) wants comparisons based on data we can
+// show, so where there is no source the row says to ask:
+//   general dentists who place implants: 32.8% of 356, Compendium, Jan 2018.
+//   digital scanners: 47% of 369 dentists had none, ADA ACE Panel, JADA 2021.
+//   surgeon places, dentist makes the teeth and does follow-up: AAOMS, 2024.
+//   what other offices check before surgery: no source, so it is a question.
+// Our side comes from CHECKS, JOURNEY and QUESTIONS in implant-page.tsx. Never
+// say implants improve whole-body health. Dr. Gabi to check that he fits the
+// final teeth himself and uses a guide for every full arch.
+const VERSUS = [
+  { part: "Your doctor", us: "Dr. Gabi, a prosthodontist", them: "A specialist or a general dentist" },
+  { part: "Your health", us: "Blood sugar, medications, gums and sleep, checked first", them: "Ask what they check" },
+  { part: "The technology", us: "3D x-ray, digital scan and a surgical guide", them: "Not always a digital scanner" },
+  { part: "From plan to teeth", us: "Dr. Gabi, the whole way", them: "Often a surgeon, then a dentist" },
+  { part: "Checkups after", us: "The same team, in the same office", them: "Often your own dentist" },
 ]
 
 // What the final teeth can be made of. The first line of each comes from
@@ -233,28 +235,28 @@ export async function FullArchPage() {
 
       <section id="compare" className="fa-sec">
         <div className="fa-in">
-          <h2>One doctor, <em>from the plan to your new teeth.</em></h2>
-          <p className="fa-lead fa-under">Implant care is often split between two offices. Here, it stays in one.</p>
+          <h2>One specialist. <em>The whole you.</em></h2>
+          <p className="fa-lead fa-under">Your mouth is part of your body, so we check your health before we plan your teeth.</p>
           <table className="fa-vs" role="table">
             <thead role="rowgroup">
               <tr role="row">
                 <td role="cell"><span className="fa-sr">Part of your care</span></td>
                 <th scope="col" role="columnheader">At Primary</th>
-                <th scope="col" role="columnheader">Split between two offices</th>
+                <th scope="col" role="columnheader">At another office</th>
               </tr>
             </thead>
             <tbody role="rowgroup">
-              {SPLIT.map(s => (
-                <tr key={s.part} role="row">
-                  <th scope="row" role="rowheader">{s.part}</th>
-                  <td role="cell">{s.us}</td>
-                  <td role="cell">{s.them}</td>
+              {VERSUS.map(v => (
+                <tr key={v.part} role="row">
+                  <th scope="row" role="rowheader">{v.part}</th>
+                  <td role="cell">{v.us}</td>
+                  <td role="cell">{v.them}</td>
                 </tr>
               ))}
             </tbody>
           </table>
           <p className="fa-fine fa-after">
-            Two offices can work well together, and many do. In a 2016 survey of U.S. general dentists, about one in three said they place implants (Compendium, 2018). How a surgeon and a dentist share the work: American Association of Oral and Maxillofacial Surgeons.
+            Other offices vary, and many do this well, so ask. About 1 in 3 U.S. general dentists place implants (Compendium, 2018, 356 dentists). 47% of dentists surveyed had no digital scanner (American Dental Association, 2021, 369 dentists). How surgeons and dentists share the work: American Association of Oral and Maxillofacial Surgeons, 2024.
           </p>
         </div>
       </section>

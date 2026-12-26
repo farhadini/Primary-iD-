@@ -92,7 +92,7 @@ html { scroll-behavior: smooth; }
 .fa-ask ol { margin: 0; padding: 0 0 0 26px; list-style: decimal; font-size: 17px; font-weight: 500; line-height: 1.5; color: var(--navy); }
 .fa-ask li + li { margin-top: 8px; }
 
-/* One doctor, or two offices. Side by side on every screen, nothing to open. */
+/* Primary, or another office. Side by side on every screen, nothing to open. */
 .fa-vs { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; text-align: left; }
 .fa-vs :is(th, td) { padding: 24px 32px; border-bottom: 1px solid var(--line); vertical-align: middle; font-weight: 400; line-height: 1.4; }
 .fa-vs :is(th, td):first-child { width: 24%; padding-left: 0; }
