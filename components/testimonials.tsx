@@ -5,7 +5,7 @@ import { useRef, useState, useEffect } from "react"
 type Review = { name: string; text: string; rating: number; when?: string; url?: string | null; tag?: string }
 type Feed = { live: boolean; rating?: number | null; count?: number | null; mapsUrl?: string | null; reviews?: Review[] }
 
-const FALLBACK = { rating: 4.9, count: 442 }
+const FALLBACK = { rating: 4.9, count: 466 }
 const GOOGLE_URL = "https://www.google.com/search?q=Primary+Integrative+Dentistry+by+Dr.+Tzur+Gabi"
 
 // Saved Google reviews (from the live WordPress site). Shown until the live

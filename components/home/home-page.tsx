@@ -7,6 +7,7 @@
  */
 import { SiteNav } from "@/components/site-nav"
 import { SiteFooter } from "@/components/site-footer"
+import { GoogleRatedBy } from "@/components/google-rating"
 import { Collective } from "./collective"
 import { HomeBehavior } from "./home-behavior"
 import "./home.css"
@@ -48,7 +49,7 @@ export function HomePage() {
           </p>
           <section className="rev" aria-labelledby="rv">
             <h2 id="rv">
-              Rated <em>4.9 by 442+</em> patients on Google.
+              Rated <em><GoogleRatedBy /></em> patients on Google.
             </h2>
             <div className="rail">
               <div className="trk">
@@ -592,7 +593,7 @@ export function HomePage() {
               </a>
               <a href="/book/?way=member">
                 <b>As a member, $499 a year</b>
-                <p>The full visit and 3D scan are included, with unlimited cleanings and exams.</p>
+                <p>No insurance needed. Your first visit and 3D scan are included, with unlimited cleanings and exams.</p>
                 <u>Book as a member</u>
               </a>
               <a href="/book/?way=express">
