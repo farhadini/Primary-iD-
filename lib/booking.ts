@@ -4,10 +4,11 @@
 // The calendar is Subscribili's own page, shown inside ours on /book/. Nothing
 // a patient types there passes through this site.
 //
-// `visits` holds the exact name of each visit as it is set up in Subscribili,
-// which is how the calendar opens on the right one. A null means Subscribili
-// does not have that visit yet: that way in shows a short "we'll call you" form
-// instead, and switches to the calendar as soon as the name is filled in here.
+// `visits` holds the code of each visit's booking link in Subscribili (Sync,
+// Booking Links, "Website - ..."): the part after ?ref=. The link is what opens
+// the calendar on the right visit; the visit's name in the address is ignored.
+// Deleting a link in Subscribili breaks that way in. A null means there is no
+// such visit yet: that way in shows a short "we'll call you" form instead.
 //
 // The three ways to come in were decided by Farhad on 15 Dec 2026 (Journey
 // Board, first visit): insurance and member are the full visit, self-pay is the
@@ -19,9 +20,9 @@ export type Way = "insurance" | "member" | "express"
 export const SCHEDULER_ORIGIN = "https://myprimaryid.subscribili.com"
 
 export const visits: Record<Way, string | null> = {
-  insurance: "New Patient Visit",
-  member: null, // waiting on Subscribili to add it
-  express: null, // waiting on Subscribili to add it, with the $99 payment
+  insurance: "uNdSy4l9", // New Patient Visit, 60 min
+  member: "tP3gLZyt", // Member New Patient Visit, 90 min
+  express: "u4Ir6FHs", // Express Visit, 40 min. The $99 isn't taken at booking yet; the team arranges it before the visit
 }
 
 // The doors that share the booking page. Aligners, second opinion and pain keep
@@ -34,7 +35,7 @@ const PASS_ON = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm
 
 export function schedulerUrl(visit: string | null, touch: Record<string, string> = {}): string {
   const u = new URL("/appointments", SCHEDULER_ORIGIN)
-  if (visit) u.searchParams.set("appointment-type-name", visit)
+  if (visit) u.searchParams.set("ref", visit)
   for (const k of PASS_ON) if (touch[k]) u.searchParams.set(k, touch[k])
   return u.toString()
 }
