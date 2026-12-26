@@ -10,7 +10,13 @@ export type Person = {
   detail: string[]
   photo: string
   /** The shorter card on the homepage. */
-  home: { role: string; line: string; photo: string }
+  home: {
+    role: string
+    line: string
+    photo: string
+    /** Which part of the photo phones hold on to, so the whole face shows. */
+    at: string
+  }
 }
 
 export const PEOPLE: Person[] = [
@@ -24,7 +30,7 @@ export const PEOPLE: Person[] = [
       "Her Deep Tissue Facial Therapy works the masseter, the temporalis and the muscles of the neck, following her own anatomy maps and keeping clear of the arteries in the neck. Patients go home with a gua sha ritual for the days between sessions.",
     ],
     photo: "/collective/teresa.webp",
-    home: { role: "Acupuncture and facial therapy", line: "For the muscles that do the clenching, in your jaw and face.", photo: "/collective/teresa-card.webp" },
+    home: { role: "Acupuncture and facial therapy", line: "For the muscles that do the clenching, in your jaw and face.", photo: "/collective/teresa-card.webp", at: "15%" },
   },
   {
     name: "Dr. Jodie Gibson, DC",
@@ -36,7 +42,7 @@ export const PEOPLE: Person[] = [
       "Your jaw, neck and shoulders move together. When Dr. Gabi’s team notes a tight jaw or worn teeth, Dr. Gibson can look at what the neck and posture are doing at the same time.",
     ],
     photo: "/collective/jodie.webp",
-    home: { role: "Functional chiropractic", line: "For the neck and posture behind a tight jaw.", photo: "/collective/jodie-card.webp" },
+    home: { role: "Functional chiropractic", line: "For the neck and posture behind a tight jaw.", photo: "/collective/jodie-card.webp", at: "35%" },
   },
   {
     name: "Sarah Wakabayashi",
@@ -48,7 +54,7 @@ export const PEOPLE: Person[] = [
       "Sessions are quiet and the touch is light. Sarah also teaches and coaches everyday habits, from food to rest, so you know what to do for your body at home.",
     ],
     photo: "/collective/sarah.webp",
-    home: { role: "Craniosacral therapy", line: "Light, hands-on work for tension in the head and neck.", photo: "/collective/sarah-card.webp" },
+    home: { role: "Craniosacral therapy", line: "Light, hands-on work for tension in the head and neck.", photo: "/collective/sarah-card.webp", at: "0%" },
   },
   {
     name: "JR Lemon",
@@ -60,6 +66,6 @@ export const PEOPLE: Person[] = [
       "For people who are already well and want more from their body. He starts from the record the Collective has already built, so nothing is tested twice.",
     ],
     photo: "/collective/jr.webp",
-    home: { role: "Performance coaching", line: "For strength and movement, when you feel well and want more.", photo: "/collective/jr-card.webp" },
+    home: { role: "Performance coaching", line: "For strength and movement, when you feel well and want more.", photo: "/collective/jr-card.webp", at: "65%" },
   },
 ]

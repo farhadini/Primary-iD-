@@ -255,6 +255,11 @@
     .shade { background: linear-gradient(0deg, rgba(7, 20, 42, 0.88) 0%, rgba(7, 20, 42, 0.66) 46%, rgba(7, 20, 42, 0) 74%); }
     .ph .mono { right: 10px; bottom: auto; top: calc(10px + var(--o) * 60px); font-size: 10px; padding: 3px 8px; }
     .note { left: 10px; bottom: 10px; transform: scale(0.74); transform-origin: 0 100%; }
+    /* small enough to leave the faces clear */
+    .note .foot { display: none; }
+    .note:has(.bars) { width: 184px; }
+    .note:has(.bars) .mono { white-space: normal; }
+    .note .bars dt { width: 88px; }
     .chat { display: none; }
     .ping { top: auto; bottom: 10px; }
     .say { align-items: flex-end; padding: 0 16px 16px; }
@@ -274,8 +279,8 @@
     .team:not([data-open]), .row {
       display: flex; flex-direction: row; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 16px; margin-top: 16px; align-items: stretch;
     }
-    .mini { flex: 0 0 min(56vw, 230px); scroll-snap-align: center; gap: 5px; font-size: 15px; line-height: 1.4; }
-    .mini img { aspect-ratio: auto; height: clamp(150px, calc(100svh - 470px), 288px); border-radius: 20px; }
+    .mini { flex: 0 0 clamp(170px, calc(100svh - 440px), min(56vw, 230px)); scroll-snap-align: center; gap: 5px; font-size: 15px; line-height: 1.4; }
+    .mini img { aspect-ratio: 10 / 9; object-position: 50% 24%; border-radius: 20px; }
     .mini small, .wide small { letter-spacing: 0.08em; }
     .who:has([data-open]) .lead { display: none; }
     .wide small { display: block; }

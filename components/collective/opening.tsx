@@ -6,7 +6,7 @@ const BEATS = [
   { id: "biology", label: "Biology", word: "your biology.", at: "72% 40%", alt: "A woman resting her fingertips along her jaw, eyes closed" },
   { id: "jaw", label: "Jaw", word: "your jaw.", at: "50% 40%", alt: "Fine acupuncture needles along a relaxed woman's jaw" },
   { id: "face", label: "Face", word: "your face.", at: "50% 35%", alt: "A brass gua sha tool gliding along a cheekbone" },
-  { id: "spine", label: "Spine", word: "your spine.", at: "50% 35%", alt: "A chiropractor assessing a seated patient's neck" },
+  { id: "spine", label: "Spine", word: "your spine.", at: "50% 5%", alt: "A chiropractor assessing a seated patient's neck" },
   { id: "you", label: "You", word: "you.", at: "50% 50%", alt: "A treatment room with a dental chair and a treatment table" },
 ]
 

@@ -7,11 +7,13 @@ export function Collective() {
       <h2>
         And the people who care for <em>the rest of you.</em>
       </h2>
-      <p>The Primary Collective works alongside Dr. Gabi, so one place can help with more than your teeth.</p>
+      <p>
+        The Primary Collective works alongside Dr. Gabi<span>, so one place can help with more than your teeth</span>.
+      </p>
       <ul className="ppl">
         {PEOPLE.map((p) => (
           <li key={p.name}>
-            <img src={p.home.photo} alt={p.name} loading="lazy" />
+            <img src={p.home.photo} alt={p.name} loading="lazy" style={{ "--at": p.home.at } as React.CSSProperties} />
             <div>
               <b>
                 <a href="/collective/#people">{p.name}</a>

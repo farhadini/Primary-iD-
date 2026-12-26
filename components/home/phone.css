@@ -657,6 +657,7 @@
       height: 0;
       max-height: none;
       aspect-ratio: auto;
+      object-position: 50% 0;
     }
     .doc .dx {
       align-self: stretch;
@@ -679,16 +680,18 @@
       display: flex;
       flex-direction: column;
     }
+    .col > .pill {
+      margin-top: auto;
+    }
     .col > p {
       font-size: 16px;
       line-height: 1.42;
       margin: 8px 0 12px;
     }
     .ppl {
-      flex: 1;
       grid-template-columns: none;
       grid-auto-flow: column;
-      grid-auto-columns: 76vw;
+      grid-auto-columns: 72vw;
       margin: 0 -14px;
       padding: 0 14px;
     }
@@ -696,14 +699,15 @@
       display: flex;
       flex-direction: column;
     }
-    .ppl li > img {
-      flex: 1 1 0;
-      height: 0;
-      min-height: 150px;
+    .col > p span {
+      display: none;
+    }
+    /* The photo keeps its shape and is never cut to fit the screen, so the whole face shows. */
+    .doc .ppl li > img {
       width: 100%;
-      aspect-ratio: auto;
+      aspect-ratio: 480/446;
       object-fit: cover;
-      object-position: 50% 18%;
+      object-position: 50% var(--at);
     }
     .ppl div {
       padding: 12px 16px 14px;
@@ -723,6 +727,16 @@
       flex: none;
       margin: 20px 0;
     }
+  }
+}
+
+/* Narrow phones: the line would wrap and push the button off the screen. */
+@media (max-width: 370px) and (orientation: portrait) {
+  .hp .col > p {
+    display: none;
+  }
+  .hp .ppl {
+    margin-top: 10px;
   }
 }
 
@@ -809,9 +823,14 @@
       margin: 8px 0 10px;
     }
     .learn:not(.open) .mine,
+    .col > p,
+    .ppl span,
     .card li small,
     .doc blockquote {
       display: none;
+    }
+    .ppl {
+      margin-top: 10px;
     }
     #sum .txt,
     .drag div,

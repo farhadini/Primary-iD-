@@ -558,7 +558,7 @@ export function HomePage() {
                   src="/images/stories/story-peter.jpg"
                   alt=""
                   loading="lazy"
-                  style={{ objectPosition: "56% 14%" }}
+                  style={{ objectPosition: "56% 0" }}
                 />
                 <div>
                   <small>Step 4 of 4</small>

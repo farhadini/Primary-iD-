@@ -942,7 +942,8 @@
       gap: 16px;
     }
     .film > img {
-      aspect-ratio: 1.85;
+      aspect-ratio: 1.5;
+      object-position: 50% 6%;
     }
     .yrs li {
       padding: 9px 0;
