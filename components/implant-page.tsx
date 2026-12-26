@@ -7,6 +7,7 @@ import { StoryReel } from "@/components/story-reel"
 import { YouTubeFacade } from "@/components/youtube-facade"
 import MobileStickyCTA from "@/components/mobile-sticky-cta"
 import { ImplantIllustration, ImplantAnatomy, ImplantIllustrationStyles, TeethMaterial, VideoCover } from "@/components/implant-illustrations"
+import { ImplantFilms } from "@/components/implant-films"
 import { ConsultStart } from "@/components/consult-start"
 import { SectionNav } from "@/components/section-nav"
 import { LenderPaths } from "@/components/lender-paths"
@@ -552,6 +553,23 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       <section id="options" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
         <div className="opt-wrap" style={{ maxWidth: 1100, margin: "0 auto" }}>
           <ImplantIllustrationStyles />
+          {/* The full-arch page shows each treatment as a film. The zirconia page
+              keeps the drawings, because their posts can be shown in zirconia. */}
+          {isMain ? (
+            <>
+              <div style={{ maxWidth: 720, marginBottom: 40 }}>
+                <p className="eb" style={eyebrow}>Your options</p>
+                <h2 style={h2}>
+                  See how each <em style={em}>implant treatment works.</em>
+                </h2>
+                <p style={{ ...lead, margin: 0 }}>
+                  Which one fits depends on how many teeth are missing and how you want to live with them day to day. Dr. Gabi will tell you which he recommends for you, and why.
+                </p>
+              </div>
+              <ImplantFilms />
+            </>
+          ) : (
+            <>
           <div className="options-head" style={{ display: "grid", gridTemplateColumns: "1fr 440px", gap: 56, alignItems: "center", marginBottom: 56 }}>
             <div>
               <p className="eb" style={eyebrow}>Your options</p>
@@ -614,6 +632,8 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
               </div>
             ))}
           </div>
+            </>
+          )}
 
           {/* What a full set of teeth can be made of */}
           <div className="teeth-mat" style={{ ...card, borderRadius: R.panel, padding: "32px 32px 30px", marginTop: 28 }}>
@@ -649,7 +669,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
               title={EXPLAINER_VIDEO.title}
               duration={EXPLAINER_VIDEO.length}
               label="Watch the explainer"
-              cover={<VideoCover kicker="All-on-4, explained" scene="fixed" />}
+              cover={<VideoCover kicker="All-on-4, explained" scene="fixed" image={isMain ? "/videos/implants/all-on-4.webp" : undefined} />}
             />
           </div>
         </div>

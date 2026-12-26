@@ -161,10 +161,11 @@ export function ImplantIllustration({ scene, delay = 0 }: { scene: ImplantScene;
 // With a `scene` the drawing fills the cover. With a `title` the cover is a
 // title card and the drawing sits small in the corner. The play control is
 // drawn by YouTubeFacade, bottom left, so that corner is kept clear.
-export function VideoCover({ kicker, scene, title, accent }: { kicker: string; scene?: ImplantScene; title?: string; accent?: string }) {
-  const art = scene ? `<svg class="ix-svg" viewBox="0 30 320 184" aria-hidden="true">${SCENES[scene].draw()}</svg>` : ""
+export function VideoCover({ kicker, scene, title, accent, image }: { kicker: string; scene?: ImplantScene; title?: string; accent?: string; image?: string }) {
+  const art = scene && !image ? `<svg class="ix-svg" viewBox="0 30 320 184" aria-hidden="true">${SCENES[scene].draw()}</svg>` : ""
   return (
     <span className={title ? "vcov vcov-title" : "vcov"} style={{ position: "absolute", inset: 0, display: "block", background: `linear-gradient(160deg, #F4F8FA 0%, ${C.field} 55%, #E3EDF3 100%)`, containerType: "inline-size" }}>
+      {image ? <img className="vcov-img" src={image} alt="" loading="lazy" /> : null}
       {art ? <span className="vcov-art" dangerouslySetInnerHTML={{ __html: art }} /> : null}
       <span className="vcov-kicker">{kicker}</span>
       {title ? (
@@ -173,6 +174,7 @@ export function VideoCover({ kicker, scene, title, accent }: { kicker: string; s
         </span>
       ) : null}
       <style>{`
+        .vcov-img { position: absolute; top: 0; right: -6%; width: 78%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
         .vcov-art { position: absolute; top: 1%; right: -1%; width: 78%; display: block; line-height: 0; }
         .vcov-art .ix-svg { width: 100%; height: auto; }
         .vcov-kicker { position: absolute; left: 5.2%; top: 7.5%; display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(9.5px, 2cqw, 11.5px); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: ${C.blue}; }
@@ -182,6 +184,7 @@ export function VideoCover({ kicker, scene, title, accent }: { kicker: string; s
         .vcov-title .vcov-art { top: auto; bottom: -3%; right: -5%; width: 54%; }
         /* A cover holds still: the drawing rests assembled. */
         .vcov .ix-p { animation: none !important; }
+        @container (max-width: 420px) { .vcov-img { top: 6%; right: -7%; width: 70%; height: 74%; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); } }
         @container (max-width: 420px) { .vcov:not(.vcov-title) .vcov-art { width: 70%; } }
       `}</style>
     </span>
