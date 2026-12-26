@@ -260,7 +260,8 @@ export function ImplantFilms() {
           .ifm-side { min-height: 0; }
         }
         @media (max-width: 759px) {
-          .ifm-tabs { flex-wrap: wrap; }
+          .ifm-tabs { margin: 0 -20px 18px; padding: 4px 20px; overflow-x: auto; scrollbar-width: none; }
+          .ifm-tabs::-webkit-scrollbar { display: none; }
           .ifm-tabs button { padding: 0 16px; font-size: 13.5px; }
           .ifm-side { padding: 22px 20px 22px; }
         }

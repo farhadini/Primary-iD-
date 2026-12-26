@@ -7,7 +7,6 @@ import { StoryReel } from "@/components/story-reel"
 import { YouTubeFacade } from "@/components/youtube-facade"
 import MobileStickyCTA from "@/components/mobile-sticky-cta"
 import { ImplantIllustration, ImplantAnatomy, ImplantIllustrationStyles, TeethMaterial, VideoCover } from "@/components/implant-illustrations"
-import { ImplantFilms } from "@/components/implant-films"
 import { ConsultStart } from "@/components/consult-start"
 import { SectionNav } from "@/components/section-nav"
 import { LenderPaths } from "@/components/lender-paths"
@@ -16,6 +15,10 @@ import { ThingsWeMiss } from "@/components/things-we-miss"
 
 // ─────────────────────────────────────────────────────────────────────────
 // /dental-implant/ : Full Arch & Implants pathway page.
+//
+// 26 Dec 2026: /dental-implant/ now has its own layout in components/full-arch/.
+// It takes its words, videos and answers from the lists in this file, so a fact
+// is still changed in one place. The layout below serves /dental-implant/zirconia/.
 //
 // Oct 2026 rebuild. What changed and why:
 //
@@ -76,18 +79,18 @@ const R = { chip: 8, card: 16, panel: 24, pill: 999 } as const
 const SERIF = "Georgia, 'Times New Roman', serif"
 const SANS = "var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif"
 
-const PHONE_DISPLAY = "(310) 826-8260"
-const PHONE_HREF = "tel:+13108268260"
+export const PHONE_DISPLAY = "(310) 826-8260"
+export const PHONE_HREF = "tel:+13108268260"
 const CONSULT = "#virtual-consult"
 
 // The Google listing the ads link to (C130). The rating and count are live: see
 // lib/google-rating.ts.
-const GOOGLE = { url: "https://maps.app.goo.gl/oQoaV1MrCoMEQ1CS8" }
+export const GOOGLE = { url: "https://maps.app.goo.gl/oQoaV1MrCoMEQ1CS8" }
 
 // Written reviews. These three are the ones already published on the home
 // page (components/testimonials.tsx). Swap in implant-specific Google reviews
 // when chosen: quote them word for word, and prefer ones about the experience.
-const REVIEWS = [
+export const REVIEWS = [
   { name: "Ali D., MD", quote: "I have been treated by Dr. Gabi and his team for two years, for everything from cleanings to crowns and implants, with excellent results. As a physician myself, I highly recommend Dr. Gabi and his team for any work, regardless of complexity." },
   { name: "Sarah H.", quote: "I really enjoyed how personable Dr. Gabi is. He genuinely listens and is never rushed. He gave me the most thorough cleaning I have ever had, and his office and staff are lovely." },
   { name: "Sivan T.", quote: "I called for an emergency and Dr. Tzur saw me right away. He was so comforting through the whole experience and completely changed how I feel about going in. I could not recommend a better doctor and team to take care of your smile." },
@@ -104,7 +107,7 @@ const REVIEWS = [
 // has been checked against the video, and keep it about the experience.
 // Who is who was confirmed by Farhad on 6 Oct 2026, and the video titles on
 // YouTube match the ids below.
-const PATIENT_STORIES = [
+export const PATIENT_STORIES = [
   {
     id: "juBYkl6ElO0", name: "Peter K.", first: "Peter", treatment: "Fixed full-arch implants (All-on-4)", length: "1:10", iso: "PT1M10S", uploaded: "2024-11-12",
     poster: "/images/stories/story-peter.jpg",
@@ -127,34 +130,34 @@ const PATIENT_STORIES = [
   },
 ]
 
-const EXPLAINER_VIDEO = { id: "gUk2lot7W7k", title: "What All-on-4 is, and what to expect", length: "2:24", iso: "PT2M24S", uploaded: "2024-11-11" }
+export const EXPLAINER_VIDEO = { id: "gUk2lot7W7k", title: "What All-on-4 is, and what to expect", length: "2:24", iso: "PT2M24S", uploaded: "2024-11-11" }
 
 // "Meet the Doctor - Dr Tzur S. Gabi DMD" on the practice channel. Its upload
 // date and length are not confirmed, so it has no VideoObject schema yet.
-const MEET_DOCTOR_VIDEO = { id: "6-PaAY5zcsI", title: "Meet Dr. Gabi", poster: "/images/stories/gabi-with-patient.jpg" }
+export const MEET_DOCTOR_VIDEO = { id: "6-PaAY5zcsI", title: "Meet Dr. Gabi", poster: "/images/stories/gabi-with-patient.jpg" }
 
 // Why Dr. Gabi, for full-arch and complex cases. Every line restates something
 // already published on /about/. Nothing here compares him to other dentists.
-const DOCTOR_FACTS = [
+export const DOCTOR_FACTS = [
   { head: "Prosthodontist", body: "One of the dental specialties recognized by the American Dental Association. It takes three or more years of training after dental school, focused on replacing and rebuilding teeth." },
   { head: "In practice here since 2012", body: "Full-arch work here includes All-on-4, All-on-6 and zygomatic implants." },
   { head: "One doctor, start to finish", body: "He plans your case and does the surgery himself. You are not handed from one office to another." },
   { head: "He teaches it", body: "For more than fifteen years he has taught other dentists how to handle complex restorative cases, in the U.S. and abroad." },
 ]
 
-const POST_OP_VIDEO = { id: "GPOuo_ppCqE", title: "Full-arch post-op care guide", length: "1:32", iso: "PT1M32S", uploaded: "2024-11-14" }
+export const POST_OP_VIDEO = { id: "GPOuo_ppCqE", title: "Full-arch post-op care guide", length: "1:32", iso: "PT1M32S", uploaded: "2024-11-14" }
 
 // ─── FAQ ──────────────────────────────────────────────────────────────────
 // These strings also feed the FAQPage schema. No prices. Statistics appear
 // once, with author, journal, year and study count.
-const FAQ_ITEMS = [
+export const FAQ_ITEMS = [
   { q: "How much will it cost?", a: "It depends on how many implants you need, whether you need bone grafting, the material you choose, and whether it is one jaw or both. We can't give you an accurate number without examining you. At your consultation you get a written plan with the full cost, and we go through payment options with you." },
   { q: "Will it hurt?", a: "You are under IV sedation for the surgery, so most patients remember very little of it. You will be sore for a few days afterward. The first two days are the hardest, and we check in with you each day. We give you a plan for pain relief that doesn't rely only on opioids." },
   { q: "How long is the recovery?", a: "Most people are back at work within a week. You will eat soft foods for a while, and how long depends on your case. The bone takes a few months to heal around the implants. You have temporary teeth during that time, so you are never without teeth." },
   { q: "What if an implant fails?", a: "Pooled studies put implant survival at about 96% at 10 years (Howe et al., Journal of Dentistry 2019, meta-analysis of 18 studies). At 20 years the best data shows 92% among patients who stayed in the studies, and closer to four in five once drop-outs are counted (Kupka et al., Clinical Oral Investigations 2024, 8 studies, 1,677 implants). Smoking, uncontrolled diabetes and gum disease all lower those odds, which is why we ask about your health before we plan your treatment. If one does fail, we look at why and plan the next step with you." },
   { q: "Will I be able to eat normally?", a: "Most patients do. Fixed teeth are attached to the implants, so they don't move the way a denture can. Patients tell us they go back to foods they had been avoiding, like apples, steak and corn on the cob. We ask you not to chew ice or crack nut shells with them." },
   { q: "Is there a warranty?", a: "Implant makers warrant their own implants, and the terms differ from one system to the next. The warranty that applies to your implants and your new teeth is written into your plan, so you see it before you decide." },
-  { q: "How long do implants last?", a: "Implants can last for decades when they are looked after. The answer on implant failure has the long-term numbers. The teeth attached to them wear over time and may need replacing after 15 to 20 years. Cleaning them well at home and coming in twice a year makes the biggest difference." },
+  { q: "How long do implants last?", a: "Implants can last for decades when they are looked after. The answer on implant failure has the long-term numbers. The teeth attached to them wear over time and may need replacing after 15 to 20 years. Cleaning them well at home and coming in as often as Dr. Gabi recommends makes the biggest difference." },
   { q: "Will insurance cover any of it?", a: "Usually a small part. Most dental plans have a yearly maximum that covers only a fraction of full-arch treatment. We file a claim for everything your plan covers, which sometimes includes extractions and bone grafts. Medical insurance occasionally covers implant work when tooth loss is linked to a medical condition, and we check that for you." },
   { q: "What kind of anesthesia do you use?", a: "Every surgery is done under IV sedation, given by a board-certified anesthesia provider. You can choose light sedation, where you breathe on your own and remember little, or deeper sedation, which is closer to general anesthesia. Most patients choose light." },
   { q: "What if I'm nervous about coming in?", a: "Many of our patients put this off for years because they were afraid. Your first visit is a conversation and a scan. No treatment is done that day, and nobody will pressure you to decide. You are welcome to bring someone with you." },
@@ -169,38 +172,38 @@ const OPTIONS = [
 
 // What we ask before planning implant treatment, in the patient's words.
 // No instrument names here: nobody outside dentistry knows what they are.
-const CHECKS = [
+export const CHECKS = [
   { q: "Does gum disease run in your family?", a: "It is one of the stronger signs of how implants hold up over the years. If it does, we schedule your follow-up visits closer together." },
   { q: "What medications do you take?", a: "Some change how bone heals. If you take one of them, we speak with your physician before we set a date for surgery." },
   { q: "Do you grind your teeth at night?", a: "Grinding puts extra force on implants. If you do, we design your bite for it and make you a night guard." },
   { q: "How is your overall health?", a: "Blood pressure, blood sugar and smoking all affect healing, so we check them before we plan your treatment." },
 ]
 
-const JOURNEY = [
+export const JOURNEY = [
   { n: "01", name: "Your first visit", body: "We take a 3D scan, check your airway, and look at any lab results you bring. Dr. Gabi examines you and goes through your medical history, and you talk about what you want and what worries you. You leave with a written treatment plan the same day. Most people take it home to think it over." },
   { n: "02", name: "Planning", body: "Your new teeth are designed on a computer, and you see the design before anything is made. You choose the material. We agree on the cost and how you will pay, and set a date for surgery." },
   { n: "03", name: "Surgery day", body: "You are under IV sedation. Dr. Gabi removes any failing teeth and places the implants using a guide made from your scan. In same-day cases, you go home with temporary teeth. You will be sore for a few days, and we give you a plan for managing it." },
   { n: "04", name: "Healing", body: "Over the next few months your bone grows around the implants. You eat soft foods at first and come in for check-ups. Your temporary teeth stay in the whole time." },
   { n: "05", name: "Your final teeth", body: "Once you have healed, the temporary teeth come off and your final teeth go on. We check the fit, the bite and the color, and show you how to look after them." },
-  { n: "06", name: "Ongoing care", body: "You come in for cleanings as often as Dr. Gabi recommends, usually three times a year, with a check of your implants. For members those visits are included, and any repairs later on are at the member rate." },
+  { n: "06", name: "Ongoing care", body: "You come in for cleanings as often as Dr. Gabi recommends, with a check of your implants. For members those visits are included, and any repairs later on are at the member rate." },
 ]
 
 // Questions to ask any office, with our own answer. We describe what we do
 // and make no claims about other practices.
-const QUESTIONS = [
+export const QUESTIONS = [
   ["Who plans the case, and who does the surgery?", "Dr. Gabi, a prosthodontist, plans your case and does the surgery himself."],
   ["How much time do I get with the doctor?", "At least 30 minutes with Dr. Gabi during a 90-minute first visit. You leave with a plan the same day."],
   ["What scans is the plan based on?", "A 3D CBCT scan and a digital scan of your mouth, for every implant plan."],
   ["What do you check before surgery?", "Your medical history, your medications, your sleep and your family history."],
   ["How many options will I be shown?", "Every option that would work for you, with Dr. Gabi's recommendation and his reasons."],
   ["Which materials do you use?", "Titanium and zirconia. We test for sensitivities when there is a reason to."],
-  ["Who looks after it once it's done?", "We do. You come back to the same team twice a year."],
+  ["Who looks after it once it's done?", "We do. You come back to the same team for your cleanings and implant checks."],
 ]
 
 // The five lines on an implant treatment plan. No prices: the amounts are
 // filled in at the consultation. `why` is the one plain line a visitor sees
 // when they open the row.
-const COST_FACTORS = [
+export const COST_FACTORS = [
   { name: "How many implants you need", why: "One missing tooth needs one implant. A full arch of teeth usually sits on four to six." },
   { name: "Whether you need bone grafting", why: "An implant needs enough bone to hold it. If there isn\u2019t enough, bone is added first, and that is an extra step." },
   { name: "What your new teeth are made from", why: "Acrylic, a hybrid on a titanium frame, or zirconia. Each one looks, wears and costs differently." },
@@ -211,7 +214,7 @@ const COST_FACTORS = [
 // "The Things We Miss": four frames from the campaign for the closing band.
 // The lines are the campaign's own. The pictures are the campaign's clean
 // 4:5 photography, shown whole so no face is cropped.
-const MISS_FRAMES = [
+export const MISS_FRAMES = [
   { lead: "I missed", accent: "steak.", sub: "Restoring more than teeth.", img: "/images/campaign/twm-steak.jpg", alt: "A man laughing with his head thrown back." },
   { lead: "Stop planning your life around", accent: "your mouth.", sub: "No more hiding. No more managing.", img: "/images/campaign/twm-her.jpg", alt: "A woman laughing with her eyes closed." },
   { lead: "Some things shouldn\u2019t come out", accent: "at night.", sub: "Fixed full-arch implants. Eat, speak and live without taking your teeth out.", img: "/images/campaign/twm-night.jpg", alt: "A denture soaking in a glass of water." },
@@ -236,7 +239,7 @@ const NAV_ITEMS = [
 // What a fixed full arch changes, in the order people ask about it. Each line
 // says how it works, not what a patient will feel, so nothing here promises
 // a result. "Decades" matches the FAQ answer, where the studies are cited.
-const WHY_IMPLANTS = [
+export const WHY_IMPLANTS = [
   { head: "Teeth you chew with", body: "The teeth are fixed to implants in your jaw. They are built for biting and chewing, and they stay in for meals." },
   { head: "Nothing to take out", body: "No adhesive, no glass by the bed, and nothing covering the roof of your mouth." },
   { head: "Helps keep your jawbone", body: "After teeth are lost, the bone under them slowly shrinks. Implants give that bone work to do, which helps keep it." },
@@ -265,7 +268,7 @@ const MAT = {
   hyb: { label: "Hybrid", fill: "linear-gradient(90deg, #F4D3BC 50%, #9FB0C6 50%)" },
 } as const
 
-const TEETH_MATERIALS = [
+export const TEETH_MATERIALS = [
   { kind: "acrylic" as const, name: "Acrylic", body: "Acrylic teeth on a gum-colored base. The lightest of the three, and simple to repair or adjust." },
   { kind: "hybrid" as const, name: "Hybrid", body: "Acrylic teeth on a titanium frame. The frame adds strength underneath." },
   { kind: "zirconia" as const, name: "Zirconia", body: "Teeth and base milled from one piece of ceramic. The hardest-wearing of the three." },
@@ -284,7 +287,7 @@ function Stars({ size = 16 }: { size?: number }) {
 // The first screen for each route. Every line restates something already on
 // this page or on /about/ (the materials picker, the FAQ, the doctor facts).
 export type ImplantVariant = "full-arch" | "zirconia"
-const HERO: Record<ImplantVariant, { eyebrow: string; h1: string; h1em: string; lead1: string; lead2: string; url: string; crumb: string }> = {
+export const HERO: Record<ImplantVariant, { eyebrow: string; h1: string; h1em: string; lead1: string; lead2: string; url: string; crumb: string }> = {
   "full-arch": {
     eyebrow: "Full-arch dental implants · Brentwood",
     h1: "Get back ",
@@ -553,23 +556,6 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       <section id="options" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
         <div className="opt-wrap" style={{ maxWidth: 1100, margin: "0 auto" }}>
           <ImplantIllustrationStyles />
-          {/* The full-arch page shows each treatment as a film. The zirconia page
-              keeps the drawings, because their posts can be shown in zirconia. */}
-          {isMain ? (
-            <>
-              <div style={{ maxWidth: 720, marginBottom: 40 }}>
-                <p className="eb" style={eyebrow}>Your options</p>
-                <h2 style={h2}>
-                  See how each <em style={em}>implant treatment works.</em>
-                </h2>
-                <p style={{ ...lead, margin: 0 }}>
-                  Which one fits depends on how many teeth are missing and how you want to live with them day to day. Dr. Gabi will tell you which he recommends for you, and why.
-                </p>
-              </div>
-              <ImplantFilms />
-            </>
-          ) : (
-            <>
           <div className="options-head" style={{ display: "grid", gridTemplateColumns: "1fr 440px", gap: 56, alignItems: "center", marginBottom: 56 }}>
             <div>
               <p className="eb" style={eyebrow}>Your options</p>
@@ -632,8 +618,6 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
               </div>
             ))}
           </div>
-            </>
-          )}
 
           {/* What a full set of teeth can be made of */}
           <div className="teeth-mat" style={{ ...card, borderRadius: R.panel, padding: "32px 32px 30px", marginTop: 28 }}>
@@ -669,7 +653,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
               title={EXPLAINER_VIDEO.title}
               duration={EXPLAINER_VIDEO.length}
               label="Watch the explainer"
-              cover={<VideoCover kicker="All-on-4, explained" scene="fixed" image={isMain ? "/videos/implants/all-on-4.webp" : undefined} />}
+              cover={<VideoCover kicker="All-on-4, explained" scene="fixed" />}
             />
           </div>
         </div>

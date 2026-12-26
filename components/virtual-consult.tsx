@@ -160,12 +160,18 @@ const TRACKS: Record<TrackName, Track> = {
   },
 }
 
-export function VirtualConsult({ track = "consult" }: { track?: TrackName }) {
+export function VirtualConsult({ track = "consult", cta, place }: {
+  track?: TrackName
+  /** Names the button or spot for attribution, when a page has more than one card. */
+  cta?: string
+  /** "band" lays the questions out sideways, for the first screen of /dental-implant/. */
+  place?: "band"
+}) {
   const T = TRACKS[track]
   const STEPS = T.steps
   const LAST = STEPS.length // index of the contact step
   const DONE = STEPS.length + 1
-  const id = (name: string) => `vc-${track}-${name}`
+  const id = (name: string) => `vc-${place ? `${place}-` : ""}${track}-${name}`
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [busy, setBusy] = useState(false)
@@ -206,7 +212,7 @@ export function VirtualConsult({ track = "consult" }: { track?: TrackName }) {
       pathfinder: true,
       pfTrack: T.pfTrack,
       pf: answers,
-      leadSource: { ...touchForLead(), from: T.page, cta: T.cta },
+      leadSource: { ...touchForLead(), from: T.page, cta: cta ?? T.cta },
       smsConsent: consent
         ? { given: true, at, version: CONSENT_VER, text: CONSENT_TEXT, source: `/${T.page}/` }
         : { given: false, at, version: CONSENT_VER },
@@ -233,13 +239,13 @@ export function VirtualConsult({ track = "consult" }: { track?: TrackName }) {
   const back: React.CSSProperties = { fontFamily: SANS, fontSize: 14, fontWeight: 600, color: MUTED, background: "transparent", border: "none", padding: "12px 4px", minHeight: 44, marginTop: 8, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3 }
 
   return (
-    <div className="vc" data-vc={track} style={{ background: WARM, border: `1px solid ${LINE}`, borderRadius: 24, padding: "28px 28px 26px", boxShadow: "0 24px 60px -28px rgba(14,34,64,0.28)" }}>
+    <div className={place ? `vc vc-${place}` : "vc"} data-vc={track} style={{ background: WARM, border: `1px solid ${LINE}`, borderRadius: 24, padding: "28px 28px 26px", boxShadow: "0 24px 60px -28px rgba(14,34,64,0.28)" }}>
       {STEPS.map((s, i) => (
         <div key={s.key} data-vc-step={i} hidden={step !== i}>
           <p style={label}>Question {i + 1} of {STEPS.length}</p>
           <h3 style={question}>{s.q}</h3>
           {s.help ? <p style={{ fontFamily: SANS, fontSize: 14.5, lineHeight: 1.55, color: INK_SOFT, margin: "0 0 4px" }}>{s.help}</p> : null}
-          <div style={{ display: "grid", gap: 10, marginTop: 16 }}>
+          <div className="vc-opts" style={{ display: "grid", gap: 10, marginTop: 16 }}>
             {s.options.map(o => (
               <button key={o} type="button" className="vc-opt" data-vc-opt aria-pressed={answers[s.key] === o} onClick={() => choose(s.key, o)} style={option}>
                 {o}
@@ -255,7 +261,7 @@ export function VirtualConsult({ track = "consult" }: { track?: TrackName }) {
       <form data-vc-step={LAST} hidden={step !== LAST} onSubmit={submit}>
         <p style={label}>Last step</p>
         <h3 style={question}>Where should we reach you?</h3>
-        <div style={{ display: "grid", gap: 12, marginTop: 16 }}>
+        <div className="vc-fields" style={{ display: "grid", gap: 12, marginTop: 16 }}>
           <label htmlFor={id("name")} style={{ fontFamily: SANS, fontSize: 13, fontWeight: 600, color: NAVY }}>
             First name
             <input id={id("name")} name="firstName" type="text" autoComplete="given-name" autoCapitalize="words" enterKeyHint="next" required style={{ ...input, marginTop: 6 }} />
@@ -300,6 +306,14 @@ export function VirtualConsult({ track = "consult" }: { track?: TrackName }) {
       <style>{`
         .vc-opt:hover { border-color: ${BLUE} !important; }
         .vc-opt[aria-pressed="true"] { border-color: ${NAVY} !important; box-shadow: inset 0 0 0 1px ${NAVY}; }
+        @media (min-width: 981px) {
+          .vc-band .vc-opts { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; }
+          .vc-band .vc-opt { min-height: 78px; }
+          .vc-band form { max-width: 720px; }
+          .vc-band .vc-fields { grid-template-columns: 1fr 1fr !important; }
+          .vc-band .vc-fields > :nth-child(n+3) { grid-column: 1 / -1; }
+        }
+        @media (max-width: 980px) { .vc-band { padding: 22px 18px 18px !important; } }
         .vc button:focus-visible, .vc input:focus-visible { outline: 3px solid ${BLUE}; outline-offset: 2px; }
       `}</style>
     </div>
