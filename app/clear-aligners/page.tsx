@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { getGoogleRating } from "@/lib/google-rating"
 import { ServiceSchema, FAQPageSchema } from "@/components/schema"
 import MobileStickyCTA from "@/components/mobile-sticky-cta"
 import { YouTubeFacade } from "@/components/youtube-facade"
@@ -47,7 +48,8 @@ function faqItems() {
   return items
 }
 
-export default function ClearAlignersPage() {
+export default async function ClearAlignersPage() {
+  const google = await getGoogleRating()
   const door = ALIGNER_PAGE.doorHref // the full question flow, for a smile picked on the page
   const ask = "#ask" // the same three questions, asked here
   const quick = ALIGNER_PAGE.showQuickToBringBack
@@ -95,7 +97,7 @@ export default function ClearAlignersPage() {
                 </a>
               )}
             </div>
-            <a href={GOOGLE.url} target="_blank" rel="noopener" className="al-rating"><span aria-hidden="true" className="al-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>{GOOGLE.rating} on Google</span></a>
+            <a href={GOOGLE.url} target="_blank" rel="noopener" className="al-rating"><span aria-hidden="true" className="al-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>{google.rating} on Google</span></a>
           </div>
           <div style={{ position: "relative" }}>
             <img src="/images/aligners/hero-smile.jpg" alt="A close-up of a woman with freckles, smiling" width={960} height={1200} className="al-hero-img" />
@@ -190,7 +192,7 @@ export default function ClearAlignersPage() {
             ))}
           </div>
           <div className="al-review-foot">
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}><span aria-hidden="true" className="al-stars" style={{ fontSize: 18 }}>&#9733;&#9733;&#9733;&#9733;&#9733;</span><span style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontSize: 24, color: "#0E2240" }}>{GOOGLE.rating} on Google</span></div>
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}><span aria-hidden="true" className="al-stars" style={{ fontSize: 18 }}>&#9733;&#9733;&#9733;&#9733;&#9733;</span><span style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontSize: 24, color: "#0E2240" }}>{google.rating} on Google</span></div>
             <a href={GOOGLE.url} target="_blank" rel="noopener" className="al-link">Read the reviews on Google</a>
           </div>
         </div>

@@ -12,6 +12,7 @@ import Link from "next/link"
 import type React from "react"
 import { SiteNav } from "@/components/site-nav"
 import { SiteFooter as SharedFooter } from "@/components/site-footer"
+import { GoogleProof } from "@/components/google-rating"
 
 export const PALETTE = {
   navy: "#0E2240",
@@ -120,7 +121,7 @@ export function Hero({
         <>
           <CTAGroup primary={action} secondary={{ label: "Call (310) 826-8260", href: "tel:+13108268260" }} />
           <p style={{ margin: 0, fontSize: 15 }}>
-            <span aria-hidden="true" style={{ color: "#D98B4F", letterSpacing: "0.1em" }}>★★★★★</span> 4.9 from 442+ patients on Google
+            <span aria-hidden="true" style={{ color: "#D98B4F", letterSpacing: "0.1em" }}>★★★★★</span> <GoogleProof />
           </p>
           <blockquote style={{ margin: "18px 0 0", paddingLeft: 18, borderLeft: `2px solid ${PALETTE.blue}`, fontFamily: SERIF, fontSize: 18, lineHeight: 1.5, color: PALETTE.navy }}>
             “As a physician myself, I highly recommend Dr. Gabi and his team for any work, regardless of complexity.”

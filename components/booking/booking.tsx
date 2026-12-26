@@ -17,7 +17,7 @@ const TEL = "tel:+13108268260"
 
 const WAYS: { way: Way; name: string; line: string; go: string }[] = [
   { way: "insurance", name: "With your insurance", line: "We take PPO plans. The full visit is billed to your plan.", go: "Pick a time" },
-  { way: "member", name: "As a member, $499 a year", line: "The full visit and 3D scan are included, with your cleanings and exams.", go: "Join and book" },
+  { way: "member", name: "As a member, $499 a year", line: "No insurance needed. Your first visit and 3D scan are included, with your cleanings and exams.", go: "Join and book" },
   { way: "express", name: "Express Visit, $99", line: "Photos, a gum check and time with Dr. Gabi, with x-rays if you need them. No 3D scan.", go: "Book an Express Visit" },
 ]
 

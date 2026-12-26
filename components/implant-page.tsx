@@ -1,6 +1,7 @@
 import type React from "react"
 import Link from "next/link"
 import { SiteHeader, SiteFooter } from "@/components/site-shell"
+import { getGoogleRating } from "@/lib/google-rating"
 import { ServiceSchema, FAQPageSchema, BreadcrumbSchema, VideoObjectSchema } from "@/components/schema"
 import { StoryReel } from "@/components/story-reel"
 import { YouTubeFacade } from "@/components/youtube-facade"
@@ -78,11 +79,9 @@ const PHONE_DISPLAY = "(310) 826-8260"
 const PHONE_HREF = "tel:+13108268260"
 const CONSULT = "#virtual-consult"
 
-// Google rating. Google showed 4.9 from 457 reviews on 11 Nov 2026 (456 on
-// 6 Nov; this page said 459, read on 6 Oct). The count moves both ways, so the
-// page says "450+", which stays true while it holds above 450 and matches the
-// Profile the ads link to (C130). Home and About still say 442+.
-const GOOGLE = { rating: "4.9", count: "450+", url: "https://maps.app.goo.gl/oQoaV1MrCoMEQ1CS8" }
+// The Google listing the ads link to (C130). The rating and count are live: see
+// lib/google-rating.ts.
+const GOOGLE = { url: "https://maps.app.goo.gl/oQoaV1MrCoMEQ1CS8" }
 
 // Written reviews. These three are the ones already published on the home
 // page (components/testimonials.tsx). Swap in implant-specific Google reviews
@@ -305,7 +304,8 @@ const HERO: Record<ImplantVariant, { eyebrow: string; h1: string; h1em: string; 
   },
 }
 
-export function ImplantPage({ variant = "full-arch" }: { variant?: ImplantVariant }) {
+export async function ImplantPage({ variant = "full-arch" }: { variant?: ImplantVariant }) {
+  const google = await getGoogleRating()
   const H = HERO[variant]
   const isMain = variant === "full-arch"
   // The main page shows only reviews that mention implants. From three up they scroll.
@@ -382,8 +382,8 @@ export function ImplantPage({ variant = "full-arch" }: { variant?: ImplantVarian
             </p>
             <a href={GOOGLE.url} target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", gap: 10, marginTop: 22, fontFamily: SANS, fontSize: 13.5, fontWeight: 600, color: T.navy, textDecoration: "none" }}>
               <Stars />
-              <span>{GOOGLE.rating} on Google</span>
-              <span style={{ fontWeight: 400, color: T.inkSoft, textDecoration: "underline", textUnderlineOffset: 3 }}>{GOOGLE.count} reviews</span>
+              <span>{google.rating} on Google</span>
+              <span style={{ fontWeight: 400, color: T.inkSoft, textDecoration: "underline", textUnderlineOffset: 3 }}>{google.count} reviews</span>
             </a>
           </div>
           <div className="hero-media" style={{ borderRadius: R.panel, overflow: "hidden", aspectRatio: "5 / 4", background: T.navy, boxShadow: "0 30px 70px -30px rgba(14,34,64,0.38)" }}>
@@ -446,7 +446,7 @@ export function ImplantPage({ variant = "full-arch" }: { variant?: ImplantVarian
           <div className="reviews-head" style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: "10px 24px", margin: "84px 0 26px" }}>
             <h3 style={{ ...h3, fontSize: 24, display: "inline-flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
               <Stars size={18} />
-              <span>{GOOGLE.rating} from {GOOGLE.count} Google reviews</span>
+              <span>{google.rating} from {google.count} Google reviews</span>
             </h3>
             <a href={GOOGLE.url} target="_blank" rel="noopener" style={{ fontFamily: SANS, fontSize: 14, fontWeight: 600, color: T.navy, textDecoration: "underline", textDecorationColor: "rgba(14,34,64,0.3)", textUnderlineOffset: 4 }}>
               Read them all on Google →

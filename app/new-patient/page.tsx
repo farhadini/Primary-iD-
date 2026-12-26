@@ -1,4 +1,5 @@
 import { Faq, LandingShell } from "@/components/landing/landing-page"
+import { GoogleProof } from "@/components/google-rating"
 import { BreadcrumbSchema, FAQPageSchema } from "@/components/schema"
 import { landingMetadata } from "@/lib/landing/metadata"
 
@@ -14,7 +15,7 @@ export const metadata = landingMetadata({
 
 const WAYS = [
   { way: "insurance", t: "With your insurance", v: "Billed to your PPO plan", p: "About an hour: a complete exam, gum measurements, x-rays and a 3D scan." },
-  { way: "member", t: "As a member", v: "$499 a year", p: "The same visit, included. So are your cleanings, exams and whitening." },
+  { way: "member", t: "As a member", v: "$499 a year", p: "No insurance needed. Your first visit is included: a complete exam, x-rays and a 3D scan. So are your cleanings, exams and whitening for the year." },
   { way: "express", t: "Express Visit", v: "$99", p: "About 40 minutes: photos, a gum check and a focused exam, with x-rays if you need them. No 3D scan or full treatment plan." },
 ]
 
@@ -50,9 +51,9 @@ export default function NewPatientPage() {
               <a className="pill" href="/book/">Book your first visit</a>
               <a className="txt" href="#cost">What it costs</a>
             </div>
-            <p className="proof"><i aria-hidden="true">★★★★★</i> 4.9 from 442+ patients on Google</p>
+            <p className="proof"><i aria-hidden="true">★★★★★</i> <GoogleProof /></p>
           </div>
-          <div className="pic"><img className="ph" src="/images/stories/gabi-with-patient.jpg" alt="Dr. Gabi laughing with a patient over a tablet" style={{ objectPosition: "42% 50%" }} fetchPriority="high" /></div>
+          <div className="pic"><img className="ph" src="/images/stories/gabi-with-jordan.jpg" alt="Dr. Gabi smiling with a patient who is holding a mirror" style={{ objectPosition: "70% 50%" }} fetchPriority="high" /></div>
         </div>
       </section>
 
