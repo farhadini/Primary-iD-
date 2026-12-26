@@ -490,11 +490,11 @@ export async function POST(request: Request) {
     // The ad click itself, so a booked or attended consult can later be sent
     // back to Google Ads (offline conversion import). Written on its own once
     // the contact exists, so a field missing in GoHighLevel never costs the
-    // lead. Create gclid, gbraid, wbraid and landing_page in GHL (single-line
+    // lead. The Google one is google_click_id: GHL reserves the name gclid (single-line
     // text). Click IDs only; nothing personal. P1-01 L3.
     const cleanId = (v?: string) => (v ?? "").replace(/[^\w\-]/g, "").slice(0, 200)
     const clickFields = [
-      { key: "gclid",        field_value: cleanId(src.gclid) },
+      { key: "google_click_id", field_value: cleanId(src.gclid) },
       { key: "gbraid",       field_value: cleanId(src.gbraid) },
       { key: "wbraid",       field_value: cleanId(src.wbraid) },
       { key: "landing_page", field_value: (src.landing_page ?? "").replace(/[^\w\-\/]/g, "").slice(0, 120) },
@@ -564,7 +564,7 @@ export async function POST(request: Request) {
             headers: H,
             body: JSON.stringify({ customFields: clickFields }),
           })
-          if (!r.ok) console.error("[lead] click IDs not stored; create gclid, gbraid, wbraid and landing_page in GHL:", r.status)
+          if (!r.ok) console.error("[lead] click IDs not stored; check google_click_id, gbraid, wbraid and landing_page in GHL:", r.status)
         } catch (e) {
           console.error("[lead] click IDs not stored:", e)
         }

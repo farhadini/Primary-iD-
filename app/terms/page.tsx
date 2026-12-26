@@ -93,6 +93,7 @@ export default function TermsOfServicePage() {
           <li><strong>Opt out:</strong> Reply STOP at any time to stop receiving text messages. You will receive one final message confirming that you have been unsubscribed.</li>
           <li><strong>Help:</strong> Reply HELP for assistance, or call us at (310) 826-8260.</li>
           <li><strong>Carriers:</strong> Mobile carriers are not liable for delayed or undelivered messages.</li>
+          <li><strong>Age:</strong> You must be 18 or older to sign up for text messages.</li>
         </ul>
         <p>
           Consent to receive text messages is not a condition of receiving care. For details about how we handle the
