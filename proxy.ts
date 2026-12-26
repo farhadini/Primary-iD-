@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server"
+import { privatePageOk } from "@/lib/private-page"
 
 // ── Password on private pages ────────────────────────────────
 // The browser asks for a username and password before showing these paths.
@@ -16,21 +17,7 @@ function locked() {
 }
 
 export function proxy(req: NextRequest) {
-  const want = process.env.PRIVATE_PAGE_PASSWORD
-  if (!want) return locked()
-  const auth = req.headers.get("authorization") ?? ""
-  if (!auth.startsWith("Basic ")) return locked()
-  let pass = ""
-  try {
-    const decoded = atob(auth.slice(6))
-    pass = decoded.slice(decoded.indexOf(":") + 1)
-  } catch {
-    return locked()
-  }
-  if (pass.length !== want.length) return locked()
-  let diff = 0
-  for (let i = 0; i < want.length; i++) diff |= pass.charCodeAt(i) ^ want.charCodeAt(i)
-  if (diff !== 0) return locked()
+  if (!privatePageOk(req.headers.get("authorization"))) return locked()
   const res = NextResponse.next()
   res.headers.set("Cache-Control", "private, no-store")
   return res
