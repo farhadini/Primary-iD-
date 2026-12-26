@@ -103,5 +103,5 @@ export const ALIGNER_PAGE = {
 
 export const PHONE = { display: "(310) 826-8260", href: "tel:+13108268260" }
 
-// Google rating, as published on /dental-implant/ (read 6 Oct 2026).
-export const GOOGLE = { rating: "4.9", url: "https://maps.app.goo.gl/oQoaV1MrCoMEQ1CS8" }
+// The Google listing. The rating is live: see lib/google-rating.ts.
+export const GOOGLE = { url: "https://maps.app.goo.gl/oQoaV1MrCoMEQ1CS8" }

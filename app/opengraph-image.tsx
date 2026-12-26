@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og"
+import { getGoogleRating } from "@/lib/google-rating"
 
 // ─────────────────────────────────────────────────────────────────────
 // Default site-wide Open Graph image. Renders dynamically via next/og.
@@ -17,6 +18,7 @@ const BLUE = "#24A7E0"
 const ACCENT = "#E8985E"
 
 export default async function OpenGraphImage() {
+  const google = await getGoogleRating()
   return new ImageResponse(
     (
       <div
@@ -126,6 +128,9 @@ export default async function OpenGraphImage() {
           >
             <div
               style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
                 fontSize: 22,
                 color: ACCENT,
                 fontWeight: 600,
@@ -133,7 +138,11 @@ export default async function OpenGraphImage() {
                 fontFamily: "system-ui, sans-serif",
               }}
             >
-              ★ 4.9 · 442+ reviews
+              {/* drawn, because the image font has no star */}
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z" fill={ACCENT} />
+              </svg>
+              {`${google.rating} · ${google.count} reviews`}
             </div>
             <div
               style={{

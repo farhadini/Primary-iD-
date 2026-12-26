@@ -9,6 +9,7 @@
  */
 
 import type React from "react"
+import { getGoogleRating } from "@/lib/google-rating"
 
 const SITE_URL = "https://myprimaryid.com"
 
@@ -51,12 +52,6 @@ const PRACTICE = {
   ],
   image: `${SITE_URL}/primary-hero-poster.jpg`,
   logo: `${SITE_URL}/icon.svg`,
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "442",
-    bestRating: "5",
-  },
 } as const
 
 function JsonLd({ data }: { data: Record<string, unknown> }) {
@@ -70,11 +65,18 @@ function JsonLd({ data }: { data: Record<string, unknown> }) {
 }
 
 // ─── Dentist ──────────────────────────────────────────────────────────────────
-export function DentistSchema() {
+export async function DentistSchema() {
+  const google = await getGoogleRating()
   const data = {
     "@context": "https://schema.org",
     "@type": "Dentist",
     ...PRACTICE,
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: google.rating,
+      reviewCount: google.count.replace(/,/g, ""),
+      bestRating: "5",
+    },
   }
   return <JsonLd data={data} />
 }

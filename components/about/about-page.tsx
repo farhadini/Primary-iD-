@@ -54,7 +54,7 @@ const COMPANIES = [
 
 const TRAINING = [
   { where: "Tufts University", what: "Dental degree" },
-  { where: "NewYork-Presbyterian", what: "Hospital fellowship, rebuilding whole mouths" },
+  { where: "Columbia University Presbyterian Hospital", what: "Fellowship, rebuilding whole mouths" },
   { where: "USC", what: "Specialty residency in prosthodontics" },
   { where: "Brentwood, Los Angeles", what: "In practice here since 2012" },
 ]

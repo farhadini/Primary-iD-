@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { SiteNav } from "@/components/site-nav"
 import { SiteFooter } from "@/components/site-footer"
+import { GoogleProof } from "@/components/google-rating"
 import { BreadcrumbSchema, FAQPageSchema, ServiceSchema } from "@/components/schema"
 import { RequestForm } from "./request-form"
 import { Sorter } from "./sorter"
@@ -65,7 +66,7 @@ export function LandingPage({ page: p }: { page: Landing }) {
               {p.callFirst ? call : <a className="pill" href={p.book.href}>{p.book.label}</a>}
               <a className="txt" href="#ask">{p.second}</a>
             </div>
-            <p className="proof"><i aria-hidden="true">★★★★★</i> 4.9 from 442+ patients on Google</p>
+            <p className="proof"><i aria-hidden="true">★★★★★</i> <GoogleProof /></p>
           </div>
           <div className="pic"><img className={p.image.kind} src={p.image.src} alt={p.image.alt} fetchPriority="high" /></div>
         </div>
