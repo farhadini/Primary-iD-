@@ -101,12 +101,12 @@ const TRAINING = [
 //   what other offices check before surgery: no source, so it is a question.
 // Our side comes from CHECKS, JOURNEY and QUESTIONS in implant-page.tsx. Never
 // say implants improve whole-body health. Dr. Gabi to check that he fits the
-// final teeth himself and uses a guide for every full arch.
+// final teeth himself; until then the row only says he plans it and operates.
 const VERSUS = [
   { part: "Your doctor", us: "Dr. Gabi, a prosthodontist", them: "A specialist or a general dentist" },
   { part: "Your health", us: "Blood sugar, medications, gums and sleep, checked first", them: "Ask what they check" },
   { part: "The technology", us: "3D x-ray, digital scan and a surgical guide", them: "Not always a digital scanner" },
-  { part: "From plan to teeth", us: "Dr. Gabi, the whole way", them: "Often a surgeon, then a dentist" },
+  { part: "From plan to teeth", us: "One office. Dr. Gabi plans it and does your surgery", them: "Often a surgeon, then a dentist" },
   { part: "Checkups after", us: "The same team, in the same office", them: "Often your own dentist" },
 ]
 
