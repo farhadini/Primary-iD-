@@ -14,10 +14,11 @@ import { LenderPaths } from "@/components/lender-paths"
 import { HelpWithCost } from "@/components/help-with-cost"
 import {
   CHECKS, COST_FACTORS, EXPLAINER_VIDEO, FAQ_ITEMS, GOOGLE, HERO, MEET_DOCTOR_VIDEO,
-  PATIENT_STORIES, PHONE_DISPLAY, PHONE_HREF, POST_OP_VIDEO, REVIEWS, WHY_IMPLANTS,
+  PATIENT_STORIES, PHONE_DISPLAY, PHONE_HREF, REVIEWS, WHY_IMPLANTS,
 } from "@/components/implant-page"
 import { Closing } from "./closing"
 import { ConsultDialog } from "./consult-dialog"
+import { Film } from "./film"
 import { HeroStory } from "./hero-story"
 import { Process } from "./process"
 import { Swipe } from "./swipe"
@@ -43,6 +44,14 @@ import "./full-arch.css"
 
 const CONSULT = "#virtual-consult"
 const jordan = PATIENT_STORIES.find(s => s.first === "Jordan")!
+
+// The full arch film (Farhad, 26 Dec 2026: "see where that can go onto the
+// website"). It replaces Jordan's story on the first screen; the story itself
+// is still in the stories row. Empty until the patients' signed releases and
+// Dr. Gabi's check are in, and the first screen plays Jordan's story as before.
+// To turn it on, paste the YouTube id. The video file never goes in this
+// repository, which is public.
+const FILM = { id: "", length: "1:29", title: "Full arch at Primary, the film" }
 
 const NAV_ITEMS = [
   { id: "patient-stories", label: "Stories" },
@@ -136,6 +145,7 @@ function Fold({ q, children }: { q: string; children: React.ReactNode }) {
 export async function FullArchPage() {
   const google = await getGoogleRating()
   const H = HERO["full-arch"]
+  const heroCaption = `${jordan.name}, All-on-4 patient, with a photo from before treatment. Results may not occur for all patients.`
   const review = REVIEWS.find(r => /implant/i.test(r.quote))!
 
   return (
@@ -165,13 +175,6 @@ export async function FullArchPage() {
         uploadDate={EXPLAINER_VIDEO.uploaded}
         duration={EXPLAINER_VIDEO.iso}
       />
-      <VideoObjectSchema
-        youtubeId={POST_OP_VIDEO.id}
-        name="Full-arch (All-on-X) post-op care guide"
-        description="What to do in the days after full-arch dental implant surgery, from Primary Integrative Dentistry in Los Angeles."
-        uploadDate={POST_OP_VIDEO.uploaded}
-        duration={POST_OP_VIDEO.iso}
-      />
 
       <section className="fa-hero imp-hero">
         <div className="fa-in">
@@ -185,9 +188,11 @@ export async function FullArchPage() {
               {google.rating} from {google.count} Google reviews
             </a>
           </div>
-          <HeroStory id={jordan.id} first={jordan.first} length={jordan.length} poster={jordan.poster} alt={jordan.alt}>
-            {jordan.name}, All-on-4 patient, with a photo from before treatment. Results may not occur for all patients.
-          </HeroStory>
+          {FILM.id ? (
+            <Film id={FILM.id} length={FILM.length} title={FILM.title} poster={jordan.poster} alt={jordan.alt}>{heroCaption}</Film>
+          ) : (
+            <HeroStory id={jordan.id} first={jordan.first} length={jordan.length} poster={jordan.poster} alt={jordan.alt}>{heroCaption}</HeroStory>
+          )}
         </div>
       </section>
 
@@ -283,13 +288,6 @@ export async function FullArchPage() {
           <p className="fa-lead fa-under">It starts with a CBCT scan, a 3D x-ray of your jaw. We plan the whole thing on screen before surgery.</p>
           <Process steps={STEPS} />
           <p className="fa-fine fa-after">These pictures are illustrations. Same-day teeth depend on your bone and your health. Dr. Gabi tells you which applies to you before you decide.</p>
-          <Watch
-            id={POST_OP_VIDEO.id} title={POST_OP_VIDEO.title} length={POST_OP_VIDEO.length}
-            image="/videos/implants/process-7.webp"
-            heading="What are the first days after surgery like?"
-          >
-            Our care guide shows you what to do once you are home.
-          </Watch>
         </div>
       </section>
 

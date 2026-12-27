@@ -27,7 +27,7 @@ import { ThingsWeMiss } from "@/components/things-we-miss"
 //   California fee advertising has to say what is and is not included, and a
 //   range without a scan is a guess. Cost is handled by "your number comes in
 //   writing" plus the factors that move it.
-// - VIDEOS. Patient stories, the All-on-4 explainer and the post-op care guide
+// - VIDEOS. Patient stories and the All-on-4 explainer
 //   are YouTube-hosted (Primary Integrative Dentistry channel) and render
 //   through <YouTubeFacade>, which loads the player only on click. To swap a
 //   video, change its `id` in the VIDEOS block below.
@@ -144,8 +144,6 @@ export const DOCTOR_FACTS = [
   { head: "One doctor, start to finish", body: "He plans your case and does the surgery himself. You are not handed from one office to another." },
   { head: "He teaches it", body: "For more than fifteen years he has taught other dentists how to handle complex restorative cases, in the U.S. and abroad." },
 ]
-
-export const POST_OP_VIDEO = { id: "GPOuo_ppCqE", title: "Full-arch post-op care guide", length: "1:32", iso: "PT1M32S", uploaded: "2024-11-14" }
 
 // ─── FAQ ──────────────────────────────────────────────────────────────────
 // These strings also feed the FAQPage schema. No prices. Statistics appear
@@ -347,13 +345,6 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
         description="A short walkthrough of fixed full-arch (All-on-4) dental implants and same-day teeth at Primary Integrative Dentistry in Los Angeles."
         uploadDate={EXPLAINER_VIDEO.uploaded}
         duration={EXPLAINER_VIDEO.iso}
-      />}
-      {isMain && <VideoObjectSchema
-        youtubeId={POST_OP_VIDEO.id}
-        name="Full-arch (All-on-X) post-op care guide"
-        description="What to do in the days after full-arch dental implant surgery, from Primary Integrative Dentistry in Los Angeles."
-        uploadDate={POST_OP_VIDEO.uploaded}
-        duration={POST_OP_VIDEO.iso}
       />}
 
       {/* HERO: light, two columns, as on /membership/ */}
@@ -841,18 +832,6 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
                   <p style={{ ...eyebrow, margin: "0 0 8px" }}>Step {step.n}</p>
                   <h3 style={{ ...h3, fontSize: "clamp(19px, 2.2vw, 22px)", margin: "0 0 12px" }}>{step.name}</h3>
                   <p style={{ ...small, margin: 0, maxWidth: "70ch" }}>{step.body}</p>
-                  {step.n === "04" ? (
-                    <div style={{ maxWidth: 520, marginTop: 24 }}>
-                      <p style={{ ...eyebrow, margin: "0 0 10px" }}>Watch · {POST_OP_VIDEO.title} · {POST_OP_VIDEO.length}</p>
-                      <YouTubeFacade
-                        id={POST_OP_VIDEO.id}
-                        title={POST_OP_VIDEO.title}
-                        duration={POST_OP_VIDEO.length}
-                        label="Watch the guide"
-                        cover={<VideoCover kicker="Care guide" title="After surgery:" accent="your care guide." scene="fixed" />}
-                      />
-                    </div>
-                  ) : null}
                 </div>
               </div>
             ))}
