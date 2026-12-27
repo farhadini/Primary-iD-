@@ -6,7 +6,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { RequestForm } from "@/components/landing/request-form"
-import { isBooked, schedulerUrl, visits, type Way } from "@/lib/booking"
+import { CHECKOUT, isBooked, pay, schedulerUrl, visits, type Way } from "@/lib/booking"
 import { newId } from "@/lib/call-request"
 import { touchForLead } from "@/lib/click-ids"
 import { trackVisitBooked } from "@/lib/google-tag"
@@ -30,8 +30,8 @@ const BY_CALL: Record<Way, { h: string; p: string; reason: string; visit: string
 
 // Said above the calendar when something still has to happen after the time is picked.
 const AFTER_PICKING: Partial<Record<Way, string>> = {
-  member: "Pick your time first. Then we’ll contact you to start your membership before your visit. We never take card numbers by phone.",
-  express: "Pick your time first. Then we’ll contact you to arrange the $99 before your visit. We never take card numbers by phone.",
+  member: "Pick your time first. Then start your membership online. We never take card numbers by phone.",
+  express: "Pick your time first. Then pay the $99 online. We never take card numbers by phone.",
 }
 
 const fromAddress = (): View => {
@@ -85,6 +85,24 @@ export function Booking({ door }: { door?: string }) {
 
   const primaryId = `/primary-id/${door ? `?door=${door}` : ""}`
 
+  const way = view === "booked" ? fromAddress() : view
+  const due = way === "member" || way === "express" ? pay[way] : undefined
+
+  if (view === "booked" && due)
+    return (
+      <div className="booked">
+        <div role="status">
+          <p className="eb" style={{ margin: 0 }}>One more step</p>
+          <h1 style={{ marginTop: 12 }}>Now <em>{due.h}</em></h1>
+          <p>{due.line} On the next page, choose <b>{due.plan}</b> under Plan Type.</p>
+          <div className="acts">
+            <a className="pill" href={CHECKOUT} target="_blank" rel="noopener">{due.go}</a>
+            <a className="txt" href={primaryId}>Then build my Primary iD</a>
+          </div>
+        </div>
+      </div>
+    )
+
   if (view === "booked")
     return (
       <div className="booked">
@@ -118,7 +136,7 @@ export function Booking({ door }: { door?: string }) {
           {src ? <iframe key={src} src={src} title="Pick a time for your visit" allow="payment" onLoad={() => setLoaded(true)} style={{ background: loaded ? "#fff" : "transparent" }} /> : null}
         </div>
         <div className="after">
-          <button type="button" className="txt" onClick={() => { setView("booked"); window.scrollTo({ top: 0 }) }}>I’ve booked. What’s next?</button>
+          <button type="button" className={due ? "pill" : "txt"} onClick={() => { setView("booked"); window.scrollTo({ top: 0 }) }}>{due ? `I’ve booked. ${due.go}` : "I’ve booked. What’s next?"}</button>
           <a className="txt" href={src} target="_blank" rel="noopener">Open the calendar in a new page</a>
           <a className="txt" href={TEL}>No time that works? Call us</a>
         </div>

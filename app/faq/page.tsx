@@ -15,7 +15,7 @@ const FIRST_VISIT = [
   { q: "What should I bring?", a: "Your insurance card if you have one, a list of your medicines and supplements, and any x-rays from the last year. We can ask your last dentist for them.", link: { label: "See your first visit", href: "/new-patient/" } },
   { q: "I’m nervous about the dentist. What can you do?", a: "Tell us when you book. We go slowly, we stop when you say stop, and nitrous is available. For longer treatment Dr. Gabi can talk with you about sedation by mouth." },
   { q: "Is the first visit covered by insurance?", a: "Most PPO plans pay for the exam, the basic x-rays and the cleaning. We check your benefits before the visit, so you know what your plan pays and what is left for you.", link: { label: "Book with insurance", href: "/book/?way=insurance" } },
-  { q: "How do I book?", a: "Choose how you want to come in on the booking page. Then pick a time from the calendar. For a membership or an Express Visit, we contact you before the visit to arrange payment, and we never take card numbers by phone. You can also call (310) 826-8260.", link: { label: "Book a visit", href: "/book/" } },
+  { q: "How do I book?", a: "Choose how you want to come in on the booking page. Then pick a time from the calendar. For a membership or an Express Visit, you pay online right after you book. We never take card numbers by phone. You can also call (310) 826-8260.", link: { label: "Book a visit", href: "/book/" } },
 ]
 
 const PRACTICE = [

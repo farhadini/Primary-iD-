@@ -43,8 +43,8 @@ export function callWindow(now = new Date()): string {
 // and CONSENT_TEXT in public/primary-id-app.html: it is the wording filed with
 // the carriers, and the version is stored with every lead. Change one, change
 // both, and bump the version.
-export const CONSENT_VER = "v2-2026-12-26"
-export const CONSENT_TEXT = "I agree to receive text messages from Primary Integrative Dentistry at the mobile number I provided: replies to my requests, my Primary iD results, appointment reminders and occasional care follow-ups. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of care."
+export const CONSENT_VER = "v3-2026-12-26"
+export const CONSENT_TEXT = "I agree to receive transactional text messages from Primary Integrative Dentistry (Gabi Dental Corp) at the mobile number I provided: replies to my requests, my Primary iD results, appointment reminders and occasional care follow-ups. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of care."
 
 // Requests that could not be sent are kept on this device and retried, the
 // same way and under the same key as the booking flow (spec G6).
