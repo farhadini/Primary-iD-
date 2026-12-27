@@ -141,8 +141,6 @@ const DOCTOR_FACTS = [
   { head: "He teaches it", body: "For more than fifteen years he has taught other dentists how to handle complex restorative cases, in the U.S. and abroad." },
 ]
 
-const POST_OP_VIDEO = { id: "GPOuo_ppCqE", title: "Full-arch post-op care guide", length: "1:32", iso: "PT1M32S", uploaded: "2024-11-14" }
-
 // ─── FAQ ──────────────────────────────────────────────────────────────────
 // These strings also feed the FAQPage schema. No prices. Statistics appear
 // once, with author, journal, year and study count.
@@ -343,13 +341,6 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
         description="A short walkthrough of fixed full-arch (All-on-4) dental implants and same-day teeth at Primary Integrative Dentistry in Los Angeles."
         uploadDate={EXPLAINER_VIDEO.uploaded}
         duration={EXPLAINER_VIDEO.iso}
-      />}
-      {isMain && <VideoObjectSchema
-        youtubeId={POST_OP_VIDEO.id}
-        name="Full-arch (All-on-X) post-op care guide"
-        description="What to do in the days after full-arch dental implant surgery, from Primary Integrative Dentistry in Los Angeles."
-        uploadDate={POST_OP_VIDEO.uploaded}
-        duration={POST_OP_VIDEO.iso}
       />}
 
       {/* HERO: light, two columns, as on /membership/ */}
@@ -837,18 +828,6 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
                   <p style={{ ...eyebrow, margin: "0 0 8px" }}>Step {step.n}</p>
                   <h3 style={{ ...h3, fontSize: "clamp(19px, 2.2vw, 22px)", margin: "0 0 12px" }}>{step.name}</h3>
                   <p style={{ ...small, margin: 0, maxWidth: "70ch" }}>{step.body}</p>
-                  {step.n === "04" ? (
-                    <div style={{ maxWidth: 520, marginTop: 24 }}>
-                      <p style={{ ...eyebrow, margin: "0 0 10px" }}>Watch · {POST_OP_VIDEO.title} · {POST_OP_VIDEO.length}</p>
-                      <YouTubeFacade
-                        id={POST_OP_VIDEO.id}
-                        title={POST_OP_VIDEO.title}
-                        duration={POST_OP_VIDEO.length}
-                        label="Watch the guide"
-                        cover={<VideoCover kicker="Care guide" title="After surgery:" accent="your care guide." scene="fixed" />}
-                      />
-                    </div>
-                  ) : null}
                 </div>
               </div>
             ))}
