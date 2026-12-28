@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   // absolute: the parent layout sets a plain title, so the site template does not reach this far.
   title: { absolute: "Zirconia Dental Implants in Los Angeles | Primary Integrative Dentistry" },
   description:
-    "Zirconia (white ceramic) and titanium dental implants in Brentwood, Los Angeles, planned and placed by Dr. Tzur Gabi, prosthodontist. Book a complimentary virtual consult.",
+    "Zirconia (white ceramic) and titanium dental implants in Brentwood, Los Angeles, planned and placed by Dr. Tzur Gabi, prosthodontist. Ask for a complimentary call.",
   alternates: { canonical: "https://myprimaryid.com/dental-implant/zirconia/" },
   openGraph: {
     title: "Zirconia Dental Implants in Los Angeles | Primary iD",

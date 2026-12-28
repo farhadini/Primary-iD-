@@ -6,15 +6,13 @@ import { VirtualConsult } from "@/components/virtual-consult"
 // ─────────────────────────────────────────────────────────────────────────
 // The one place on /dental-implant/ where a visitor raises their hand.
 //
-// Two ways in, one card: "About my teeth" (the complimentary virtual consult) and
+// Two ways in, one card: "About my teeth" (the complimentary call) and
 // "About paying for it" (the financing questions). Both end in the same call
 // from the iD Guide, so the page asks for one thing, not two.
 //
 // Any link or button on the page can open a particular side by carrying
 // data-consult-track="consult" or "financing" (and href="#virtual-consult"
 // to scroll here). The financing buttons in the cost section do that.
-//
-// Neither side is wired yet. See the TODO in virtual-consult.tsx.
 // ─────────────────────────────────────────────────────────────────────────
 
 type Track = "consult" | "financing"

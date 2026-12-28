@@ -83,7 +83,7 @@ export default function TermsOfServicePage() {
         <H2>Text messaging terms</H2>
         <p>
           By providing your mobile phone number and opting in, you consent to receive text messages from Primary
-          Integrative Dentistry (operated by Gabi Dental Corp) related to your care, such as appointment reminders and confirmations, intake and form
+          Integrative Dentistry (operated by Gabi Dental Corp) related to your requests and your care, such as replies when you ask us to contact you, appointment reminders and confirmations, intake and form
           links, and other care-related or informational messages.
         </p>
         <ul>
@@ -93,6 +93,7 @@ export default function TermsOfServicePage() {
           <li><strong>Opt out:</strong> Reply STOP at any time to stop receiving text messages. You will receive one final message confirming that you have been unsubscribed.</li>
           <li><strong>Help:</strong> Reply HELP for assistance, or call us at (310) 826-8260.</li>
           <li><strong>Carriers:</strong> Mobile carriers are not liable for delayed or undelivered messages.</li>
+          <li><strong>Age:</strong> You must be 18 or older to sign up for text messages.</li>
         </ul>
         <p>
           Consent to receive text messages is not a condition of receiving care. For details about how we handle the

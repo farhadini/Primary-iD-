@@ -38,7 +38,8 @@ const NAV_LINKS = [
   { label: "The Primary iD", href: "/five-dimensions/" },
   { label: "First visit", href: "/new-patient/" },
   { label: "Membership", href: "/membership/" },
-  { label: "Our team", href: "/about/" },
+  { label: "Our team", href: "/team/" },
+  { label: "Meet Dr. Gabi", href: "/about/" },
 ];
 
 export function SiteNav({ callOnPhone = false }: {
@@ -84,17 +85,17 @@ export function SiteNav({ callOnPhone = false }: {
         .nav-mobile-panel .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px; }
         .nav-mobile-panel .two a { display: flex; align-items: center; min-height: 50px; padding: 8px 14px; border: 1px solid rgba(14,34,64,0.12); border-radius: 14px; background: #fff; font: 500 14px/1.25 ${SANS}; color: ${B.navy}; text-decoration: none; }
         .nav-mobile-panel .big { display: block; padding: 11px 4px; border-top: 1px solid ${B.border}; font: 600 16px ${SANS}; color: ${B.navy}; text-decoration: none; }
-        /* Desktop links + phone show at >=1000px; hamburger hides. */
+        /* Desktop links + phone show at >=1140px; hamburger hides. */
         .nav-desktop { display: none; }
         .nav-burger  { display: inline-flex; }
-        @media (min-width: 1000px) {
+        @media (min-width: 1140px) {
           .nav-desktop { display: flex; }
           .nav-phone   { display: inline-flex !important; }
           .nav-burger  { display: none; }
           .nav-mobile-panel { display: none !important; }
         }
         .nav-call { display: none; }
-        @media (min-width: 360px) and (max-width: 999px) { .nav-call { display: inline-flex; } }
+        @media (min-width: 360px) and (max-width: 1139px) { .nav-call { display: inline-flex; } }
       `}</style>
 
       <nav style={{

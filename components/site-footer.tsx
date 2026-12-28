@@ -36,7 +36,8 @@ const footerLinks = [
   ]},
   { heading: "Learn", links: [
     { label: "The Primary iD", href: "/five-dimensions/" },
-    { label: "Dr. Gabi", href: "/about/" },
+    { label: "Our team", href: "/team/" },
+    { label: "Meet Dr. Gabi", href: "/about/" },
     { label: "The Primary Collective", href: "/collective/" },
     { label: "Your mouth and body", href: "/oral-systemic/" },
     { label: "The book", href: "/your-mouth-keeps-the-score/" },

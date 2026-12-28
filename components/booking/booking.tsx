@@ -6,7 +6,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { RequestForm } from "@/components/landing/request-form"
-import { isBooked, schedulerUrl, visits, type Way } from "@/lib/booking"
+import { CHECKOUT, isBooked, pay, schedulerUrl, visits, type Way } from "@/lib/booking"
 import { newId } from "@/lib/call-request"
 import { touchForLead } from "@/lib/click-ids"
 import { trackVisitBooked } from "@/lib/google-tag"
@@ -26,6 +26,12 @@ const BY_CALL: Record<Way, { h: string; p: string; reason: string; visit: string
   insurance: { h: "Your first visit", p: "We’ll call to check your plan and find a time.", reason: "First visit with insurance", visit: "New patient visit", submit: "Call me to book", purpose: "to find you a time" },
   member: { h: "Join, then book your first visit", p: "We’ll call to start your membership and find a time for your first visit. We never take card numbers by phone.", reason: "First visit as a member", visit: "Member first visit", submit: "Call me to join and book", purpose: "to start your membership and find you a time" },
   express: { h: "Book your $99 Express Visit", p: "We’ll call to find a time. You pay the $99 when you come in, never by phone.", reason: "Express Visit", visit: "Express Visit", submit: "Call me to book", purpose: "to find you a time" },
+}
+
+// Said above the calendar when something still has to happen after the time is picked.
+const AFTER_PICKING: Partial<Record<Way, string>> = {
+  member: "Pick your time first. Then start your membership online. We never take card numbers by phone.",
+  express: "Pick your time first. Then pay the $99 online. We never take card numbers by phone.",
 }
 
 const fromAddress = (): View => {
@@ -79,6 +85,24 @@ export function Booking({ door }: { door?: string }) {
 
   const primaryId = `/primary-id/${door ? `?door=${door}` : ""}`
 
+  const way = view === "booked" ? fromAddress() : view
+  const due = way === "member" || way === "express" ? pay[way] : undefined
+
+  if (view === "booked" && due)
+    return (
+      <div className="booked">
+        <div role="status">
+          <p className="eb" style={{ margin: 0 }}>One more step</p>
+          <h1 style={{ marginTop: 12 }}>Now <em>{due.h}</em></h1>
+          <p>{due.line} On the next page, choose <b>{due.plan}</b> under Plan Type.</p>
+          <div className="acts">
+            <a className="pill" href={CHECKOUT} target="_blank" rel="noopener">{due.go}</a>
+            <a className="txt" href={primaryId}>Then build my Primary iD</a>
+          </div>
+        </div>
+      </div>
+    )
+
   if (view === "booked")
     return (
       <div className="booked">
@@ -101,6 +125,7 @@ export function Booking({ door }: { door?: string }) {
           <h1>{view === "existing" ? "Welcome back" : WAYS.find((w) => w.way === view)?.name}</h1>
           <button type="button" className="txt" onClick={() => go("choose")}>Change</button>
         </div>
+        {view !== "existing" && AFTER_PICKING[view] ? <p className="note">{AFTER_PICKING[view]}</p> : null}
         <div className="frame">
           {!loaded ? (
             <div className="wait">
@@ -111,7 +136,7 @@ export function Booking({ door }: { door?: string }) {
           {src ? <iframe key={src} src={src} title="Pick a time for your visit" allow="payment" onLoad={() => setLoaded(true)} style={{ background: loaded ? "#fff" : "transparent" }} /> : null}
         </div>
         <div className="after">
-          <button type="button" className="txt" onClick={() => { setView("booked"); window.scrollTo({ top: 0 }) }}>I’ve booked. What’s next?</button>
+          <button type="button" className={due ? "pill" : "txt"} onClick={() => { setView("booked"); window.scrollTo({ top: 0 }) }}>{due ? `I’ve booked. ${due.go}` : "I’ve booked. What’s next?"}</button>
           <a className="txt" href={src} target="_blank" rel="noopener">Open the calendar in a new page</a>
           <a className="txt" href={TEL}>No time that works? Call us</a>
         </div>
@@ -150,7 +175,7 @@ export function Booking({ door }: { door?: string }) {
         ))}
       </div>
       <div className="else">
-        {door === "implants" ? <a className="txt" href="/dental-implant/#virtual-consult">Start with a complimentary virtual consult</a> : null}
+        {door === "implants" ? <a className="txt" href="/dental-implant/#virtual-consult">Start with a complimentary call</a> : null}
         <a className="txt" href="/emergency-dentist/">Something hurts</a>
         <button type="button" className="txt" onClick={() => go("existing")}>I’m already a patient</button>
       </div>

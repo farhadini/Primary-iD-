@@ -76,8 +76,8 @@ export default function PrivacyPolicyPage() {
 
         <H2>Text messaging (SMS)</H2>
         <p>
-          With your consent, we send text messages to the mobile number you provide for purposes such as appointment
-          reminders and confirmations, intake and form links, and other care-related communications. Message frequency
+          With your consent, we send text messages to the mobile number you provide for purposes such as replying to
+          your requests, appointment reminders and confirmations, intake and form links, and other care-related communications. Message frequency
           varies. Message and data rates may apply. You can opt out of text messages at any time by replying STOP, and
           you can reply HELP for assistance. Opting out of text messages will not affect your ability to receive care.
         </p>

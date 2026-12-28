@@ -1,7 +1,7 @@
-import { ImplantPage } from "@/components/implant-page"
+import { FullArchPage } from "@/components/full-arch/full-arch-page"
 
-// /dental-implant/ : full arch and implants. The page body is shared with
-// /dental-implant/zirconia/ and lives in components/implant-page.tsx.
+// /dental-implant/ : full arch and implants. The zirconia page has its own body,
+// in components/implant-page.tsx, and the two share the same facts.
 export default function DentalImplantPage() {
-  return <ImplantPage />
+  return <FullArchPage />
 }

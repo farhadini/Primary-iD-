@@ -10,6 +10,8 @@
 
 import type React from "react"
 import { getGoogleRating } from "@/lib/google-rating"
+import { TEAM } from "@/components/team/people"
+import { PEOPLE } from "@/components/collective/people"
 
 const SITE_URL = "https://myprimaryid.com"
 
@@ -117,6 +119,38 @@ export function PhysicianSchema() {
     ],
     description:
       "Dr. Tzur Gabi is a prosthodontist in practice in Brentwood since 2012, looking after the mouth as part of the whole body. Founder of Primary Integrative Dentistry in Los Angeles.",
+  }
+  return <JsonLd data={data} />
+}
+
+// ─── The team (render on /team) ──────────────────────────────────────────────
+export function TeamSchema() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    url: `${SITE_URL}/team/`,
+    name: "Our team",
+    about: { "@id": `${SITE_URL}/#dentist` },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: [
+        ...TEAM.map((p) => ({
+          "@type": "Person",
+          ...(p.name === "Dr. Tzur Gabi" && { "@id": `${SITE_URL}/about#dr-gabi`, url: `${SITE_URL}/about/` }),
+          name: p.name,
+          jobTitle: p.role,
+          worksFor: { "@id": `${SITE_URL}/#dentist` },
+          ...(p.photo && { image: `${SITE_URL}${p.photo}` }),
+        })),
+        ...PEOPLE.map((p) => ({
+          "@type": "Person",
+          name: p.name,
+          jobTitle: p.role,
+          image: `${SITE_URL}${p.photo}`,
+          url: `${SITE_URL}/collective/`,
+        })),
+      ].map((item, i) => ({ "@type": "ListItem", position: i + 1, item })),
+    },
   }
   return <JsonLd data={data} />
 }
