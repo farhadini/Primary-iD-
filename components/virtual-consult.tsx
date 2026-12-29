@@ -171,22 +171,41 @@ const TRACKS: Record<TrackName, Track> = {
         key: "what",
         q: "What would you like from straightening?",
         options: ["A straighter smile, for photos and on camera", "Teeth that moved back after braces", "Getting ready for veneers or crowns", "A bite or wear concern", "Not sure yet"],
+        replies: [
+          "Then we plan for the smile you see in photos.",
+          "That is common. It can often be put right.",
+          "Good order. Straight teeth often need less work after.",
+          "Then Dr. Gabi looks at how your teeth meet first.",
+          "That is fine. We can work it out together.",
+        ],
       },
       {
         key: "ortho_history",
         q: "Have you had braces or aligners at any point?",
         help: "Teeth that have moved before tend to move again, and that changes the plan.",
         options: ["Never", "As a teenager", "As an adult", "I'm in treatment now"],
+        replies: [
+          "Thank you. Then this is a fresh start.",
+          "Thank you. That helps us plan how to keep them straight.",
+          "Thank you. That helps us plan how to keep them straight.",
+          "Good to know. Keep the plan you have close when we call.",
+        ],
       },
       {
         key: "wear_tolerance",
         q: "Realistically, how much of the day could you wear aligners?",
         help: "There's no wrong answer. It helps Dr. Gabi plan hours you can keep.",
         options: ["All day — that's fine", "Evenings and overnight only", "This is why I've put treatment off", "I'm not sure"],
+        replies: [
+          "Good to know. That gives Dr. Gabi more to work with.",
+          "Good to know. We will tell you honestly if that is enough.",
+          "You are not the only one. We will start there.",
+          "That is fine. We can talk through your day.",
+        ],
       },
     ],
-    submit: "Call me about aligners",
-    note: `Your ${ROLE} will call you to talk it through.`,
+    submit: "Ask for my call",
+    note: "The call is complimentary, and there is no obligation.",
     done: "to talk through aligners and find you a time",
     page: "clear-aligners",
     pathway: "aligners",
@@ -228,7 +247,7 @@ export function VirtualConsult({ track = "consult", cta, place }: {
       const c = card.current
       c?.closest("dialog")?.scrollTo(0, 0)
       c?.querySelector<HTMLElement>(`[data-vc-step="${n}"] h3`)?.focus({ preventScroll: true })
-      if (c && c.getBoundingClientRect().top < 0) c.scrollIntoView({ block: "start" })
+      if (c && c.getBoundingClientRect().top < 64) c.scrollIntoView({ block: "start" })
     })
   }
   const choose = (key: string, value: string) => {
@@ -281,11 +300,11 @@ export function VirtualConsult({ track = "consult", cta, place }: {
     if (sent) countRequest(body)
     setBusy(false)
     // Hand the answers to the full Primary iD, saved the way it saves its own.
-    if (track === "consult") {
+    if (track !== "financing") {
       const ref = assessmentId.current
       try {
         localStorage.setItem(`pid:v1:${ref}`, JSON.stringify({
-          at: "goals", name: firstName, demo: { phone: mobile }, newRet: "new", door: T.pathway, reason: "fix",
+          at: track === "aligners" ? "smile" : "goals", name: firstName, demo: { phone: mobile }, newRet: "new", door: T.pathway, reason: "fix",
           visit: T.visit, inPain, pf: answers, pfTrack: T.pfTrack, pathfinder: true,
           smsConsent: body.smsConsent, leadFired: true, requestedAt: at,
         }))
@@ -401,7 +420,8 @@ export function VirtualConsult({ track = "consult", cta, place }: {
         .vc-bar { display: flex; flex: 1; gap: 5px; max-width: 160px; }
         .vc-bar i { flex: 1; height: 5px; border-radius: 999px; background: ${LINE}; transition: background 0.4s; }
         .vc-bar i[data-on="true"] { background: ${BLUE}; }
-        .vc-said { font-family: ${SANS}; font-size: 15px; font-weight: 500; line-height: 1.5; color: #1378A8; margin: 0 0 8px; }
+        .vc { scroll-margin-top: 84px; }
+        .vc .vc-said { font-family: ${SANS}; font-size: 15px; font-weight: 500; line-height: 1.5; color: #1378A8 !important; margin: 0 0 8px !important; }
         .vc-opt { transition: border-color 0.2s, transform 0.2s; }
         .vc-opt img { display: block; object-fit: cover; }
         [data-look="rows"] .vc-opt { display: flex !important; align-items: center; gap: 16px; padding: 8px 16px 8px 8px !important; }

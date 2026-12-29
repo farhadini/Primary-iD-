@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { REASONS, STEPS, type Reason, type Step } from "./story"
 
 /** A muted clip that loads and plays only while it is on screen. The poster stays for anyone who asks for less motion. */
@@ -94,16 +94,15 @@ function Thread({ step, r }: { step: Step; r: Reason }) {
   return null
 }
 
+export type RunStep = { key: string; short: string; title: string; line: string; media: ReactNode; more?: ReactNode }
+
 /**
- * Laptop: the picture stays put while the six steps scroll past it, with a spine.
+ * Laptop: the picture stays put while the steps scroll past it, with a spine.
  * Phone: one swipe card per step, the next one peeking, one set of dots.
- * Picking another reason changes the example all the way through; nothing has to be tapped.
  */
-export function Visit() {
-  const [k, setK] = useState(REASONS[0].key)
+export function Run({ steps, label }: { steps: RunStep[]; label: string }) {
   const [at, setAt] = useState(0)
   const list = useRef<HTMLOListElement>(null)
-  const r = REASONS.find((x) => x.key === k)!
 
   useEffect(() => {
     const ol = list.current
@@ -135,6 +134,44 @@ export function Visit() {
   }
 
   return (
+    <div className="run">
+      <div className="stg" aria-hidden="true">
+        <div>
+          {steps.map((s, i) => <div key={s.key} className={i === at ? "on" : ""}>{s.media}</div>)}
+        </div>
+      </div>
+      <ol ref={list} tabIndex={0} aria-label={label}>
+        {steps.map((s, i) => (
+          <li key={s.key} className={i === at ? "on" : ""}>
+            <div className="med">{s.media}</div>
+            <div className="wds">
+              <small>{i + 1}. {s.short}</small>
+              <h3>{s.title}</h3>
+              <p>{s.line}</p>
+              {s.more}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <nav className="spn" aria-label="Steps">
+        {steps.map((s, i) => (
+          <button key={s.key} type="button" aria-current={i === at ? "step" : undefined} aria-label={`${i + 1}. ${s.short}`} onClick={() => go(i)}><i /><span>{s.short}</span></button>
+        ))}
+      </nav>
+    </div>
+  )
+}
+
+/** Who looks after you at this step. */
+export function Who({ name, photo, does, of }: { name: string; photo: string; does: string; of?: string }) {
+  return <p className={of ? `wh ${of}` : "wh"}><img src={photo} alt="" loading="lazy" /><span><b>{name}</b> {does}</span></p>
+}
+
+/** Picking another reason changes the example all the way through; nothing has to be tapped. */
+export function Visit() {
+  const [k, setK] = useState(REASONS[0].key)
+  const r = REASONS.find((x) => x.key === k)!
+  return (
     <section className="sec vst" id="visit" aria-labelledby="visit-h">
       <div className="hd">
         <h2 id="visit-h">Your visit, <em>step by step</em></h2>
@@ -145,33 +182,17 @@ export function Visit() {
           ))}
         </div>
       </div>
-      <div className="run">
-        <div className="stg" aria-hidden="true">
-          <div>
-            {STEPS.map((s, i) => <div key={s.key} className={i === at ? "on" : ""}><Media step={s} r={r} /></div>)}
-          </div>
-        </div>
-        <ol ref={list} tabIndex={0} aria-label="The six steps of your visit">
-          {STEPS.map((s, i) => (
-            <li key={s.key} className={i === at ? "on" : ""}>
-              <div className="med"><Media step={s} r={r} /></div>
-              <div className="wds">
-                <small>{i + 1}. {s.short}</small>
-                <h3>{s.title}</h3>
-                <p>{s.line}</p>
-                <Thread step={s} r={r} />
-                {s.tag ? <p className="tag">{s.tag}</p> : null}
-                {s.who ? <p className={`wh ${s.key}`}><img src={s.who.photo} alt="" loading="lazy" /><span><b>{s.who.name}</b> {s.who.does}</span></p> : null}
-              </div>
-            </li>
-          ))}
-        </ol>
-        <nav className="spn" aria-label="Steps">
-          {STEPS.map((s, i) => (
-            <button key={s.key} type="button" aria-current={i === at ? "step" : undefined} aria-label={`${i + 1}. ${s.short}`} onClick={() => go(i)}><i /><span>{s.short}</span></button>
-          ))}
-        </nav>
-      </div>
+      <Run label="The six steps of your visit" steps={STEPS.map((s) => ({
+        ...s,
+        media: <Media step={s} r={r} />,
+        more: (
+          <>
+            <Thread step={s} r={r} />
+            {s.tag ? <p className="tag">{s.tag}</p> : null}
+            {s.who ? <Who {...s.who} of={s.key} /> : null}
+          </>
+        ),
+      }))} />
     </section>
   )
 }
