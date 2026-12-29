@@ -74,7 +74,7 @@ export default function SecondOpinionPage() {
 
       {/* HERO */}
       <section style={{ background: "linear-gradient(135deg,#FEFCF9 0%,#E6F3FA 100%)", color: PALETTE.navy, padding: "clamp(56px, 9vw, 120px) 24px clamp(48px, 8vw, 96px)" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto" }}>
           <div className="hero-grid r-grid1 r-gap" style={{ display: "grid", gridTemplateColumns: "1fr 280px", gap: 56, alignItems: "center" }}>
             <div>
               <div style={{
@@ -146,7 +146,7 @@ export default function SecondOpinionPage() {
 
       {/* WHAT WE LOOK AT */}
       <section style={{ background: PALETTE.cream, padding: "96px 28px", borderTop: `1px solid ${PALETTE.border}` }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto" }}>
           <div style={{ maxWidth: 720, marginBottom: 56 }}>
             <div style={{ fontFamily: SANS, fontSize: 12, color: PALETTE.blueText, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
               What we look at
@@ -220,7 +220,7 @@ export default function SecondOpinionPage() {
 
       {/* HOW IT WORKS */}
       <section style={{ background: PALETTE.warmWhite, padding: "96px 28px", borderTop: `1px solid ${PALETTE.border}` }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto" }}>
           <div style={{ maxWidth: 720, marginBottom: 56 }}>
             <div style={{ fontFamily: SANS, fontSize: 12, color: PALETTE.blueText, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
               How it works
@@ -292,7 +292,7 @@ export default function SecondOpinionPage() {
 
       {/* WHO THIS IS FOR */}
       <section style={{ background: PALETTE.warmWhite, padding: "96px 28px", borderTop: `1px solid ${PALETTE.border}` }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto" }}>
           <div style={{ maxWidth: 720, marginBottom: 48 }}>
             <div style={{ fontFamily: SANS, fontSize: 12, color: PALETTE.blueText, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
               Who this is for

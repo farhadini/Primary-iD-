@@ -351,7 +351,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
 
       {/* HERO: light, two columns, as on /membership/ */}
       <section className="imp-hero" style={{ padding: "64px 28px 96px" }}>
-        <div className="hero-grid" style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 56, alignItems: "center" }}>
+        <div className="hero-grid" style={{ maxWidth: 1180, margin: "0 auto", display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 56, alignItems: "center" }}>
           <div>
             <p style={{ display: "inline-flex", alignItems: "center", gap: 10, fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: T.blue, background: "rgba(36,167,224,0.10)", border: "1px solid rgba(36,167,224,0.28)", borderRadius: R.pill, padding: "8px 14px", margin: 0 }}>
               <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: R.pill, background: T.blue, flexShrink: 0 }} />
@@ -396,7 +396,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       {/* WHY IMPLANTS: what a fixed full arch changes. Answers "why this, and not
           another patch or a denture" before any proof or process. */}
       <section id="why-implants" className="imp-sec">
-        <div className="why-grid" style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "0.85fr 1.15fr", gap: 72, alignItems: "start" }}>
+        <div className="why-grid" style={{ maxWidth: 1180, margin: "0 auto", display: "grid", gridTemplateColumns: "0.85fr 1.15fr", gap: 72, alignItems: "start" }}>
           <div className="why-head">
             <p className="eb" style={eyebrow}>Why implants</p>
             <h2 style={h2}>
@@ -490,7 +490,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       {/* DR. GABI: who does the work. His note and his credentials in one place,
           after the stories: they are the promise, he is the reason to believe. */}
       <section id="dr-gabi" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
-        <div className="doc-grid" style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }}>
+        <div className="doc-grid" style={{ maxWidth: 1180, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }}>
           <figure style={{ margin: 0 }}>
             <YouTubeFacade id={MEET_DOCTOR_VIDEO.id} title={MEET_DOCTOR_VIDEO.title} poster={MEET_DOCTOR_VIDEO.poster} />
             <figcaption style={{ fontFamily: SANS, fontSize: 12.5, lineHeight: 1.55, color: T.muted, marginTop: 14 }}>
@@ -512,7 +512,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
           </div>
         </div>
 
-        <div className="doc-facts" style={{ maxWidth: 1100, margin: "64px auto 0", display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 32 }}>
+        <div className="doc-facts" style={{ maxWidth: 1180, margin: "64px auto 0", display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 32 }}>
           {DOCTOR_FACTS.map((f, i) => (
             <div key={i} style={{ borderTop: `1px solid ${T.navy}`, paddingTop: 18 }}>
               <div style={{ ...h3, fontSize: 23, lineHeight: 1.18, marginBottom: 10 }}>{f.head}</div>
@@ -521,7 +521,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
           ))}
         </div>
 
-        <figure className="doc-note" style={{ ...card, borderRadius: R.panel, maxWidth: 1100, margin: "56px auto 0", padding: "36px 40px", display: "grid", gridTemplateColumns: "88px 1fr", gap: 32, alignItems: "start" }}>
+        <figure className="doc-note" style={{ ...card, borderRadius: R.panel, maxWidth: 1180, margin: "56px auto 0", padding: "36px 40px", display: "grid", gridTemplateColumns: "88px 1fr", gap: 32, alignItems: "start" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/image.png"
@@ -547,7 +547,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
 
       {/* FOUR OPTIONS */}
       <section id="options" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
-        <div className="opt-wrap" style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <div className="opt-wrap" style={{ maxWidth: 1180, margin: "0 auto" }}>
           <ImplantIllustrationStyles />
           <div className="options-head" style={{ display: "grid", gridTemplateColumns: "1fr 440px", gap: 56, alignItems: "center", marginBottom: 56 }}>
             <div>
@@ -657,7 +657,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
           through one application, and the scholarship and the membership.
           Every button here opens the one consult card on its paying side. */}
       <section id="paying-for-it" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto" }}>
           <div style={{ maxWidth: 720, marginBottom: 56 }}>
             <p className="eb" style={eyebrow}>Cost</p>
             <h2 style={h2}>
@@ -757,7 +757,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
           ways in (about my teeth, about paying for it). Right after
           cost, because that is when people decide. */}
       <section id="virtual-consult" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto" }}>
           <div className="anchor-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1.05fr", gap: 64, alignItems: "center" }}>
             <div>
               <p className="eb" style={eyebrow}>Get started</p>
@@ -781,7 +781,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
 
       {/* AM I A CANDIDATE: the four things Dr. Gabi asks before he plans */}
       <section id="candidate" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto" }}>
           <div className="anchor-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1.15fr", gap: 64, alignItems: "center" }}>
             <div>
               <p className="eb" style={eyebrow}>Is it right for you</p>
@@ -813,7 +813,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
 
       {/* JOURNEY (no durations) */}
       <section id="what-happens" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto" }}>
           <div style={{ maxWidth: 720, marginBottom: 64 }}>
             <p className="eb" style={eyebrow}>What to expect</p>
             <h2 style={h2}>
@@ -843,7 +843,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
 
       {/* COMPARING OFFICES: seven questions to ask anywhere, then the second opinion */}
       <section id="compare" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto" }}>
           <div style={{ maxWidth: 720, marginBottom: 48 }}>
             <p className="eb" style={eyebrow}>Comparing offices</p>
             <h2 style={h2}>
@@ -909,7 +909,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
 
       {/* CLOSE: the one navy band on the page. The campaign first, then the one action. */}
       <section id="things-we-miss" className="imp-sec" style={{ background: T.navy, color: "#FFFFFF" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto" }}>
           <h2 style={{ fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(255,255,255,0.78)", margin: "0 0 44px" }}>
             The Things We Miss<span style={{ fontSize: "0.7em", verticalAlign: "top", letterSpacing: 0 }}>™</span>
           </h2>

@@ -184,7 +184,7 @@ const CSS = `
 .il { --navy:#0E2240; --blue:#24A7E0; --cream:#FAF8F5; --body:#4A4A5A; --line:rgba(14,34,64,.12);
   font-family: var(--font-montserrat), Montserrat, "Helvetica Neue", Arial, sans-serif; color: var(--navy); }
 .il * { box-sizing: border-box; }
-.il-wrap { max-width: 1200px; margin: 0 auto; padding: 0 max(20px, 4vw); }
+.il-wrap { max-width: calc(1180px + 2 * max(20px, 4vw)); box-sizing: border-box; margin: 0 auto; padding: 0 max(20px, 4vw); }
 .il-night { background: var(--navy); color: #fff; padding: clamp(56px, 8vw, 112px) 0 clamp(64px, 8vw, 104px); }
 .il-day { background: var(--cream); padding: clamp(72px, 10vw, 140px) 0; }
 .il-eyebrow { margin: 0 0 20px; font: 500 12px/1.5 var(--font-lab-mono), "JetBrains Mono", ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }

@@ -104,7 +104,7 @@ export function SmileCases({ quickToBringBack, doorHref }: { quickToBringBack: b
         <p style={{ margin: 0, fontFamily: SERIF, fontSize: 18, lineHeight: 1.55, color: "#0E2240" }}>{c.text}</p>
         <a
           href={`${doorHref}?smile=${c.key}`}
-          style={{ alignSelf: "flex-start", fontFamily: SANS, fontSize: 14, fontWeight: 600, color: "#1F86B5", textDecoration: "none", minHeight: 44, display: "inline-flex", alignItems: "center" }}
+          style={{ alignSelf: "flex-start", fontFamily: SANS, fontSize: 14, fontWeight: 600, color: "#1273A0", textDecoration: "none", minHeight: 44, display: "inline-flex", alignItems: "center" }}
         >
           Start your Primary iD with this &rarr;
         </a>

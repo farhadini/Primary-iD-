@@ -62,7 +62,7 @@ export function SiteFooter() {
           .site-footer .footer-cols > :last-child a { break-inside: avoid; }
         }
       `}</style>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+      <div style={{ maxWidth: 1180, margin: "0 auto" }}>
         <div className="footer-cols" style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: 48, marginBottom: 48, paddingBottom: 44, borderBottom: "1px solid rgba(255,255,255,0.12)" }}>
           {/* Brand */}
           <div>

@@ -106,7 +106,7 @@ export function SiteNav({ callOnPhone = false }: {
         borderBottom: `1px solid ${B.border}`,
         padding: "0 20px",
       }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", height: 64 }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", height: 64 }}>
           {/* Logo wordmark */}
           <a href="/" style={{ display: "inline-flex", alignItems: "center" }} aria-label="Primary home">
             <img src="/images/primary-brand-logo.png" alt="Primary" style={{ height: 56, width: "auto" }} />

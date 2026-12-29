@@ -201,7 +201,7 @@ export function AlignerComparison({ review = false, prices = false }: { review?:
 }
 
 const CSS = `
-.cmp{--navy:#0E2240;--blue:#24A7E0;--blue-soft:#5BC0EC;--warm:#FEFCF9;--ink-soft:#3a4a66;--muted:#7A8695;
+.cmp{--navy:#0E2240;--blue:#24A7E0;--blue-soft:#5BC0EC;--warm:#FEFCF9;--ink-soft:#3a4a66;--muted:#5D6A7C;
   --line:rgba(14,34,64,.12);--line-soft:rgba(14,34,64,.06);font-family:var(--sans);margin-top:8px}
 .cmp .top{display:flex;justify-content:flex-end;margin-top:6px}
 .cmp .allbtn{font-family:var(--sans);font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--warm);color:var(--ink-soft);
@@ -214,7 +214,7 @@ const CSS = `
 .cmp .r.hd .c{border-top:none;padding:24px 20px 20px;background:transparent}
 .cmp .r.hd .c.us{background:rgba(36,167,224,.1);border-top:3px solid var(--blue);padding-top:21px}
 .cmp .cn{font-size:clamp(16px,1.5vw,20px);font-weight:700;color:var(--navy);letter-spacing:-.018em;line-height:1.18}
-.cmp .cn .by{display:block;font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);margin-top:6px}
+.cmp .cn .by{display:block;font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#1273A0;margin-top:6px}
 .cmp .cm{font-size:clamp(14px,1.2vw,16px);font-weight:600;color:var(--muted);letter-spacing:-.01em;line-height:1.25}
 .cmp .r.sum{cursor:pointer}
 .cmp .r.sum:hover .c{background:rgba(14,34,64,.022)}
@@ -222,14 +222,14 @@ const CSS = `
 .cmp .r.sum:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .cmp .lab{font-size:14.5px;font-weight:600;color:var(--navy);line-height:1.32;letter-spacing:-.006em;display:flex;align-items:baseline;gap:9px}
 .cmp .chev{font-family:var(--mono,ui-monospace),monospace;font-size:11px;color:var(--muted);flex:none;transition:transform .18s ease}
-.cmp .go{font-size:11px;font-weight:600;color:var(--blue);margin-top:6px;margin-left:20px;opacity:0;transition:opacity .16s}
+.cmp .go{font-size:11px;font-weight:600;color:#1273A0;margin-top:6px;margin-left:20px;opacity:0;transition:opacity .16s}
 .cmp .r.sum:hover .go,.cmp .r.sum:focus-visible .go{opacity:1}
 .cmp .r.open .go{opacity:1;color:var(--muted)}
 .cmp .r.open .go::after{content:" \\2014 close"}
 .cmp .r.open .chev{transform:rotate(90deg)}
 .cmp .v{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
 .cmp .v .t{font-size:14px;font-weight:600;color:var(--navy);line-height:1.4;letter-spacing:-.004em}
-.cmp .v .t b{color:var(--blue);font-weight:600}
+.cmp .v .t b{color:#1273A0;font-weight:600}
 .cmp .v.them .t{font-size:13.2px;font-weight:400;color:var(--muted);line-height:1.42}
 .cmp .ic{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;margin-top:1px;flex:none;font-size:10.5px;font-weight:700;line-height:1}
 .cmp .ic.yes{background:var(--navy);color:#fff}
@@ -273,7 +273,7 @@ const CSS = `
   .cmp .c{padding:12px 17px;border-top:none}
   .cmp .c.us{border-left:3px solid var(--blue);border-right:none}
   .cmp .c.lb{border-top:1px solid var(--line);padding-top:15px}
-  .cmp .c.us::before{content:'Primary iD';display:block;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+  .cmp .c.us::before{content:'Primary iD';display:block;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1273A0;margin-bottom:6px}
   .cmp .c.them::before{content:'The usual way';display:block;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   .cmp .r.fee .c.them::before{color:rgba(255,255,255,.5)}
   .cmp .drwin .dus{border-left:3px solid var(--blue);border-right:none}

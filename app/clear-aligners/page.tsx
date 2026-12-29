@@ -1,4 +1,8 @@
-import Link from "next/link"
+import { SiteNav } from "@/components/site-nav"
+import { SiteFooter } from "@/components/site-footer"
+import { GoogleProof } from "@/components/google-rating"
+import { Swipe } from "@/components/full-arch/swipe"
+import "@/components/landing/landing.css"
 import { getGoogleRating } from "@/lib/google-rating"
 import { BreadcrumbSchema, ServiceSchema, FAQPageSchema } from "@/components/schema"
 import MobileStickyCTA from "@/components/mobile-sticky-cta"
@@ -15,13 +19,16 @@ import { ALIGNER_PAGE, FILMS, filmOn, GOOGLE, PHONE, IS_REVIEW } from "@/lib/ali
 // page.md" (final draft, 20 Oct 2026) and the canvas "Clear aligner landing
 // page" (version 9). The spec wins where they differ.
 //
-// A landing page, so no site navigation: logo, phone and one button.
+// It has the site's menu and footer like every other page. Someone who comes
+// from an ad gets logo, phone and one button instead: SiteNav does that itself.
 // Section anchors match the search ad groups: #smile, #life, #finish, #years.
 // Blocked slots, film switches and the go-live switch are in
 // lib/aligner-page.ts. Copy rules: no em dashes, Dr. Gabi is a prosthodontist
 // (never an orthodontist), no wear number unless it is OrthoFX's own wording.
 // ─────────────────────────────────────────────────────────────────────────
 
+
+const ASK = "See if aligners are right for you"
 
 // The three written reviews already published on the home page
 // (components/testimonials.tsx), quoted as written.
@@ -55,6 +62,8 @@ export default async function ClearAlignersPage() {
   const quick = ALIGNER_PAGE.showQuickToBringBack
   const faq = faqItems()
   return (
+    <>
+      <SiteNav />
     <main className="al">
       <style>{CSS}</style>
       <BreadcrumbSchema items={[{ name: "Home", url: "https://myprimaryid.com/" }, { name: "Clear aligners", url: "https://myprimaryid.com/clear-aligners/" }]} />
@@ -65,49 +74,27 @@ export default async function ClearAlignersPage() {
       />
       <FAQPageSchema questions={faq.map((f) => ({ question: f.q, answer: f.a }))} />
 
-      {/* ── Header: logo, phone, one button ── */}
-      <header className="al-header">
-        <div className="al-header-in">
-          <Link href="/" className="al-logo" aria-label="Primary Integrative Dentistry, home">
-            <svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true"><circle cx="4" cy="5" r="3" fill="#24A7E0" /><circle cx="13" cy="9" r="3" fill="#24A7E0" /><circle cx="22" cy="5" r="3" fill="#24A7E0" /></svg>
-            <span>Primary</span>
-          </Link>
-          <div className="al-header-actions">
-            <a href={PHONE.href} className="al-header-phone">{PHONE.display}</a>
-            <a href={ask} className="al-btn-sm">See if aligners suit you</a>
-          </div>
-        </div>
-      </header>
-
-      {/* ── 1. Hero ── */}
-      <section id="top" className="al-hero">
-        <div className="al-wrap al-two al-two-wide">
-          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-            <span className="al-chip">Clear aligners &middot; Brentwood</span>
-            <h1 className="al-h1">A smile you&rsquo;ll <em>want to show.</em></h1>
-            <p className="al-lead-serif">Photos you don&rsquo;t retake. Laughing on camera. Your own teeth, straighter.</p>
-            <p style={{ margin: 0, maxWidth: "34em" }}>Clear aligners planned by Dr. Tzur Gabi, a prosthodontist who designs the whole smile, then looks after it at your visits for years.</p>
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12, marginTop: 4 }}>
-              <a href={ask} className="al-btn">See if aligners are right for you</a>
-              <a href={PHONE.href} className="al-btn-ghost">Call {PHONE.display}</a>
-              <span style={{ fontSize: 12.5 }}>Three questions, then a person from our team calls you</span>
-              {filmOn("journey") && (
-                <a href="#how" className="al-watch">
-                  <span aria-hidden="true" className="al-watch-dot"><svg width="10" height="11" viewBox="0 0 20 22"><path d="M4 2l14 9-14 9z" fill="#0E2240" /></svg></span>
-                  Watch the whole journey &middot; {FILMS.journey.length}
-                </a>
-              )}
+      {/* ── 1. Hero: the same opening as the other care pages (landing.css) ── */}
+      <div className="lp" id="top">
+        <section className="top">
+          <div>
+            <div>
+              <p className="eb">Clear aligners in Brentwood</p>
+              <h1>A smile you&rsquo;ll <em>want to show.</em></h1>
+              <p className="lead">Clear aligners planned by Dr. Tzur Gabi, a prosthodontist who designs the whole smile, then looks after it at your visits for years.</p>
+              <div className="acts">
+                <a className="pill" href={ask}>{ASK}</a>
+                <a className="txt" href={PHONE.href}>Call {PHONE.display}</a>
+              </div>
+              <p className="proof"><i aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</i> <GoogleProof /></p>
             </div>
-            <a href={GOOGLE.url} target="_blank" rel="noopener" className="al-rating"><span aria-hidden="true" className="al-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>{google.rating} on Google</span></a>
+            <div className="pic"><img className="ob" src="/home/c-straight.webp" alt="A clear aligner" width={593} height={215} fetchPriority="high" /></div>
           </div>
-          <div style={{ position: "relative" }}>
-            <img src="/images/aligners/hero-smile.jpg" alt="A close-up of a woman with freckles, smiling" width={960} height={1200} className="al-hero-img" />
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {/* ── 2. What straightening changes ── */}
-      <section id="smile" className="al-sec al-line">
+      <section id="smile" className="al-sec">
         <div className="al-wrap" style={{ display: "flex", flexDirection: "column", gap: 56 }}>
           <SmileCases quickToBringBack={quick} doorHref={door} />
           {filmOn("behindTheCamera") && (
@@ -149,7 +136,7 @@ export default async function ClearAlignersPage() {
               <span style={{ position: "absolute", left: 14, bottom: 12, fontSize: 11, color: "rgba(255,255,255,.75)" }}>AirFlex aligner, image courtesy of OrthoFX</span>
             </div>
           </div>
-          <div className="al-cards4">
+          <Swipe className="al-cards4" label="What wearing them is like">
             {[
               { h: "Clear", p: "Hard to spot across a table or on a call. Small attachments on some teeth can show up close." },
               { h: "Out to eat", p: "Take them out to eat and to drink anything but water, then back in." },
@@ -162,7 +149,7 @@ export default async function ClearAlignersPage() {
                 {c.note && <p style={{ margin: 0, fontSize: 11, color: "rgba(255,255,255,.62)" }}>{c.note}</p>}
               </div>
             ))}
-          </div>
+          </Swipe>
           {filmOn("twice") && (
             <div className="al-two al-film-row al-film-row-navy">
               <AlignerFilm film={FILMS.twice} dark />
@@ -183,7 +170,7 @@ export default async function ClearAlignersPage() {
             <div className="al-eyebrow">From our patients</div>
             <h2 className="al-h2">What patients say <em>about Dr. Gabi.</em></h2>
           </div>
-          <div className="al-cards3">
+          <Swipe className="al-cards3" label="Google reviews">
             {REVIEWS.map((r) => (
               <figure key={r.name} className="al-review">
                 <span aria-hidden="true" className="al-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
@@ -191,7 +178,7 @@ export default async function ClearAlignersPage() {
                 <figcaption style={{ fontSize: 13, fontWeight: 600 }}>{r.name}, Google review</figcaption>
               </figure>
             ))}
-          </div>
+          </Swipe>
           <div className="al-review-foot">
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}><span aria-hidden="true" className="al-stars" style={{ fontSize: 18 }}>&#9733;&#9733;&#9733;&#9733;&#9733;</span><span style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontSize: 24, color: "#0E2240" }}>{google.rating} on Google</span></div>
             <a href={GOOGLE.url} target="_blank" rel="noopener" className="al-link">Read the reviews on Google</a>
@@ -207,7 +194,7 @@ export default async function ClearAlignersPage() {
             <h2 className="al-h2">Straighten. Brighten. <em>Then decide.</em></h2>
             <p style={{ margin: 0 }}>An aligner company sells trays. A prosthodontist plans the finished smile: where your teeth sit, the shade, and what, if anything, comes after. In the right order, you often need less.</p>
           </div>
-          <div className="al-cards3">
+          <Swipe className="al-cards3" label="The order we work in">
             {[
               { n: "01", h: "Straighten", p: "Aligners move your teeth into the positions Dr. Gabi has planned." },
               { n: "02", h: "Brighten", p: "Whitening once your teeth are straight, so the shade comes out even." },
@@ -219,7 +206,7 @@ export default async function ClearAlignersPage() {
                 <p style={{ margin: 0, fontSize: 15 }}>{s.p}</p>
               </div>
             ))}
-          </div>
+          </Swipe>
           {ALIGNER_PAGE.showPreview3d && (
             <div className="al-panel-navy">
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -246,7 +233,7 @@ export default async function ClearAlignersPage() {
             <YouTubeFacade id="6-PaAY5zcsI" title="Meet Dr. Gabi" poster="/images/stories/gabi-with-patient.jpg" />
             <figcaption style={{ fontSize: 12.5, lineHeight: 1.55, color: "#66707F", marginTop: 12 }}>Press play to meet Dr. Gabi.</figcaption>
           </figure>
-          <div className="al-cards4">
+          <Swipe className="al-cards4" label="How Dr. Gabi works">
             {[
               { h: "Prosthodontist", p: "Three or more years of training after dental school, focused on restoring and replacing teeth." },
               { h: "Plans the finish", p: "Position, shade and any later work planned together, so they fit." },
@@ -258,7 +245,7 @@ export default async function ClearAlignersPage() {
                 <p style={{ margin: 0, fontSize: 14 }}>{d.p}</p>
               </div>
             ))}
-          </div>
+          </Swipe>
           <div className="al-letter">
             <img src="/images/dr-gabi-avatar.jpg" alt="Dr. Tzur Gabi" width={64} height={64} className="al-initials" style={{ objectFit: "cover" }} />
             <div style={{ flex: "1 1 320px", display: "flex", flexDirection: "column", gap: 12 }}>
@@ -286,20 +273,20 @@ export default async function ClearAlignersPage() {
               </figcaption>
             </figure>
           )}
-          <ol className="al-steps">
+          <Swipe className="al-steps" label="The four steps">
             {[
               { h: "Your first visit", p: "A 3D scan, X-rays, your gums and your bite. Primary evaluates your bite, gums, oral health and relevant sleep or airway history before recommending treatment." },
               { h: "Your plan" + (ALIGNER_PAGE.showPreview3d ? " and preview" : ""), p: "Which aligner, how many hours a day, roughly how long" + (ALIGNER_PAGE.showPreview3d ? ", your fee in writing, and a 3D preview of the finish." : ", and your fee in writing.") },
               { h: "Your aligners", p: "Check-ins every six to eight weeks, monitoring in between, and refinements if your teeth need them." },
               { h: "Your finish", p: "A final scan in your Primary iD record, your first retainers, and whitening if you’d like it." },
             ].map((s, i) => (
-              <li key={s.h} className="al-step">
+              <div key={s.h} className="al-step">
                 <span style={{ fontSize: 12 }}>Step {i + 1}</span>
                 <h3 className="al-card-h al-card-h-dark" style={{ fontSize: 22 }}>{s.h}</h3>
                 <p style={{ margin: 0, fontSize: 14.5 }}>{s.p}</p>
-              </li>
+              </div>
             ))}
-          </ol>
+          </Swipe>
         </div>
       </section>
 
@@ -397,53 +384,27 @@ export default async function ClearAlignersPage() {
         </div>
       </section>
 
-      <footer className="al-footer">
-        <div className="al-wrap al-footer-in">
-          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <span style={{ fontWeight: 700, fontSize: 16, color: "#0E2240" }}>Primary Integrative Dentistry</span>
-            <span>11980 San Vicente Blvd, Suite 902, Los Angeles, CA 90049</span>
-            <a href={PHONE.href} style={{ color: "#0E2240" }}>{PHONE.display}</a>
-            <span style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", marginTop: 6 }}>
-              {[["Teeth whitening", "/teeth-whitening/"], ["Cosmetic dentistry", "/cosmetic-dentistry/"], ["Membership", "/membership/"], ["Your first visit", "/new-patient/"]].map(([t, h]) => <a key={h} href={h} style={{ color: "#0E2240" }}>{t}</a>)}
-            </span>
-          </div>
-          <p style={{ margin: 0, fontSize: 12, lineHeight: 1.6 }}>The Primary iD is a risk-and-opportunity assessment. It is directional, not a diagnosis. AirFlex and HyperElastic are trademarks of OrthoFX. People shown are models unless named as patients.</p>
-        </div>
-      </footer>
-
-      <MobileStickyCTA bookHref={ask} bookLabel="See if aligners suit you" />
+      <p className="al-fine">The Primary iD is a risk-and-opportunity assessment. It is directional, not a diagnosis. AirFlex and HyperElastic are trademarks of OrthoFX. People shown are models unless named as patients.</p>
+      <MobileStickyCTA bookHref={ask} bookLabel={ASK} hideOver="#ask" />
     </main>
+      <SiteFooter />
+    </>
   )
 }
 
 const CSS = `
-.al{--sans:var(--font-montserrat),'Montserrat','Helvetica Neue',Arial,sans-serif;--serif:Georgia,Gelasio,'Times New Roman',serif;
-  font-family:var(--sans);color:#3a4a66;background:#FAF8F5;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;}
+.al{overflow-x:clip;--sans:var(--font-montserrat),'Montserrat','Helvetica Neue',Arial,sans-serif;--serif:Georgia,Gelasio,'Times New Roman',serif;
+  font-family:var(--sans);color:#3a4a66;background:#FEFCF9;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;}
 .al *{box-sizing:border-box;}
-.al-wrap{max-width:1120px;margin:0 auto;width:100%;}
-.al-sec{padding:96px 24px;}
+.al-wrap{max-width:1180px;margin:0 auto;width:100%;}
+.al-sec{padding:80px 24px;scroll-margin-top:64px;}
 .al-line{border-top:1px solid rgba(14,34,64,.08);}
 .al-navy{background:#0E2240;}
-.al-wash{background:linear-gradient(180deg,#F2F6FA 0%,#FAF8F5 100%);}
+.al-wash{background:linear-gradient(180deg,#F2F6FA 0%,#FEFCF9 100%);}
 .al-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;align-items:center;}
 .al-two-wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));}
 .al-two-start{align-items:start;gap:48px;}
-.al-header{position:sticky;top:0;z-index:20;background:rgba(250,248,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(14,34,64,.10);}
-.al-header-in{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;}
-.al-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#0E2240;font-weight:700;font-size:21px;letter-spacing:-.02em;}
-.al-header-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;}
-.al-header-phone{font-size:14px;font-weight:500;color:#0E2240;text-decoration:none;}
-.al-btn-sm{font-size:14px;font-weight:600;color:#FFFFFF;background:#0E2240;border-radius:8px;padding:11px 18px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;}
-.al-hero{padding:64px 24px 80px;background:linear-gradient(180deg,#F2F6FA 0%,#FAF8F5 100%);}
-.al-chip{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#0E2240;background:rgba(36,167,224,.10);border:1px solid rgba(36,167,224,.35);border-radius:999px;padding:6px 12px;}
-.al-h1{margin:0;font-family:var(--sans);font-weight:600;letter-spacing:-.025em;font-size:clamp(42px,5.6vw,64px);line-height:1.12;color:#0E2240;}
-.al-h1 em,.al-h2 em,.al-h3 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em;color:#1273A0;}
-.al-lead-serif{margin:0;font-family:var(--serif);font-size:20px;line-height:1.5;color:#0E2240;}
-.al-btn{font-size:15px;font-weight:600;color:#FFFFFF;background:#0E2240;border-radius:999px;padding:16px 28px;text-decoration:none;min-height:52px;display:inline-flex;align-items:center;}
-.al-btn-ghost{font-size:14px;font-weight:600;color:#0E2240;border:1px solid rgba(14,34,64,.22);border-radius:999px;padding:11px 20px;text-decoration:none;background:#FFFFFF;}
-.al-watch{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:13.5px;font-weight:600;color:#0E2240;text-decoration:none;}
-.al-watch-dot{width:30px;height:30px;border-radius:50%;border:1px solid rgba(14,34,64,.25);background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;padding-left:2px;}
-.al-rating{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#0E2240;text-decoration:none;}
+.al-h2 em,.al-h3 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em;color:#1273A0;}
 .al-stars{color:#D4B584;letter-spacing:2px;}
 .al-float{isolation:isolate;}
 .al-float-in{position:relative;z-index:1;transform-origin:50% 55%;animation:al-drift 9s ease-in-out infinite;}
@@ -458,13 +419,12 @@ const CSS = `
 @keyframes al-sheen{0%{transform:translateX(-60%)}45%,100%{transform:translateX(60%)}}
 .al-float>span:last-child{z-index:3;}
 @media(prefers-reduced-motion:reduce){.al-float-in,.al-float-glow,.al-float-sheen{animation:none}.al-float-sheen{display:none}}
-.al-hero-img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px;box-shadow:0 24px 60px rgba(14,34,64,.16);}
-.al-model-tag{position:absolute;left:14px;bottom:14px;font-size:12px;font-weight:600;letter-spacing:.06em;color:#0E2240;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 10px;}
 .al-eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1273A0;display:flex;align-items:center;gap:10px;}
 .al-eyebrow::before{content:"";width:26px;height:1px;background:currentColor;display:inline-block;}
 .al-on-navy{color:#5BC0EC;}
 .al-eyebrow-plain{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1273A0;}
-.al-h2{margin:0;font-family:var(--sans);font-weight:600;letter-spacing:-.025em;font-size:clamp(32px,4vw,48px);line-height:1.1;color:#0E2240;}
+.al-h2{margin:0;font-family:var(--sans);font-weight:600;letter-spacing:-.025em;font-size:clamp(32px,4vw,48px);line-height:1.14;color:#0E2240;text-wrap:balance;}
+.al-h2 em{display:block;}
 .al-h2-light{color:#FFFFFF;}
 .al-h2-light em,.al-h3-light em{color:#5BC0EC;}
 .al-h3{margin:0;font-family:var(--sans);font-weight:600;letter-spacing:-.025em;font-size:30px;line-height:1.15;color:#0E2240;}
@@ -482,6 +442,16 @@ const CSS = `
 .al-card{background:#FFFFFF;border:1px solid rgba(14,34,64,.10);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px;}
 .al-review{margin:0;background:#FFFFFF;border:1px solid rgba(14,34,64,.10);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px;}
 .al-review-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(14,34,64,.10);padding-top:22px;}
+.al .fa-swipe{min-width:0;}
+.al .fa-track{list-style:none;margin:0;padding:0;}
+.al .fa-track>li{display:flex;min-width:0;}
+.al .fa-track>li>*{flex:1;min-width:0;}
+.al .fa-dots{display:none;justify-content:center;gap:7px;margin-top:18px;}
+.al .fa-dots i{width:7px;height:7px;border-radius:50%;background:rgba(14,34,64,.2);transition:background .2s;}
+.al .fa-dots i[data-on="true"]{background:#0E2240;}
+.al .al-navy .fa-dots i{background:rgba(255,255,255,.28);}
+.al .al-navy .fa-dots i[data-on="true"]{background:#FFFFFF;}
+.al-fine{max-width:1228px;margin:0 auto;padding:20px 24px 32px;font-size:12px;line-height:1.6;color:#5D6A7C;}
 .al-link{font-size:13.5px;font-weight:600;color:#0E2240;text-decoration:underline;text-decoration-color:#24A7E0;text-underline-offset:4px;}
 .al-panel-navy{background:#0E2240;border-radius:24px;padding:28px 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;align-items:center;}
 .al-letter{background:#FFFFFF;border:1px solid rgba(14,34,64,.10);border-radius:24px;padding:28px 32px;display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;}
@@ -493,13 +463,13 @@ const CSS = `
 .al-qbox{background:#FFFFFF;border:1px solid rgba(14,34,64,.10);border-radius:24px;padding:8px 26px;}
 .al-faq{border-bottom:1px solid rgba(14,34,64,.12);padding:18px 4px;}
 .al-faq summary{cursor:pointer;font-weight:600;font-size:17px;color:#0E2240;}
-.al-footer{padding:44px 24px 96px;border-top:1px solid rgba(14,34,64,.10);font-size:13.5px;}
-.al-footer-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;}
 @media (max-width:759px){
-  .al-sec{padding:72px 20px;}
-  .al-hero{padding:40px 20px 64px;}
-  .al-header-phone{display:none;}
-  .al-two{gap:36px;}
+  .al-sec{padding:56px 20px;}
+  .al .fa-track{display:flex;gap:12px;margin:0 -20px;padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;}
+  .al .fa-track::-webkit-scrollbar{display:none;}
+  .al .fa-track>li{flex:0 0 84%;scroll-snap-align:start;}
+  .al .fa-dots{display:flex;}
+      .al-two{gap:36px;}
   .al-panel-navy,.al-letter{padding:24px;}
 }
 `

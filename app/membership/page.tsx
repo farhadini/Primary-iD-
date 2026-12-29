@@ -535,7 +535,7 @@ export default function MembershipPage() {
 const CSS = `.pm{--navy:#0E2240;--navy-deep:#07142A;--blue:#24A7E0;--blue-soft:#5BC0EC;--cream:#FAF8F5;--warm:#FEFCF9;--ink:#121a2b;--ink-soft:#3a4a66;--muted:#5F6B7A;--line:rgba(14,34,64,.12);--line-soft:rgba(14,34,64,.06);--d-oral:#D4B584;--d-sleep:#7B68EE;--d-nutrition:#48C28C;--d-family:#E8985E;--d-longevity:#D97757;--r-chip:8px;--r-card:16px;--r-panel:24px;--r-pill:999px;--blue-text:#1273A0;--display:"LP Montserrat","Helvetica Neue",Arial,sans-serif;--sans:"LP Montserrat","Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif;--mono:var(--font-jetbrains),"JetBrains Mono",ui-monospace,Menlo,monospace;--gx:max(22px,env(safe-area-inset-left,0px));--gxr:max(22px,env(safe-area-inset-right,0px));display:flow-root;color:var(--ink-soft);font-family:var(--sans);font-size:17px;line-height:1.62;background:linear-gradient(165deg,#FCFBF9 0%,#F8F9FC 38%,#EEF3F9 72%,#F6F4F1 100%);background-attachment:fixed;padding-bottom:max(48px,env(safe-area-inset-bottom,0px))}
 .pm,.pm *{box-sizing:border-box}
 .pm [id]{scroll-margin-top:84px}
-.pm .wrap{max-width:1120px; margin:0 auto; padding-left:var(--gx); padding-right:var(--gxr)}
+.pm .wrap{max-width:1224px; margin:0 auto; padding-left:var(--gx); padding-right:var(--gxr)}
 .pm h1,.pm h2,.pm h3,.pm h4{font-family:var(--display); font-weight:400; color:var(--ink); margin:0}
 .pm h1{font-size:clamp(34px,4.7vw,58px); letter-spacing:-.02em; line-height:1.05}
 .pm h2{font-size:clamp(29px,3.6vw,46px); letter-spacing:-.02em; line-height:1.06}

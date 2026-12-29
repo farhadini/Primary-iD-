@@ -114,13 +114,13 @@ export default function BookPage() {
           padding: 80px 48px 96px; position: relative; overflow: hidden;
         }
         .book-page .hero .grid {
-          max-width: 1280px; margin: 0 auto;
+          max-width: 1180px; margin: 0 auto;
           display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
           gap: 72px; align-items: center; position: relative; z-index: 1;
         }
         .book-page .hero h1 {
           font-family: var(--serif); font-weight: 400;
-          font-size: clamp(38px, 5.6vw, 80px); line-height: 1.02; letter-spacing: -0.025em;
+          font-size: clamp(38px, 5vw, 70px); line-height: 1.02; letter-spacing: -0.025em;
           color: var(--navy); margin: 0;
         }
         .book-page .hero h1 em { font-style: italic; color: var(--cyan); }
@@ -213,7 +213,7 @@ export default function BookPage() {
         .book-page .pull em { color: var(--cyan); }
 
         /* ---------- DIMENSIONS ---------- */
-        .book-page .dims { padding: 104px 48px; max-width: 1280px; margin: 0 auto; }
+        .book-page .dims { padding: 104px 48px; max-width: 1276px; margin: 0 auto; }
         .book-page .dims .head { max-width: 720px; margin-bottom: 56px; }
         .book-page .dims .head h2 { margin-top: 22px; }
         .book-page .dims .head .lede { margin-top: 24px; max-width: 560px; }
@@ -264,7 +264,7 @@ export default function BookPage() {
           background: radial-gradient(800px 480px at 92% 8%, rgba(36,167,224,0.14), transparent 60%),
                       radial-gradient(700px 420px at 6% 92%, rgba(123,104,238,0.10), transparent 60%);
         }
-        .book-page .inside .inner { max-width: 1080px; margin: 0 auto; position: relative; z-index: 1; }
+        .book-page .inside .inner { max-width: 1180px; margin: 0 auto; position: relative; z-index: 1; }
         .book-page .inside .eyebrow { color: #1273A0; }
         .book-page .inside h2 { color: var(--navy); margin-top: 22px; max-width: 760px; }
         .book-page .inside h2 em { color: #1273A0; }
@@ -295,7 +295,7 @@ export default function BookPage() {
         }
 
         /* ---------- SHELF ---------- */
-        .book-page .shelf { padding: 104px 48px; max-width: 1080px; margin: 0 auto; }
+        .book-page .shelf { padding: 104px 48px; max-width: 1276px; margin: 0 auto; }
         .book-page .shelf .head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
         .book-page .shelf .head h2 { margin-top: 22px; }
         .book-page .shelf .head .lede { margin-top: 24px; }
@@ -312,7 +312,7 @@ export default function BookPage() {
 
         /* ---------- AUTHOR ---------- */
         .book-page .author { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 96px 48px; }
-        .book-page .author .grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 0.85fr 1fr; gap: 64px; align-items: center; }
+        .book-page .author .grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 0.85fr 1fr; gap: 64px; align-items: center; }
         .book-page .author .portrait {
           aspect-ratio: 4/5; border-radius: 18px; overflow: hidden;
           background: radial-gradient(60% 50% at 50% 35%, rgba(36,167,224,0.18), transparent 60%),
@@ -341,7 +341,7 @@ export default function BookPage() {
         @media (max-width: 820px) { .book-page .author .grid { grid-template-columns: 1fr; gap: 40px; } }
 
         /* ---------- PODCAST ---------- */
-        .book-page .podcast { padding: 96px 48px; max-width: 1080px; margin: 0 auto; }
+        .book-page .podcast { padding: 96px 48px; max-width: 1276px; margin: 0 auto; }
         .book-page .podcast .card {
           background: linear-gradient(135deg,#FEFCF9 0%,#E6F3FA 100%); border: 1px solid rgba(14,34,64,0.12); color: var(--navy);
           border-radius: 22px; padding: 56px 56px; display: grid; grid-template-columns: 1fr auto;
