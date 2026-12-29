@@ -314,45 +314,7 @@ function IdPreview() {
   )
 }
 
-// The card tilts toward the pointer. Nothing
-// moves on its own. Off under reduced motion and on anything without real hover.
-function useCardTilt() {
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const w = ref.current
-    if (!w) return
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    if (!window.matchMedia("(hover: hover)").matches) return
-    let raf = 0, tx = 0, ty = 0
-    const apply = () => {
-      raf = 0
-      w.style.setProperty("--ry", `${(tx * 11).toFixed(2)}deg`)
-      w.style.setProperty("--rx", `${(-ty * 9).toFixed(2)}deg`)
-      w.style.setProperty("--ty", "-10px")
-    }
-    const move = (e: PointerEvent) => {
-      const r = w.getBoundingClientRect()
-      tx = (e.clientX - r.left) / r.width - 0.5
-      ty = (e.clientY - r.top) / r.height - 0.5
-      if (!raf) raf = requestAnimationFrame(apply)
-    }
-    const leave = () => {
-      if (raf) { cancelAnimationFrame(raf); raf = 0 }
-      for (const k of ["--ry", "--rx", "--ty"]) w.style.removeProperty(k)
-    }
-    w.addEventListener("pointermove", move)
-    w.addEventListener("pointerleave", leave)
-    return () => {
-      w.removeEventListener("pointermove", move)
-      w.removeEventListener("pointerleave", leave)
-      if (raf) cancelAnimationFrame(raf)
-    }
-  }, [])
-  return ref
-}
-
 export default function MembershipPage() {
-  const tilt = useCardTilt()
   const film = useRef<HTMLVideoElement>(null)
   const [rolling, setRolling] = useState(false)
   return (
@@ -372,8 +334,8 @@ export default function MembershipPage() {
               <p className="lede">Most people only see a dentist once something already hurts. This is the other version: the bacteria cleared before they settle in, decay found while it is still a millimetre, and the whole picture looked at again every year. <span className="em">Before anything goes wrong, not after.</span></p>
               <div className="pills"><a className="pill solid" href="#join">Join the founding membership</a><a className="pill ghost" href={ID_HREF}>Build your Primary iD</a></div>
             </div>
-            <div className="mwrap" ref={tilt}><aside className="mcard">
-              <div className="mhead"><span className="t">The <em>founding</em> membership</span><span className="loc">Brentwood</span></div>
+            <aside className="mcard">
+              <div className="mhead"><span className="t">The <em>founding</em> membership</span></div>
               <div className="mprice">$499<em> / year</em></div>
               <p className="msub">One plan. Insured or not.</p>
               <div className="mlab">Included every year</div>
@@ -386,14 +348,8 @@ export default function MembershipPage() {
                 <div className="mrow"><span>The longevity consultation</span><b>$195</b></div>
                 <div className="mrow tot"><span>At our regular fees</span><b>$3,119</b></div>
               </div>
-              <div className="mlab">And all year</div>
-              <ul className="mlist">
-                <li>Member pricing on everything, no annual maximum</li>
-                <li>Your Primary iD, re-scored every year and read at every visit</li>
-              </ul>
-              <a className="mmore" href="#arith">See everything included →</a>
-              <p className="mfine">Prices are Primary&rsquo;s regularly charged self-pay fees. Membership is not insurance.</p>
-            </aside></div>
+              <p className="mfine">Prices are Primary&rsquo;s regularly charged self-pay fees. Membership is not insurance. <a href="#arith">See everything included</a></p>
+            </aside>
           </div></div>
         </div></div>
 
@@ -540,54 +496,31 @@ const CSS = `.pm{--ink:var(--navy);--ink-soft:var(--soft);--muted:var(--mute);--
 .pm .pill{display:inline-flex; align-items:center; justify-content:center; min-height:52px; font:600 15px/1.2 var(--sans); padding:0 28px; border-radius:var(--r-pill); text-decoration:none; border:0; cursor:pointer}
 .pm .pill.solid{background:var(--navy); color:#fff}
 .pm .pill.ghost{padding:0 12px; color:var(--navy); font-size:14.5px; text-decoration:underline; text-decoration-color:rgba(14,34,64,.3); text-underline-offset:5px}
-.pm .pills{display:flex; gap:12px; flex-wrap:wrap; margin-top:32px}
-.pm .hero{margin-top:20px; padding:56px; border-radius:var(--r-panel); background:var(--enamel)}
-@media(max-width:760px){.pm .herobleed .wrap{padding:0 8px}.pm .hero{margin-top:8px; padding:26px 18px 18px}}
+.pm .pills{display:flex; gap:12px; flex-wrap:wrap; margin-top:24px}
+.pm .hero{display:grid; align-items:center; min-height:min(600px,calc(100vh - 110px)); margin-top:20px; padding:28px 56px; border-radius:var(--r-panel); background:var(--enamel)}
+@media(max-width:760px){.pm .herobleed .wrap{padding:0 8px}.pm .hero{margin-top:8px; padding:26px 18px 18px; min-height:0}}
 .pm .herogrid{display:grid; gap:40px}
-@media(min-width:980px){.pm .herogrid{grid-template-columns:1.06fr .94fr; gap:64px; align-items:start}}
+@media(min-width:980px){.pm .herogrid{grid-template-columns:minmax(0,1fr) minmax(0,.92fr); gap:48px; align-items:center}}
 .pm .hero .lede{margin:18px 0 0; max-width:48ch; font-size:18.5px}
-.pm .mwrap{position:relative}
-.pm .mcard{position:relative; z-index:1; background:#fff; border-radius:var(--r-panel); padding:26px 28px 22px; box-shadow:0 20px 48px rgba(14,34,64,.10); transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px)); transform-style:preserve-3d; transition:transform .5s cubic-bezier(.22,.9,.3,1), box-shadow .5s ease}
-.pm .mwrap:hover .mcard{box-shadow:0 36px 74px rgba(14,34,64,.17)}
-.pm .mprice{transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
-.pm .mwrap:hover .mprice{transform:translateZ(26px) scale(1.015)}
-.pm .mhead,.pm .msub{transition:transform .55s cubic-bezier(.3,1.3,.5,1)}
-.pm .mwrap:hover .mhead{transform:translateZ(16px)}
-.pm .mwrap:hover .msub{transform:translateZ(10px)}
-.pm .mrow.tot b{transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
-.pm .mwrap:hover .mrow.tot b{transform:scale(1.07)}
-.pm .mlist li::before{transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
-.pm .mwrap:hover .mlist li::before{transform:scale(1.45)}
-.pm .mwrap:hover .mlist li:nth-child(2)::before{transition-delay:.07s}
+.pm .mcard{background:#fff; border-radius:var(--r-card); padding:20px 28px 18px; box-shadow:0 20px 48px rgba(14,34,64,.10)}
 .pm .mhead{display:flex; align-items:baseline; gap:16px}
 .pm .mhead .t{font-family:var(--display); font-weight:600; font-size:24px; letter-spacing:-.02em; color:var(--ink)}
 .pm .mhead .t em{font-family:var(--serif); font-weight:400; font-style:italic; color:var(--blue-text)}
-.pm .mhead .loc{margin-left:auto; font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
 .pm .mprice{font-family:var(--serif); font-variant-numeric:lining-nums tabular-nums; font-size:clamp(54px,5.6vw,64px); line-height:.9; color:var(--ink); margin-top:10px}
 .pm .mprice em{font-style:italic; font-size:23px; color:var(--muted); letter-spacing:-.01em}
 .pm .msub{margin-top:8px; font-size:15px; color:var(--muted)}
-.pm .mlab{font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-top:20px}
+.pm .mlab{font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-top:16px}
 .pm .mrows{margin-top:6px}
-.pm .mrow{display:flex; align-items:baseline; gap:18px; padding:9px 0; border-bottom:1px solid var(--line-soft)}
+.pm .mrow{display:flex; align-items:baseline; gap:18px; padding:6px 0; border-bottom:1px solid var(--line-soft)}
 .pm .mrow span{color:var(--ink); font-size:15.5px; line-height:1.35}
 .pm .mrow b{margin-left:auto; font-family:var(--serif); font-variant-numeric:lining-nums tabular-nums; font-weight:400; font-size:15.5px; color:var(--muted); white-space:nowrap}
 .pm .mrow.tot{border-bottom:0; border-top:1px solid var(--line); padding-top:12px}
-@media(max-width:620px){.pm .mhead .loc{display:none}}
 .pm .mrow.tot span{font-family:var(--sans); font-weight:600; font-size:14px}
 .pm .mrow.tot b{color:var(--ink); font-size:21px}
-.pm .mlist{list-style:none; padding:0; margin:6px 0 0}
-.pm .mlist li{position:relative; padding:9px 0 9px 22px; font-size:15.5px; line-height:1.4; color:var(--ink); border-bottom:1px solid var(--line-soft)}
-.pm .mlist li:last-child{border-bottom:0}
-.pm .mlist li::before{content:""; position:absolute; left:2px; top:16px; width:7px; height:7px; border-radius:var(--r-pill); background:var(--blue)}
-.pm .mmore{display:inline-block; margin-top:15px; font-family:var(--sans); font-size:15px; font-weight:600; color:var(--blue-text); text-decoration:none; transition:transform .35s cubic-bezier(.3,1.2,.4,1)}
-.pm .mmore{min-height:44px;display:inline-flex;align-items:center}
 .pm h1 br{display:none}
 .pm h1{text-wrap:balance}
-.pm .mmore:hover{transform:translateX(4px)}
-.pm .mfine{margin-top:15px; padding-top:13px; border-top:1px solid var(--line); font-size:12.5px; line-height:1.6; color:var(--muted)}
-@media (prefers-reduced-motion:reduce){.pm .mcard,.pm .mmore,.pm .mprice,.pm .mhead,.pm .msub,.pm .mrow.tot b,.pm .mlist li::before{transition:none}.pm .mcard{transform:none}.pm .mwrap:hover .mprice,.pm .mwrap:hover .mhead,.pm .mwrap:hover .msub,.pm .mwrap:hover .mrow.tot b,.pm .mwrap:hover .mlist li::before{transform:none}}
-.pm section{padding:64px 0 0; margin-top:64px}
-.pm .wrap > section:first-child{margin-top:0}
+.pm .mfine{margin-top:8px; padding-top:10px; border-top:1px solid var(--line); font-size:12.5px; line-height:1.5; color:var(--muted)}
+.pm .mfine a{color:var(--blue-text); white-space:nowrap}
 .pm .shead{display:flex; align-items:flex-end; gap:24px; flex-wrap:wrap}
 .pm .shead h2{flex:1; min-width:300px}
 .pm .shint{font-size:14px; color:var(--muted); padding-bottom:6px}

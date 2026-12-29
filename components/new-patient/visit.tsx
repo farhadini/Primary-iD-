@@ -25,26 +25,15 @@ export function Clip({ src, poster, label, at, onTime }: { src: string; poster: 
   )
 }
 
-const CHAPTERS: [number, string][] = [[0, "The front desk"], [2.8, "Your room"], [4.6, "Your teeth in 3D"], [8.5, "Your 3D scan"], [10.8, "The front desk"]]
+const CHAPTERS: [number, string][] = [[0, "The front desk"], [5, "Your room"]]
 
-/** The film of the visit, with the name of what is on screen. */
+/** Our front desk, then a treatment room: straight cuts, no screens. */
 export function Film() {
   const [c, setC] = useState(0)
-  const [phone, setPhone] = useState<boolean | null>(null)
-  useEffect(() => setPhone(matchMedia("(max-width: 760px)").matches), [])
-  const f = phone ? "film-phone" : "film"
   return (
     <div className="flm ph">
-      {phone === null ? (
-        <picture>
-          <source media="(max-width: 760px)" srcSet="/videos/new-patient/film-phone.webp" />
-          <img src="/videos/new-patient/film.webp" alt="" fetchPriority="high" />
-        </picture>
-      ) : (
-        <Clip key={f} src={`/videos/new-patient/${f}.mp4`} poster={`/videos/new-patient/${f}.webp`}
-          label="Inside a first visit: the front desk, your room, a 3D model of teeth and a 3D scan"
-          onTime={(t) => setC(CHAPTERS.findLastIndex(([s]) => t >= s))} />
-      )}
+      <Clip src="/videos/new-patient/visit.mp4" poster="/videos/new-patient/visit.webp" label="Primary’s front desk, then a treatment room with a view of the hills"
+        onTime={(t) => setC(CHAPTERS.findLastIndex(([s]) => t >= s))} />
       <span className="cap" aria-hidden="true">{CHAPTERS[Math.max(c, 0)][1]}</span>
     </div>
   )

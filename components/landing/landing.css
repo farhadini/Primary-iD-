@@ -172,6 +172,9 @@
   margin: -48px -56px -48px 0;
   object-fit: cover;
 }
+.lp .top .pic:has(.cut) {
+  align-self: end;
+}
 .lp .top .cut {
   display: block;
   align-self: end;
