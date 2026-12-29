@@ -255,8 +255,8 @@ export default function BookPage() {
 
         /* ---------- INSIDE ---------- */
         .book-page .inside {
-          background: linear-gradient(180deg, #08142a 0%, var(--navy) 55%, #0a1a33 100%);
-          color: #EEF1F6; padding: 110px 48px;
+          background: linear-gradient(135deg,#FEFCF9 0%,#E6F3FA 100%);
+          color: var(--navy); padding: 110px 48px;
           position: relative; overflow: hidden;
         }
         .book-page .inside::before {
@@ -265,30 +265,30 @@ export default function BookPage() {
                       radial-gradient(700px 420px at 6% 92%, rgba(123,104,238,0.10), transparent 60%);
         }
         .book-page .inside .inner { max-width: 1080px; margin: 0 auto; position: relative; z-index: 1; }
-        .book-page .inside .eyebrow { color: var(--cyan); }
-        .book-page .inside h2 { color: #fff; margin-top: 22px; max-width: 760px; }
-        .book-page .inside h2 em { color: var(--cyan); }
-        .book-page .inside .lede { color: #B8C0D0; max-width: 620px; margin-top: 26px; }
+        .book-page .inside .eyebrow { color: #1273A0; }
+        .book-page .inside h2 { color: var(--navy); margin-top: 22px; max-width: 760px; }
+        .book-page .inside h2 em { color: #1273A0; }
+        .book-page .inside .lede { color: #4A4A5A; max-width: 620px; margin-top: 26px; }
         .book-page .parts { margin-top: 64px; display: grid; gap: 28px; }
         .book-page .part { display: grid; grid-template-columns: 200px 1fr; gap: 36px; align-items: start;
-          padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+          padding-bottom: 28px; border-bottom: 1px solid rgba(14,34,64,0.12); }
         .book-page .part:last-child { border-bottom: none; padding-bottom: 0; }
         .book-page .part .label .pnum {
           font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
-          text-transform: uppercase; color: var(--cyan);
+          text-transform: uppercase; color: #1273A0;
         }
         .book-page .part .label .pname {
-          font-family: var(--serif); font-size: 22px; color: #fff; line-height: 1.2; margin-top: 8px; letter-spacing: -0.01em;
+          font-family: var(--serif); font-size: 22px; color: var(--navy); line-height: 1.2; margin-top: 8px; letter-spacing: -0.01em;
         }
-        .book-page .part .label .pname em { font-style: italic; color: var(--cyan); }
+        .book-page .part .label .pname em { font-style: italic; color: #1273A0; }
         .book-page .part .chapters { display: flex; flex-direction: column; gap: 14px; }
         .book-page .part .chapters .c { display: grid; grid-template-columns: 1fr; gap: 3px; text-decoration: none; }
         .book-page .part .chapters .c .ct {
-          font-family: var(--serif); font-size: 16px; color: #fff; line-height: 1.3;
+          font-family: var(--serif); font-size: 16px; color: var(--navy); line-height: 1.3;
         }
-        .book-page .part .chapters .c .ct em { color: var(--cyan); font-style: italic; }
+        .book-page .part .chapters .c .ct em { color: #1273A0; font-style: italic; }
         .book-page .part .chapters .c .cd {
-          font-family: var(--sans); font-size: 13px; color: #9AA3B8; line-height: 1.5;
+          font-family: var(--sans); font-size: 13px; color: #5F6B7A; line-height: 1.5;
         }
         @media (max-width: 760px) {
           .book-page .part { grid-template-columns: 1fr; gap: 18px; }
@@ -343,7 +343,7 @@ export default function BookPage() {
         /* ---------- PODCAST ---------- */
         .book-page .podcast { padding: 96px 48px; max-width: 1080px; margin: 0 auto; }
         .book-page .podcast .card {
-          background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff;
+          background: linear-gradient(135deg,#FEFCF9 0%,#E6F3FA 100%); border: 1px solid rgba(14,34,64,0.12); color: var(--navy);
           border-radius: 22px; padding: 56px 56px; display: grid; grid-template-columns: 1fr auto;
           gap: 40px; align-items: center; position: relative; overflow: hidden;
         }
@@ -352,16 +352,16 @@ export default function BookPage() {
           background: radial-gradient(500px 300px at 88% 10%, rgba(36,167,224,0.2), transparent 65%);
         }
         .book-page .podcast .card .txt { position: relative; z-index: 1; }
-        .book-page .podcast .card .eyebrow { color: var(--cyan); }
+        .book-page .podcast .card .eyebrow { color: #1273A0; }
         .book-page .podcast .card h3 {
           font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3vw, 36px);
-          line-height: 1.15; color: #fff; margin: 18px 0 14px; letter-spacing: -0.01em;
+          line-height: 1.15; color: var(--navy); margin: 18px 0 14px; letter-spacing: -0.01em;
         }
-        .book-page .podcast .card h3 em { color: var(--cyan); font-style: italic; }
-        .book-page .podcast .card p { font-family: var(--sans); font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.82); max-width: 520px; }
+        .book-page .podcast .card h3 em { color: #1273A0; font-style: italic; }
+        .book-page .podcast .card p { font-family: var(--sans); font-size: 15px; line-height: 1.6; color: #4A4A5A; max-width: 520px; }
         .book-page .podcast .card .ico {
           position: relative; z-index: 1; width: 96px; height: 96px; border-radius: 24px;
-          background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+          background: #FFFFFF; border: 1px solid rgba(14,34,64,0.12);
           display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
         @media (max-width: 720px) { .book-page .podcast .card { grid-template-columns: 1fr; padding: 40px 32px; } .book-page .podcast .card .ico { display: none; } }

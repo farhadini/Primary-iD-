@@ -102,8 +102,9 @@ export default async function BlogPostPage({
           style={{
             marginTop: 64,
             padding: "32px 28px",
-            background: "linear-gradient(135deg, #0E2240 0%, #142c54 100%)",
-            color: "#FEFCF9",
+            background: "linear-gradient(135deg,#FEFCF9 0%,#E6F3FA 100%)",
+            border: "1px solid rgba(14,34,64,0.12)",
+            color: "#0E2240",
             borderRadius: 16,
             display: "flex",
             flexDirection: "column",
@@ -116,7 +117,7 @@ export default async function BlogPostPage({
               fontSize: 12,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
-              color: "#24A7E0",
+              color: "#1273A0",
               fontWeight: 600,
             }}
           >
@@ -127,7 +128,7 @@ export default async function BlogPostPage({
               fontFamily: "Georgia, serif",
               fontSize: 26,
               fontWeight: 500,
-              color: "#FEFCF9",
+              color: "#0E2240",
               margin: 0,
               lineHeight: 1.25,
             }}
@@ -142,8 +143,8 @@ export default async function BlogPostPage({
             <a
               href="/primary-id/"
               style={{
-                background: "#FEFCF9",
-                color: "#0E2240",
+                background: "#0E2240",
+                color: "#FFFFFF",
                 padding: "13px 24px",
                 borderRadius: 999,
                 textDecoration: "none",
@@ -158,14 +159,14 @@ export default async function BlogPostPage({
               href="/book/"
               style={{
                 background: "transparent",
-                color: "#FEFCF9",
+                color: "#0E2240",
                 padding: "13px 24px",
                 borderRadius: 999,
                 textDecoration: "none",
                 fontWeight: 600,
                 fontSize: 14,
                 fontFamily: "'LP Montserrat', Arial, sans-serif",
-                border: "1px solid rgba(254,252,249,0.4)",
+                border: "1px solid #0E2240",
               }}
             >
               Book a visit
@@ -173,7 +174,7 @@ export default async function BlogPostPage({
             <a
               href="tel:+13108268260"
               style={{
-                color: "#FEFCF9",
+                color: "#0E2240",
                 padding: "13px 8px",
                 textDecoration: "none",
                 fontWeight: 500,

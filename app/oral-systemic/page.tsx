@@ -185,7 +185,7 @@ function Pullquote({ quote, cite }: { quote: string; cite: string }) {
   return (
     <Reveal>
       <section style={{
-        background: B.navy, color: B.warm,
+        background: "linear-gradient(135deg,#FEFCF9 0%,#E6F3FA 100%)", color: B.navy,
         padding: "96px 32px", position: "relative", overflow: "hidden",
       }}>
         <div style={{
@@ -196,12 +196,12 @@ function Pullquote({ quote, cite }: { quote: string; cite: string }) {
           <blockquote style={{
             fontFamily: SERIF, fontStyle: "italic", fontWeight: 300,
             fontSize: "clamp(24px, 2.6vw, 34px)", lineHeight: 1.4,
-            color: B.warm, margin: "0 0 24px", letterSpacing: "-0.01em",
+            color: B.navy, margin: "0 0 24px", letterSpacing: "-0.01em",
           }}>
             <span style={{ fontFamily: SERIF, fontSize: 72, color: B.blue, lineHeight: 0, position: "relative", top: 28, marginRight: 6 }}>"</span>
             {quote}
           </blockquote>
-          <div style={{ fontFamily: SANS, fontSize: 12, fontWeight: 500, color: "rgba(254,252,249,0.6)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
+          <div style={{ fontFamily: SANS, fontSize: 12, fontWeight: 500, color: "#4A4A5A", letterSpacing: "0.1em", textTransform: "uppercase" }}>
             <span style={{ display: "inline-block", width: 20, height: 1, background: B.blue, marginRight: 12, verticalAlign: "middle" }} />
             {cite}
           </div>
@@ -403,7 +403,7 @@ function AutoimmuneSection() {
   ];
 
   return (
-    <section style={{ background: B.navy, color: B.warm, padding: "clamp(56px, 9vw, 104px) clamp(22px, 5vw, 32px)", position: "relative", overflow: "hidden" }}>
+    <section style={{ background: "linear-gradient(135deg,#FEFCF9 0%,#E6F3FA 100%)", color: B.navy, padding: "clamp(56px, 9vw, 104px) clamp(22px, 5vw, 32px)", position: "relative", overflow: "hidden" }}>
       <div style={{
         position: "absolute", inset: 0, pointerEvents: "none",
         background: "radial-gradient(700px 350px at 90% 10%, rgba(232,91,91,0.14), transparent 65%), radial-gradient(600px 300px at 5% 95%, rgba(36,167,224,0.10), transparent 60%)",
@@ -411,28 +411,28 @@ function AutoimmuneSection() {
       <div className="os-1" style={{ maxWidth: 1180, margin: "0 auto", position: "relative", display: "grid", gridTemplateColumns: "1fr 1.3fr", gap: 56 }}>
         <div>
           <Reveal>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 10, fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: B.accent }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 10, fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "#A65A22" }}>
               <span style={{ width: 22, height: 1, background: B.accent }} />
               Thirty years, one trajectory
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(32px, 3.8vw, 44px)", lineHeight: 1.15, letterSpacing: "-0.015em", color: B.warm, margin: "16px 0 18px" }}>
-              Autoimmune disease is rising at a rate we <em style={{ fontStyle: "italic", color: B.accent, fontWeight: 400 }}>cannot ignore.</em>
+            <h2 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(32px, 3.8vw, 44px)", lineHeight: 1.15, letterSpacing: "-0.015em", color: B.navy, margin: "16px 0 18px" }}>
+              Autoimmune disease is rising at a rate we <em style={{ fontStyle: "italic", color: "#A65A22", fontWeight: 400 }}>cannot ignore.</em>
             </h2>
           </Reveal>
           <Reveal delay={0.2}>
-            <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 16.5, lineHeight: 1.75, color: "rgba(254,252,249,0.82)", margin: "0 0 18px" }}>
+            <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 16.5, lineHeight: 1.75, color: "#4A4A5A", margin: "0 0 18px" }}>
               One in ten people now lives with an autoimmune condition. These diseases don't start in the organ they attack. They start in the gut, the airway, and the mouth.
             </p>
           </Reveal>
           <Reveal delay={0.3}>
-            <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 16.5, lineHeight: 1.75, color: "rgba(254,252,249,0.82)", margin: "0 0 18px" }}>
+            <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 16.5, lineHeight: 1.75, color: "#4A4A5A", margin: "0 0 18px" }}>
               Chronic low-grade inflammation is the through-line. And the mouth is one of the most modifiable sources of that inflammation in the whole body.
             </p>
           </Reveal>
           <Reveal delay={0.4}>
-            <div style={{ marginTop: 24, padding: "20px 22px", background: "rgba(232,152,94,0.1)", borderLeft: `3px solid ${B.accent}`, borderRadius: 10, fontFamily: SERIF, fontStyle: "italic", fontSize: 15.5, lineHeight: 1.6, color: B.warm }}>
+            <div style={{ marginTop: 24, padding: "20px 22px", background: "rgba(232,152,94,0.1)", borderLeft: `3px solid ${B.accent}`, borderRadius: 10, fontFamily: SERIF, fontStyle: "italic", fontSize: 15.5, lineHeight: 1.6, color: B.navy }}>
               If we catch inflammation where it starts, in the oral microbiome, we can intercept the cascade before it becomes a diagnosis.
             </div>
           </Reveal>
@@ -440,12 +440,12 @@ function AutoimmuneSection() {
         <Reveal delay={0.2}>
           <div className="os-2" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10 }}>
             {conditions.map((c, i) => (
-              <div key={c.name} style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "16px 14px" }}>
-                <div style={{ fontFamily: SERIF, fontSize: 22, fontWeight: 400, color: B.accent, letterSpacing: "-0.01em", display: "inline-flex", alignItems: "baseline", gap: 4 }}>
+              <div key={c.name} style={{ background: "#FFFFFF", border: "1px solid rgba(14,34,64,0.10)", borderRadius: 12, padding: "16px 14px" }}>
+                <div style={{ fontFamily: SERIF, fontSize: 22, fontWeight: 400, color: "#A65A22", letterSpacing: "-0.01em", display: "inline-flex", alignItems: "baseline", gap: 4 }}>
                   <span>{c.pct}</span>
-                  <span style={{ fontFamily: SANS, fontSize: 12, color: "rgba(232,152,94,0.8)" }}>▲</span>
+                  <span style={{ fontFamily: SANS, fontSize: 12, color: "#A65A22" }}>▲</span>
                 </div>
-                <div style={{ fontFamily: SANS, fontSize: 12, fontWeight: 500, color: "rgba(254,252,249,0.82)", marginTop: 6, lineHeight: 1.4 }}>{c.name}</div>
+                <div style={{ fontFamily: SANS, fontSize: 12, fontWeight: 500, color: "#4A4A5A", marginTop: 6, lineHeight: 1.4 }}>{c.name}</div>
               </div>
             ))}
           </div>
@@ -544,17 +544,17 @@ function CancerSection() {
 
         <Reveal>
           <div style={{
-            background: `linear-gradient(135deg, ${B.navy} 0%, #142c54 100%)`,
-            color: B.warm, borderRadius: 22,
+            background: "linear-gradient(135deg,#FEFCF9 0%,#E6F3FA 100%)", border: `1px solid ${B.line}`,
+            color: B.navy, borderRadius: 22,
             padding: "36px 40px", display: "flex",
             alignItems: "center", justifyContent: "space-between", gap: 24,
             flexWrap: "wrap", position: "relative", overflow: "hidden",
           }}>
             <div style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "radial-gradient(500px 300px at 90% 20%, rgba(36,167,224,0.18), transparent 65%)" }} />
-            <h4 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 26, lineHeight: 1.3, color: B.warm, margin: 0, position: "relative", zIndex: 1, maxWidth: 560 }}>
-              Your dentist as <em style={{ color: "#5BC0EC", fontStyle: "italic" }}>early detector.</em> The frequency advantage is only an advantage if someone uses it.
+            <h4 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 26, lineHeight: 1.3, color: B.navy, margin: 0, position: "relative", zIndex: 1, maxWidth: 560 }}>
+              Your dentist as <em style={{ color: "#1273A0", fontStyle: "italic" }}>early detector.</em> The frequency advantage is only an advantage if someone uses it.
             </h4>
-            <Link href="/book/" style={{ fontFamily: SANS, fontSize: 13.5, fontWeight: 600, color: B.warm, textDecoration: "none", borderBottom: "1px solid rgba(254,252,249,0.4)", paddingBottom: 2, position: "relative", zIndex: 1 }}>
+            <Link href="/book/" style={{ fontFamily: SANS, fontSize: 13.5, fontWeight: 600, color: B.navy, textDecoration: "none", borderBottom: "1px solid rgba(14,34,64,0.4)", paddingBottom: 2, position: "relative", zIndex: 1 }}>
               Book a comprehensive evaluation →
             </Link>
           </div>

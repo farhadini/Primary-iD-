@@ -73,12 +73,12 @@ export default function SecondOpinionPage() {
       ]} />
 
       {/* HERO */}
-      <section style={{ background: PALETTE.navy, color: "#FEFCF9", padding: "clamp(56px, 9vw, 120px) 24px clamp(48px, 8vw, 96px)" }}>
+      <section style={{ background: "linear-gradient(135deg,#FEFCF9 0%,#E6F3FA 100%)", color: PALETTE.navy, padding: "clamp(56px, 9vw, 120px) 24px clamp(48px, 8vw, 96px)" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <div className="hero-grid r-grid1 r-gap" style={{ display: "grid", gridTemplateColumns: "1fr 280px", gap: 56, alignItems: "center" }}>
             <div>
               <div style={{
-                fontFamily: SANS, fontSize: 12, color: "#5BC0EC",
+                fontFamily: SANS, fontSize: 12, color: "#1273A0",
                 letterSpacing: "0.18em", textTransform: "uppercase",
                 fontWeight: 700, marginBottom: 28,
               }}>
@@ -89,34 +89,34 @@ export default function SecondOpinionPage() {
                 lineHeight: 1.05, letterSpacing: "-0.015em",
                 margin: "0 0 22px", maxWidth: 720,
               }}>
-                Bring us your <em style={{ color: "#5BC0EC" }}>treatment plan</em>.
+                Bring us your <em style={{ color: "#1273A0" }}>treatment plan</em>.
               </h1>
               <p style={{
                 fontFamily: SERIF, fontStyle: "italic", fontSize: 22,
-                color: "rgba(184,226,244,0.95)", margin: "0 0 28px",
+                color: "#3A4A66", margin: "0 0 28px",
                 lineHeight: 1.5, maxWidth: 620,
               }}>
                 Honest review. No pressure. Sometimes our answer is &quot;they got it right.&quot;
               </p>
               <p style={{
-                fontSize: 17, lineHeight: 1.65, color: "rgba(254,252,249,0.85)",
+                fontSize: 17, lineHeight: 1.65, color: "#4A4A5A",
                 margin: "0 0 36px", maxWidth: 620, fontFamily: SANS,
               }}>
                 Most of the people who come to us for full arch or complex implant work already have a quote from somewhere else. We&apos;ll review what was proposed against your Primary iD risk picture, and tell you what we&apos;d verify, what we&apos;d do differently, and why.
               </p>
               <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
                 <a href="/book/second-opinion/" style={{
-                  background: "#FFFFFF", color: PALETTE.navy,
+                  background: PALETTE.navy, color: "#FFFFFF",
                   padding: "14px 28px", borderRadius: 999, fontFamily: SANS, fontWeight: 600,
                   textDecoration: "none", fontSize: 15,
                 }}>
                   Send us your treatment plan →
                 </a>
                 <a href="tel:+13108268260" style={{
-                  background: "transparent", color: "#FEFCF9",
+                  background: "transparent", color: PALETTE.navy,
                   padding: "13px 26px", borderRadius: 999, fontFamily: SANS, fontWeight: 600,
                   textDecoration: "none", fontSize: 15,
-                  border: "1.5px solid rgba(254,252,249,0.35)",
+                  border: "1.5px solid #0E2240",
                 }}>
                   Or call (310) 826-8260
                 </a>
@@ -266,22 +266,22 @@ export default function SecondOpinionPage() {
       </section>
 
       {/* THE HONESTY DIFFERENTIATOR */}
-      <section style={{ background: PALETTE.navy, color: "#FEFCF9", padding: "96px 28px" }}>
+      <section style={{ background: "linear-gradient(135deg,#FEFCF9 0%,#E6F3FA 100%)", color: PALETTE.navy, padding: "96px 28px" }}>
         <div style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
-          <div style={{ fontFamily: SANS, fontSize: 12, color: "#5BC0EC", letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
+          <div style={{ fontFamily: SANS, fontSize: 12, color: "#1273A0", letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
             What makes ours different
           </div>
           <h2 style={{ fontFamily: SERIF, fontSize: "clamp(34px, 5vw, 50px)", fontWeight: 400, lineHeight: 1.1, letterSpacing: "-0.02em", margin: "0 0 24px" }}>
-            We don&apos;t need <em style={{ color: "#5BC0EC" }}>your case</em> to come to us.
+            We don&apos;t need <em style={{ color: "#1273A0" }}>your case</em> to come to us.
           </h2>
-          <p style={{ fontSize: 17, lineHeight: 1.7, color: "rgba(254,252,249,0.85)", margin: "0 0 18px" }}>
+          <p style={{ fontFamily: SANS, fontSize: 17, lineHeight: 1.7, color: "#4A4A5A", margin: "0 0 18px" }}>
             That&apos;s the structural reason the opinion can be honest. We&apos;re a referral-driven practice serving a wellness-literate Los Angeles patient base. Whether you proceed with us, return to your original practice, or take our read to a third provider, the consultation is the same.
           </p>
-          <p style={{ fontSize: 17, lineHeight: 1.7, color: "rgba(254,252,249,0.85)", margin: "0 0 36px" }}>
+          <p style={{ fontFamily: SANS, fontSize: 17, lineHeight: 1.7, color: "#4A4A5A", margin: "0 0 36px" }}>
             About half of second-opinion patients eventually choose to do the work with us. About a quarter take our read back to confirm or renegotiate with their original practice. The rest go elsewhere with a clearer picture. All three are good outcomes.
           </p>
           <a href="/book/second-opinion/" style={{
-            background: "#FFFFFF", color: PALETTE.navy,
+            background: PALETTE.navy, color: "#FFFFFF",
             padding: "14px 28px", borderRadius: 999, fontFamily: SANS, fontWeight: 600,
             textDecoration: "none", fontSize: 15, display: "inline-block",
           }}>

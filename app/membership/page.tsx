@@ -508,11 +508,11 @@ export default function MembershipPage() {
           </section>
 
           <div id="join" className="close">
-            <h2>One fee. One plan. Everybody gets the same one.</h2>
+            <h2>One fee. One plan. <span className="em">Everybody gets the same one.</span></h2>
             <p>$499 for the year. Insured or not, there is nothing better to upgrade to.</p>
             <div className="pills">
-              <a className="pill light" href={JOIN_HREF}>Join the founding membership</a>
-              <a className="pill ghost" style={{ color: "#fff", background: "transparent", boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,.45)" }} href={ID_HREF}>Build your Primary iD</a>
+              <a className="pill solid" href={JOIN_HREF}>Join the founding membership</a>
+              <a className="pill ghost" href={ID_HREF}>Build your Primary iD</a>
             </div>
           </div>
 
@@ -733,21 +733,20 @@ const CSS = `.pm{--navy:#0E2240;--navy-deep:#07142A;--blue:#24A7E0;--blue-soft:#
 .pm .rrow span{color:var(--ink); font-size:16px}
 .pm .rrow em{font-style:normal; color:var(--muted); font-size:13.5px; display:block; margin-top:2px}
 .pm .rrow b{font-family:var(--sans); font-size:15px; font-weight:600; white-space:nowrap; color:var(--ink)}
-.pm .nocap{margin-top:22px; background:var(--navy); color:rgba(255,255,255,.78); border-radius:var(--r-panel); padding:26px 28px; font-size:16px}
-.pm .nocap b{color:#fff; font-weight:600}
+.pm .nocap{margin-top:22px; background:linear-gradient(135deg,#FEFCF9 0%,#E6F3FA 100%); border:1px solid var(--line); color:var(--ink-soft); border-radius:var(--r-panel); padding:26px 28px; font-size:16px}
+.pm .nocap b{color:var(--ink); font-weight:600}
 .pm .ins{display:grid; gap:18px; margin-top:34px}
 @media(min-width:800px){.pm .ins{grid-template-columns:1fr 1fr}}
 .pm .ic{background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:var(--r-panel); padding:30px}
-.pm .ic.hi{background:var(--navy); border-color:transparent; color:rgba(255,255,255,.80)}
-.pm .ic.hi h3{color:#fff}
+.pm .ic.hi{background:linear-gradient(135deg,#FEFCF9 0%,#E6F3FA 100%); border:1.5px solid var(--blue)}
 .pm .ic ul{list-style:none; padding:0; margin:18px 0 0}
 .pm .ic li{position:relative; padding-left:24px; margin-top:11px; font-size:15.5px}
 .pm .ic li::before{content:""; position:absolute; left:3px; top:9px; width:7px; height:7px; border-radius:var(--r-pill); background:rgba(14,34,64,.2)}
-.pm .ic.hi li::before{background:var(--blue-soft)}
+.pm .ic.hi li::before{background:var(--blue)}
 .pm .ic li b{color:var(--ink); font-weight:600}
-.pm .ic.hi li b{color:#fff}
-.pm .close{margin-top:84px; background:var(--navy-deep); border-radius:var(--r-panel); padding:72px 28px; text-align:center; color:rgba(255,255,255,.76)}
-.pm .close h2{color:#fff; max-width:19ch; margin:0 auto}
+.pm .close{margin-top:84px; background:linear-gradient(135deg,#FEFCF9 0%,#E6F3FA 100%); border:1px solid var(--line); border-radius:var(--r-panel); padding:72px 28px; text-align:center; color:var(--ink-soft)}
+.pm .close h2{max-width:26ch; margin:0 auto}
+.pm .close h2 .em{display:block}
 .pm .close p{margin:22px auto 0; max-width:50ch}
 .pm .close .pills{justify-content:center}
 .pm .fine{margin-top:62px; padding-top:28px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); max-width:80ch}
