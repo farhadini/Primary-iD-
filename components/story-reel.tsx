@@ -205,9 +205,9 @@ export function StoryReel({ stories }: { stories: Story[] }) {
         .sr-frame { position: absolute; left: 0; top: 50%; width: 100%; aspect-ratio: 16 / 9; transform: translateY(-50%); border: 0; }
 
         .sr-body { display: flex; flex-direction: column; justify-content: center; padding: 44px 44px 44px 46px; }
-        .sr-kicker { font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #24A7E0; margin: 0 0 18px; }
+        .sr-kicker { font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #1273A0; margin: 0 0 18px; }
         .sr-name { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(34px, 3.6vw, 50px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.05; color: #0E2240; margin: 0; }
-        .sr-treat { font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 13.5px; font-weight: 500; line-height: 1.5; color: #7A8695; margin: 10px 0 0; }
+        .sr-treat { font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 13.5px; font-weight: 500; line-height: 1.5; color: #66707F; margin: 10px 0 0; }
         .sr-quote { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: clamp(21px, 2vw, 27px); line-height: 1.34; letter-spacing: -0.01em; color: #0E2240; margin: 30px 0 0; padding: 0 0 0 20px; border-left: 2px solid #24A7E0; }
         .sr-cap { font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 14.5px; line-height: 1.6; color: #3a4a66; margin: 26px 0 0; }
 
@@ -220,7 +220,7 @@ export function StoryReel({ stories }: { stories: Story[] }) {
         .sr-dot::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: rgba(14,34,64,0.18); transition: background 300ms ease; }
         .sr-dot[aria-current="true"]::before { background: #0E2240; }
         .sr-dot:focus-visible, .sr-arrow:focus-visible { outline: 3px solid #24A7E0; outline-offset: 2px; }
-        .sr-count { font-family: Georgia, 'Times New Roman', serif; font-size: 15px; color: #7A8695; margin: 0 0 0 10px; }
+        .sr-count { font-family: Georgia, 'Times New Roman', serif; font-size: 15px; color: #66707F; margin: 0 0 0 10px; }
         .sr-arrows { display: flex; gap: 10px; }
         .sr-arrow { width: 48px; height: 48px; border-radius: 999px; background: #FFFFFF; border: 1px solid rgba(14,34,64,0.14); color: #0E2240; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color 160ms ease, opacity 160ms ease; }
         .sr-arrow:hover:not(:disabled) { border-color: #0E2240; }

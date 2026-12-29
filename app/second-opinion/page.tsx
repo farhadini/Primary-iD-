@@ -106,7 +106,7 @@ export default function SecondOpinionPage() {
               </p>
               <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
                 <a href="/book/second-opinion/" style={{
-                  background: PALETTE.blue, color: "#FFFFFF",
+                  background: "#FFFFFF", color: PALETTE.navy,
                   padding: "14px 28px", borderRadius: 999, fontFamily: SANS, fontWeight: 600,
                   textDecoration: "none", fontSize: 15,
                 }}>
@@ -233,11 +233,11 @@ export default function SecondOpinionPage() {
           <div style={{ display: "flex", flexDirection: "column", gap: 24, maxWidth: 880 }}>
             {[
               {
-                n: "01", color: PALETTE.blueText, name: "Send your records",
+                n: "01", color: PALETTE.navy, name: "Send your records",
                 body: "Email or upload your CBCT scan (DICOM files), recent X-rays, the proposed treatment plan in writing, and any quote you've received. If you don't have the CBCT, we can request it from the practice that took it, or take one ourselves. Brief intake form takes ~5 min.",
               },
               {
-                n: "02", color: PALETTE.green, name: "Consultation",
+                n: "02", color: PALETTE.navy, name: "Consultation",
                 body: "60–90 minutes with Dr. Gabi. We review your records together, discuss your medical context, examine you in person if needed, then walk through what we'd do differently and why. Same-day write-up if you want to take it back to compare.",
               },
               {
@@ -281,7 +281,7 @@ export default function SecondOpinionPage() {
             About half of second-opinion patients eventually choose to do the work with us. About a quarter take our read back to confirm or renegotiate with their original practice. The rest go elsewhere with a clearer picture. All three are good outcomes.
           </p>
           <a href="/book/second-opinion/" style={{
-            background: PALETTE.blue, color: "#FFFFFF",
+            background: "#FFFFFF", color: PALETTE.navy,
             padding: "14px 28px", borderRadius: 999, fontFamily: SANS, fontWeight: 600,
             textDecoration: "none", fontSize: 15, display: "inline-block",
           }}>

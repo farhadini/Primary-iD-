@@ -76,7 +76,7 @@ export function SiteFooter() {
             <p style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 13, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, maxWidth: 260 }}>
               Integrative dentistry that looks at your whole health picture, not just your teeth.
             </p>
-            <p style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 12, color: "rgba(255,255,255,0.5)", marginTop: 16 }}>
+            <p style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 12, color: "rgba(255,255,255,0.62)", marginTop: 16 }}>
               11980 San Vicente Blvd, Suite 902<br />
               Los Angeles, CA 90049<br />
               <a href="tel:+13108268260" style={{ color: B.blue, textDecoration: "none" }}>(310) 826-8260</a><br />
@@ -86,7 +86,7 @@ export function SiteFooter() {
 
           {footerLinks.map(col => (
             <div key={col.heading}>
-              <div style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.5)", letterSpacing: "0.08em", marginBottom: 16 }}>{col.heading.toUpperCase()}</div>
+              <div style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.62)", letterSpacing: "0.08em", marginBottom: 16 }}>{col.heading.toUpperCase()}</div>
               {col.links.map(link => (
                 <a key={link.label} href={link.href} style={{ display: "block", fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 14, color: "rgba(255,255,255,0.75)", textDecoration: "none", marginBottom: 10, transition: "color 0.2s" }}
                   onMouseOver={e => { (e.target as HTMLElement).style.color = B.blue; }}
@@ -98,20 +98,20 @@ export function SiteFooter() {
         </div>
 
         <div className="r-stack r-gap r-center" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 12, color: "rgba(255,255,255,0.4)" }}>
+          <span style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 12, color: "rgba(255,255,255,0.62)" }}>
             © {new Date().getFullYear()} Gabi Dental Corp dba Primary Integrative Dentistry
           </span>
           <span style={{ display: "flex", gap: 18, alignItems: "center" }}>
-            <a href="/privacy/" style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 12, color: "rgba(255,255,255,0.55)", textDecoration: "none" }}
+            <a href="/privacy/" style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 12, color: "rgba(255,255,255,0.68)", textDecoration: "none" }}
               onMouseOver={e => { (e.target as HTMLElement).style.color = B.blue; }}
-              onMouseOut={e => { (e.target as HTMLElement).style.color = "rgba(255,255,255,0.55)"; }}
+              onMouseOut={e => { (e.target as HTMLElement).style.color = "rgba(255,255,255,0.68)"; }}
             >Privacy Policy</a>
-            <a href="/terms/" style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 12, color: "rgba(255,255,255,0.55)", textDecoration: "none" }}
+            <a href="/terms/" style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 12, color: "rgba(255,255,255,0.68)", textDecoration: "none" }}
               onMouseOver={e => { (e.target as HTMLElement).style.color = B.blue; }}
-              onMouseOut={e => { (e.target as HTMLElement).style.color = "rgba(255,255,255,0.55)"; }}
+              onMouseOut={e => { (e.target as HTMLElement).style.color = "rgba(255,255,255,0.68)"; }}
             >Terms of Service</a>
           </span>
-          <span style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 12, color: "rgba(255,255,255,0.35)", fontStyle: "italic" }}>
+          <span style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 12, color: "rgba(255,255,255,0.62)", fontStyle: "italic" }}>
             Dr. Tzur Gabi, Founder
           </span>
         </div>

@@ -52,9 +52,9 @@ export default function BookPage() {
           --card: #FEFCF9;
           --navy: #0E2240;
           --navy-2: #142c54;
-          --cyan: #147CA9;
+          --cyan: #1273A0;
           --ink: #4A4A5A;
-          --muted: #8A8A9A;
+          --muted: #66707F;
           --line: rgba(14,34,64,0.08);
           --line-soft: rgba(14,34,64,0.05);
           --oral: #48C28C;
@@ -134,7 +134,7 @@ export default function BookPage() {
           margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line);
           font-family: var(--serif); font-size: 14px; color: var(--ink); max-width: 460px; line-height: 1.6;
         }
-        .book-page .hero .byline a { color: var(--cyan); text-decoration: none; }
+        .book-page .hero .byline a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
 
         /* book cover */
         .book-page .book-stage { display: flex; justify-content: center; align-items: center; perspective: 2000px; }

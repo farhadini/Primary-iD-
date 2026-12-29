@@ -18,7 +18,7 @@ export const PALETTE = {
   navy: "#0E2240",
   blue: "#24A7E0",
   /** The blue for words: the bright one is too pale to read on cream. */
-  blueText: "#147CA9",
+  blueText: "#1273A0",
   green: "#48C28C",
   cream: "#FAF8F5",
   warmWhite: "#FEFCF9",

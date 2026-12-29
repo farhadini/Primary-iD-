@@ -151,6 +151,7 @@ export async function FullArchPage() {
   return (
     <div className="fa">
       <SiteHeader />
+      <main>
       <ServiceSchema
         serviceType="Dental Implants & Full Arch Restoration"
         description="Single-tooth implants, implant bridges, implant-supported dentures, and fixed full-arch (All-on-4/6) cases. Zirconia and titanium options, 3D-guided placement, biocompatible materials. Dr. Tzur Gabi, prosthodontist."
@@ -388,6 +389,7 @@ export async function FullArchPage() {
         <Closing><Cta /></Closing>
       </section>
 
+      </main>
       <SiteFooter />
       <ConsultDialog />
       <MobileStickyCTA bookHref={CONSULT} bookLabel="See what fits me" hideOver="[data-consult], .fa-end-foot" />

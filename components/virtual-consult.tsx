@@ -307,8 +307,8 @@ export function VirtualConsult({ track = "consult", cta, place }: {
   )
   const said = (i: number) => (reply(i) ? <p className="vc-said">{reply(i)}</p> : null)
 
-  const label: React.CSSProperties = { fontFamily: SANS, fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: BLUE, margin: "0 0 10px" }
-  const question: React.CSSProperties = { fontFamily: SERIF, fontSize: 24, fontWeight: 400, letterSpacing: "-0.015em", lineHeight: 1.2, color: NAVY, margin: "0 0 8px" }
+  const label: React.CSSProperties = { fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "#1273A0", margin: "0 0 10px" }
+  const question: React.CSSProperties = { fontFamily: '"LP Montserrat", "Helvetica Neue", Arial, sans-serif', fontSize: 22, fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.2, color: NAVY, margin: "0 0 8px" }
   const option: React.CSSProperties = { display: "block", width: "100%", textAlign: "left", fontFamily: SANS, fontSize: 15.5, fontWeight: 500, lineHeight: 1.4, color: NAVY, background: "#FFFFFF", border: `1px solid ${LINE}`, borderRadius: 16, padding: "14px 18px", cursor: "pointer" }
   const input: React.CSSProperties = { display: "block", width: "100%", fontFamily: SERIF, fontSize: 16, color: NAVY, background: "#FFFFFF", border: `1px solid ${LINE}`, borderRadius: 8, padding: "14px 14px" }
   const back: React.CSSProperties = { fontFamily: SANS, fontSize: 14, fontWeight: 600, color: MUTED, background: "transparent", border: "none", padding: "12px 4px", minHeight: 44, marginTop: 8, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3 }
@@ -413,7 +413,7 @@ export function VirtualConsult({ track = "consult", cta, place }: {
         .vc-pain { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid ${LINE}; border-radius: 12px; background: #FFFFFF; font-family: ${SANS}; font-size: 14.5px; font-weight: 500; line-height: 1.4; color: ${NAVY}; cursor: pointer; }
         .vc-pain input { width: 22px; height: 22px; margin: 0; flex: none; }
         .vc-more { margin-top: 24px; padding: 22px; border-radius: 16px; background: #E8F6FC; }
-        .vc-more h4 { font-family: ${SERIF}; font-size: 20px; font-weight: 400; line-height: 1.25; color: ${NAVY}; margin: 0; }
+        .vc-more h4 { font-family: "LP Montserrat", Arial, sans-serif; font-size: 18px; font-weight: 600; line-height: 1.25; color: ${NAVY}; margin: 0; }
         .vc-more p { font-family: ${SANS}; font-size: 15px; line-height: 1.55; color: ${INK_SOFT}; margin: 8px 0 16px; }
         .vc-more a { display: block; padding: 15px 24px; border-radius: 999px; background: ${NAVY}; color: #FFFFFF; font-family: ${SANS}; font-size: 15px; font-weight: 600; text-align: center; text-decoration: none; }
         @media (hover: hover) { .vc-opt:hover { transform: translateY(-2px); } }

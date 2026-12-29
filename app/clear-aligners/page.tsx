@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { getGoogleRating } from "@/lib/google-rating"
-import { ServiceSchema, FAQPageSchema } from "@/components/schema"
+import { BreadcrumbSchema, ServiceSchema, FAQPageSchema } from "@/components/schema"
 import MobileStickyCTA from "@/components/mobile-sticky-cta"
 import { YouTubeFacade } from "@/components/youtube-facade"
 import { AlignerFilm } from "@/components/aligner-page/aligner-film"
@@ -57,6 +57,7 @@ export default async function ClearAlignersPage() {
   return (
     <main className="al">
       <style>{CSS}</style>
+      <BreadcrumbSchema items={[{ name: "Home", url: "https://myprimaryid.com/" }, { name: "Clear aligners", url: "https://myprimaryid.com/clear-aligners/" }]} />
       <ServiceSchema
         serviceType="Clear aligners"
         description="Clear aligner treatment planned by Dr. Tzur Gabi, a prosthodontist, with retention checked at your visits."
@@ -213,7 +214,7 @@ export default async function ClearAlignersPage() {
               { n: "03", h: "Refine, only if needed", p: "Bonding or veneers only where they still add something. Straight teeth often need less removed to fit one." },
             ].map((s) => (
               <div key={s.n} className="al-card">
-                <span style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontSize: 28, color: "#24A7E0" }}>{s.n}</span>
+                <span style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontSize: 28, color: "#1273A0" }}>{s.n}</span>
                 <h3 className="al-card-h al-card-h-dark" style={{ fontSize: 24 }}>{s.h}</h3>
                 <p style={{ margin: 0, fontSize: 15 }}>{s.p}</p>
               </div>
@@ -243,7 +244,7 @@ export default async function ClearAlignersPage() {
           {/* the same "Meet Dr. Gabi" film as /dental-implant/ (YouTube, loads on play) */}
           <figure style={{ margin: 0, maxWidth: 820, width: "100%" }}>
             <YouTubeFacade id="6-PaAY5zcsI" title="Meet Dr. Gabi" poster="/images/stories/gabi-with-patient.jpg" />
-            <figcaption style={{ fontSize: 12.5, lineHeight: 1.55, color: "#7A8695", marginTop: 12 }}>Press play to meet Dr. Gabi.</figcaption>
+            <figcaption style={{ fontSize: 12.5, lineHeight: 1.55, color: "#66707F", marginTop: 12 }}>Press play to meet Dr. Gabi.</figcaption>
           </figure>
           <div className="al-cards4">
             {[
@@ -280,7 +281,7 @@ export default async function ClearAlignersPage() {
             <figure style={{ margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
               <AlignerFilm film={FILMS.journey} large />
               <figcaption className="al-journey-cap">
-                <span style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontSize: 21, color: "#0E2240" }}>The whole journey, <em style={{ fontStyle: "italic", color: "#24A7E0" }}>in about a minute.</em></span>
+                <span style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontSize: 21, color: "#0E2240" }}>The whole journey, <em style={{ fontStyle: "italic", color: "#1273A0" }}>in about a minute.</em></span>
                 <span className="al-small">With AirFlex&trade; by OrthoFX.</span>
               </figcaption>
             </figure>
@@ -416,7 +417,7 @@ export default async function ClearAlignersPage() {
 }
 
 const CSS = `
-.al{--sans:var(--font-montserrat),'Montserrat','Helvetica Neue',Arial,sans-serif;--serif:Georgia,'Times New Roman',serif;
+.al{--sans:var(--font-montserrat),'Montserrat','Helvetica Neue',Arial,sans-serif;--serif:Georgia,Gelasio,'Times New Roman',serif;
   font-family:var(--sans);color:#3a4a66;background:#FAF8F5;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;}
 .al *{box-sizing:border-box;}
 .al-wrap{max-width:1120px;margin:0 auto;width:100%;}
@@ -434,9 +435,9 @@ const CSS = `
 .al-header-phone{font-size:14px;font-weight:500;color:#0E2240;text-decoration:none;}
 .al-btn-sm{font-size:14px;font-weight:600;color:#FFFFFF;background:#0E2240;border-radius:8px;padding:11px 18px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;}
 .al-hero{padding:64px 24px 80px;background:linear-gradient(180deg,#F2F6FA 0%,#FAF8F5 100%);}
-.al-chip{align-self:flex-start;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#0E2240;background:rgba(36,167,224,.10);border:1px solid rgba(36,167,224,.35);border-radius:999px;padding:6px 12px;}
-.al-h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(42px,5.6vw,64px);line-height:1.06;letter-spacing:-.02em;color:#0E2240;}
-.al-h1 em,.al-h2 em,.al-h3 em{font-style:italic;color:#24A7E0;}
+.al-chip{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#0E2240;background:rgba(36,167,224,.10);border:1px solid rgba(36,167,224,.35);border-radius:999px;padding:6px 12px;}
+.al-h1{margin:0;font-family:var(--sans);font-weight:600;letter-spacing:-.025em;font-size:clamp(42px,5.6vw,64px);line-height:1.12;color:#0E2240;}
+.al-h1 em,.al-h2 em,.al-h3 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em;color:#1273A0;}
 .al-lead-serif{margin:0;font-family:var(--serif);font-size:20px;line-height:1.5;color:#0E2240;}
 .al-btn{font-size:15px;font-weight:600;color:#FFFFFF;background:#0E2240;border-radius:999px;padding:16px 28px;text-decoration:none;min-height:52px;display:inline-flex;align-items:center;}
 .al-btn-ghost{font-size:14px;font-weight:600;color:#0E2240;border:1px solid rgba(14,34,64,.22);border-radius:999px;padding:11px 20px;text-decoration:none;background:#FFFFFF;}
@@ -458,15 +459,15 @@ const CSS = `
 .al-float>span:last-child{z-index:3;}
 @media(prefers-reduced-motion:reduce){.al-float-in,.al-float-glow,.al-float-sheen{animation:none}.al-float-sheen{display:none}}
 .al-hero-img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px;box-shadow:0 24px 60px rgba(14,34,64,.16);}
-.al-model-tag{position:absolute;left:14px;bottom:14px;font-size:11px;font-weight:600;letter-spacing:.06em;color:#0E2240;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 10px;}
-.al-eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1F86B5;display:flex;align-items:center;gap:10px;}
+.al-model-tag{position:absolute;left:14px;bottom:14px;font-size:12px;font-weight:600;letter-spacing:.06em;color:#0E2240;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 10px;}
+.al-eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1273A0;display:flex;align-items:center;gap:10px;}
 .al-eyebrow::before{content:"";width:26px;height:1px;background:currentColor;display:inline-block;}
 .al-on-navy{color:#5BC0EC;}
-.al-eyebrow-plain{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1F86B5;}
-.al-h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(32px,4vw,48px);line-height:1.1;letter-spacing:-.015em;color:#0E2240;}
+.al-eyebrow-plain{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1273A0;}
+.al-h2{margin:0;font-family:var(--sans);font-weight:600;letter-spacing:-.025em;font-size:clamp(32px,4vw,48px);line-height:1.1;color:#0E2240;}
 .al-h2-light{color:#FFFFFF;}
 .al-h2-light em,.al-h3-light em{color:#5BC0EC;}
-.al-h3{margin:0;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.15;color:#0E2240;}
+.al-h3{margin:0;font-family:var(--sans);font-weight:600;letter-spacing:-.025em;font-size:30px;line-height:1.15;color:#0E2240;}
 .al-h3-light{color:#FFFFFF;}
 .al-quote{margin:0;font-family:var(--serif);font-size:19px;line-height:1.55;color:#0E2240;}
 .al-small{margin:0;font-size:12.5px;color:#3a4a66;}
@@ -476,7 +477,7 @@ const CSS = `
 .al-cards4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;}
 .al-cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;}
 .al-card-navy{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px;}
-.al-card-h{margin:0;font-family:var(--serif);font-weight:400;font-size:21px;color:#FFFFFF;}
+.al-card-h{margin:0;font-family:var(--sans);font-weight:600;letter-spacing:-.025em;font-size:21px;color:#FFFFFF;}
 .al-card-h-dark{color:#0E2240;}
 .al-card{background:#FFFFFF;border:1px solid rgba(14,34,64,.10);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px;}
 .al-review{margin:0;background:#FFFFFF;border:1px solid rgba(14,34,64,.10);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px;}
@@ -491,7 +492,7 @@ const CSS = `
 .al-step{border-top:2px solid #24A7E0;padding-top:16px;display:flex;flex-direction:column;gap:8px;}
 .al-qbox{background:#FFFFFF;border:1px solid rgba(14,34,64,.10);border-radius:24px;padding:8px 26px;}
 .al-faq{border-bottom:1px solid rgba(14,34,64,.12);padding:18px 4px;}
-.al-faq summary{cursor:pointer;font-family:var(--serif);font-size:19px;color:#0E2240;}
+.al-faq summary{cursor:pointer;font-weight:600;font-size:17px;color:#0E2240;}
 .al-footer{padding:44px 24px 96px;border-top:1px solid rgba(14,34,64,.10);font-size:13.5px;}
 .al-footer-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;}
 @media (max-width:759px){

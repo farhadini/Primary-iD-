@@ -3,7 +3,7 @@
 .fa {
   --navy: #0E2240; --blue: #24A7E0; --blue-soft: #5BC0EC; --cream: #FAF8F5; --sky: #E8F6FC;
   --soft: #3a4a66; --line: rgba(14, 34, 64, 0.14);
-  --serif: Georgia, "Times New Roman", serif;
+  --blue-text: #1273A0; --serif: Georgia, Gelasio, "Times New Roman", serif;
   --sans: var(--font-montserrat), "Montserrat", "Helvetica Neue", Arial, sans-serif;
   background: var(--cream); color: var(--soft); font-family: var(--sans); font-size: 17px; line-height: 1.6;
 }
@@ -11,9 +11,10 @@ html { scroll-behavior: smooth; }
 /* No weight, so the components placed on this page keep their own spacing. */
 :where(.fa) :where(h1, h2, h3, p, figure, blockquote, ul, dl, dd) { margin: 0; }
 :where(.fa) :where(ul) { padding: 0; list-style: none; }
-.fa :where(h1, h2, h3) { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; color: var(--navy); text-wrap: balance; }
+.fa :where(h1, h2, h3) { font-family: var(--sans); font-weight: 600; letter-spacing: -0.025em; line-height: 1.14; color: var(--navy); text-wrap: balance; }
 .fa :where(h3) { font-size: 24px; line-height: 1.25; }
-.fa em { font-style: italic; color: var(--blue); }
+.fa em { font-style: italic; color: var(--blue-text); }
+.fa :is(h1, h2, h3) em { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
 
 .fa-in { width: 100%; max-width: 1156px; margin: 0 auto; padding: 0 28px; box-sizing: border-box; }
 .fa-sec { padding: 128px 0; scroll-margin-top: 50px; }
@@ -167,7 +168,7 @@ html { scroll-behavior: smooth; }
 
 /* Lines that open */
 .fa-fold { border-bottom: 1px solid var(--line); }
-.fa-fold summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; padding: 14px 0; cursor: pointer; list-style: none; font-family: var(--serif); font-size: 20px; line-height: 1.3; color: var(--navy); }
+.fa-fold summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; padding: 14px 0; cursor: pointer; list-style: none; font-weight: 600; font-size: 18px; line-height: 1.3; color: var(--navy); }
 .fa-fold summary::-webkit-details-marker { display: none; }
 .fa-fold summary::after { content: "+"; flex: none; font-size: 26px; line-height: 1; color: #1378A8; }
 .fa-fold[open] > summary::after { content: "\2212"; }

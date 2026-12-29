@@ -9,7 +9,7 @@ import { SiteFooter } from "@/components/site-footer";
 const B = {
   navy: "#0E2240",
   navy2: "#1a2d4f",
-  blue: "#147CA9",
+  blue: "#1273A0",
   blue50: "#E6F4FC",
   green: "#48C28C",
   green50: "#E8F7EF",
@@ -25,7 +25,7 @@ const B = {
   gold50: "#E8F6FC",
   rose: "#D97757",
   rose50: "#FBEBE2",
-  red: "#E05B5B",
+  red: "#C23B3B",
   red50: "#FBE8E8",
   line: "rgba(14,34,64,0.08)",
   lineDk: "rgba(255,255,255,0.08)",
@@ -233,7 +233,7 @@ function SystemsGrid() {
     {
       num: "03", title: "Skin &", titleEm: "inflammation",
       icon: <svg viewBox="0 0 40 40" fill="none" style={{ width: 36, height: 36 }}><defs><linearGradient id="sk-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F5CFA3"/><stop offset="1" stopColor={B.accent}/></linearGradient></defs><circle cx="20" cy="20" r="13" fill="url(#sk-grad)"/><circle cx="15" cy="17" r="1.2" fill="#fff" opacity="0.8"/><circle cx="24" cy="19" r="1" fill="#fff" opacity="0.7"/></svg>,
-      body: <>Your complexion reflects your oral microbiome. Acne, rosacea, eczema flares are often downstream of an inflamed mouth. <strong>Treat the mouth, and the skin often clears</strong> without ever touching a topical.</>,
+      body: <>Your complexion reflects your oral microbiome. Psoriasis and some other skin conditions <strong>show up more often in people with gum disease.</strong> Researchers are still working out why, so we look at both.</>,
       stat: "3× skin issues · JCAD",
       color: B.accent, bg: "linear-gradient(135deg, #FDF2E5 0%, #F5CFA3 100%)", statBg: B.accent50, statColor: "#9e4628",
       link: "/primary-id/",
@@ -242,7 +242,7 @@ function SystemsGrid() {
       num: "04", title: "", titleEm: "Longevity",
       icon: <svg viewBox="0 0 40 40" fill="none" style={{ width: 36, height: 36 }}><path d="M8 26 L14 20 L19 25 L26 12 L32 18" stroke={B.green} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round"/><circle cx="32" cy="18" r="3" fill={B.green}/><circle cx="32" cy="18" r="1.5" fill="#fff"/></svg>,
       body: <>Oral health is one of the most predictive markers of lifespan. <strong>P. gingivalis, a periodontal pathogen, has been found in the brains of Alzheimer's patients.</strong> The mouth is on the front line of how long, and how well, you live.</>,
-      stat: "+5–7 years · Life's Essential 8",
+      stat: "We use Life's Essential 8",
       color: B.green, bg: "linear-gradient(135deg, #F2FAF5 0%, #D4EEDE 100%)", statBg: B.green50, statColor: "#2d8a5f",
       link: "/primary-id/",
     },
@@ -307,7 +307,7 @@ function SystemsGrid() {
                     {sys.body}
                   </p>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: 12, marginTop: "auto", borderTop: "1px dashed rgba(14,34,64,0.08)" }}>
-                    <span style={{ fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.04em", padding: "7px 12px", borderRadius: 999, background: sys.statBg, color: sys.statColor }}>
+                    <span style={{ fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.04em", padding: "7px 12px", borderRadius: 14, background: sys.statBg, color: sys.statColor }}>
                       {sys.stat}
                     </span>
                     <Link href={sys.link} style={{ fontFamily: SANS, fontSize: 13, fontWeight: 600, color: B.navy, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}>

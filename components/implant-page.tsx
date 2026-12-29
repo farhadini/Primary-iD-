@@ -61,7 +61,7 @@ const T = {
   warm: "#FEFCF9",
   ink: "#121a2b",
   inkSoft: "#3a4a66",
-  muted: "#7A8695",
+  muted: "#66707F",
   line: "rgba(14,34,64,0.12)",
   lineSoft: "rgba(14,34,64,0.06)",
   onNavy: "rgba(255,255,255,0.74)",
@@ -76,7 +76,8 @@ const T = {
 
 const R = { chip: 8, card: 16, panel: 24, pill: 999 } as const
 
-const SERIF = "Georgia, 'Times New Roman', serif"
+const SERIF = "Georgia, Gelasio, 'Times New Roman', serif"
+const HEAD = '"LP Montserrat", "Helvetica Neue", Arial, sans-serif'
 const SANS = "var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif"
 
 export const PHONE_DISPLAY = "(310) 826-8260"
@@ -246,13 +247,13 @@ export const WHY_IMPLANTS = [
 ]
 
 // ─── Shared styles ────────────────────────────────────────────────────────
-const eyebrow: React.CSSProperties = { fontFamily: SANS, fontSize: 11, color: T.blue, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 600, margin: "0 0 18px" }
-const h2: React.CSSProperties = { fontFamily: SERIF, fontSize: "clamp(30px, 4.4vw, 48px)", fontWeight: 400, color: T.navy, lineHeight: 1.08, letterSpacing: "-0.02em", margin: "0 0 20px" }
-const h3: React.CSSProperties = { fontFamily: SERIF, fontSize: 21, fontWeight: 400, color: T.navy, lineHeight: 1.25, letterSpacing: "-0.01em", margin: 0 }
+const eyebrow: React.CSSProperties = { fontFamily: SANS, fontSize: 12, color: "#1273A0", letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 600, margin: "0 0 18px" }
+const h2: React.CSSProperties = { fontFamily: HEAD, fontSize: "clamp(28px, 4.2vw, 46px)", fontWeight: 600, color: T.navy, lineHeight: 1.14, letterSpacing: "-0.025em", margin: "0 0 20px" }
+const h3: React.CSSProperties = { fontFamily: HEAD, fontSize: 19, fontWeight: 600, color: T.navy, lineHeight: 1.25, letterSpacing: "-0.02em", margin: 0 }
 const lead: React.CSSProperties = { fontFamily: SANS, fontSize: 17, lineHeight: 1.62, color: T.inkSoft, margin: 0, maxWidth: "62ch" }
 const small: React.CSSProperties = { fontFamily: SANS, fontSize: 15, lineHeight: 1.6, color: T.inkSoft, margin: 0 }
 // The italic blue phrase: one per screen, as on /membership/.
-const em: React.CSSProperties = { fontFamily: SERIF, fontStyle: "italic", fontWeight: 400, color: T.blue }
+const em: React.CSSProperties = { fontFamily: SERIF, fontStyle: "italic", fontWeight: 400, letterSpacing: "-0.01em", color: "#1273A0" }
 const btn: React.CSSProperties = { display: "inline-block", padding: "14px 26px", borderRadius: R.pill, fontFamily: SANS, fontWeight: 600, fontSize: 14.5, letterSpacing: "0.02em", textDecoration: "none" }
 const ghost: React.CSSProperties = { padding: "13px 25px", background: "rgba(254,252,249,0.7)", color: T.navy, border: `1px solid ${T.line}` }
 const card: React.CSSProperties = { background: T.warm, border: `1px solid ${T.line}`, borderRadius: R.card }
@@ -316,6 +317,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
   return (
     <div className="imp-page" style={{ fontFamily: SANS, color: T.inkSoft, background: `radial-gradient(115vmax 78vmax at 82% 4%, rgba(36,167,224,0.13), transparent 58%), radial-gradient(95vmax 66vmax at 6% 96%, rgba(36,167,224,0.08), transparent 56%), ${T.cream}`, backgroundAttachment: "fixed" }}>
       <SiteHeader />
+      <main>
       <ServiceSchema
         serviceType="Dental Implants & Full Arch Restoration"
         description="Single-tooth implants, implant bridges, implant-supported dentures, and fixed full-arch (All-on-4/6) cases. Zirconia and titanium options, 3D-guided placement, biocompatible materials. Dr. Tzur Gabi, prosthodontist."
@@ -351,11 +353,11 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       <section className="imp-hero" style={{ padding: "64px 28px 96px" }}>
         <div className="hero-grid" style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 56, alignItems: "center" }}>
           <div>
-            <p style={{ display: "inline-flex", alignItems: "center", gap: 10, fontFamily: SANS, fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: T.blue, background: "rgba(36,167,224,0.10)", border: "1px solid rgba(36,167,224,0.28)", borderRadius: R.pill, padding: "8px 14px", margin: 0 }}>
+            <p style={{ display: "inline-flex", alignItems: "center", gap: 10, fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: T.blue, background: "rgba(36,167,224,0.10)", border: "1px solid rgba(36,167,224,0.28)", borderRadius: R.pill, padding: "8px 14px", margin: 0 }}>
               <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: R.pill, background: T.blue, flexShrink: 0 }} />
               {H.eyebrow}
             </p>
-            <h1 style={{ fontFamily: SERIF, fontSize: "clamp(40px, 5.4vw, 66px)", fontWeight: 400, lineHeight: 1.06, letterSpacing: "-0.02em", color: T.navy, margin: "24px 0 0" }}>
+            <h1 style={{ fontFamily: HEAD, fontSize: "clamp(36px, 5vw, 60px)", fontWeight: 600, lineHeight: 1.12, letterSpacing: "-0.025em", color: T.navy, margin: "24px 0 0" }}>
               {H.h1}<em style={em}>{H.h1em}</em>
             </h1>
             <p style={{ ...lead, fontSize: 19, color: T.navy, margin: "26px 0 0", maxWidth: 520 }}>
@@ -565,7 +567,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
 
           {/* Material switch: recolours the post in every drawing (CSS only). */}
           <fieldset className="mat-switch" style={{ border: 0, padding: 0, margin: "0 0 22px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px 16px" }}>
-            <legend style={{ float: "left", padding: 0, marginRight: 4, fontFamily: SANS, fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: T.muted }}>
+            <legend style={{ float: "left", padding: 0, marginRight: 4, fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: T.muted }}>
               See the implant post in
             </legend>
             <span className="mat-seg" style={{ display: "inline-flex", background: T.warm, border: `1px solid ${T.line}`, borderRadius: R.pill, padding: 3 }}>
@@ -584,7 +586,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
                 <p style={{ ...small, fontSize: 14.5, padding: "0 8px" }}>{opt.def}</p>
                 <div style={{ margin: "auto 8px 0", paddingTop: 14, borderTop: `1px solid ${T.line}`, display: "grid", gap: 12 }}>
                   <div>
-                    <div style={{ ...eyebrow, fontSize: 10, margin: "0 0 8px" }}>Made from</div>
+                    <div style={{ ...eyebrow, fontSize: 12, margin: "0 0 8px" }}>Made from</div>
                     <div style={{ display: "grid", gap: 6, minHeight: 62, alignContent: "start" }}>
                       {opt.made.map(([part, mats]) => (
                         <div key={part} style={{ display: "grid", gridTemplateColumns: "42px 1fr", gap: 8, alignItems: "baseline" }}>
@@ -602,7 +604,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
                     </div>
                   </div>
                   <div>
-                    <div style={{ ...eyebrow, fontSize: 10, margin: "0 0 4px" }}>Best for</div>
+                    <div style={{ ...eyebrow, fontSize: 12, margin: "0 0 4px" }}>Best for</div>
                     <div style={{ fontFamily: SANS, fontSize: 14, lineHeight: 1.45, color: T.navy }}>{opt.when}</div>
                   </div>
                 </div>
@@ -682,7 +684,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
             <div className="sheet" style={{ background: "#FFFFFF", border: `1px solid ${T.line}`, borderRadius: R.panel, padding: "26px 30px 24px", boxShadow: "0 30px 70px -44px rgba(14,34,64,0.4)" }}>
               <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 16, paddingBottom: 14, borderBottom: `1px solid ${T.navy}` }}>
                 <span style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 19, color: T.navy }}>Your treatment plan</span>
-                <span style={{ fontFamily: SANS, fontSize: 10.5, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: T.muted }}>Tap a line</span>
+                <span style={{ fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: T.muted }}>Tap a line</span>
               </div>
               {COST_FACTORS.map((f, i) => (
                 <details key={i} className="sheet-line" name="cost-line" open={i === 0}>
@@ -695,7 +697,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
                 </details>
               ))}
               <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 16, paddingTop: 16, borderTop: `1px solid ${T.navy}` }}>
-                <span style={{ fontFamily: SANS, fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: T.navy }}>Your total</span>
+                <span style={{ fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: T.navy }}>Your total</span>
                 <span style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 16, color: T.blue, textAlign: "right" }}>in writing, at your consultation</span>
               </div>
             </div>
@@ -908,7 +910,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       {/* CLOSE: the one navy band on the page. The campaign first, then the one action. */}
       <section id="things-we-miss" className="imp-sec" style={{ background: T.navy, color: "#FFFFFF" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          <h2 style={{ fontFamily: SANS, fontSize: 11.5, fontWeight: 600, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(255,255,255,0.78)", margin: "0 0 44px" }}>
+          <h2 style={{ fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(255,255,255,0.78)", margin: "0 0 44px" }}>
             The Things We Miss<span style={{ fontSize: "0.7em", verticalAlign: "top", letterSpacing: 0 }}>™</span>
           </h2>
 
@@ -945,9 +947,9 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
         .sheet-line summary { display: grid; grid-template-columns: 26px 1fr 64px; gap: 12px; align-items: baseline; padding: 15px 0; cursor: pointer; list-style: none; }
         .sheet-line summary::-webkit-details-marker { display: none; }
         .sheet-line summary:focus-visible { outline: 3px solid #24A7E0; outline-offset: 2px; border-radius: 4px; }
-        .sheet-n { font-family: ${SANS}; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #7A8695; }
+        .sheet-n { font-family: ${SANS}; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #66707F; }
         .sheet-name { font-family: ${SERIF}; font-size: 18.5px; line-height: 1.3; letter-spacing: -0.01em; color: #0E2240; transition: color 140ms cubic-bezier(0.16, 1, 0.3, 1); }
-        .sheet-line summary:hover .sheet-name, .sheet-line[open] .sheet-name { color: #24A7E0; }
+        .sheet-line summary:hover .sheet-name, .sheet-line[open] .sheet-name { color: #1273A0; }
         .sheet-amt { justify-self: end; width: 56px; height: 0; border-bottom: 1.5px dashed rgba(14,34,64,0.3); transform: translateY(-4px); }
         .sheet-why { font-family: ${SANS}; font-size: 14.5px; line-height: 1.6; color: #3a4a66; margin: 0; padding: 0 76px 18px 38px; }
         .eb { display: flex; align-items: center; gap: 12px; }
@@ -1024,6 +1026,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
         }
       `}</style>
 
+      </main>
       <SiteFooter />
       <MobileStickyCTA bookHref={CONSULT} bookLabel="Complimentary consult" />
     </div>
