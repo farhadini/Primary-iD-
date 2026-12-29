@@ -52,7 +52,7 @@ export default function BookPage() {
           --card: #FEFCF9;
           --navy: #0E2240;
           --navy-2: #142c54;
-          --cyan: #24A7E0;
+          --cyan: #147CA9;
           --ink: #4A4A5A;
           --muted: #8A8A9A;
           --line: rgba(14,34,64,0.08);
@@ -62,7 +62,7 @@ export default function BookPage() {
           --nutrition: #C7305A;
           --genetics: #7B68EE;
           --longevity: #0E2240;
-          --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+          --sans: "LP Montserrat", "Helvetica Neue", Arial, sans-serif;
           --serif: Georgia, "Times New Roman", serif;
           font-family: var(--serif);
           background: var(--cream);
@@ -71,6 +71,7 @@ export default function BookPage() {
           overflow-x: hidden;
         }
         .book-page * { box-sizing: border-box; }
+        .book-page :is(.inside, .podcast .card, .cover-band) { --cyan: #5BC0EC; }
         .book-page ::selection { background: var(--cyan); color: #fff; }
         .book-page a { color: inherit; }
 
@@ -95,7 +96,7 @@ export default function BookPage() {
         }
 
         .book-page .btn-primary {
-          background: var(--navy); color: #fff; padding: 16px 32px; border-radius: 9px;
+          background: var(--navy); color: #fff; padding: 16px 32px; border-radius: 999px;
           text-decoration: none; font-family: var(--sans); font-weight: 600; font-size: 15px;
           display: inline-flex; align-items: center; gap: 10px;
           box-shadow: 0 20px 40px -16px rgba(14,34,64,0.4); transition: transform 0.2s ease, background 0.2s ease;
@@ -410,7 +411,7 @@ export default function BookPage() {
         .book-page .book { animation: bookFadeUp 1s ease-out 0.2s backwards; }
       `}</style>
 
-      <div className="book-page">
+      <main className="book-page">
         {/* HERO */}
         <section className="hero">
           <div className="grid">
@@ -666,7 +667,7 @@ export default function BookPage() {
             <div className="or">Or <a href="/primary-id/">get your Primary iD score</a> now.</div>
           </div>
         </section>
-      </div>
+      </main>
 
       <SiteFooter />
     </>

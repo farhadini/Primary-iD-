@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { SiteHeader, SiteFooter, ArticleContainer, Hero, H2, PALETTE } from "@/components/site-shell"
 import { BreadcrumbSchema } from "@/components/schema"
+import { SHARE_IMAGE } from "@/lib/share-image"
 
 // ─────────────────────────────────────────────────────────────────────────
 // Terms of Service. The "Text messaging terms" section is the SMS program
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://myprimaryid.com/terms/" },
   robots: { index: true, follow: true },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: "Terms of Service | Primary Integrative Dentistry",
     description:
       "The terms governing your use of the Primary Integrative Dentistry website, including SMS program terms and conditions.",
@@ -99,7 +101,7 @@ export default function TermsOfServicePage() {
           Consent to receive text messages is not a condition of receiving care. For details about how we handle the
           information associated with our text messaging, including that no mobile information is shared with third
           parties or affiliates for marketing or promotional purposes, see our{" "}
-          <Link href="/privacy/" style={{ color: PALETTE.blue, textDecoration: "none" }}>Privacy Policy</Link>.
+          <Link href="/privacy/" style={{ color: PALETTE.blueText, textDecoration: "none" }}>Privacy Policy</Link>.
         </p>
 
         <H2>Intellectual property</H2>
@@ -145,13 +147,13 @@ export default function TermsOfServicePage() {
           Gabi Dental Corp dba Primary Integrative Dentistry<br />
           11980 San Vicente Blvd, Suite 902<br />
           Los Angeles, CA 90049<br />
-          Phone: <a href="tel:+13108268260" style={{ color: PALETTE.blue, textDecoration: "none" }}>(310) 826-8260</a><br />
-          Email: <a href="mailto:care@myprimaryid.com" style={{ color: PALETTE.blue, textDecoration: "none" }}>care@myprimaryid.com</a>
+          Phone: <a href="tel:+13108268260" style={{ color: PALETTE.blueText, textDecoration: "none" }}>(310) 826-8260</a><br />
+          Email: <a href="mailto:care@myprimaryid.com" style={{ color: PALETTE.blueText, textDecoration: "none" }}>care@myprimaryid.com</a>
         </p>
 
         <p style={{ marginTop: 40, fontSize: 15, color: PALETTE.muted }}>
           See also our{" "}
-          <Link href="/privacy/" style={{ color: PALETTE.blue, textDecoration: "none" }}>Privacy Policy</Link>.
+          <Link href="/privacy/" style={{ color: PALETTE.blueText, textDecoration: "none" }}>Privacy Policy</Link>.
         </p>
       </ArticleContainer>
 

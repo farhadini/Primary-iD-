@@ -2,7 +2,7 @@ import type React from "react"
 import type { Metadata, Viewport } from "next"
 import Script from "next/script"
 import { Analytics } from "@vercel/analytics/next"
-import { DentistSchema, LocalBusinessSchema } from "@/components/schema"
+import { DentistSchema } from "@/components/schema"
 import { GOOGLE_TAG_ID } from "@/lib/google-tag"
 import { ClickIdKeeper } from "@/components/click-id-keeper"
 import "./globals.css"
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Holistic Dentist in Brentwood, Los Angeles | Primary",
-    template: "%s | Primary Integrative Dentistry",
+    template: "%s | Primary",
   },
   description:
     "Integrative dentist in Brentwood, Los Angeles. Dr. Tzur Gabi looks at your teeth, gums, bite and airway in one visit. PPO insurance accepted.",
@@ -57,9 +57,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Integrated Dental + Medical care built for your biology",
-    description:
-      "A whole-body approach to dental care. Oral-systemic, airway, and biocompatible dentistry in Los Angeles.",
+    // Title and description come from each page.
     // Twitter image auto-injected from app/twitter-image.tsx (we share opengraph-image.tsx via re-export below)
   },
   robots: {
@@ -100,7 +98,6 @@ export default function RootLayout({
       <head>
         {/* Sitewide JSON-LD: Dentist + LocalBusiness. Per-page schema can be added in individual layouts/pages. */}
         <DentistSchema />
-        <LocalBusinessSchema />
 
         {/* Google Tag Manager : head */}
         {gtmId && (

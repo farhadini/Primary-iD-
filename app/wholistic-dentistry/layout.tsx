@@ -1,10 +1,12 @@
 import type { Metadata } from "next"
+import { SHARE_IMAGE } from "@/lib/share-image"
 export const metadata: Metadata = {
-  title: "Wholistic Dentistry in Los Angeles | Whole-Body Dental Care",
+  title: "Wholistic (Holistic) Dentist in Los Angeles",
   description:
-    "Wholistic dentistry that treats your mouth as part of your whole body. Airway, microbiome, sleep, nutrition, and metabolic markers all screened, not just teeth. Los Angeles.",
+    "A holistic dentist in Brentwood, Los Angeles, who treats your mouth as part of your whole body: airway, microbiome, sleep and nutrition, not just teeth.",
   alternates: { canonical: "https://myprimaryid.com/wholistic-dentistry/" },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: "Wholistic Dentistry in Los Angeles | Primary iD",
     description: "Dentistry that sees the whole you: airway, microbiome, sleep, metabolism, and teeth.",
     url: "https://myprimaryid.com/wholistic-dentistry/",

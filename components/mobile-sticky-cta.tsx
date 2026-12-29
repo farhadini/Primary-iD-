@@ -62,6 +62,7 @@ export default function MobileStickyCTA({
           fontFamily: SANS,
         }}
         aria-hidden={!shown}
+        inert={!shown}
       >
         <a
           href="tel:+13108268260"

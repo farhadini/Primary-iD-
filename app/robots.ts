@@ -2,6 +2,10 @@ import type { MetadataRoute } from "next"
 
 const SITE = "https://myprimaryid.com"
 
+// /_next/ stays open: it holds the styles and scripts Google needs to see a page
+// the way a patient does.
+const PRIVATE = ["/api/", "/admin/", "/invitation/", "/investorsdeck/", "/primaryidFarhad/"]
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -17,19 +21,24 @@ export default function robots(): MetadataRoute.Robots {
           "Applebot",
         ],
         allow: "/",
-        disallow: ["/api/", "/admin/", "/_next/", "/invitation/", "/investorsdeck/", "/primaryidFarhad/"],
+        disallow: PRIVATE,
       },
       // AI assistants — allow indexing of public content for citations/answers
       {
-        userAgent: ["GPTBot", "ClaudeBot", "anthropic-ai", "PerplexityBot", "Google-Extended", "ChatGPT-User"],
+        userAgent: [
+          "OAI-SearchBot", "ChatGPT-User", "GPTBot",
+          "Claude-SearchBot", "Claude-User", "ClaudeBot", "anthropic-ai",
+          "PerplexityBot", "Perplexity-User",
+          "Google-Extended", "Applebot-Extended",
+        ],
         allow: "/",
-        disallow: ["/api/", "/admin/", "/_next/", "/invitation/", "/investorsdeck/", "/primaryidFarhad/"],
+        disallow: PRIVATE,
       },
       // Everyone else
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/_next/", "/invitation/", "/investorsdeck/", "/primaryidFarhad/"],
+        disallow: PRIVATE,
       },
     ],
     sitemap: `${SITE}/sitemap.xml`,

@@ -3,6 +3,55 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+  font-family: "LP Montserrat";
+  src: url(/fonts/montserrat.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Gelasio;
+  src: url(/home/gelasio.woff2);
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Gelasio;
+  src: url(/home/gelasio-italic.woff2);
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* The site's one look, for pages built before it: Montserrat headings with the
+   turn of phrase in blue serif italic, as on the homepage and .lp pages. These
+   pages style headings inline, hence !important. Set by each page's layout. */
+.look :is(h1, h2, h3, h4) {
+  font-family: "LP Montserrat", "Helvetica Neue", Arial, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.14 !important;
+  text-wrap: balance;
+}
+.look :is(h1, h2, h3, h4) :is(em, i, .em, [style*="italic"]) {
+  font-family: Georgia, Gelasio, "Times New Roman", serif !important;
+  font-weight: 400 !important;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+/* Plain article text (journal posts): the reset leaves it with no gaps, no list
+   dots and headings the size of the words. Inline styles still win. */
+.look > article :is(p, ul, ol, table, blockquote) { margin-bottom: 1.1em; }
+.look > article h2:not([style]) { font-size: 26px; color: #0e2240; margin: 1.7em 0 0.6em; }
+.look > article h3:not([style]) { font-size: 20px; color: #0e2240; margin: 1.5em 0 0.5em; }
+.look > article h4:not([style]) { font-size: 17px; color: #0e2240; margin: 1.3em 0 0.4em; }
+.look > article ul:not([style]) { list-style: disc; padding-left: 1.25em; }
+.look > article ol:not([style]) { list-style: decimal; padding-left: 1.4em; }
+.look > article li + li { margin-top: 0.45em; }
+.look > article :is(p, li) a:not([style]) { color: #147ca9; text-decoration: underline; text-underline-offset: 3px; }
+.look summary { min-height: 44px; align-content: center; }
+
+
 :root {
   /* Heading scale: one size per level, shrinking smoothly to phone width.
      H1 = page hero, H2 = section heading, H3 = card / sub-heading. */
@@ -316,4 +365,11 @@ img, video, svg, canvas { max-width: 100%; }
   /* Standalone arrow links ("Start here →") marked with .tap get a taller hit
      area through vertical padding, which does not move the layout. */
   a.tap { padding-top: 12px; padding-bottom: 12px; }
+}
+
+/* /oral-systemic/ on a phone: side-by-side columns stack. */
+@media (max-width: 760px) {
+  .os-1 { grid-template-columns: minmax(0, 1fr) !important; gap: 28px !important; }
+  .os-2 { grid-template-columns: 1fr 1fr !important; gap: 24px 16px !important; }
+  .os-row { grid-template-columns: 112px minmax(0, 1fr) 40px !important; gap: 10px !important; }
 }

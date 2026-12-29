@@ -15,7 +15,7 @@ export const CALL_FROM = "(310) 826-8260"
 // Mon to Thu 9 to 6, Fri 9 to 5. Same rule as the booking flow.
 // Days the office is closed, month-day. Keep the same list in
 // public/primary-id-app.html.
-const CLOSED = ["12-25", "01-01"]
+const CLOSED = ["12-25", "12-31", "01-01"]
 
 export function callWindow(now = new Date()): string {
   const la = (d: Date) => {

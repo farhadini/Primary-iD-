@@ -14,6 +14,8 @@ const nextConfig = {
   // ─── 301 Redirects (preserve WordPress URL equity) ────────────────────────
   async redirects() {
     return [
+      // One address for the site: www showed a second copy of every page.
+      { source: "/:path*", has: [{ type: "host", value: "www.myprimaryid.com" }], destination: "https://myprimaryid.com/:path*", permanent: true },
       // Existing patients get their Primary iD (Primary iD Project: "1 Primary iD/Existing patient pathway.md").
       // Any query string passes through, so /welcome-back/?ctx=clinic opens the office iPad version.
       // Temporary on purpose: when the patient portal launches, this points at its sign-in.
@@ -167,6 +169,30 @@ const nextConfig = {
       { source: "/what-is-dna-dentistry/", destination: "/five-dimensions/", permanent: true },
       { source: "/integrative-dentistry-vs-holistic-dentistry/", destination: "/wholistic-dentistry/", permanent: true },
       { source: "/naturopathic-medicine/", destination: "/wholistic-dentistry/", permanent: true },
+
+      // Site audit, 29 Dec 2026: old addresses that search engines still hold and that showed "not found".
+      { source: "/dr-tzur-gabi/", destination: "/about/", permanent: true },
+      { source: "/our-practice/", destination: "/team/", permanent: true },
+      { source: "/testimonials/", destination: "/", permanent: true },
+      { source: "/reviews/", destination: "/", permanent: true },
+      { source: "/contact-us/", destination: "/book/", permanent: true },
+      { source: "/blog/", destination: "/blogs/", permanent: true },
+      { source: "/monthly-gab/", destination: "/blogs/", permanent: true },
+      { source: "/the-monthly-gab-october-issue/", destination: "/blogs/", permanent: true },
+      { source: "/esthetic/", destination: "/cosmetic-dentistry/", permanent: true },
+      { source: "/dental-crowns/", destination: "/cosmetic-dentistry/", permanent: true },
+      { source: "/dentures/", destination: "/dental-implant/", permanent: true },
+      { source: "/full-mouth-reconstruction/", destination: "/dental-implant/", permanent: true },
+      { source: "/sleep-apnea/", destination: "/airway-sleep/", permanent: true },
+      { source: "/holistic-dentist/", destination: "/wholistic-dentistry/", permanent: true },
+      { source: "/gum-disease/", destination: "/preventive-care/", permanent: true },
+      { source: "/teeth-whitening-brentwood/", destination: "/teeth-whitening/", permanent: true },
+      { source: "/patient-forms/", destination: "/new-patient/", permanent: true },
+      { source: "/financing/", destination: "/faq/", permanent: true },
+      { source: "/doctor-referral.php", destination: "/book/", permanent: true },
+      { source: "/patient-referral.php", destination: "/book/", permanent: true },
+      { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/wp-sitemap.xml", destination: "/sitemap.xml", permanent: true },
 
       // TODO(farhad): add 1:1 redirects for all 31 legacy /blogs/[slug] URLs
       // once we have the WordPress export. Until then, /blogs/[slug] routes

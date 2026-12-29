@@ -9,7 +9,6 @@
  */
 
 import type React from "react"
-import { getGoogleRating } from "@/lib/google-rating"
 import { TEAM } from "@/components/team/people"
 import { PEOPLE } from "@/components/collective/people"
 
@@ -67,35 +66,18 @@ function JsonLd({ data }: { data: Record<string, unknown> }) {
 }
 
 // ─── Dentist ──────────────────────────────────────────────────────────────────
-export async function DentistSchema() {
-  const google = await getGoogleRating()
+// No aggregateRating here: Google does not allow a business to mark up its own
+// Google reviews. The rating still shows on the page itself.
+export function DentistSchema() {
   const data = {
     "@context": "https://schema.org",
     "@type": "Dentist",
     ...PRACTICE,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: google.rating,
-      reviewCount: google.count.replace(/,/g, ""),
-      bestRating: "5",
-    },
-  }
-  return <JsonLd data={data} />
-}
-
-// ─── LocalBusiness (co-rendered on home) ──────────────────────────────────────
-export function LocalBusinessSchema() {
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": `${SITE_URL}/#localbusiness`,
-    name: PRACTICE.name,
-    url: PRACTICE.url,
-    telephone: PRACTICE.telephone,
-    address: PRACTICE.address,
-    openingHoursSpecification: PRACTICE.openingHoursSpecification,
-    image: PRACTICE.image,
-    priceRange: PRACTICE.priceRange,
+    areaServed: [
+      { "@type": "Place", name: "Brentwood, Los Angeles" },
+      { "@type": "City", name: "Los Angeles" },
+    ],
+    founder: { "@id": `${SITE_URL}/about#dr-gabi` },
   }
   return <JsonLd data={data} />
 }
@@ -113,10 +95,8 @@ export function PhysicianSchema() {
     medicalSpecialty: "Dentistry",
     worksFor: { "@id": `${SITE_URL}/#dentist` },
     url: `${SITE_URL}/about/`,
-    image: `${SITE_URL}/dr-gabi.jpg`, // TODO(farhad): confirm asset path
-    sameAs: [
-      // TODO(farhad): add LinkedIn, Google Scholar, professional society pages
-    ],
+    image: `${SITE_URL}${TEAM.find((p) => p.name === "Dr. Tzur Gabi")?.photo ?? "/primary-hero-poster.jpg"}`,
+    sameAs: ["https://www.linkedin.com/in/drgabi"],
     description:
       "Dr. Tzur Gabi is a prosthodontist in practice in Brentwood since 2012, looking after the mouth as part of the whole body. Founder of Primary Integrative Dentistry in Los Angeles.",
   }
@@ -211,7 +191,7 @@ export function BlogPostingSchema({
       name: PRACTICE.name,
       logo: { "@type": "ImageObject", url: PRACTICE.logo },
     },
-    image: image || PRACTICE.image,
+    image: image ? new URL(image, SITE_URL).href : PRACTICE.image,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
   }
   return <JsonLd data={data} />

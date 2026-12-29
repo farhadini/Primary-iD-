@@ -95,7 +95,7 @@ export default function WholisticDentistryPage() {
             <tr style={{ borderBottom: `2px solid ${PALETTE.navy}` }}>
               <th style={{ textAlign: "left", padding: "12px 8px", fontFamily: "Georgia,serif", color: PALETTE.navy, fontWeight: 500 }}></th>
               <th style={{ textAlign: "left", padding: "12px 8px", fontFamily: "Georgia,serif", color: PALETTE.navy, fontWeight: 500 }}>Conventional</th>
-              <th style={{ textAlign: "left", padding: "12px 8px", fontFamily: "Georgia,serif", color: PALETTE.blue, fontWeight: 500 }}>Primary iD</th>
+              <th style={{ textAlign: "left", padding: "12px 8px", fontFamily: "Georgia,serif", color: PALETTE.blueText, fontWeight: 500 }}>Primary iD</th>
             </tr>
           </thead>
           <tbody>

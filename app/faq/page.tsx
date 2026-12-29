@@ -51,7 +51,7 @@ export default function FAQPage() {
         <FAQ items={FIRST_VISIT} />
         <H2>How we work</H2>
         <FAQ items={PRACTICE} />
-        <p style={{ margin: "40px 0 0", display: "flex", flexWrap: "wrap", gap: "14px 26px", alignItems: "center" }}>
+        <p style={{ fontFamily: '"LP Montserrat", Arial, sans-serif', fontSize: 15, margin: "40px 0 0", display: "flex", flexWrap: "wrap", gap: "14px 26px", alignItems: "center" }}>
           <a href="/book/" style={{ display: "inline-flex", alignItems: "center", minHeight: 52, padding: "0 28px", borderRadius: 999, background: "#0E2240", color: "#fff", fontWeight: 600, textDecoration: "none" }}>Book a visit</a>
           <a href="/new-patient/" style={{ color: "#0E2240", fontWeight: 600 }}>See your first visit</a>
           <a href="/five-dimensions/" style={{ color: "#0E2240", fontWeight: 600 }}>How the Primary iD works</a>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import localFont from "next/font/local"
+import { SHARE_IMAGE } from "@/lib/share-image"
 
 // Brand OS display face. Exposed as a CSS variable so page.tsx can use it
 // for headings, labels and buttons; Georgia (a system face) carries the body.
@@ -11,11 +12,12 @@ const montserrat = localFont({
   display: "swap",
 })
 export const metadata: Metadata = {
-  title: "Dental Implants in Los Angeles | Zirconia & Titanium",
+  title: "Full-Arch and Dental Implants in Los Angeles",
   description:
     "Zirconia and titanium dental implants in Los Angeles. 3D-guided planning, and full-arch teeth by Dr. Tzur Gabi, a prosthodontist in Brentwood.",
   alternates: { canonical: "https://myprimaryid.com/dental-implant/" },
   openGraph: {
+    images: [SHARE_IMAGE],
     title: "Dental Implants in Los Angeles | Primary iD",
     description: "Zirconia and titanium implants. 3D-guided. Biocompatible. Los Angeles.",
     url: "https://myprimaryid.com/dental-implant/",

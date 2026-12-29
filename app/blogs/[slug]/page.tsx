@@ -4,6 +4,8 @@ import type { Metadata } from "next"
 import { POSTS, getPostBySlug } from "@/lib/blog/posts"
 import { SiteHeader, SiteFooter, ArticleContainer, Hero, PALETTE } from "@/components/site-shell"
 import { BlogPostingSchema, BreadcrumbSchema } from "@/components/schema"
+import { metaDescription } from "@/lib/blog/meta"
+import { SHARE_IMAGE } from "@/lib/share-image"
 
 export async function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }))
@@ -22,9 +24,10 @@ export async function generateMetadata({
   const url = `https://myprimaryid.com/blogs/${post.slug}/`
   return {
     title: post.title,
-    description: post.excerpt,
+    description: metaDescription(post.excerpt),
     alternates: { canonical: url },
     openGraph: {
+    images: [SHARE_IMAGE],
       type: "article",
       title: post.title,
       description: post.excerpt,
@@ -57,7 +60,6 @@ export default async function BlogPostPage({
         datePublished={post.datePublished}
         dateModified={post.dateModified}
         author={post.author}
-        image={post.coverImage}
         url={url}
       />
       <BreadcrumbSchema items={[
@@ -110,8 +112,8 @@ export default async function BlogPostPage({
         >
           <div
             style={{
-              fontFamily: "system-ui, sans-serif",
-              fontSize: 11,
+              fontFamily: "'LP Montserrat', Arial, sans-serif",
+              fontSize: 12,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
               color: "#24A7E0",
@@ -143,11 +145,11 @@ export default async function BlogPostPage({
                 background: "#FEFCF9",
                 color: "#0E2240",
                 padding: "13px 24px",
-                borderRadius: 8,
+                borderRadius: 999,
                 textDecoration: "none",
                 fontWeight: 600,
                 fontSize: 14,
-                fontFamily: "system-ui, sans-serif",
+                fontFamily: "'LP Montserrat', Arial, sans-serif",
               }}
             >
               Start the assessment
@@ -158,11 +160,11 @@ export default async function BlogPostPage({
                 background: "transparent",
                 color: "#FEFCF9",
                 padding: "13px 24px",
-                borderRadius: 8,
+                borderRadius: 999,
                 textDecoration: "none",
                 fontWeight: 600,
                 fontSize: 14,
-                fontFamily: "system-ui, sans-serif",
+                fontFamily: "'LP Montserrat', Arial, sans-serif",
                 border: "1px solid rgba(254,252,249,0.4)",
               }}
             >
@@ -176,7 +178,7 @@ export default async function BlogPostPage({
                 textDecoration: "none",
                 fontWeight: 500,
                 fontSize: 14,
-                fontFamily: "system-ui, sans-serif",
+                fontFamily: "'LP Montserrat', Arial, sans-serif",
                 alignSelf: "center",
                 opacity: 0.85,
               }}

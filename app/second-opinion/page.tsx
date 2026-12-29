@@ -3,7 +3,7 @@ import { SiteHeader, SiteFooter, PALETTE } from "@/components/site-shell"
 import { ServiceSchema, FAQPageSchema, BreadcrumbSchema } from "@/components/schema"
 
 const SERIF = "Georgia, 'Times New Roman', serif"
-const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+const SANS = '"LP Montserrat", "Helvetica Neue", Arial, sans-serif';
 
 const FAQ_ITEMS = [
   { q: "What does a second opinion cost?", a: "If you bring your existing CBCT scan, X-rays, and treatment plan from another practice, the case-review consultation is offered at a reduced rate compared to a full comprehensive intake. If we need to run our own diagnostics, that's billed separately and discussed up front. Most patients spend $250–$500 on the consult itself, meaningful relative to a $25K–$50K case decision." },
@@ -60,6 +60,7 @@ export default function SecondOpinionPage() {
   return (
     <>
       <SiteHeader />
+      <main>
       <ServiceSchema
         serviceType="Dental Treatment Plan Second Opinion"
         description="Second opinion review of dental implant, full-arch, and complex restorative treatment plans by Dr. Tzur Gabi, prosthodontist. Honest review against Primary iD risk picture."
@@ -72,12 +73,12 @@ export default function SecondOpinionPage() {
       ]} />
 
       {/* HERO */}
-      <section style={{ background: PALETTE.navy, color: "#FEFCF9", padding: "120px 28px 96px" }}>
+      <section style={{ background: PALETTE.navy, color: "#FEFCF9", padding: "clamp(56px, 9vw, 120px) 24px clamp(48px, 8vw, 96px)" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <div className="hero-grid r-grid1 r-gap" style={{ display: "grid", gridTemplateColumns: "1fr 280px", gap: 56, alignItems: "center" }}>
             <div>
               <div style={{
-                fontFamily: SANS, fontSize: 12, color: PALETTE.blue,
+                fontFamily: SANS, fontSize: 12, color: "#5BC0EC",
                 letterSpacing: "0.18em", textTransform: "uppercase",
                 fontWeight: 700, marginBottom: 28,
               }}>
@@ -88,7 +89,7 @@ export default function SecondOpinionPage() {
                 lineHeight: 1.05, letterSpacing: "-0.015em",
                 margin: "0 0 22px", maxWidth: 720,
               }}>
-                Bring us your <em style={{ color: PALETTE.blue }}>treatment plan</em>.
+                Bring us your <em style={{ color: "#5BC0EC" }}>treatment plan</em>.
               </h1>
               <p style={{
                 fontFamily: SERIF, fontStyle: "italic", fontSize: 22,
@@ -147,11 +148,11 @@ export default function SecondOpinionPage() {
       <section style={{ background: PALETTE.cream, padding: "96px 28px", borderTop: `1px solid ${PALETTE.border}` }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <div style={{ maxWidth: 720, marginBottom: 56 }}>
-            <div style={{ fontFamily: SANS, fontSize: 12, color: PALETTE.blue, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
+            <div style={{ fontFamily: SANS, fontSize: 12, color: PALETTE.blueText, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
               What we look at
             </div>
             <h2 style={{ fontFamily: SERIF, fontSize: "clamp(34px, 5vw, 50px)", fontWeight: 400, color: PALETTE.navy, lineHeight: 1.1, letterSpacing: "-0.02em", margin: "0 0 18px" }}>
-              The questions we&apos;d ask <em style={{ color: PALETTE.blue }}>about your plan</em>.
+              The questions we&apos;d ask <em style={{ color: PALETTE.blueText }}>about your plan</em>.
             </h2>
             <p style={{ fontSize: 17, lineHeight: 1.65, color: PALETTE.body, margin: 0 }}>
               Not a critique of the other practice, but a structured second pass at whether the proposed plan fits <em>you</em>. Here&apos;s what we evaluate.
@@ -170,15 +171,15 @@ export default function SecondOpinionPage() {
               },
               {
                 title: "Does the number of implants make sense?",
-                body: "All-on-4 vs. All-on-6 vs. All-on-8 isn&apos;t a marketing decision. It&apos;s a biomechanics decision. Bone volume, bite force, opposing arch all matter. We re-check the math.",
+                body: "All-on-4 vs. All-on-6 vs. All-on-8 isn't a marketing decision. It's a biomechanics decision. Bone volume, bite force, opposing arch all matter. We re-check the math.",
               },
               {
                 title: "What does your medical context say?",
-                body: "Diabetes, smoking, bisphosphonates, sleep-disordered breathing, family periodontal history. Each one shifts the prognosis. A plan built without these isn&apos;t a plan. It&apos;s a quote with a 3D scanner.",
+                body: "Diabetes, smoking, bisphosphonates, sleep-disordered breathing, family periodontal history. Each one shifts the prognosis. A plan built without these isn't a plan. It's a quote with a 3D scanner.",
               },
               {
                 title: "Are the warranty terms clear and reasonable?",
-                body: "Industry-standard is 25-year implant warranty (manufacturer-backed) and 5-year prosthesis warranty. If the proposed terms differ meaningfully, that&apos;s worth flagging.",
+                body: "Industry-standard is 25-year implant warranty (manufacturer-backed) and 5-year prosthesis warranty. If the proposed terms differ meaningfully, that's worth flagging.",
               },
               {
                 title: "Is the timeline realistic?",
@@ -190,7 +191,7 @@ export default function SecondOpinionPage() {
               },
               {
                 title: "Who is actually doing the surgery?",
-                body: "In some high-volume practices, the doctor who consults you isn&apos;t the doctor who operates on you. Worth knowing in advance, not a problem necessarily, just a question you have the right to ask.",
+                body: "In some high-volume practices, the doctor who consults you isn't the doctor who operates on you. Worth knowing in advance, not a problem necessarily, just a question you have the right to ask.",
               },
             ].map((c, i) => (
               <div key={i} style={{
@@ -221,18 +222,18 @@ export default function SecondOpinionPage() {
       <section style={{ background: PALETTE.warmWhite, padding: "96px 28px", borderTop: `1px solid ${PALETTE.border}` }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <div style={{ maxWidth: 720, marginBottom: 56 }}>
-            <div style={{ fontFamily: SANS, fontSize: 12, color: PALETTE.blue, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
+            <div style={{ fontFamily: SANS, fontSize: 12, color: PALETTE.blueText, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
               How it works
             </div>
             <h2 style={{ fontFamily: SERIF, fontSize: "clamp(34px, 5vw, 50px)", fontWeight: 400, color: PALETTE.navy, lineHeight: 1.1, letterSpacing: "-0.02em", margin: "0 0 18px" }}>
-              Three steps. <em style={{ color: PALETTE.blue }}>One honest read.</em>
+              Three steps. <em style={{ color: PALETTE.blueText }}>One honest read.</em>
             </h2>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 24, maxWidth: 880 }}>
             {[
               {
-                n: "01", color: PALETTE.blue, name: "Send your records",
+                n: "01", color: PALETTE.blueText, name: "Send your records",
                 body: "Email or upload your CBCT scan (DICOM files), recent X-rays, the proposed treatment plan in writing, and any quote you've received. If you don't have the CBCT, we can request it from the practice that took it, or take one ourselves. Brief intake form takes ~5 min.",
               },
               {
@@ -267,11 +268,11 @@ export default function SecondOpinionPage() {
       {/* THE HONESTY DIFFERENTIATOR */}
       <section style={{ background: PALETTE.navy, color: "#FEFCF9", padding: "96px 28px" }}>
         <div style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
-          <div style={{ fontFamily: SANS, fontSize: 12, color: PALETTE.blue, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
+          <div style={{ fontFamily: SANS, fontSize: 12, color: "#5BC0EC", letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
             What makes ours different
           </div>
           <h2 style={{ fontFamily: SERIF, fontSize: "clamp(34px, 5vw, 50px)", fontWeight: 400, lineHeight: 1.1, letterSpacing: "-0.02em", margin: "0 0 24px" }}>
-            We don&apos;t need <em style={{ color: PALETTE.blue }}>your case</em> to come to us.
+            We don&apos;t need <em style={{ color: "#5BC0EC" }}>your case</em> to come to us.
           </h2>
           <p style={{ fontSize: 17, lineHeight: 1.7, color: "rgba(254,252,249,0.85)", margin: "0 0 18px" }}>
             That&apos;s the structural reason the opinion can be honest. We&apos;re a referral-driven practice serving a wellness-literate Los Angeles patient base. Whether you proceed with us, return to your original practice, or take our read to a third provider, the consultation is the same.
@@ -293,7 +294,7 @@ export default function SecondOpinionPage() {
       <section style={{ background: PALETTE.warmWhite, padding: "96px 28px", borderTop: `1px solid ${PALETTE.border}` }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <div style={{ maxWidth: 720, marginBottom: 48 }}>
-            <div style={{ fontFamily: SANS, fontSize: 12, color: PALETTE.blue, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
+            <div style={{ fontFamily: SANS, fontSize: 12, color: PALETTE.blueText, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
               Who this is for
             </div>
             <h2 style={{ fontFamily: SERIF, fontSize: "clamp(32px, 4.5vw, 46px)", fontWeight: 400, color: PALETTE.navy, lineHeight: 1.12, letterSpacing: "-0.02em", margin: "0 0 18px" }}>
@@ -302,11 +303,11 @@ export default function SecondOpinionPage() {
           </div>
           <div className="who-grid r-grid1 r-gap" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
             {[
-              "You&apos;ve been quoted $20K+ for implant or full-arch work and want a structured read before committing",
+              "You've been quoted $20K+ for implant or full-arch work and want a structured read before committing",
               "You got multiple quotes and they varied widely",
-              "You had work started somewhere else and aren&apos;t sure you should continue there",
-              "You&apos;ve been told you need extractions and implants but want to confirm the timing",
-              "Your medical history is complex (diabetes, autoimmune, bisphosphonates) and the original consult didn&apos;t address it",
+              "You had work started somewhere else and aren't sure you should continue there",
+              "You've been told you need extractions and implants but want to confirm the timing",
+              "Your medical history is complex (diabetes, autoimmune, bisphosphonates) and the original consult didn't address it",
               "The quote pressured you to decide on the spot",
             ].map((w, i) => (
               <div key={i} style={{
@@ -325,11 +326,11 @@ export default function SecondOpinionPage() {
       <section style={{ background: PALETTE.cream, padding: "96px 28px", borderTop: `1px solid ${PALETTE.border}` }}>
         <div style={{ maxWidth: 760, margin: "0 auto" }}>
           <div style={{ marginBottom: 36 }}>
-            <div style={{ fontFamily: SANS, fontSize: 12, color: PALETTE.blue, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
+            <div style={{ fontFamily: SANS, fontSize: 12, color: PALETTE.blueText, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
               Common questions
             </div>
             <h2 style={{ fontFamily: SERIF, fontSize: "clamp(32px, 4.5vw, 46px)", fontWeight: 400, color: PALETTE.navy, lineHeight: 1.12, letterSpacing: "-0.02em", margin: "0 0 18px" }}>
-              What people <em style={{ color: PALETTE.blue }}>always</em> ask.
+              What people <em style={{ color: PALETTE.blueText }}>always</em> ask.
             </h2>
           </div>
 
@@ -355,11 +356,11 @@ export default function SecondOpinionPage() {
       {/* BOOKEND */}
       <section style={{ background: PALETTE.warmWhite, padding: "120px 28px", borderTop: `1px solid ${PALETTE.border}` }}>
         <div style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
-          <div style={{ fontFamily: SANS, fontSize: 12, color: PALETTE.blue, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
+          <div style={{ fontFamily: SANS, fontSize: 12, color: PALETTE.blueText, letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600, marginBottom: 16 }}>
             Two ways to start
           </div>
           <h2 style={{ fontFamily: SERIF, fontSize: "clamp(34px, 5vw, 52px)", fontWeight: 400, color: PALETTE.navy, lineHeight: 1.1, letterSpacing: "-0.02em", margin: "0 0 28px" }}>
-            Send the plan, or <em style={{ color: PALETTE.blue }}>just call us</em>.
+            Send the plan, or <em style={{ color: PALETTE.blueText }}>just call us</em>.
           </h2>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: PALETTE.body, margin: "0 0 36px" }}>
             Either way, the conversation starts honest. If you have the records ready, email is the fastest path. If you want to talk through your situation before deciding what to send, call.
@@ -381,7 +382,7 @@ export default function SecondOpinionPage() {
               Call (310) 826-8260
             </a>
           </div>
-          <Link href="/dental-implant/" style={{ fontFamily: SANS, fontSize: 14, color: PALETTE.blue, textDecoration: "none", fontWeight: 500 }}>
+          <Link href="/dental-implant/" style={{ fontFamily: SANS, fontSize: 14, color: PALETTE.blueText, textDecoration: "none", fontWeight: 500 }}>
             Read more about our full implant & full-arch approach →
           </Link>
         </div>
@@ -395,6 +396,7 @@ export default function SecondOpinionPage() {
         }
       `}</style>
 
+      </main>
       <SiteFooter />
     </>
   )

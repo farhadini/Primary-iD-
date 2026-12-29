@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { SHARE_IMAGE } from "@/lib/share-image"
 
 const SITE = "https://myprimaryid.com"
 
@@ -8,7 +9,7 @@ export function landingMetadata({ slug, title, description }: { slug: string; ti
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { type: "website", url, title, description },
+    openGraph: { images: [SHARE_IMAGE], type: "website", url, title, description },
     twitter: { card: "summary_large_image", title, description },
   }
 }

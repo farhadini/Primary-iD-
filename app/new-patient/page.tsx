@@ -8,7 +8,7 @@ import { landingMetadata } from "@/lib/landing/metadata"
 
 export const metadata = landingMetadata({
   slug: "new-patient",
-  title: "Your First Visit",
+  title: "New Patients: Your First Visit in Brentwood",
   description:
     "Your first visit with Dr. Tzur Gabi in Brentwood, Los Angeles: what happens, how long it takes and what it costs with PPO insurance, as a member or for $99.",
 })

@@ -17,19 +17,21 @@ import { GoogleProof } from "@/components/google-rating"
 export const PALETTE = {
   navy: "#0E2240",
   blue: "#24A7E0",
+  /** The blue for words: the bright one is too pale to read on cream. */
+  blueText: "#147CA9",
   green: "#48C28C",
   cream: "#FAF8F5",
   warmWhite: "#FEFCF9",
   white: "#FFFFFF",
   lightBlue: "#E8F6FC",
   body: "#4A4A5A",
-  muted: "#8A8A9A",
+  muted: "#66707F",
   border: "rgba(14,34,64,0.07)",
   accent: "#E8985E",
 } as const
 
-const SERIF = "Georgia,serif"
-const SANS = "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif"
+const SERIF = 'Georgia, Gelasio, "Times New Roman", serif'
+const SANS = '"LP Montserrat", "Helvetica Neue", Arial, sans-serif' 
 
 export function SiteHeader() {
   return <SiteNav />
@@ -42,10 +44,11 @@ export function SiteFooter() {
 export function ArticleContainer({ children }: { children: React.ReactNode }) {
   return (
     <main
+      className="look"
       style={{
-        background: PALETTE.cream,
+        background: PALETTE.warmWhite,
         color: PALETTE.body,
-        fontFamily: SANS,
+        fontFamily: SERIF,
         minHeight: "calc(100vh - 64px)",
       }}
     >
@@ -53,9 +56,9 @@ export function ArticleContainer({ children }: { children: React.ReactNode }) {
         style={{
           maxWidth: 760,
           margin: "0 auto",
-          padding: "80px 28px",
+          padding: "clamp(40px, 8vw, 80px) 24px",
           fontSize: 17,
-          lineHeight: 1.75,
+          lineHeight: 1.65,
         }}
       >
         {children}
@@ -90,10 +93,11 @@ export function Hero({
           style={{
             textTransform: "uppercase",
             letterSpacing: "0.16em",
+            fontFamily: SANS,
             fontSize: 12,
-            color: PALETTE.blue,
+            color: PALETTE.blueText,
             marginBottom: 16,
-            fontWeight: 500,
+            fontWeight: 600,
           }}
         >
           {eyebrow}
@@ -197,7 +201,8 @@ export function CTAGroup({
           background: PALETTE.navy,
           color: PALETTE.white,
           padding: "14px 28px",
-          borderRadius: 8,
+          borderRadius: 999,
+          fontFamily: SANS,
           textDecoration: "none",
           fontWeight: 600,
           fontSize: 15,
@@ -214,6 +219,8 @@ export function CTAGroup({
             textDecoration: "underline",
             textDecorationColor: "rgba(14,34,64,0.3)",
             textUnderlineOffset: 4,
+            padding: "12px 0",
+            fontFamily: SANS,
             fontWeight: 500,
             fontSize: 15,
           }}
@@ -237,17 +244,18 @@ export function FAQ({
           key={i}
           style={{
             borderTop: `1px solid ${PALETTE.border}`,
-            padding: "20px 0",
+            padding: "12px 0",
           }}
         >
           <summary
             style={{
-              fontFamily: SERIF,
-              fontSize: 18,
+              fontFamily: SANS,
+              fontSize: 17,
+              lineHeight: 1.35,
               color: PALETTE.navy,
               cursor: "pointer",
               listStyle: "none",
-              fontWeight: 500,
+              fontWeight: 600,
             }}
           >
             {q}

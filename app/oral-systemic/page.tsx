@@ -9,14 +9,14 @@ import { SiteFooter } from "@/components/site-footer";
 const B = {
   navy: "#0E2240",
   navy2: "#1a2d4f",
-  blue: "#24A7E0",
+  blue: "#147CA9",
   blue50: "#E6F4FC",
   green: "#48C28C",
   green50: "#E8F7EF",
   cream: "#FAF8F5",
   warm: "#FEFCF9",
   body: "#4A4A5A",
-  muted: "#8A8A9A",
+  muted: "#66707F",
   accent: "#E8985E",
   accent50: "#FCF0E4",
   purple: "#7B68EE",
@@ -32,37 +32,12 @@ const B = {
 };
 
 const SERIF = "Georgia, 'Times New Roman', serif";
-const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+const SANS = '"LP Montserrat", "Helvetica Neue", Arial, sans-serif';
 
-// ── HOOKS ──────────────────────────────────────────────────────
-function useReveal(threshold = 0.1) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setVisible(true); obs.disconnect(); } },
-      { threshold }
-    );
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, [threshold]);
-  return [ref, visible] as const;
+// Words show at once: fading them in left the page blank until it was scrolled.
+function Reveal({ children, style }: { children: React.ReactNode; delay?: number; style?: React.CSSProperties }) {
+  return <div style={style}>{children}</div>;
 }
-
-function Reveal({ children, delay = 0, style = {} }: { children: React.ReactNode; delay?: number; style?: React.CSSProperties }) {
-  const [ref, visible] = useReveal(0.08);
-  return (
-    <div ref={ref} style={{
-      opacity: visible ? 1 : 0,
-      transform: visible ? "translateY(0)" : "translateY(22px)",
-      transition: `opacity 0.85s cubic-bezier(0.23,1,0.32,1) ${delay}s, transform 0.85s cubic-bezier(0.23,1,0.32,1) ${delay}s`,
-      ...style,
-    }}>
-      {children}
-    </div>
-  );
-}
-
 
 // ── BREADCRUMB ─────────────────────────────────────────────────
 function Breadcrumb() {
@@ -77,13 +52,7 @@ function Breadcrumb() {
 
 // ── HERO ───────────────────────────────────────────────────────
 function Hero() {
-  const [loaded, setLoaded] = useState(false);
-  useEffect(() => { setTimeout(() => setLoaded(true), 100); }, []);
-  const T = (d: number): React.CSSProperties => ({
-    opacity: loaded ? 1 : 0,
-    transform: loaded ? "translateY(0)" : "translateY(18px)",
-    transition: `opacity 0.9s cubic-bezier(0.23,1,0.32,1) ${d}s, transform 0.9s cubic-bezier(0.23,1,0.32,1) ${d}s`,
-  });
+  const T = (_: number): React.CSSProperties => ({});
 
   return (
     <section style={{
@@ -116,7 +85,7 @@ function Hero() {
         
         <p style={{
           ...T(0.3),
-          fontFamily: SERIF, fontWeight: 300,
+          fontFamily: SERIF, fontWeight: 400,
           fontSize: "clamp(18px, 1.6vw, 22px)", lineHeight: 1.65, color: B.body,
           maxWidth: 720, margin: "0 0 36px",
         }}>
@@ -135,7 +104,7 @@ function Hero() {
           />
           <div style={{ lineHeight: 1.4 }}>
             <div style={{ fontFamily: SERIF, fontSize: 17, color: B.navy, fontStyle: "italic" }}>Dr. Tzur Gabi</div>
-            <div style={{ fontFamily: SANS, fontSize: 11.5, color: B.muted, letterSpacing: "0.06em", textTransform: "uppercase", marginTop: 4 }}>
+            <div style={{ fontFamily: SANS, fontSize: 12.5, color: B.muted, letterSpacing: "0.06em", textTransform: "uppercase", marginTop: 4 }}>
               Prosthodontist · Founder, Primary Integrative Dentistry
             </div>
           </div>
@@ -155,7 +124,7 @@ function StatsStrip() {
   ];
   return (
     <section style={{ background: B.warm, padding: "48px 32px", borderTop: `1px solid ${B.line}`, borderBottom: `1px solid ${B.line}` }}>
-      <div style={{ maxWidth: 1080, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 32 }}>
+      <div className="os-2" style={{ maxWidth: 1080, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 32 }}>
         {stats.map((s, i) => (
           <Reveal key={i} delay={i * 0.08}>
             <div style={{ textAlign: "center" }}>
@@ -176,8 +145,8 @@ function StatsStrip() {
 // ── EDITORIAL ──────────────────────────────────────────────────
 function Editorial() {
   return (
-    <section style={{ padding: "104px 32px", background: B.cream }}>
-      <div style={{ maxWidth: 1080, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1.3fr", gap: 64 }}>
+    <section style={{ padding: "clamp(56px, 9vw, 104px) clamp(22px, 5vw, 32px)", background: B.cream }}>
+      <div className="os-1" style={{ maxWidth: 1080, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1.3fr", gap: 64 }}>
         <div>
           <Reveal>
             <h2 style={{
@@ -191,17 +160,17 @@ function Editorial() {
         </div>
         <div>
           <Reveal delay={0.1}>
-            <p style={{ fontFamily: SERIF, fontWeight: 300, fontSize: 17, lineHeight: 1.85, color: B.body, margin: "0 0 22px" }}>
+            <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 17, lineHeight: 1.85, color: B.body, margin: "0 0 22px" }}>
               For decades, dentistry and medicine operated in silos. You saw your doctor for your body. You saw your dentist for your teeth. What we now know is that this division was never biologically real.
             </p>
           </Reveal>
           <Reveal delay={0.2}>
-            <p style={{ fontFamily: SERIF, fontWeight: 300, fontSize: 17, lineHeight: 1.85, color: B.body, margin: "0 0 22px" }}>
+            <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 17, lineHeight: 1.85, color: B.body, margin: "0 0 22px" }}>
               Inflammation, bacteria, airway restriction, microbiome imbalance: these do not respect the line between a dental chair and an exam table. They travel. They accumulate. And by the time they show up elsewhere in your body, the signal started here.
             </p>
           </Reveal>
           <Reveal delay={0.3}>
-            <p style={{ fontFamily: SERIF, fontWeight: 300, fontSize: 17, lineHeight: 1.85, color: B.body, margin: 0 }}>
+            <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 17, lineHeight: 1.85, color: B.body, margin: 0 }}>
               Dentists see patients three to four times more often than primary care physicians. That frequency is not a scheduling quirk. It is an unmatched window to catch what others will miss, if the dentist is looking for it.
             </p>
           </Reveal>
@@ -280,7 +249,7 @@ function SystemsGrid() {
   ];
 
   return (
-    <section style={{ padding: "104px 32px", background: B.cream }}>
+    <section style={{ padding: "clamp(56px, 9vw, 104px) clamp(22px, 5vw, 32px)", background: B.cream }}>
       <div style={{ maxWidth: 1180, margin: "0 auto" }}>
         <div style={{ maxWidth: 820, marginBottom: 56 }}>
           <Reveal>
@@ -295,13 +264,13 @@ function SystemsGrid() {
             </h2>
           </Reveal>
           <Reveal delay={0.2}>
-            <p style={{ fontFamily: SERIF, fontWeight: 300, fontSize: 17, lineHeight: 1.7, color: B.body, margin: 0, maxWidth: 640 }}>
+            <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 17, lineHeight: 1.7, color: B.body, margin: 0, maxWidth: 640 }}>
               Your oral health isn't just about teeth. It's sending signals to your heart, your sleep, your skin, and your lifespan right now. Here's what the research shows.
             </p>
           </Reveal>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 22 }}>
+        <div className="os-1" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 22 }}>
           {systems.map((sys, i) => (
             <Reveal key={sys.num} delay={i * 0.1}>
               <article style={{
@@ -319,7 +288,7 @@ function SystemsGrid() {
                   minHeight: 180, background: sys.bg,
                 }}>
                   <div style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "linear-gradient(145deg, rgba(255,255,255,0.32) 0%, transparent 55%)" }} />
-                  <span style={{ position: "absolute", top: 20, right: 24, fontFamily: SANS, fontSize: 10.5, fontWeight: 700, letterSpacing: "0.18em", color: "rgba(14,34,64,0.35)" }}>{sys.num}</span>
+                  <span style={{ position: "absolute", top: 20, right: 24, fontFamily: SANS, fontSize: 12.5, fontWeight: 700, letterSpacing: "0.18em", color: "rgba(14,34,64,0.35)" }}>{sys.num}</span>
                   <h3 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 28, lineHeight: 1.15, color: B.navy, margin: 0, letterSpacing: "-0.01em", position: "relative", zIndex: 1 }}>
                     {sys.title} <em style={{ fontStyle: "italic", fontWeight: 400 }}>{sys.titleEm}</em>
                   </h3>
@@ -334,11 +303,11 @@ function SystemsGrid() {
                   </div>
                 </div>
                 <div style={{ padding: "24px 32px 28px", borderTop: `1px solid ${B.line}`, display: "flex", flexDirection: "column", gap: 14, flex: 1 }}>
-                  <p style={{ fontFamily: SERIF, fontWeight: 300, fontSize: 15.5, lineHeight: 1.7, color: B.body, margin: 0 }}>
+                  <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 15.5, lineHeight: 1.7, color: B.body, margin: 0 }}>
                     {sys.body}
                   </p>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: 12, marginTop: "auto", borderTop: "1px dashed rgba(14,34,64,0.08)" }}>
-                    <span style={{ fontFamily: SANS, fontSize: 11, fontWeight: 600, letterSpacing: "0.04em", padding: "7px 12px", borderRadius: 999, background: sys.statBg, color: sys.statColor }}>
+                    <span style={{ fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.04em", padding: "7px 12px", borderRadius: 999, background: sys.statBg, color: sys.statColor }}>
                       {sys.stat}
                     </span>
                     <Link href={sys.link} style={{ fontFamily: SANS, fontSize: 13, fontWeight: 600, color: B.navy, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}>
@@ -366,8 +335,8 @@ function AccessAdvantage() {
   ];
 
   return (
-    <section style={{ padding: "104px 32px", background: B.warm, borderTop: `1px solid ${B.line}`, borderBottom: `1px solid ${B.line}` }}>
-      <div style={{ maxWidth: 1080, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1.1fr", gap: 64, alignItems: "center" }}>
+    <section style={{ padding: "clamp(56px, 9vw, 104px) clamp(22px, 5vw, 32px)", background: B.warm, borderTop: `1px solid ${B.line}`, borderBottom: `1px solid ${B.line}` }}>
+      <div className="os-1" style={{ maxWidth: 1080, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1.1fr", gap: 64, alignItems: "center" }}>
         <div>
           <Reveal>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 10, fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: B.blue }}>
@@ -381,23 +350,23 @@ function AccessAdvantage() {
             </h2>
           </Reveal>
           <Reveal delay={0.2}>
-            <p style={{ fontFamily: SERIF, fontWeight: 300, fontSize: 17, lineHeight: 1.75, color: B.body, margin: "0 0 20px", maxWidth: 460 }}>
+            <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 17, lineHeight: 1.75, color: B.body, margin: "0 0 20px", maxWidth: 460 }}>
               The question isn't whether oral health connects to whole-body health. It does. The question is who's looking.
             </p>
           </Reveal>
           <Reveal delay={0.3}>
-            <p style={{ fontFamily: SERIF, fontWeight: 300, fontSize: 17, lineHeight: 1.75, color: B.body, margin: 0, maxWidth: 460 }}>
+            <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 17, lineHeight: 1.75, color: B.body, margin: 0, maxWidth: 460 }}>
               The dentist, statistically, is the doctor you visit most. That frequency is the single biggest untapped opportunity in preventive medicine, if the dentist is trained to see beyond the teeth.
             </p>
           </Reveal>
         </div>
         <Reveal delay={0.2}>
           <div style={{ background: B.cream, borderRadius: 22, border: `1px solid ${B.line}`, padding: 32 }}>
-            <div style={{ fontFamily: SANS, fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: B.muted, marginBottom: 24 }}>
+            <div style={{ fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: B.muted, marginBottom: 24 }}>
               Average visits per year, adults 30–65
             </div>
             {rows.map((row, i) => (
-              <div key={row.clinician} style={{ display: "grid", gridTemplateColumns: "150px 1fr 48px", alignItems: "center", gap: 16, marginBottom: i < rows.length - 1 ? 16 : 0 }}>
+              <div key={row.clinician} className="os-row" style={{ display: "grid", gridTemplateColumns: "150px 1fr 48px", alignItems: "center", gap: 16, marginBottom: i < rows.length - 1 ? 16 : 0 }}>
                 <span style={{ fontFamily: SANS, fontSize: 13, fontWeight: 500, color: B.navy }}>{row.clinician}</span>
                 <div style={{ height: 10, background: "rgba(14,34,64,0.06)", borderRadius: 999, overflow: "hidden" }}>
                   <div style={{ height: "100%", borderRadius: 999, background: row.top ? `linear-gradient(90deg, ${B.navy}, ${B.blue})` : `linear-gradient(90deg, ${B.blue}, #5FBEE8)`, width: `${row.pct}%` }} />
@@ -405,7 +374,7 @@ function AccessAdvantage() {
                 <span style={{ fontFamily: SANS, fontSize: 12, fontWeight: 600, color: B.navy, textAlign: "right" }}>{row.freq}</span>
               </div>
             ))}
-            <div style={{ fontFamily: SANS, fontSize: 11.5, color: B.muted, marginTop: 20, paddingTop: 16, borderTop: `1px solid ${B.line}`, fontStyle: "italic" }}>
+            <div style={{ fontFamily: SANS, fontSize: 12.5, color: B.muted, marginTop: 20, paddingTop: 16, borderTop: `1px solid ${B.line}`, fontStyle: "italic" }}>
               Source: JADA, ADA Health Policy Institute
             </div>
           </div>
@@ -434,12 +403,12 @@ function AutoimmuneSection() {
   ];
 
   return (
-    <section style={{ background: B.navy, color: B.warm, padding: "104px 32px", position: "relative", overflow: "hidden" }}>
+    <section style={{ background: B.navy, color: B.warm, padding: "clamp(56px, 9vw, 104px) clamp(22px, 5vw, 32px)", position: "relative", overflow: "hidden" }}>
       <div style={{
         position: "absolute", inset: 0, pointerEvents: "none",
         background: "radial-gradient(700px 350px at 90% 10%, rgba(232,91,91,0.14), transparent 65%), radial-gradient(600px 300px at 5% 95%, rgba(36,167,224,0.10), transparent 60%)",
       }} />
-      <div style={{ maxWidth: 1180, margin: "0 auto", position: "relative", display: "grid", gridTemplateColumns: "1fr 1.3fr", gap: 56 }}>
+      <div className="os-1" style={{ maxWidth: 1180, margin: "0 auto", position: "relative", display: "grid", gridTemplateColumns: "1fr 1.3fr", gap: 56 }}>
         <div>
           <Reveal>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 10, fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: B.accent }}>
@@ -453,12 +422,12 @@ function AutoimmuneSection() {
             </h2>
           </Reveal>
           <Reveal delay={0.2}>
-            <p style={{ fontFamily: SERIF, fontWeight: 300, fontSize: 16.5, lineHeight: 1.75, color: "rgba(254,252,249,0.82)", margin: "0 0 18px" }}>
+            <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 16.5, lineHeight: 1.75, color: "rgba(254,252,249,0.82)", margin: "0 0 18px" }}>
               One in ten people now lives with an autoimmune condition. These diseases don't start in the organ they attack. They start in the gut, the airway, and the mouth.
             </p>
           </Reveal>
           <Reveal delay={0.3}>
-            <p style={{ fontFamily: SERIF, fontWeight: 300, fontSize: 16.5, lineHeight: 1.75, color: "rgba(254,252,249,0.82)", margin: "0 0 18px" }}>
+            <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 16.5, lineHeight: 1.75, color: "rgba(254,252,249,0.82)", margin: "0 0 18px" }}>
               Chronic low-grade inflammation is the through-line. And the mouth is one of the most modifiable sources of that inflammation in the whole body.
             </p>
           </Reveal>
@@ -469,7 +438,7 @@ function AutoimmuneSection() {
           </Reveal>
         </div>
         <Reveal delay={0.2}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10 }}>
+          <div className="os-2" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10 }}>
             {conditions.map((c, i) => (
               <div key={c.name} style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "16px 14px" }}>
                 <div style={{ fontFamily: SERIF, fontSize: 22, fontWeight: 400, color: B.accent, letterSpacing: "-0.01em", display: "inline-flex", alignItems: "baseline", gap: 4 }}>
@@ -505,7 +474,7 @@ function CancerSection() {
   ];
 
   return (
-    <section style={{ background: B.cream, padding: "104px 32px" }}>
+    <section style={{ background: B.cream, padding: "clamp(56px, 9vw, 104px) clamp(22px, 5vw, 32px)" }}>
       <div style={{ maxWidth: 1080, margin: "0 auto" }}>
         <div style={{ maxWidth: 820, marginBottom: 48 }}>
           <Reveal>
@@ -520,13 +489,13 @@ function CancerSection() {
             </h2>
           </Reveal>
           <Reveal delay={0.2}>
-            <p style={{ fontFamily: SERIF, fontWeight: 300, fontSize: 17, lineHeight: 1.7, color: B.body, margin: 0 }}>
+            <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 17, lineHeight: 1.7, color: B.body, margin: 0 }}>
               And your dentist is the doctor most likely to spot the earliest signals, in the mouth, in the throat, in the breath, in the tissue.
             </p>
           </Reveal>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18, marginBottom: 32 }}>
+        <div className="os-1" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18, marginBottom: 32 }}>
           {[
             { big: "1 in 3", lab: "Cancer deaths are linked to preventable lifestyle factors" },
             { big: "30%", lab: "Of cancer cases start with infection (HPV, Hepatitis, H. pylori)" },
@@ -543,7 +512,7 @@ function CancerSection() {
           ))}
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22, marginBottom: 28 }}>
+        <div className="os-1" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22, marginBottom: 28 }}>
           <Reveal>
             <div style={{ background: B.warm, border: `1px solid ${B.line}`, borderRadius: 22, padding: "28px 28px 24px" }}>
               <h4 style={{ fontFamily: SERIF, fontSize: 20, color: B.navy, margin: "0 0 18px", fontWeight: 400 }}>Most common cancers worldwide</h4>
@@ -551,7 +520,7 @@ function CancerSection() {
                 {cancers.map(c => (
                   <li key={c.name} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 14px", borderRadius: 10, background: B.cream, fontFamily: SANS, fontSize: 13.5, color: B.navy }}>
                     <span>{c.name}</span>
-                    {c.deadliest && <span style={{ fontFamily: SANS, fontSize: 10.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: B.red, padding: "4px 8px", background: B.red50, borderRadius: 999 }}>Deadliest</span>}
+                    {c.deadliest && <span style={{ fontFamily: SANS, fontSize: 12.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: B.red, padding: "4px 8px", background: B.red50, borderRadius: 999 }}>Deadliest</span>}
                   </li>
                 ))}
               </ul>
@@ -561,7 +530,7 @@ function CancerSection() {
             <div style={{ background: B.warm, border: `1px solid ${B.line}`, borderRadius: 22, padding: "28px 28px 24px" }}>
               <h4 style={{ fontFamily: SERIF, fontSize: 20, color: B.navy, margin: "0 0 18px", fontWeight: 400 }}>Lifestyle-driven risk factors</h4>
               {risks.map((r, i) => (
-                <div key={r.label} style={{ display: "grid", gridTemplateColumns: "130px 1fr 44px", alignItems: "center", gap: 12, marginBottom: i < risks.length - 1 ? 12 : 0 }}>
+                <div key={r.label} className="os-row" style={{ display: "grid", gridTemplateColumns: "130px 1fr 44px", alignItems: "center", gap: 12, marginBottom: i < risks.length - 1 ? 12 : 0 }}>
                   <span style={{ fontFamily: SANS, fontSize: 13, color: B.body }}>{r.label}</span>
                   <div style={{ height: 8, background: "rgba(14,34,64,0.06)", borderRadius: 999, overflow: "hidden" }}>
                     <div style={{ height: "100%", background: `linear-gradient(90deg, ${B.accent}, ${B.rose})`, width: `${r.pct}%` }} />
@@ -583,7 +552,7 @@ function CancerSection() {
           }}>
             <div style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "radial-gradient(500px 300px at 90% 20%, rgba(36,167,224,0.18), transparent 65%)" }} />
             <h4 style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 26, lineHeight: 1.3, color: B.warm, margin: 0, position: "relative", zIndex: 1, maxWidth: 560 }}>
-              Your dentist as <em style={{ color: B.blue, fontStyle: "italic" }}>early detector.</em> The frequency advantage is only an advantage if someone uses it.
+              Your dentist as <em style={{ color: "#5BC0EC", fontStyle: "italic" }}>early detector.</em> The frequency advantage is only an advantage if someone uses it.
             </h4>
             <Link href="/book/" style={{ fontFamily: SANS, fontSize: 13.5, fontWeight: 600, color: B.warm, textDecoration: "none", borderBottom: "1px solid rgba(254,252,249,0.4)", paddingBottom: 2, position: "relative", zIndex: 1 }}>
               Book a comprehensive evaluation →
@@ -606,8 +575,8 @@ function DimensionsSection() {
   ];
 
   return (
-    <section style={{ background: B.warm, padding: "104px 32px", borderTop: `1px solid ${B.line}`, borderBottom: `1px solid ${B.line}` }}>
-      <div style={{ maxWidth: 1080, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1.1fr", gap: 56 }}>
+    <section style={{ background: B.warm, padding: "clamp(56px, 9vw, 104px) clamp(22px, 5vw, 32px)", borderTop: `1px solid ${B.line}`, borderBottom: `1px solid ${B.line}` }}>
+      <div className="os-1" style={{ maxWidth: 1080, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1.1fr", gap: 56 }}>
         <div>
           <Reveal>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 10, fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: B.blue }}>
@@ -621,7 +590,7 @@ function DimensionsSection() {
             </h2>
           </Reveal>
           <Reveal delay={0.2}>
-            <p style={{ fontFamily: SERIF, fontWeight: 300, fontSize: 16.5, lineHeight: 1.75, color: B.body, margin: "0 0 20px", maxWidth: 440 }}>
+            <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 16.5, lineHeight: 1.75, color: B.body, margin: "0 0 20px", maxWidth: 440 }}>
               We don't guess where to intervene. We measure it, across five dimensions backed by validated clinical instruments.
             </p>
           </Reveal>
@@ -653,7 +622,7 @@ function DimensionsSection() {
                 <span style={{ fontFamily: SERIF, fontSize: 22, fontWeight: 400, color: B.blue, letterSpacing: "-0.01em" }}>{dim.num}</span>
                 <div>
                   <div style={{ fontFamily: SERIF, fontSize: 18, color: B.navy, fontWeight: 400, letterSpacing: "-0.005em" }}>{dim.name}</div>
-                  <div style={{ fontFamily: SANS, fontSize: 11.5, color: B.muted, letterSpacing: "0.06em", textTransform: "uppercase", marginTop: 4 }}>{dim.inst}</div>
+                  <div style={{ fontFamily: SANS, fontSize: 12.5, color: B.muted, letterSpacing: "0.06em", textTransform: "uppercase", marginTop: 4 }}>{dim.inst}</div>
                 </div>
                 <Link href="/primary-id/" style={{ fontFamily: SANS, fontSize: 12.5, fontWeight: 600, color: B.navy, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}>
                   Start <span>→</span>
@@ -696,7 +665,7 @@ function FinalCTA() {
           </h2>
         </Reveal>
         <Reveal delay={0.2}>
-          <p style={{ fontFamily: SERIF, fontWeight: 300, fontSize: 17, lineHeight: 1.6, color: "rgba(254,252,249,0.9)", margin: "0 auto 32px", maxWidth: 620 }}>
+          <p style={{ fontFamily: SERIF, fontWeight: 400, fontSize: 17, lineHeight: 1.6, color: "rgba(254,252,249,0.9)", margin: "0 auto 32px", maxWidth: 620 }}>
             About ten minutes. Five validated chapters. One Primary iD score that shapes your care, and your plan.
           </p>
         </Reveal>

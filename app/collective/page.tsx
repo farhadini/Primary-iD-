@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { BreadcrumbSchema, FAQPageSchema, ServiceSchema } from "@/components/schema"
 import { CollectivePage, questions } from "@/components/collective/collective-page"
+import { SHARE_IMAGE } from "@/lib/share-image"
 
 // The gift box's printed QR code points at www.myprimaryid.com/collective, so this address can't change.
 const url = "https://myprimaryid.com/collective/"
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: url },
-  openGraph: { title, description, url },
+  openGraph: { images: [SHARE_IMAGE], title, description, url },
   twitter: { title, description },
   robots: { index: true, follow: true },
 }

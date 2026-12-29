@@ -1,3 +1,4 @@
+import { BreadcrumbSchema } from "@/components/schema"
 import Link from "next/link"
 import { POSTS } from "@/lib/blog/posts"
 import { SiteHeader, SiteFooter, ArticleContainer, Hero, PALETTE } from "@/components/site-shell"
@@ -9,6 +10,7 @@ export default function BlogsIndexPage() {
   return (
     <>
       <SiteHeader />
+      <BreadcrumbSchema items={[{ name: "Home", url: "https://myprimaryid.com/" }, { name: "Journal", url: "https://myprimaryid.com/blogs/" }]} />
       <ArticleContainer>
         <Hero
           eyebrow="Primary Journal"
@@ -32,8 +34,8 @@ export default function BlogsIndexPage() {
                 style={{
                   textTransform: "uppercase",
                   letterSpacing: "0.14em",
-                  fontSize: 11,
-                  color: PALETTE.blue,
+                  fontSize: 12,
+                  color: PALETTE.blueText,
                   marginBottom: 8,
                   fontWeight: 500,
                 }}
