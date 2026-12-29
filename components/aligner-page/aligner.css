@@ -8,61 +8,84 @@
 .lp .aln .prm {
   width: min(500px, 42%);
 }
-.lp .aln .dif .hed {
+/* the films: one player, alone or beside three short lines */
+.lp .alf {
   position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #e9e2d6;
 }
-
-/* the day: a line that is solid while they are in, dashed while they are out */
-.lp .aln .day {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 0.8fr) minmax(0, 1.25fr));
-  margin-top: 44px;
-  list-style: none;
+.lp .alf video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.lp .aln .day li {
-  position: relative;
-  padding: 34px 20px 0 0;
-}
-.lp .aln .day li::before {
-  content: "";
+.lp .alf button {
   position: absolute;
-  top: 7px;
-  left: 0;
-  right: 0;
-  border-top: 4px dotted #b9c6d3;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: linear-gradient(to top, rgba(14, 34, 64, 0.34), rgba(14, 34, 64, 0) 45%);
+  cursor: pointer;
 }
-.lp .aln .day .in::before {
-  border-top: 4px solid var(--blue);
-}
-.lp .aln .day li::after {
-  content: "";
+.lp .alf button span {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 18px;
-  height: 18px;
-  border: 4px solid #b9c6d3;
-  border-radius: 50%;
-  background: var(--warm);
+  left: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px 0 20px;
+  border-radius: 999px;
+  background: #fff;
+  font: 600 17px/1 var(--sans);
+  color: var(--navy);
 }
-.lp .aln .day .in::after {
-  border-color: var(--blue);
-  background: var(--blue);
-}
-.lp .aln .day b {
-  font: 600 14px/1.4 var(--sans);
+.lp .alf button small {
+  font: inherit;
+  font-weight: 400;
   color: var(--mute);
 }
-.lp .aln .day .in b {
-  color: var(--link);
+.lp .alf button:hover span {
+  background: var(--navy);
+  color: #fff;
 }
-.lp .aln .day h3 {
+.lp .alf button:hover small {
+  color: inherit;
+}
+.lp .alf button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -5px;
+  border-radius: 24px;
+}
+.lp .aln .one .alf {
+  margin-top: 32px;
+}
+.lp .aln .two {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 28px 64px;
+  align-items: center;
+}
+.lp .aln .flip {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+}
+.lp .aln .flip .alf {
+  order: 1;
+}
+.lp .aln .two ul {
+  margin-top: 22px;
+  list-style: none;
+}
+.lp .aln .two li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.lp .aln .two li p {
   margin-top: 4px;
-}
-.lp .aln .day p {
-  margin-top: 6px;
-  font-size: 16.5px;
-  line-height: 1.42;
 }
 
 .lp .aln .run .obj img {
@@ -107,23 +130,9 @@
   padding: 24px;
 }
 .lp .aln .yrs > div {
-  padding: 56px;
+  padding: 48px;
   border-radius: 28px;
   background: var(--enamel);
-}
-.lp .aln .yrs ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  margin-top: 30px;
-  list-style: none;
-}
-.lp .aln .yrs li {
-  padding-top: 16px;
-  border-top: 2px solid var(--navy);
-}
-.lp .aln .yrs li p {
-  margin-top: 6px;
 }
 
 /* Primary beside another office, as on the full arch page */
@@ -186,48 +195,6 @@
   .lp .aln .flm picture img {
     object-position: 42% 50%;
   }
-  .lp .aln .dif .hed {
-    height: clamp(150px, 26svh, 230px);
-  }
-  .lp .aln .dif .hed video {
-    object-position: 50% 58%;
-  }
-  .lp .aln .day {
-    display: block;
-    margin-top: 20px;
-  }
-  .lp .aln .day li {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    padding: 0 0 18px 36px;
-  }
-  .lp .aln .day li::before {
-    top: 4px;
-    bottom: -4px;
-    left: 7px;
-    right: auto;
-    border-top: 0 !important;
-    border-left: 4px dotted #b9c6d3;
-  }
-  .lp .aln .day .in::before {
-    border-left: 4px solid var(--blue);
-  }
-  .lp .aln .day li:last-child {
-    padding-bottom: 4px;
-  }
-  .lp .aln .day li::after {
-    top: 3px;
-  }
-  .lp .aln .day h3 {
-    order: -1;
-    margin: 0;
-    font-size: 17.5px;
-  }
-  .lp .aln .day p {
-    grid-column: 1 / -1;
-    margin-top: 2px;
-    font-size: 16px;
-  }
   .lp .aln .note {
     margin-top: 16px;
   }
@@ -254,19 +221,42 @@
     padding: 8px;
   }
   .lp .aln .yrs > div {
-    padding: 28px 20px;
+    padding: 14px 14px 20px;
     border-radius: 24px;
   }
-  .lp .aln .yrs ul {
-    display: block;
-    margin-top: 16px;
+  .lp .aln .yrs .alf {
+    border-radius: 16px;
   }
-  .lp .aln .yrs li {
-    padding: 12px 0;
-    border-top: 1px solid var(--line);
+  .lp .aln .yrs .two > div:last-child {
+    padding: 0 6px;
   }
-  .lp .aln .yrs li p {
+  .lp .aln .one .alf {
+    margin-top: 18px;
+  }
+  .lp .aln .two {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .lp .aln .flip .alf {
+    order: 0;
+  }
+  .lp .alf {
+    border-radius: 20px;
+  }
+  .lp .alf button span {
+    left: 14px;
+    bottom: 14px;
+  }
+  .lp .aln .two ul {
+    margin-top: 14px;
+  }
+  .lp .aln .two li {
+    padding: 11px 0;
+  }
+  .lp .aln .two li p {
     margin-top: 2px;
+    font-size: 16px;
+    line-height: 1.4;
   }
   .lp .aln .vs,
   .lp .aln .vs :is(thead, tbody) {

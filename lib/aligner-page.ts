@@ -42,10 +42,12 @@ export const FILMS: Record<Film["id"], Film> = {
   journey: {
     id: "journey",
     title: "The whole journey",
-    length: "1:09",
-    src: `${CDN}/bc4dd327-62e4-4176-9c21-db468f783d1f.mp4`,
+    length: "0:57",
+    // The 1:09 film without OrthoFX's 12-hour line and the wear line after it (28 Dec 2026).
+    // The full film is bc4dd327-62e4-4176-9c21-db468f783d1f on the CDN: use it once B1 is in writing.
+    src: "/videos/aligners/journey.mp4",
     poster: "/videos/aligners/poster-journey.webp",
-    captions: "/videos/aligners/orthofx-primary-journey.en.vtt",
+    captions: "/videos/aligners/journey.en.vtt",
     label: "The whole journey at Primary, from the Primary iD to the year after, with AirFlex by OrthoFX",
   },
   behindTheCamera: {

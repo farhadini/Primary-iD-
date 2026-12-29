@@ -5,7 +5,8 @@ import MobileStickyCTA from "@/components/mobile-sticky-cta"
 import { Clip, Run, Who, type RunStep } from "@/components/new-patient/visit"
 import { VirtualConsult } from "@/components/virtual-consult"
 import { YouTubeFacade } from "@/components/youtube-facade"
-import { PHONE } from "@/lib/aligner-page"
+import { AlignerFilm } from "@/components/aligner-page/aligner-film"
+import { FILMS, PHONE } from "@/lib/aligner-page"
 import "@/components/new-patient/new-patient.css"
 import "@/components/aligner-page/aligner.css"
 
@@ -14,8 +15,9 @@ import "@/components/aligner-page/aligner.css"
 // One ask on the whole page: the three questions at #ask, then a call.
 //
 // Not shown until signed off (lib/aligner-page.ts): the fee, OrthoFX's wear-time wording, Dr. Gabi's credentials line, the 3D preview.
-// The four films are off the page: three tell an invented first-person story with a made-up person, and the
-// journey film carries OrthoFX's wear-time claim.
+// The films (cleared by Farhad, 21 Oct 2026) each sit with the question they answer: journey under the opening,
+// Behind the camera at #smile, Twice at #life, Fourteen at #years. The journey film here is a cut without
+// OrthoFX's 12-hour line, whose written wording is still open.
 // Dr. Gabi is a prosthodontist, never an orthodontist.
 
 const URL = "https://myprimaryid.com/clear-aligners/"
@@ -25,16 +27,12 @@ const NOTICE = [
   { t: "Teeth that overlap", p: "Lined up, they catch the light evenly." },
   { t: "Spaces between teeth", p: "They can close without changing the teeth themselves." },
   { t: "Teeth that moved after braces", p: "It’s common. This time we keep checking." },
-  { t: "An uneven edge", p: "Leveling it is often what makes a smile look finished." },
 ]
 
-const DAY = [
-  { at: "Morning coffee", on: false, p: "Drink it, brush, then back in." },
-  { at: "On a call", on: true, p: "They’re clear, and hard to spot on a screen." },
-  { at: "Lunch", on: false, p: "Eat what you like." },
-  { at: "All afternoon", on: true, p: "Talk, work and work out as usual." },
-  { at: "Dinner out", on: false, p: "In their case, in your bag." },
-  { at: "Asleep", on: true, p: "The longest easy stretch you have." },
+const LIFE = [
+  { t: "Out when you eat", p: "And for any drink but water. Brush, then back in." },
+  { t: "In for the rest", p: "Work, calls, the gym, sleep. They’re clear." },
+  { t: "Hours you can keep", p: "Dr. Gabi sets them with you, around your real day." },
 ]
 
 const ORDER = [
@@ -87,7 +85,7 @@ const STEPS: RunStep[] = [
   {
     key: "wear", short: "Your aligners", title: "Watch your smile line up",
     line: "We check on you every six to eight weeks, and in between. If a tooth needs more, we refine it.",
-    media: <img src="/images/aligners/aligner-light.webp" alt="A clear aligner" loading="lazy" />,
+    media: <Clip src="/videos/aligners/line-up.mp4" poster="/videos/aligners/line-up.webp" label="An illustration of crooked teeth moving into line" />,
   },
   {
     key: "keep", short: "Your finish", title: "Keep the smile you worked for",
@@ -156,20 +154,25 @@ export default function ClearAlignersPage() {
           </div>
         </section>
 
-        <section className="sec dif" id="smile">
-          <div className="hed"><Clip src="/videos/aligners/line-up.mp4" poster="/videos/aligners/line-up.webp" label="An illustration of crooked teeth moving into line" /><span className="cap">Illustration</span></div>
+        <section className="sec one" id="film">
+          <div className="hd"><h2>The whole journey, <em>in a minute</em></h2></div>
+          <AlignerFilm film={FILMS.journey} />
+        </section>
+
+        <section className="sec two" id="smile">
+          <AlignerFilm film={FILMS.behindTheCamera} />
           <div>
-            <h2>The same teeth, <em>lined up</em></h2>
+            <h2>For everyone who <em>hides their smile</em></h2>
             <ul>{NOTICE.map((d) => <li key={d.t}><h3>{d.t}</h3><p>{d.p}</p></li>)}</ul>
           </div>
         </section>
 
-        <section className="sec" id="life">
-          <div className="hd"><h2>They fit <em>around your day</em></h2><p>Out for food and anything but water. In for the rest.</p></div>
-          <ol className="day">
-            {DAY.map((d) => <li key={d.at} className={d.on ? "in" : ""}><b>{d.on ? "In" : "Out"}</b><h3>{d.at}</h3><p>{d.p}</p></li>)}
-          </ol>
-          <p className="note">Dr. Gabi sets your hours with you.</p>
+        <section className="sec two flip" id="life">
+          <AlignerFilm film={FILMS.twice} />
+          <div>
+            <h2>They fit <em>around your day</em></h2>
+            <ul>{LIFE.map((d) => <li key={d.t}><h3>{d.t}</h3><p>{d.p}</p></li>)}</ul>
+          </div>
         </section>
 
         <section className="sec" id="finish">
@@ -193,9 +196,12 @@ export default function ClearAlignersPage() {
         </section>
 
         <section className="yrs" id="years">
-          <div>
-            <h2>Teeth move for life. <em>So we keep looking.</em></h2>
-            <ul>{YEARS.map((y) => <li key={y.t}><h3>{y.t}</h3><p>{y.p}</p></li>)}</ul>
+          <div className="two">
+            <AlignerFilm film={FILMS.fourteen} />
+            <div>
+              <h2>Teeth move for life. <em>So we keep looking.</em></h2>
+              <ul>{YEARS.map((y) => <li key={y.t}><h3>{y.t}</h3><p>{y.p}</p></li>)}</ul>
+            </div>
           </div>
         </section>
 
