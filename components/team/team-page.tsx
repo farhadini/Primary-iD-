@@ -46,9 +46,6 @@ export function TeamPage() {
               {TEAM.map((p) => (
                 <Card key={p.name} {...p} />
               ))}
-              <li className="say">
-                <p>Some of us are part of your visit before you ever walk in.</p>
-              </li>
             </ul>
           </section>
 
