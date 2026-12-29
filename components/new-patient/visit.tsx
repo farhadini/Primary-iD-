@@ -25,7 +25,7 @@ export function Clip({ src, poster, label, at, onTime }: { src: string; poster: 
   )
 }
 
-const CHAPTERS: [number, string][] = [[0, "The front desk"], [1.9, "Your room"], [5.4, "Your teeth in 3D"], [9.5, "Your 3D scan"], [12.7, "The front desk"]]
+const CHAPTERS: [number, string][] = [[0, "The front desk"], [2.8, "Your room"], [4.6, "Your teeth in 3D"], [8.5, "Your 3D scan"], [10.8, "The front desk"]]
 
 /** The film of the visit, with the name of what is on screen. */
 export function Film() {

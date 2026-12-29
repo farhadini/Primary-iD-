@@ -74,7 +74,7 @@ export const STEPS: Step[] = [
     key: "see",
     short: "Your teeth",
     title: "See your own teeth on screen",
-    line: "Close-up photos, a gum check and the x-rays you need. If your plan calls for it, a 3D model of your teeth.",
+    line: "Close-up photos, a gum check and the x‑rays you need. If your plan calls for it, a 3D model of your teeth.",
     who: { name: "Leo", photo: "/team/leo.webp", does: "stays with you through the exam" },
   },
   {

@@ -459,7 +459,7 @@
   }
   .lp .np .phn {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1.3fr;
     gap: 6px;
   }
   .lp .np .phn small,
@@ -621,5 +621,13 @@
 @media (prefers-reduced-motion: reduce) {
   .lp .np * {
     transition: none !important;
+  }
+}
+@media (max-width: 360px) {
+  .lp .np .phn small {
+    display: none;
+  }
+  .lp .np .phn span {
+    padding-block: 3px;
   }
 }
