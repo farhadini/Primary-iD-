@@ -1,0 +1,625 @@
+/* The new patient visit (/new-patient/). Everything sits under .lp .np, on top of components/landing/landing.css. */
+.lp .np video,
+.lp .np img {
+  display: block;
+}
+
+/* the film, with the promise on a card over it */
+.lp .np .opn {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.lp .np .flm {
+  position: relative;
+  height: min(720px, calc(100vh - 110px));
+  min-height: 560px;
+  border-radius: 28px;
+  background: var(--enamel);
+  overflow: hidden;
+}
+.lp .np .flm video,
+.lp .np .flm img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lp .np .cap {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(254, 252, 249, 0.94);
+  font: 600 13.5px/1.3 var(--sans);
+}
+.lp .np .prm {
+  position: absolute;
+  left: 52px;
+  bottom: 28px;
+  width: min(520px, 48%);
+  padding: 34px 36px 30px;
+  border-radius: 24px;
+  background: rgba(254, 252, 249, 0.97);
+}
+.lp .np .prm h1 {
+  margin-top: 12px;
+  font-size: clamp(34px, 3.7vw, 48px);
+}
+.lp .np .prm .lead {
+  margin-top: 14px;
+  font-size: 18.5px;
+}
+.lp .np .prm .acts {
+  margin-top: 22px;
+}
+.lp .np .prm .proof {
+  margin-top: 12px;
+}
+
+/* what makes it different */
+.lp .np .dif {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 32px 72px;
+  align-items: center;
+}
+.lp .np .dif .hed {
+  aspect-ratio: 1;
+  border-radius: 28px;
+  overflow: hidden;
+}
+.lp .np .dif .hed video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lp .np .dif ul {
+  margin-top: 26px;
+  list-style: none;
+}
+.lp .np .dif li {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.lp .np .dif li p {
+  margin-top: 4px;
+  font-size: 17.5px;
+}
+
+/* the six steps */
+.lp .np .vst > .hd {
+  max-width: none;
+}
+.lp .np .why {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.lp .np .why span {
+  margin-right: 8px;
+  color: var(--soft);
+}
+.lp .np .why button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font: 500 14.5px/1.2 var(--sans);
+  cursor: pointer;
+}
+.lp .np .why button:hover {
+  border-color: var(--navy);
+}
+.lp .np .why button[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.lp .np .run {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) 118px minmax(0, 1fr);
+  gap: 0 28px;
+  margin-top: 28px;
+}
+.lp .np .stg,
+.lp .np .spn {
+  position: sticky;
+  top: 90px;
+  align-self: start;
+  height: min(550px, calc(100vh - 120px));
+}
+.lp .np .stg > div {
+  position: relative;
+  height: 100%;
+  border-radius: 28px;
+  background: var(--enamel);
+  overflow: hidden;
+}
+.lp .np .stg > div > div {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s var(--ease),
+    visibility 0.5s;
+}
+.lp .np .stg > div > .on {
+  opacity: 1;
+  visibility: visible;
+}
+.lp .np .stg video,
+.lp .np .stg img,
+.lp .np .med video,
+.lp .np .med img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lp .np .spn {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.lp .np .spn button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mute);
+  font: 500 14px/1.2 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+.lp .np .spn i {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #b9c6d3;
+  border-radius: 50%;
+  background: var(--warm);
+}
+.lp .np .spn button:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  width: 2px;
+  height: 100%;
+  background: #d5dee7;
+}
+.lp .np .spn [aria-current] {
+  color: var(--navy);
+  font-weight: 600;
+}
+.lp .np .spn [aria-current] i {
+  border-color: var(--blue);
+  background: var(--blue);
+}
+.lp .np .run ol {
+  grid-column: 3;
+  grid-row: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lp .np .run ol:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 6px;
+}
+.lp .np .run li {
+  display: flex;
+  align-items: center;
+  min-height: min(550px, calc(100vh - 120px));
+}
+.lp .np .med {
+  display: none;
+}
+.lp .np .wds small {
+  font: 600 13.5px/1.4 var(--sans);
+  color: var(--link);
+}
+.lp .np .wds h3 {
+  margin-top: 8px;
+  font-size: clamp(25px, 2.5vw, 32px);
+  line-height: 1.16;
+}
+.lp .np .wds p {
+  margin-top: 12px;
+  font-size: 18.5px;
+}
+.lp .np .wds .thr {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--enamel);
+  color: var(--navy);
+  font-size: 17.5px;
+}
+.lp .np .thr b {
+  font: 600 14px/1.5 var(--sans);
+}
+.lp .np .wds .tag {
+  font: 600 14.5px/1.45 var(--sans);
+  color: var(--navy);
+}
+.lp .np .wds .wh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  font: 400 15px/1.35 var(--sans);
+}
+.lp .np .wh b {
+  font-weight: 600;
+  color: var(--navy);
+}
+.lp .np .wh img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+/* the two pictures that are drawn, not filmed */
+.lp .np .scr {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 24px;
+  background: var(--enamel);
+}
+.lp .np .phn,
+.lp .np .pln {
+  width: min(330px, 100%);
+  padding: 26px 22px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 26px 60px -30px rgba(14, 34, 64, 0.4);
+}
+.lp .np .scr small {
+  display: block;
+  font: 600 12.5px/1.4 var(--sans);
+  color: var(--link);
+}
+.lp .np .phn b {
+  display: block;
+  margin: 6px 0 16px;
+  font: 600 21px/1.25 var(--sans);
+  letter-spacing: -0.015em;
+}
+.lp .np .phn span {
+  display: block;
+  margin-top: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: 500 14.5px/1.3 var(--sans);
+}
+.lp .np .phn .on {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.lp .np .pln {
+  width: min(400px, 100%);
+}
+.lp .np .pln dl > div {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.lp .np .pln dl > div:last-child {
+  padding-bottom: 0;
+  border: 0;
+}
+.lp .np .pln dt {
+  font: 600 14px/1.4 var(--sans);
+}
+.lp .np .pln dd {
+  margin-top: 2px;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--soft);
+}
+
+/* what each way in includes */
+.lp .np .way ul {
+  width: 100%;
+  margin: 14px 0 20px;
+  list-style: none;
+}
+.lp .np .way li {
+  padding: 8px 0 8px 26px;
+  border-top: 1px solid var(--line);
+  font-size: 16.5px;
+  line-height: 1.35;
+  color: var(--soft);
+  background: linear-gradient(var(--blue), var(--blue)) 2px 15px / 8px 8px no-repeat;
+}
+.lp .np .way li.no {
+  color: var(--mute);
+  background: linear-gradient(#b9c6d3, #b9c6d3) 2px 18px / 10px 2px no-repeat;
+}
+
+@media (max-width: 900px) {
+  .lp .np .run {
+    display: block;
+  }
+  .lp .np .stg {
+    display: none;
+  }
+  .lp .np .run ol {
+    display: flex;
+    gap: 10px;
+    margin: 0 -18px;
+    padding: 0 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 18px;
+    scrollbar-width: none;
+  }
+  .lp .np .run ol::-webkit-scrollbar {
+    display: none;
+  }
+  .lp .np .run li {
+    flex: 0 0 min(88%, 420px);
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    border-radius: 24px;
+    background: #fff;
+    border: 1px solid var(--line);
+    scroll-snap-align: start;
+    overflow: hidden;
+  }
+  .lp .np .med {
+    display: block;
+    flex: none;
+    height: clamp(140px, 24svh, 212px);
+  }
+  .lp .np .wds {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 14px 18px 16px;
+  }
+  .lp .np .wds h3 {
+    margin-top: 2px;
+    font-size: 21px;
+  }
+  .lp .np .wds p {
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .lp .np .wds .thr {
+    margin-top: 10px;
+    padding: 9px 13px;
+    font-size: 15px;
+  }
+  .lp .np .thr b {
+    font-size: 12.5px;
+  }
+  .lp .np .wds .wh {
+    margin-top: auto;
+    padding-top: 10px;
+    font-size: 13.5px;
+  }
+  .lp .np .wh img {
+    width: 36px;
+    height: 36px;
+  }
+  .lp .np .spn {
+    position: static;
+    flex-direction: row;
+    height: auto;
+    margin-top: 4px;
+  }
+  .lp .np .spn button {
+    justify-content: center;
+    width: 26px;
+    min-height: 36px;
+  }
+  .lp .np .spn i {
+    width: 8px;
+    height: 8px;
+    border: 0;
+    background: #b9c6d3;
+  }
+  .lp .np .spn span,
+  .lp .np .spn button::after {
+    display: none;
+  }
+  .lp .np .scr {
+    padding: 12px;
+  }
+  .lp .np .phn,
+  .lp .np .pln {
+    padding: 12px 16px;
+    border-radius: 16px;
+  }
+  .lp .np .phn b {
+    margin: 0 0 2px;
+    font-size: 16px;
+  }
+  .lp .np .phn {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .lp .np .phn small,
+  .lp .np .phn b {
+    grid-column: 1 / -1;
+  }
+  .lp .np .wh.read {
+    display: none;
+  }
+  .lp .np .phn span {
+    margin-top: 0;
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
+  .lp .np .scr small {
+    font-size: 11.5px;
+  }
+  .lp .np .pln {
+    padding-block: 8px;
+  }
+  .lp .np .pln small {
+    display: none;
+  }
+  .lp .np .pln dl > div {
+    padding: 4px 0;
+  }
+  .lp .np .pln dt {
+    font-size: 12.5px;
+  }
+  .lp .np .pln dd {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+}
+@media (max-width: 760px) {
+  .lp .np .opn {
+    display: flex;
+    flex-direction: column;
+    height: calc(100svh - 72px);
+    min-height: 540px;
+    max-height: 760px;
+    padding: 8px 8px 0;
+  }
+  .lp .np .flm {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    border-radius: 24px;
+  }
+  .lp .np .flm > * {
+    position: absolute;
+    inset: 0;
+  }
+  .lp .np .cap {
+    inset: auto 12px 12px auto;
+    padding: 6px 12px;
+    font-size: 12.5px;
+  }
+  .lp .np .prm {
+    position: static;
+    width: auto;
+    padding: 16px 10px 0;
+    background: none;
+  }
+  .lp .np .prm h1 {
+    margin-top: 4px;
+    font-size: clamp(29px, 8vw, 36px);
+  }
+  .lp .np .prm .lead {
+    margin-top: 8px;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .lp .np .prm .acts {
+    gap: 2px;
+    margin-top: 14px;
+  }
+  .lp .np .prm .acts > * {
+    width: 100%;
+    justify-content: center;
+  }
+  .lp .np .prm .proof {
+    margin-top: 0;
+  }
+  .lp .np .dif {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding-block: 24px;
+  }
+  .lp .np .dif h2 {
+    font-size: clamp(22px, 6.1vw, 28px);
+  }
+  .lp .np .dif .hed {
+    aspect-ratio: auto;
+    height: clamp(120px, 21svh, 200px);
+    border-radius: 24px;
+  }
+  .lp .np .dif .hed video {
+    object-position: 50% 42%;
+  }
+  .lp .np .dif ul {
+    margin-top: 12px;
+  }
+  .lp .np .dif li {
+    padding: 7px 0;
+  }
+  .lp .np .dif li h3 {
+    font-size: 17px;
+  }
+  .lp .np .dif li p {
+    margin-top: 1px;
+    font-size: 15.5px;
+    line-height: 1.36;
+  }
+  .lp .np .vst {
+    padding-block: 18px;
+  }
+  .lp .np .why {
+    flex-wrap: nowrap;
+    margin: 10px -18px 0;
+    padding: 0 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .lp .np .why::-webkit-scrollbar,
+  .lp .np .why > span {
+    display: none;
+  }
+  .lp .np .why button {
+    flex: none;
+    padding: 0 14px;
+    font-size: 13.5px;
+  }
+  .lp .np .run {
+    margin-top: 12px;
+  }
+  .lp .np .ways {
+    display: flex;
+    margin-inline: -18px;
+    padding: 0 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 18px;
+    scrollbar-width: none;
+  }
+  .lp .np .ways::-webkit-scrollbar {
+    display: none;
+  }
+  .lp .np .way {
+    flex: 0 0 86%;
+    padding: 18px;
+    scroll-snap-align: start;
+  }
+  .lp .np .way ul {
+    margin: 10px 0 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp .np * {
+    transition: none !important;
+  }
+}

@@ -2,28 +2,30 @@ import { Faq, LandingShell } from "@/components/landing/landing-page"
 import { GoogleProof } from "@/components/google-rating"
 import { BreadcrumbSchema, FAQPageSchema } from "@/components/schema"
 import { landingMetadata } from "@/lib/landing/metadata"
+import { Clip, Film, Visit } from "@/components/new-patient/visit"
+import "@/components/new-patient/new-patient.css"
 
-// Your first visit: what happens, three ways to come in and what each costs.
+// The new patient visit: the film, what makes it different, the six steps (components/new-patient/story.ts), three ways to come in and what each costs.
 // The three visits, their length and price were set on 15 Dec 2026.
 
 export const metadata = landingMetadata({
   slug: "new-patient",
-  title: "New Patients: Your First Visit in Brentwood",
+  title: "The New Patient Visit in Brentwood: What Happens",
   description:
     "Your first visit with Dr. Tzur Gabi in Brentwood, Los Angeles: what happens, how long it takes and what it costs with PPO insurance, as a member or for $99.",
 })
 
 const WAYS = [
-  { way: "insurance", t: "With your insurance", v: "Billed to your PPO plan", p: "About an hour: a complete exam, gum measurements, x-rays and a 3D scan." },
-  { way: "member", t: "As a member", v: "$499 a year", p: "No insurance needed. Your first visit is included: a complete exam, x-rays and a 3D scan. So are your cleanings, exams and whitening for the year." },
-  { way: "express", t: "Express Visit", v: "$99", p: "About 40 minutes: photos, a gum check and a focused exam, with x-rays if you need them. No 3D scan or full treatment plan." },
+  { way: "insurance", t: "With your insurance", v: "Billed to your PPO plan", cta: "Book with insurance", has: ["About an hour", "Complete exam, with gum measurements and an oral cancer check", "Close-up photos and x-rays", "3D scan", "Full plan with fees in writing"] },
+  { way: "member", t: "As a member", v: "$499 a year", cta: "Join and book", has: ["The same full visit, included", "3D scan, included", "No insurance needed", "Unlimited cleanings and exams", "Whitening"] },
+  { way: "express", t: "Express Visit", v: "$99", cta: "Book an Express Visit", has: ["About 40 minutes", "Close-up photos and a gum check", "Focused exam with Dr. Gabi", "X-rays if you need them"], not: ["No 3D scan or full treatment plan"] },
 ]
 
-const STEPS = [
-  { t: "Before you come", p: "Book a time, then answer a few questions at home. That’s your Primary iD, and we read it first." },
-  { t: "We look", p: "Teeth, gums, bite, airway and an oral cancer check. You see everything on screen as we go." },
-  { t: "We explain", p: "What’s healthy, what to watch, and what to fix first. In plain words, with time for questions." },
-  { t: "You leave with a plan", p: "The steps in order and the fee for each, in writing. Nothing starts until you say so." },
+const DIFFERENT = [
+  { t: "It starts with what you want", p: "A whiter smile, a sore jaw, a tooth that hurts." },
+  { t: "We look at more than teeth", p: "Gums, bite, jaw and airway. We ask how you sleep and eat too." },
+  { t: "You see what we see", p: "Your photos and scans are on a screen in front of you." },
+  { t: "You decide what happens next", p: "Saying no never changes how we treat you." },
 ]
 
 const FAQ = [
@@ -41,30 +43,30 @@ export default function NewPatientPage() {
       <FAQPageSchema questions={FAQ.map((f) => ({ question: f.q, answer: f.a }))} />
       <BreadcrumbSchema items={[{ name: "Home", url: "https://myprimaryid.com/" }, { name: "Your first visit", url: "https://myprimaryid.com/new-patient/" }]} />
 
-      <section className="top">
-        <div>
-          <div>
-            <p className="eb">New patients in Brentwood</p>
-            <h1>Your first visit <em>starts with you.</em></h1>
-            <p className="lead">We’ll have read your answers before you walk in, so there’s no clipboard and no starting from zero.</p>
+      <div className="np">
+        <section className="opn">
+          <Film />
+          <div className="prm">
+            <p className="eb">The new patient visit</p>
+            <h1>A first dental visit that looks at <em>the whole you.</em></h1>
+            <p className="lead">Tell us what you want. See your own mouth on screen. Go home with one clear plan.</p>
             <div className="acts">
               <a className="pill" href="/book/">Book your first visit</a>
               <a className="txt" href="#cost">What it costs</a>
             </div>
             <p className="proof"><i aria-hidden="true">★★★★★</i> <GoogleProof /></p>
           </div>
-          <div className="pic">
-            <img className="ph" src="/images/stories/first-visit.jpg" alt="Edited photo: Dr. Gabi and a patient smiling over a tablet" style={{ objectPosition: "50% 28%" }} fetchPriority="high" />
-            {/* California (B&P 651): an altered image, or one of a model, has to say so in readable type. */}
-            <span className="mdl">Edited photo</span>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="sec">
-        <div className="hd"><h2>What happens <em>when you come in</em></h2></div>
-        <ul className="steps">{STEPS.map((s) => <li key={s.t}><h3>{s.t}</h3><p>{s.p}</p></li>)}</ul>
-      </section>
+        <section className="sec dif">
+          <div className="hed"><Clip src="/images/visit/person.mp4" poster="/images/visit/person-poster.webp" /></div>
+          <div>
+            <h2>What makes this visit <em>different</em></h2>
+            <ul>{DIFFERENT.map((d) => <li key={d.t}><h3>{d.t}</h3><p>{d.p}</p></li>)}</ul>
+          </div>
+        </section>
+
+        <Visit />
 
       <section className="sec" id="cost">
         <div className="hd"><h2>Three ways <em>to come in</em></h2><p>Pick the one that fits. You can become a member later.</p></div>
@@ -73,13 +75,18 @@ export default function NewPatientPage() {
             <a key={w.way} className="way" href={`/book/?way=${w.way}`}>
               <b>{w.t}</b>
               <strong className="pr">{w.v}</strong>
-              <span>{w.p}</span>
-              <u>{w.way === "express" ? "Book an Express Visit" : w.way === "member" ? "Join and book" : "Book with insurance"}</u>
+              <ul>
+                {w.has.map((x) => <li key={x}>{x}</li>)}
+                {w.not?.map((x) => <li key={x} className="no">{x}</li>)}
+              </ul>
+              <u>{w.cta}</u>
             </a>
           ))}
         </div>
         <p className="note"><a href="/membership/">See everything in the membership</a></p>
       </section>
+
+      </div>
 
       <Faq items={FAQ} heading={["Before", "you come"]} />
 
