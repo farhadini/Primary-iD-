@@ -9,13 +9,14 @@
     padding: 0 24px;
   }
   .top {
-    padding-top: 20px;
-    padding-bottom: 0;
+    max-width: none;
+    padding: 0;
+    background: var(--enamel);
   }
   .top > div {
-    padding: 64px 56px;
-    border-radius: var(--r-panel);
-    background: var(--enamel);
+    max-width: 1228px;
+    margin: 0 auto;
+    padding: 72px 24px;
   }
   .top p {
     margin-top: 18px;
@@ -145,7 +146,11 @@
       padding-left: 20px;
       padding-right: 20px;
     }
-    .top,
+    /* a stop at the very top, so the page never settles past its own heading */
+    .top {
+      padding: 0;
+      scroll-snap-align: start;
+    }
     .vow > div {
       padding: 8px 8px 0;
     }

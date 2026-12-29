@@ -497,8 +497,9 @@ const CSS = `.pm{--ink:var(--navy);--ink-soft:var(--soft);--muted:var(--mute);--
 .pm .pill.solid{background:var(--navy); color:#fff}
 .pm .pill.ghost{padding:0 12px; color:var(--navy); font-size:14.5px; text-decoration:underline; text-decoration-color:rgba(14,34,64,.3); text-underline-offset:5px}
 .pm .pills{display:flex; gap:12px; flex-wrap:wrap; margin-top:24px}
-.pm .hero{display:grid; align-items:center; min-height:min(600px,calc(100vh - 110px)); margin-top:20px; padding:28px 56px; border-radius:var(--r-panel); background:var(--enamel)}
-@media(max-width:760px){.pm .herobleed .wrap{padding:0 8px}.pm .hero{margin-top:8px; padding:26px 18px 18px; min-height:0}}
+.pm .herobleed{background:var(--enamel)}
+.pm .hero{display:grid; align-items:center; min-height:var(--open-h); padding:40px 0}
+@media(max-width:760px){.pm .hero{padding:28px 0 24px; min-height:0}}
 .pm .herogrid{display:grid; gap:40px}
 @media(min-width:980px){.pm .herogrid{grid-template-columns:minmax(0,1fr) minmax(0,.92fr); gap:48px; align-items:center}}
 .pm .hero .lede{margin:18px 0 0; max-width:48ch; font-size:18.5px}

@@ -350,8 +350,8 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       />}
 
       {/* HERO: light, two columns, as on /membership/ */}
-      <section className="imp-hero" style={{ padding: "20px 24px 0" }}>
-        <div className="hero-grid" style={{ padding: "36px 56px", borderRadius: "var(--r-panel)", background: "var(--enamel)", maxWidth: 1180, margin: "0 auto", display: "grid", gridTemplateColumns: "minmax(0, 1.08fr) minmax(0, 0.92fr)", gap: 32, minHeight: "min(600px, calc(100vh - 110px))", alignItems: "center" }}>
+      <section className="imp-hero" style={{ background: "var(--enamel)", overflow: "hidden" }}>
+        <div className="hero-grid" style={{ boxSizing: "border-box", padding: "36px 24px", maxWidth: 1228, margin: "0 auto", display: "grid", gridTemplateColumns: "minmax(0, 1.08fr) minmax(0, 0.92fr)", gap: 32, minHeight: "var(--open-h)", alignItems: "center" }}>
           <div>
             <p style={{ ...eyebrow, margin: 0 }}>
               {H.eyebrow}
@@ -382,7 +382,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
               <span style={{ fontWeight: 400, color: T.inkSoft, textDecoration: "underline", textUnderlineOffset: 3 }}>{google.count} reviews</span>
             </a>
           </div>
-          <div className="hero-media" style={{ borderRadius: R.panel, overflow: "hidden", aspectRatio: "5 / 4", background: T.navy, boxShadow: "0 30px 70px -30px rgba(14,34,64,0.38)" }}>
+          <div className="hero-media">
             <video autoPlay muted loop playsInline poster="/primary-hero-poster.jpg" aria-hidden="true" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}>
               <source src="/primary-hero.mp4" type="video/mp4" />
             </video>
@@ -969,6 +969,8 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
         .imp-faq summary::after { content: "+"; font-family: Georgia, serif; font-weight: 400; font-size: 24px; line-height: 1; color: #24A7E0; flex-shrink: 0; }
         .imp-faq details[open] summary::after { content: "\\2212"; }
         .imp-faq summary:focus-visible { outline: 3px solid #24A7E0; outline-offset: 4px; border-radius: 8px; }
+        .hero-media { align-self: stretch; width: calc(100% + var(--bleed)); margin: -36px 0; position: relative; -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%); mask-image: linear-gradient(90deg, transparent, #000 26%); }
+        .hero-media video { position: absolute; inset: 0; }
         @media (max-width: 980px) {
           .anchor-grid { grid-template-columns: 1fr !important; gap: 36px !important; }
           .note-grid { grid-template-columns: 220px 1fr !important; gap: 36px !important; }
@@ -981,14 +983,16 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
           .cost-gap { margin-top: 72px !important; }
           .lp-wrap { justify-self: start !important; }
           .hero-grid, .faq-grid { grid-template-columns: 1fr !important; }
-          .hero-grid { gap: 32px !important; }
+          .hero-grid { gap: 32px !important; padding-bottom: 0 !important; }
+          .hero-media { width: calc(100% + 48px); height: 62vw; margin: 0 -24px; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
           .teeth-mat-grid { grid-template-columns: 1fr 1fr 1fr !important; }
           .teeth-mat-grid > div:first-child { grid-column: 1 / -1; }
         }
         @media (max-width: 759px) {
           .imp-sec { padding: 44px 18px; }
-          .imp-hero { padding: 8px 8px 0 !important; }
-          .hero-grid { padding: 24px 18px !important; }
+          .hero-grid { padding: 24px 18px 0 !important; gap: 14px !important; }
+          .hero-grid > div > div a { width: 100%; box-sizing: border-box; justify-content: center; text-align: center; }
+          .hero-media { width: calc(100% + 36px); height: 72vw; margin: 0 -18px; }
           .imp-gutter { padding-left: 18px !important; padding-right: 18px !important; }
           .rv-card { width: 300px; }
           .teeth-mat { padding: 24px 20px !important; }

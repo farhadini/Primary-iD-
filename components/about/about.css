@@ -106,11 +106,8 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
     align-items: end;
     gap: 32px;
-    width: min(1180px, 100% - 48px);
-    min-height: min(600px, calc(100vh - 110px));
-    margin: 20px auto 0;
-    padding: 0 56px;
-    border-radius: var(--r-panel);
+    min-height: var(--open-h);
+    padding: 0 var(--bleed);
     background: var(--enamel);
     overflow: hidden;
   }
@@ -133,8 +130,9 @@
     margin: 22px 0 28px;
   }
   .hero > img {
-    width: 100%;
-    max-height: min(560px, calc(100vh - 150px));
+    width: calc(100% + min(var(--bleed), 150px));
+    max-width: none;
+    max-height: calc(var(--open-h) - 40px);
     object-fit: contain;
     object-position: 50% 100%;
   }
@@ -561,8 +559,6 @@
       min-height: 560px;
       max-height: 760px;
       gap: 0;
-      width: calc(100% - 16px);
-      margin-top: 8px;
       padding: 0 18px;
     }
     .hx {
@@ -588,6 +584,7 @@
       padding: 0 10px;
     }
     .hero > img {
+      width: 100%;
       height: 100%;
       max-height: none;
       margin-top: 14px;

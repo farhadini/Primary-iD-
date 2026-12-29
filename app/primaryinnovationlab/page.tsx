@@ -113,7 +113,7 @@ export default function PrimaryInnovationLabPage() {
 
         {/* ── 1. The data story ── */}
         <section className="il-night" aria-labelledby="il-h1">
-          <div className="il-wrap">
+          <div className="il-top"><div className="il-wrap">
             <p className="il-eyebrow">Primary Innovation Lab &middot; Brentwood, Los Angeles</p>
             <h1 id="il-h1" className="il-h1">
               The showroom for the future of <em>dentistry.</em>
@@ -122,7 +122,7 @@ export default function PrimaryInnovationLabPage() {
               An integrative dental practice for the modern era, bringing preventive care and longevity into everyday dentistry and
               connecting it to primary care.
             </p>
-          </div>
+          </div></div>
           <div className="il-data">
             <p className="il-lead">To a patient, a first visit is one simple line. This is everything underneath it.</p>
             <LabFilm />
@@ -184,14 +184,14 @@ const CSS = `
 .il { --body: var(--soft); background: var(--warm); font-family: var(--sans); color: var(--navy); }
 .il * { box-sizing: border-box; }
 .il-wrap { max-width: calc(1180px + 2 * max(20px, 4vw)); box-sizing: border-box; margin: 0 auto; padding: 0 max(20px, 4vw); }
-.il-night { max-width: 1228px; margin: 0 auto; padding: 20px 24px 0; }
-.il-night > .il-wrap { padding: 56px; border-radius: var(--r-panel); background: var(--enamel); }
+.il-top { background: var(--enamel); }
+.il-top > .il-wrap { max-width: 1228px; padding: 72px 24px; }
 .il-day { padding: 64px 0; }
 .il-eyebrow { margin: 0 0 16px; font: 600 12px/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--link); }
 .il-h1 { margin: 0; max-width: 15ch; font-size: var(--h1); font-weight: 600; line-height: 1.14; letter-spacing: -.025em; text-wrap: balance; }
 .il-h1 em, .il-h2 em, .il-holds em { font-family: Georgia, Gelasio, "Times New Roman", serif; font-style: italic; font-weight: 400; color: var(--link); letter-spacing: -.015em; }
 .il-sub { margin: 18px 0 0; max-width: 34em; font: 400 19.5px/1.5 var(--serif); color: var(--soft); }
-.il-data { padding: 0; }
+.il-data { max-width: 1228px; margin: 0 auto; padding: 0 24px; }
 .il-lead { margin: 40px 0 16px; font: 400 17px/1.5 var(--serif); color: var(--soft); }
 .il-film { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-card); overflow: hidden; background: var(--edge); }
 .il-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -221,9 +221,8 @@ const CSS = `
   .il-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .il-night { padding: 8px 8px 0; }
-  .il-night > .il-wrap { padding: 28px 18px; }
-  .il-data { padding: 0 8px; }
+  .il-top > .il-wrap { padding: 32px 18px; }
+  .il-data { padding: 0 16px; }
   .il-day { padding: 44px 0; }
   .il-sub { font-size: 17.5px; }
   .il-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }

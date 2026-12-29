@@ -7,6 +7,18 @@
 /* the film, in the opening panel */
 .lp .np .flm {
   overflow: hidden;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.lp .np .flm video {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%);
+  mask-image: linear-gradient(90deg, transparent, #000 26%);
+}
+@media (max-width: 760px) {
+  .lp .np .flm video {
+    -webkit-mask-image: linear-gradient(#000 76%, transparent);
+    mask-image: linear-gradient(#000 76%, transparent);
+  }
 }
 .lp .np .flm video,
 .lp .np .flm img {

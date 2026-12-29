@@ -29,8 +29,13 @@ html { scroll-behavior: smooth; }
 .fa-split { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: start; }
 
 /* Opening */
-.fa-hero { max-width: 1228px; margin: 0 auto; padding: 20px 24px 0; box-sizing: border-box; }
-.fa-hero .fa-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: 48px; align-items: center; min-height: min(600px, calc(100vh - 110px)); padding: 48px 56px; border-radius: var(--r-panel); background: var(--enamel); }
+.fa-hero { background: var(--enamel); overflow: hidden; }
+.fa-hero .fa-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: 48px; align-items: center; box-sizing: border-box; max-width: 1228px; min-height: var(--open-h); padding: 0 24px; }
+.fa-hero .fa-in > div { padding: 48px 0; }
+.fa-hero .fa-hs { display: flex; flex-direction: column; align-self: stretch; width: calc(100% + var(--bleed)); }
+.fa-hero .fa-hs-frame { flex: 1; aspect-ratio: auto; border-radius: 0; background: none; }
+.fa-hero .fa-hs-frame img { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 13%); mask-image: linear-gradient(90deg, transparent, #000 13%); }
+.fa-hero .fa-hs figcaption { margin: 0; padding: 12px 24px 14px 0; }
 .fa-hero h1 { font-size: var(--h1); }
 .fa-hero .fa-lead { margin-top: 18px; max-width: 480px; font-size: 19.5px; }
 .fa-next { margin-top: 14px; font-size: 14.5px; }
@@ -209,6 +214,11 @@ body:has(.fa-dialog[open]) { overflow: hidden; }
 @media (max-width: 980px) {
   .fa-made { grid-template-columns: 1fr 1fr; gap: 36px; }
   .fa-hero .fa-in, .fa-two, .fa-split, .fa-doc { grid-template-columns: 1fr; gap: 44px; }
+  .fa-hero .fa-in { gap: 0; min-height: 0; }
+  .fa-hero .fa-hs { width: calc(100% + 48px); margin: 0 -24px; }
+  .fa-hero .fa-hs-frame { flex: none; aspect-ratio: 16 / 10; }
+  .fa-hero .fa-hs-frame img { -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+  .fa-hero .fa-hs figcaption { padding: 12px 24px 16px; }
   .fa-ways { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 759px) {
@@ -217,8 +227,12 @@ body:has(.fa-dialog[open]) { overflow: hidden; }
   .fa-sec h2 { margin-bottom: 22px; }
   .fa-two h2, .fa-split h2 { margin-bottom: 0; }
   .fa-lead { font-size: 17.5px; margin-top: 10px; }
-  .fa-hero { padding: 8px 8px 0; }
-  .fa-hero .fa-in { gap: 18px; min-height: 0; padding: 26px 18px 18px; }
+  .fa-hero .fa-in { gap: 0; min-height: 0; padding: 0 18px; }
+  .fa-hero .fa-in > div { padding: 26px 0 18px; }
+  .fa-hero .fa-hs { width: calc(100% + 36px); margin: 0 -18px; }
+  .fa-hero .fa-hs-frame { flex: none; aspect-ratio: 1 / 0.92; }
+  .fa-hero .fa-hs-frame img { -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+  .fa-hero .fa-hs figcaption { padding: 12px 18px 16px; }
   .fa-hero .fa-lead { margin-top: 10px; font-size: 17.5px; }
   .fa-btn { width: 100%; margin-top: 16px; padding: 0 18px; }
   .fa-next { text-align: center; }
