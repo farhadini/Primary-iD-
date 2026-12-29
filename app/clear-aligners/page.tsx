@@ -4,7 +4,6 @@ import { BreadcrumbSchema, FAQPageSchema, ServiceSchema } from "@/components/sch
 import MobileStickyCTA from "@/components/mobile-sticky-cta"
 import { Clip, Run, Who, type RunStep } from "@/components/new-patient/visit"
 import { VirtualConsult } from "@/components/virtual-consult"
-import { YouTubeFacade } from "@/components/youtube-facade"
 import { AlignerFilm } from "@/components/aligner-page/aligner-film"
 import { FILMS, PHONE } from "@/lib/aligner-page"
 import "@/components/new-patient/new-patient.css"
@@ -135,22 +134,19 @@ export default function ClearAlignersPage() {
       <FAQPageSchema questions={FAQ.map((f) => ({ question: f.q, answer: f.a }))} />
 
       <div className="np aln">
-        <section className="opn" id="top">
-          <div className="flm">
-            <picture>
-              <source media="(max-width: 760px)" srcSet="/images/aligners/aligner-light.webp" />
-              <img src="/images/aligners/aligner-light-wide.webp" alt="A clear aligner in soft light" fetchPriority="high" />
-            </picture>
-          </div>
-          <div className="prm">
-            <p className="eb">Clear aligners in Brentwood</p>
-            <h1>A smile you’ll <em>want to show.</em></h1>
-            <p className="lead">Straighter teeth, planned by a prosthodontist who designs the whole smile.</p>
-            <div className="acts">
-              <a className="pill" href="#ask">{ASK}</a>
-              <a className="txt" href={PHONE.href}>Call {PHONE.display}</a>
+        <section className="top" id="top">
+          <div>
+            <div>
+              <p className="eb">Clear aligners in Brentwood</p>
+              <h1>A smile you’ll <em>want to show.</em></h1>
+              <p className="lead">Straighter teeth, planned by a prosthodontist who designs the whole smile.</p>
+              <div className="acts">
+                <a className="pill" href="#ask">{ASK}</a>
+                <a className="txt" href={PHONE.href}>Call {PHONE.display}</a>
+              </div>
+              <p className="proof"><i aria-hidden="true">★★★★★</i> <GoogleProof /></p>
             </div>
-            <p className="proof"><i aria-hidden="true">★★★★★</i> <GoogleProof /></p>
+            <div className="pic"><img className="ph" src="/images/aligners/aligner-light.webp" alt="A clear aligner in soft light" fetchPriority="high" /></div>
           </div>
         </section>
 
@@ -163,15 +159,15 @@ export default function ClearAlignersPage() {
           <AlignerFilm film={FILMS.behindTheCamera} />
           <div>
             <h2>For everyone who <em>hides their smile</em></h2>
-            <ul>{NOTICE.map((d) => <li key={d.t}><h3>{d.t}</h3><p>{d.p}</p></li>)}</ul>
+            <ul className="list">{NOTICE.map((d) => <li key={d.t}><h3>{d.t}</h3><p>{d.p}</p></li>)}</ul>
           </div>
         </section>
 
-        <section className="sec two flip" id="life">
+        <section className="sec two" id="life">
           <AlignerFilm film={FILMS.twice} />
           <div>
             <h2>They fit <em>around your day</em></h2>
-            <ul>{LIFE.map((d) => <li key={d.t}><h3>{d.t}</h3><p>{d.p}</p></li>)}</ul>
+            <ul className="list">{LIFE.map((d) => <li key={d.t}><h3>{d.t}</h3><p>{d.p}</p></li>)}</ul>
           </div>
         </section>
 
@@ -180,14 +176,17 @@ export default function ClearAlignersPage() {
           <ul className="cards">{ORDER.map((o) => <li key={o.t}><img src={o.img} alt="" loading="lazy" /><h3>{o.t}</h3><p>{o.p}</p></li>)}</ul>
         </section>
 
-        <section className="sec gab" id="dr-gabi">
-          <div className="vid"><YouTubeFacade id="6-PaAY5zcsI" title="Meet Dr. Gabi" poster="/images/stories/gabi-with-patient.jpg" /></div>
+        <section className="who" id="dr-gabi">
           <div>
-            <h2>Planned by <em>a prosthodontist</em></h2>
-            <p className="ld">Dr. Gabi trained for years beyond dental school to rebuild whole smiles. That’s who plans yours.</p>
-            <ul>{GABI.map((d) => <li key={d.t}><h3>{d.t}</h3><p>{d.p}</p></li>)}</ul>
+            <img src="/home/gabi.webp" alt="Dr. Tzur Gabi" loading="lazy" />
+            <div className="dx">
+              <h2>Planned by <em>a prosthodontist</em></h2>
+              <p>Dr. Gabi trained for years beyond dental school to rebuild whole smiles. That’s who plans yours.</p>
+              <ul className="list">{GABI.map((d) => <li key={d.t}><h3>{d.t}</h3><p>{d.p}</p></li>)}</ul>
+              <blockquote>“I really enjoyed how personable Dr. Gabi is. He genuinely listens and is never rushed.”<cite>Sarah H., Google review</cite></blockquote>
+              <p><a className="txt" href="/about/">Meet Dr. Gabi</a></p>
+            </div>
           </div>
-          <blockquote>“I really enjoyed how personable Dr. Gabi is. He genuinely listens and is never rushed.”<cite>Sarah H., Google review</cite></blockquote>
         </section>
 
         <section className="sec vst" id="how">
@@ -195,13 +194,11 @@ export default function ClearAlignersPage() {
           <Run steps={STEPS} label="The five steps" />
         </section>
 
-        <section className="yrs" id="years">
-          <div className="two">
-            <AlignerFilm film={FILMS.fourteen} />
-            <div>
-              <h2>Teeth move for life. <em>So we keep looking.</em></h2>
-              <ul>{YEARS.map((y) => <li key={y.t}><h3>{y.t}</h3><p>{y.p}</p></li>)}</ul>
-            </div>
+        <section className="sec two" id="years">
+          <AlignerFilm film={FILMS.fourteen} />
+          <div>
+            <h2>Teeth move for life. <em>So we keep looking.</em></h2>
+            <ul className="list">{YEARS.map((y) => <li key={y.t}><h3>{y.t}</h3><p>{y.p}</p></li>)}</ul>
           </div>
         </section>
 

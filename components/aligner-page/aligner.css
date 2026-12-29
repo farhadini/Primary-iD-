@@ -1,20 +1,14 @@
-/* Clear aligners (/clear-aligners/). On top of landing.css and new-patient.css: only what those two don't have. */
+/* Clear aligners (/clear-aligners/). The look is landing.css and the steps are new-patient.css: only what those two don't have. */
 .lp .aln section {
   scroll-margin-top: 72px;
-}
-.lp .aln .flm img {
-  object-position: 100% 50%;
-}
-.lp .aln .prm {
-  width: min(500px, 42%);
 }
 /* the films: one player, alone or beside three short lines */
 .lp .alf {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 24px;
-  background: #e9e2d6;
+  border-radius: var(--r-card);
+  background: var(--edge);
 }
 .lp .alf video {
   display: block;
@@ -27,270 +21,31 @@
   inset: 0;
   width: 100%;
   border: 0;
-  background: linear-gradient(to top, rgba(14, 34, 64, 0.34), rgba(14, 34, 64, 0) 45%);
+  background: none;
   cursor: pointer;
 }
-.lp .alf button span {
-  position: absolute;
-  left: 20px;
-  bottom: 20px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 0 22px 0 20px;
-  border-radius: 999px;
-  background: #fff;
-  font: 600 17px/1 var(--sans);
-  color: var(--navy);
-}
-.lp .alf button small {
-  font: inherit;
-  font-weight: 400;
-  color: var(--mute);
-}
-.lp .alf button:hover span {
-  background: var(--navy);
-  color: #fff;
-}
-.lp .alf button:hover small {
-  color: inherit;
-}
 .lp .alf button:focus-visible {
-  outline: 3px solid var(--blue);
   outline-offset: -5px;
-  border-radius: 24px;
+  border-radius: var(--r-card);
 }
 .lp .aln .one .alf {
   margin-top: 32px;
 }
-.lp .aln .two {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 28px 64px;
-  align-items: center;
-}
-.lp .aln .flip {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-}
-.lp .aln .flip .alf {
-  order: 1;
-}
-.lp .aln .two ul {
-  margin-top: 22px;
-  list-style: none;
-}
-.lp .aln .two li {
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
-}
-.lp .aln .two li p {
-  margin-top: 4px;
-}
-
 .lp .aln .run .obj img {
   width: min(520px, 84%);
   height: auto;
   object-fit: contain;
   filter: drop-shadow(-10px 16px 16px rgba(14, 34, 64, 0.17));
 }
-
-/* Dr. Gabi */
-.lp .aln .gab {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 28px 64px;
-  align-items: center;
-}
-.lp .aln .gab .ld {
-  margin-top: 14px;
-  font-size: 18.5px;
-}
-.lp .aln .gab ul {
-  margin-top: 22px;
-  list-style: none;
-}
-.lp .aln .gab li {
-  padding: 15px 0;
-  border-top: 1px solid var(--line);
-}
-.lp .aln .gab li p {
-  margin-top: 4px;
-}
-.lp .aln .gab blockquote {
-  grid-column: 1 / -1;
-  max-width: 760px;
-  margin-top: 8px !important;
-}
-
-/* after the finish */
-.lp .aln .yrs {
-  max-width: 1228px;
-  margin: 0 auto;
-  padding: 24px;
-}
-.lp .aln .yrs > div {
-  padding: 48px;
-  border-radius: 28px;
-  background: var(--enamel);
-}
-
-/* Primary beside another office, as on the full arch page */
-.lp .aln .vs {
-  width: 100%;
-  margin-top: 30px;
-  border-collapse: separate;
-  border-spacing: 0;
-  table-layout: fixed;
-  text-align: left;
-}
-.lp .aln .vs :is(th, td) {
-  padding: 20px 28px;
-  border-bottom: 1px solid var(--line);
-  vertical-align: middle;
-  font: 400 17px/1.4 var(--sans);
-}
-.lp .aln .vs :is(th, td):first-child {
-  width: 24%;
-  padding-left: 0;
-}
-.lp .aln .vs tbody th {
-  font: 400 21px/1.3 var(--serif);
-}
-.lp .aln .vs :is(th, td):nth-child(2) {
-  background: #fff;
-  font-weight: 600;
-}
-.lp .aln .vs :is(th, td):nth-child(3) {
-  color: var(--mute);
-}
-.lp .aln .vs thead th {
-  font-weight: 600;
-}
-.lp .aln .vs thead th:nth-child(2) {
-  border-top: 4px solid var(--blue);
-  border-radius: 16px 16px 0 0;
-  font-size: 19px;
-}
-.lp .aln .vs tbody tr:last-child > * {
-  border-bottom: 0;
-}
-.lp .aln .vs tbody tr:last-child > :nth-child(2) {
-  border-radius: 0 0 16px 16px;
-}
 .lp .fin {
   padding-block: 0 48px;
   margin-top: 0;
 }
-
-@media (min-width: 761px) and (max-width: 1000px) {
-  .lp .aln .prm {
-    width: 50%;
-  }
-}
 @media (max-width: 760px) {
-  .lp .aln .prm {
-    width: auto;
-  }
-  .lp .aln .flm picture img {
-    object-position: 42% 50%;
-  }
   .lp .aln .note {
     margin-top: 16px;
   }
-  .lp .aln .gab {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
-  .lp .aln .gab .ld {
-    margin-top: 10px;
-    font-size: 17px;
-  }
-  .lp .aln .gab ul {
-    margin-top: 14px;
-  }
-  .lp .aln .gab li {
-    padding: 11px 0;
-  }
-  .lp .aln .gab li p {
-    margin-top: 2px;
-    font-size: 16px;
-    line-height: 1.4;
-  }
-  .lp .aln .yrs {
-    padding: 8px;
-  }
-  .lp .aln .yrs > div {
-    padding: 14px 14px 20px;
-    border-radius: 24px;
-  }
-  .lp .aln .yrs .alf {
-    border-radius: 16px;
-  }
-  .lp .aln .yrs .two > div:last-child {
-    padding: 0 6px;
-  }
   .lp .aln .one .alf {
     margin-top: 18px;
-  }
-  .lp .aln .two {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-  .lp .aln .flip .alf {
-    order: 0;
-  }
-  .lp .alf {
-    border-radius: 20px;
-  }
-  .lp .alf button span {
-    left: 14px;
-    bottom: 14px;
-  }
-  .lp .aln .two ul {
-    margin-top: 14px;
-  }
-  .lp .aln .two li {
-    padding: 11px 0;
-  }
-  .lp .aln .two li p {
-    margin-top: 2px;
-    font-size: 16px;
-    line-height: 1.4;
-  }
-  .lp .aln .vs,
-  .lp .aln .vs :is(thead, tbody) {
-    display: block;
-  }
-  .lp .aln .vs {
-    margin-top: 18px;
-  }
-  .lp .aln .vs tr {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .lp .aln .vs :is(th, td) {
-    padding: 4px 14px 14px;
-    border: 0;
-    font-size: 15.5px;
-  }
-  .lp .aln .vs thead td {
-    display: none;
-  }
-  .lp .aln .vs thead th {
-    padding: 14px 14px 10px;
-    align-content: end;
-  }
-  .lp .aln .vs thead th:nth-child(2) {
-    font-size: 17px;
-  }
-  .lp .aln .vs tbody th:first-child {
-    grid-column: 1 / -1;
-    width: auto;
-    padding: 10px 14px 0;
-    border-top: 1px solid var(--line);
-    background: linear-gradient(90deg, #fff 50%, transparent 50%);
-    font: 600 13.5px/1.4 var(--sans);
-    color: var(--link);
   }
 }

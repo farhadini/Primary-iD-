@@ -74,16 +74,16 @@ export function SectionNav({ items, ctaHref, ctaLabel }: { items: NavItem[]; cta
       </div>
       <div className="snav-bar" ref={bar} data-snav-bar aria-hidden="true" />
       <style>{`
-        .snav { position: fixed; top: var(--snav-top, 0px); left: 0; right: 0; z-index: 150; background: rgba(250,248,245,0.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(14,34,64,0.12); transform: translateY(-110%); visibility: hidden; transition: transform 420ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 420ms; }
+        .snav { position: fixed; top: var(--snav-top, 0px); left: 0; right: 0; z-index: 150; background: rgba(254,252,249,0.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(14,34,64,0.12); transform: translateY(-110%); visibility: hidden; transition: transform 420ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 420ms; }
         .snav[data-shown="true"] { transform: none; visibility: visible; transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s; }
         .snav-in { max-width: 1156px; margin: 0 auto; padding: 0 28px; height: 52px; display: flex; align-items: center; gap: 20px; }
         .snav-row { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
         .snav-row::-webkit-scrollbar { display: none; }
-        .snav-link { flex: 0 0 auto; font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; font-weight: 500; color: #3a4a66; text-decoration: none; padding: 7px 12px; border-radius: 999px; white-space: nowrap; transition: background 140ms cubic-bezier(0.16, 1, 0.3, 1), color 140ms cubic-bezier(0.16, 1, 0.3, 1); }
+        .snav-link { flex: 0 0 auto; font-family: "LP Montserrat", "Helvetica Neue", Arial, sans-serif; font-size: 13px; font-weight: 500; color: #3a4a66; text-decoration: none; padding: 7px 12px; border-radius: 999px; white-space: nowrap; transition: background 140ms cubic-bezier(0.16, 1, 0.3, 1), color 140ms cubic-bezier(0.16, 1, 0.3, 1); }
         .snav-link:hover { color: #0E2240; background: rgba(14,34,64,0.06); }
         .snav-link[aria-current="true"] { color: #FFFFFF; background: #0E2240; font-weight: 600; }
         .snav-link:focus-visible, .snav-cta:focus-visible { outline: 3px solid #24A7E0; outline-offset: 2px; }
-        .snav-cta { flex: 0 0 auto; font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: #0E2240; text-decoration: none; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(14,34,64,0.3); white-space: nowrap; }
+        .snav-cta { flex: 0 0 auto; font-family: "LP Montserrat", "Helvetica Neue", Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: #0E2240; text-decoration: none; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(14,34,64,0.3); white-space: nowrap; }
         .snav-cta:hover { background: #0E2240; color: #FFFFFF; border-color: #0E2240; }
         .snav-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #24A7E0; transform-origin: 0 50%; transform: scaleX(0); }
         @media (max-width: 720px) {

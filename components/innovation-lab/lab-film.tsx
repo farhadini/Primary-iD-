@@ -33,13 +33,9 @@ export function LabFilm() {
       </video>
       {!started && (
         <button type="button" onClick={play} className="il-film-play" aria-label={`Play ${LAB_FILM.title}, ${LAB_FILM.length}, with sound`}>
-          <span className="il-film-btn" aria-hidden="true">
-            <svg width="28" height="30" viewBox="0 0 20 22">
-              <path d="M4 2l14 9-14 9z" fill="#0E2240" />
-            </svg>
-          </span>
-          <span className="il-film-tag">
-            {LAB_FILM.length} &middot; sound on &middot; captions
+          <span className="watch" aria-hidden="true">
+            <svg width="16" height="18" viewBox="0 0 20 22" aria-hidden="true"><path d="M4 2l14 9-14 9z" fill="currentColor" /></svg>
+            Watch <small>{LAB_FILM.length}</small>
           </span>
         </button>
       )}

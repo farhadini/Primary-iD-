@@ -42,7 +42,8 @@ export default function FAQPage() {
       <ArticleContainer>
         <Hero
           eyebrow="FAQ"
-          title="Questions, answered."
+          title={<>Questions, <em>answered.</em></>}
+          image={{ src: "/home/gabi.webp", alt: "Dr. Tzur Gabi, smiling", cut: true }}
           subtitle="What patients ask most often about insurance, the first visit, and how we work."
         />
         <H2>Insurance & membership</H2>

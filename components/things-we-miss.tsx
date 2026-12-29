@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 
 // ─────────────────────────────────────────────────────────────────────────
-// "The Things We Miss": the campaign, as the closing band of /dental-implant/.
+// "The Things We Miss": the campaign, as the closing section of /dental-implant/.
 //
 // The campaign frames, one at a time: a large line of type beside one
 // picture. The frames change on their own every few seconds, and visitors can
@@ -104,9 +104,9 @@ export function ThingsWeMiss({ frames, interval = 7000 }: { frames: MissFrame[];
         .twm-frame[data-active="true"] { opacity: 1; visibility: visible; transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s; }
         .twm-copy { transform: translateY(14px); transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1); }
         .twm-frame[data-active="true"] .twm-copy { transform: none; }
-        .twm-line { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(40px, 5.6vw, 76px); font-weight: 400; line-height: 1.04; letter-spacing: -0.025em; color: #FFFFFF; margin: 0 0 24px; text-wrap: balance; }
-        .twm-line em { font-style: italic; color: #5BC0EC; }
-        .twm-sub { font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.74); margin: 0; max-width: 40ch; }
+        .twm-line { font-family: var(--sans); font-size: var(--h1); font-weight: 600; line-height: 1.14; letter-spacing: -0.025em; color: var(--navy); margin: 0 0 24px; text-wrap: balance; }
+        .twm-line em { font-family: var(--serif); font-weight: 400; color: var(--link); }
+        .twm-sub { font: 400 18.5px/1.5 var(--serif); color: var(--soft); margin: 0; max-width: 40ch; }
         .twm-pic { position: relative; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: #0E2240; }
         .twm-pic img { position: absolute; inset: 0; width: 100%; height: 100% !important; max-width: none; object-fit: cover; transform: scale(1.03); transition: transform 7000ms cubic-bezier(0.2, 0.6, 0.2, 1); }
         .twm-frame[data-active="true"] .twm-pic img { transform: scale(1); }
@@ -114,10 +114,10 @@ export function ThingsWeMiss({ frames, interval = 7000 }: { frames: MissFrame[];
         .twm-ctl { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 36px; }
         .twm-dots { display: flex; gap: 8px; }
         .twm-dot { position: relative; width: 44px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
-        .twm-dot::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: rgba(255,255,255,0.24); transition: background 300ms ease; }
-        .twm-dot[aria-current="true"]::before { background: #5BC0EC; }
-        .twm-pause { font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.74); background: none; border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
-        .twm-pause:hover { color: #FFFFFF; border-color: rgba(255,255,255,0.6); }
+        .twm-dot::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: rgba(14,34,64,0.2); transition: background 300ms ease; }
+        .twm-dot[aria-current="true"]::before { background: var(--navy); }
+        .twm-pause { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--navy); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+        .twm-pause:hover { border-color: var(--navy); }
         .twm-dot:focus-visible, .twm-pause:focus-visible { outline: 3px solid #5BC0EC; outline-offset: 2px; }
 
         @media (max-width: 860px) {

@@ -34,7 +34,7 @@ export function AlignerFilm({ film }: { film: Film }) {
       </video>
       {!started && (
         <button type="button" onClick={play} aria-label={`Watch ${film.title}, ${film.length}, with sound`}>
-          <span>
+          <span className="watch">
             <svg width="16" height="18" viewBox="0 0 20 22" aria-hidden="true"><path d="M4 2l14 9-14 9z" fill="currentColor" /></svg>
             Watch <small>{film.length}</small>
           </span>

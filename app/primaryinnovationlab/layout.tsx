@@ -1,23 +1,6 @@
 import { BreadcrumbSchema } from "@/components/schema"
 import type { Metadata } from "next"
-import localFont from "next/font/local"
 import { LAB_FILM, LAB_URL } from "@/lib/innovation-lab"
-
-// Montserrat carries headings and body; JetBrains Mono carries the small
-// labels and counts, as in the film; Georgia (a system face) carries the
-// italic emphasis. Self-hosted, never fetched from Google Fonts at build time.
-const montserrat = localFont({
-  src: "../../public/fonts/montserrat.woff2",
-  weight: "400 700",
-  variable: "--font-montserrat",
-  display: "swap",
-})
-const mono = localFont({
-  src: "../../public/fonts/jetbrains-mono.woff2",
-  weight: "400 500",
-  variable: "--font-lab-mono",
-  display: "swap",
-})
 
 const TITLE = "Primary Innovation Lab"
 const DESCRIPTION =
@@ -45,7 +28,7 @@ export const metadata: Metadata = {
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <div className={`look ${montserrat.variable} ${mono.variable}`}>
+  return <div className={`look`}>
     <BreadcrumbSchema items={[{ name: "Home", url: "https://myprimaryid.com/" }, { name: "Primary Innovation Lab", url: "https://myprimaryid.com/primaryinnovationlab/" }]} />
     {children}
   </div>

@@ -107,7 +107,7 @@ export function AboutPage() {
                 </a>
               </div>
             </div>
-            <img src="/about/dr-gabi.webp" width={680} height={768} alt="Dr. Tzur Gabi, smiling, in black scrubs" fetchPriority="high" />
+            <img src="/home/gabi.webp" width={991} height={768} alt="Dr. Tzur Gabi, smiling, in black scrubs" fetchPriority="high" />
           </section>
 
           <section className="idea" aria-labelledby="idea">
@@ -230,7 +230,7 @@ export function AboutPage() {
                   Dr.&nbsp;Gabi has spent more than fifteen years teaching other dentists, thousands of them, in the U.S.
                   and abroad. The newest talk is for everyone.
                 </p>
-                <a className="pill light" href={SPEAKING_MAIL}>
+                <a className="pill" href={SPEAKING_MAIL}>
                   Ask about your event
                 </a>
               </div>

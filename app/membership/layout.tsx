@@ -1,13 +1,7 @@
 import type { Metadata } from "next"
-import localFont from "next/font/local"
 import { BreadcrumbSchema } from "@/components/schema"
 import { SHARE_IMAGE } from "@/lib/share-image"
 
-// The page's type is Georgia headings + Inter body, matching the live site. The
-// Brand OS says otherwise; that conflict is open (see the handoff brief).
-// Self-hosted (public/fonts) so the build never fetches from Google Fonts.
-const inter = localFont({ src: "../../public/fonts/inter.woff2", weight: "100 900", variable: "--font-inter", display: "swap" })
-const jetbrains = localFont({ src: "../../public/fonts/jetbrains-mono.woff2", weight: "100 800", variable: "--font-jetbrains", display: "swap" })
 
 const TITLE = "Primary iD Founding Membership in Brentwood, Los Angeles"
 const DESCRIPTION =
@@ -23,7 +17,7 @@ export const metadata: Metadata = {
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <div className={`look ${inter.variable} ${jetbrains.variable}`}>
+  return <div className={`look`}>
     <BreadcrumbSchema items={[{ name: "Home", url: "https://myprimaryid.com/" }, { name: "Membership", url: "https://myprimaryid.com/membership/" }]} />
     {children}
   </div>

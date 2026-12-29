@@ -44,7 +44,7 @@ export default function TermsOfServicePage() {
           subtitle="These terms govern your use of the Primary Integrative Dentistry website and our text messaging program. Please read them carefully."
         />
 
-        <p style={{ color: PALETTE.muted, fontSize: 15, marginTop: -24 }}>
+        <p style={{ color: PALETTE.muted, fontSize: 15, }}>
           Last updated: {EFFECTIVE}
         </p>
 

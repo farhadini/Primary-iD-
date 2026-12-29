@@ -19,16 +19,16 @@ export function Watch({ id, title, length, image, heading, children }: {
 
   return (
     <div className="fa-watch">
-      <button type="button" className="fa-watch-pic" onClick={show} tabIndex={-1} aria-hidden="true">
+      <button type="button" className="fa-watch-pic" onClick={show} aria-label={`Watch ${title}, ${length}`}>
         <img src={image} width={1080} height={810} loading="lazy" alt="" />
-        <span><Triangle size={22} /></span>
+        <span className="watch">
+          <svg width="16" height="18" viewBox="0 0 20 22" aria-hidden="true"><path d="M4 2l14 9-14 9z" fill="currentColor" /></svg>
+          Watch <small>{length}</small>
+        </span>
       </button>
       <div>
         <h3>{heading}</h3>
         <p>{children}</p>
-        <button type="button" className="fa-watch-btn" onClick={show}>
-          <Triangle size={14} /> Watch the video <span>{length}</span>
-        </button>
       </div>
       <dialog
         ref={box}
@@ -50,8 +50,4 @@ export function Watch({ id, title, length, image, heading, children }: {
       </dialog>
     </div>
   )
-}
-
-function Triangle({ size }: { size: number }) {
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5l15 8.5-15 8.5z" /></svg>
 }

@@ -750,14 +750,9 @@ export function HomePage() {
                 <source src="/videos/your-mouth-your-story.mp4" type="video/mp4" />
               </video>
               <button aria-label="Play the film, 41 seconds, with sound">
-                <span aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="22" height="22">
-                    <path d="M8 5.5v13l11-6.5z" fill="#0E2240" />
-                  </svg>
-                </span>
-                <span>
-                  <b>Your mouth, your story</b>
-                  <small>0:41 with sound</small>
+                <span className="watch" aria-hidden="true">
+                  <svg width="16" height="18" viewBox="0 0 20 22"><path d="M4 2l14 9-14 9z" fill="currentColor" /></svg>
+                  Watch <small>0:41</small>
                 </span>
               </button>
             </div>

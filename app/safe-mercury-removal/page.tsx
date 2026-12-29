@@ -28,7 +28,8 @@ export default function SafeMercuryRemovalPage() {
       <ArticleContainer>
         <Hero
           eyebrow="Biological Dentistry"
-          title="Safe Mercury Filling Removal."
+          title={<>Safe Mercury <em>Filling Removal.</em></>}
+          image={{ src: "/home/c-gums.webp", alt: "A dental mirror and a toothbrush" }}
           subtitle="IAOMT-trained removal of amalgam fillings using the SMART Protocol: rubber dam, high-volume evacuation, separate air supply for the patient, and mercury vapor capture."
           action={{ label: "Book a visit", href: "/book/" }}
         />

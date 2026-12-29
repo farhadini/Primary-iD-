@@ -98,98 +98,15 @@ export default async function BlogPostPage({
         </p>
 
         {/* Conversion footer : appears at the bottom of every blog post */}
-        <div
-          style={{
-            marginTop: 64,
-            padding: "32px 28px",
-            background: "linear-gradient(135deg,#FEFCF9 0%,#E6F3FA 100%)",
-            border: "1px solid rgba(14,34,64,0.12)",
-            color: "#0E2240",
-            borderRadius: 16,
-            display: "flex",
-            flexDirection: "column",
-            gap: 16,
-          }}
-        >
-          <div
-            style={{
-              fontFamily: "'LP Montserrat', Arial, sans-serif",
-              fontSize: 12,
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              color: "#1273A0",
-              fontWeight: 600,
-            }}
-          >
-            Bring this to your next visit
+        <div className="panel">
+          <h3>Want this evaluated <em>for your mouth?</em></h3>
+          <p>Build your Primary iD at home in about eight minutes, or talk to us directly.</p>
+          <div className="acts">
+            <a className="pill" href="/primary-id/">Start the assessment</a>
+            <a className="txt" href="/book/">Book a visit</a>
+            <a className="txt" href="tel:+13108268260">Call (310) 826-8260</a>
           </div>
-          <h3
-            style={{
-              fontFamily: "Georgia, serif",
-              fontSize: 26,
-              fontWeight: 500,
-              color: "#0E2240",
-              margin: 0,
-              lineHeight: 1.25,
-            }}
-          >
-            Want this evaluated for your mouth?
-          </h3>
-          <p style={{ fontSize: 16, lineHeight: 1.6, opacity: 0.85, margin: 0 }}>
-            Build your Primary iD at home in about eight minutes, or talk to
-            us directly.
-          </p>
-          <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 8 }}>
-            <a
-              href="/primary-id/"
-              style={{
-                background: "#0E2240",
-                color: "#FFFFFF",
-                padding: "13px 24px",
-                borderRadius: 999,
-                textDecoration: "none",
-                fontWeight: 600,
-                fontSize: 14,
-                fontFamily: "'LP Montserrat', Arial, sans-serif",
-              }}
-            >
-              Start the assessment
-            </a>
-            <a
-              href="/book/"
-              style={{
-                background: "transparent",
-                color: "#0E2240",
-                padding: "13px 24px",
-                borderRadius: 999,
-                textDecoration: "none",
-                fontWeight: 600,
-                fontSize: 14,
-                fontFamily: "'LP Montserrat', Arial, sans-serif",
-                border: "1px solid #0E2240",
-              }}
-            >
-              Book a visit
-            </a>
-            <a
-              href="tel:+13108268260"
-              style={{
-                color: "#0E2240",
-                padding: "13px 8px",
-                textDecoration: "none",
-                fontWeight: 500,
-                fontSize: 14,
-                fontFamily: "'LP Montserrat', Arial, sans-serif",
-                alignSelf: "center",
-                opacity: 0.85,
-              }}
-            >
-              or call (310) 826-8260
-            </a>
-          </div>
-          <p style={{ fontSize: 12, opacity: 0.55, margin: "8px 0 0" }}>
-            All PPO plans accepted. Membership available.
-          </p>
+          <p style={{ fontSize: 15 }}>All PPO plans accepted. Membership available.</p>
         </div>
       </ArticleContainer>
       <SiteFooter />

@@ -29,7 +29,7 @@ export function TeamPage() {
       <SiteNav callOnPhone />
       <div className="dg tm">
         <main>
-          <header className="top">
+          <header className="top"><div>
             <h1>
               We take care of each other, so we can <em>take care of you.</em>
             </h1>
@@ -37,7 +37,7 @@ export function TeamPage() {
               We look after our own health first, because we can’t help you with yours if we ignore ours. This is who we
               are and what we commit to as a team.
             </p>
-          </header>
+          </div></header>
 
           <section className="all" aria-labelledby="team">
             <h2 id="team">Our team</h2>
@@ -66,7 +66,7 @@ export function TeamPage() {
           </section>
 
           <section className="vow" aria-labelledby="vow">
-            <div>
+            <div><div>
               <h2 id="vow">
                 What we are <em>committed to.</em>
               </h2>
@@ -89,7 +89,7 @@ export function TeamPage() {
                   </div>
                 ))}
               </div>
-            </div>
+            </div></div>
           </section>
 
           <section className="why" aria-labelledby="why">

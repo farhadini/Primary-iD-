@@ -62,52 +62,50 @@ const ICO: Record<string, React.ReactNode> = {
 }
 
 const FIVE = ["var(--d-oral)", "var(--d-sleep)", "var(--d-nutrition)", "var(--d-family)", "var(--d-longevity)"]
-const wash = (rgb: string) =>
-  `linear-gradient(143deg, rgba(${rgb},.30) 0%, rgba(${rgb},.13) 34%, rgba(254,252,249,.96) 76%, #FEFCF9 100%)`
 
 type Card = {
-  tab: string; chip: string; col: string; rgb: string; icon: string
+  tab: string; chip: string; icon: string
   h: [string, string]; p: string; m: [string, string][]; fee: string
-  five?: boolean; dark?: boolean
+  five?: boolean
 }
 
 const CARDS: Card[] = [
-  { tab: "Unlimited cleanings", chip: "Oral health", col: "var(--d-oral)", rgb: "212,181,132", icon: "clear",
+  { tab: "Unlimited cleanings", chip: "Oral health", icon: "clear",
     h: ["Nothing gets a chance to ", "build up."],
     p: "As many cleanings as your mouth actually needs, rather than the two an insurance company settled on decades ago. Ozone goes in alongside them wherever it is indicated, at no extra charge.",
     m: [["clear", "As many as your mouth needs"], ["drop", "Ozone where it is indicated"], ["clock", "Your clinician sets the interval"]],
     fee: "Our regular fee · $225 a cleaning · $150 the exam · $97 the ozone" },
-  { tab: "The 3D scan", chip: "All five", col: "var(--d-family)", rgb: "232,152,94", icon: "layers", five: true,
+  { tab: "The 3D scan", chip: "All five", icon: "layers", five: true,
     h: ["The parts nobody has ", "ever seen."],
     p: "A flat x-ray shows teeth. This shows the jaw bone underneath them, your sinuses, your airway and the roots, in three dimensions. Most people reach fifty without anyone having looked once.",
     m: [["layers", "Bone, sinuses, airway, roots"], ["screen", "Gone through with you on screen"], ["year", "Once every year"]],
     fee: "Our regular fee · $500" },
-  { tab: "Caught early", chip: "Oral health", col: "var(--d-oral)", rgb: "212,181,132", icon: "small",
+  { tab: "Caught early", chip: "Oral health", icon: "small",
     h: ["Found at one millimetre, ", "not five."],
     p: "Decay and gum disease looked for while they are still small enough that you have choices. An oral cancer screening every single year. And a saliva test, at the member rate, that shows what is actually growing in there.",
     m: [["small", "Decay found while it is small"], ["search", "Cancer screening every year"], ["lab", "Saliva test at the member rate"]],
     fee: "Our regular fee · $150 for the screening" },
-  { tab: "Whitening in the chair", chip: "Cosmetic", col: "var(--d-oral)", rgb: "212,181,132", icon: "spark",
+  { tab: "Whitening in the chair", chip: "Cosmetic", icon: "spark",
     h: ["Whiter teeth you did not have to ", "organise."],
     p: "In-office whitening, both arches, every year. Not a kit posted to your house that you use twice and lose. You sit in the chair for an hour and you leave with it done.",
     m: [["spark", "Done in the chair"], ["both", "Both arches"], ["year", "Every year, not once"]],
     fee: "Our regular fee · $450" },
-  { tab: "Sleep and airway", chip: "Sleep & airway", col: "var(--d-sleep)", rgb: "123,104,238", icon: "moon", dark: true,
+  { tab: "Sleep and airway", chip: "Sleep & airway", icon: "moon",
     h: ["When did anyone last look at ", "your airway?"],
     p: "We screen how you sleep and breathe every year, and your 3D scan shows the anatomy sitting behind it. If it points somewhere, you get pointed to the right person.",
     m: [["moon", "Screened every year"], ["screen", "Your own airway, on screen"], ["ask", "A question, never a diagnosis"]],
     fee: "Our regular fee · $75" },
-  { tab: "Blood and mouth", chip: "Longevity", col: "var(--d-longevity)", rgb: "217,119,87", icon: "rise",
+  { tab: "Blood and mouth", chip: "Longevity", icon: "rise",
     h: ["Your bloodwork and your mouth, ", "in the same room."],
     p: "A functional medicine doctor reads your panel. Your dental team reads your mouth. Then the two are set against each other, which is the part almost nobody does. You take a requisition to any lab and your medical insurance pays for it.",
     m: [["lab", "A functional doctor reads it"], ["join", "Set against your oral health"], ["card", "Labs billed to your medical plan"]],
     fee: "Our regular fee · $195 for the consultation" },
-  { tab: "If the dentist frightens you", chip: "Comfort", col: "var(--blue)", rgb: "36,167,224", icon: "quiet",
+  { tab: "If the dentist frightens you", chip: "Comfort", icon: "quiet",
     h: ["The reason most people ", "stopped going."],
     p: "If the dentist frightens you, say so on your Primary iD before you come in. Nobody has to announce it at the front desk. The nitrous is included, for cleanings as much as for treatment.",
     m: [["quiet", "Say it once, in private"], ["shield", "Included, not charged"], ["chair", "Cleanings too, not just treatment"]],
     fee: "Our regular fee · $150 a visit" },
-  { tab: "Your Primary iD", chip: "All five", col: "var(--d-nutrition)", rgb: "72,194,140", icon: "dots", five: true, dark: true,
+  { tab: "Your Primary iD", chip: "All five", icon: "dots", five: true,
     h: ["Somebody is actually ", "keeping track."],
     p: "Five dimensions of your health, read from your mouth, scored again every year and gone through with you at every visit. Your clinician has read it before they meet you. It is ours, and it does not exist anywhere else.",
     m: [["dots", "Five dimensions, one number"], ["eye", "Read before you are seen"], ["year", "Scored again every year"]],
@@ -151,18 +149,17 @@ const ALT: [string, string, boolean, string, boolean, string, boolean][] = [
 
 function CardView({ c, on }: { c: Card; on?: boolean }) {
   return (
-    <article className={`acard${c.dark ? " dark" : ""}${on ? " on" : ""}`}
-      style={{ background: c.dark ? "linear-gradient(143deg,#15305A 0%,#0E2240 46%,#07142A 100%)" : wash(c.rgb) }}>
+    <article className={`acard${on ? " on" : ""}`}>
       <span className="ctop">
-        <span className="chip" style={{ color: c.dark ? "#fff" : `color-mix(in srgb, ${c.col} 45%, #0E2240)` }}>{c.chip}</span>
+        <span className="chip">{c.chip}</span>
         {c.five ? (
           <span className="ctile"><span className="cfive">{FIVE.map((x) => <i key={x} style={{ background: x }} />)}</span></span>
         ) : (
-          <span className="ctile" style={{ color: c.col }}>{ICO[c.icon]}</span>
+          <span className="ctile">{ICO[c.icon]}</span>
         )}
       </span>
       <div className="cbody">
-        <h3>{c.h[0]}<em style={{ color: c.dark ? "var(--blue-soft)" : `color-mix(in srgb, ${c.col} 60%, #0E2240)` }}>{c.h[1]}</em></h3>
+        <h3>{c.h[0]}<em>{c.h[1]}</em></h3>
         <p className="cp">{c.p}</p>
         <div className="marks">
           {c.m.map(([ic, t]) => <div key={t} className="mk">{ICO[ic]}<b>{t}</b></div>)}
@@ -317,7 +314,7 @@ function IdPreview() {
   )
 }
 
-// The card tilts toward the pointer and the halo drifts the other way. Nothing
+// The card tilts toward the pointer. Nothing
 // moves on its own. Off under reduced motion and on anything without real hover.
 function useCardTilt() {
   const ref = useRef<HTMLDivElement>(null)
@@ -332,10 +329,6 @@ function useCardTilt() {
       w.style.setProperty("--ry", `${(tx * 11).toFixed(2)}deg`)
       w.style.setProperty("--rx", `${(-ty * 9).toFixed(2)}deg`)
       w.style.setProperty("--ty", "-10px")
-      w.style.setProperty("--hx", `${(-tx * 52).toFixed(1)}px`)
-      w.style.setProperty("--hy", `${(-ty * 40).toFixed(1)}px`)
-      w.style.setProperty("--hs", "1.09")
-      w.style.setProperty("--hr", `${(tx * 16).toFixed(1)}deg`)
     }
     const move = (e: PointerEvent) => {
       const r = w.getBoundingClientRect()
@@ -345,7 +338,7 @@ function useCardTilt() {
     }
     const leave = () => {
       if (raf) { cancelAnimationFrame(raf); raf = 0 }
-      for (const k of ["--ry", "--rx", "--ty", "--hx", "--hy", "--hs", "--hr"]) w.style.removeProperty(k)
+      for (const k of ["--ry", "--rx", "--ty"]) w.style.removeProperty(k)
     }
     w.addEventListener("pointermove", move)
     w.addEventListener("pointerleave", leave)
@@ -360,6 +353,8 @@ function useCardTilt() {
 
 export default function MembershipPage() {
   const tilt = useCardTilt()
+  const film = useRef<HTMLVideoElement>(null)
+  const [rolling, setRolling] = useState(false)
   return (
     <>
       <SiteHeader />
@@ -369,13 +364,11 @@ export default function MembershipPage() {
         <noscript dangerouslySetInnerHTML={{ __html:
           "<style>.pm .astack{display:grid}.pm .astage,.pm .alist,.pm .shint,.pm .qzone{display:none}</style>" }} />
 
-        {/* The hero bleeds to the viewport and clips there, with room above it, so
-            the halo wraps all four sides of the card. Do not move this clip inward. */}
         <div className="herobleed"><div className="wrap">
           <div className="hero"><div className="herogrid">
             <div>
               <div className="eyebrow">The Primary iD founding membership</div>
-              <h1 style={{ marginTop: 20 }}>Everything your insurance <br />was never built to pay for.</h1>
+              <h1>Everything your insurance <br />was never built to pay for.</h1>
               <p className="lede">Most people only see a dentist once something already hurts. This is the other version: the bacteria cleared before they settle in, decay found while it is still a millimetre, and the whole picture looked at again every year. <span className="em">Before anything goes wrong, not after.</span></p>
               <div className="pills"><a className="pill solid" href="#join">Join the founding membership</a><a className="pill ghost" href={ID_HREF}>Build your Primary iD</a></div>
             </div>
@@ -406,7 +399,6 @@ export default function MembershipPage() {
 
         <div className="wrap">
           <section style={{ borderTop: 0, marginTop: 34 }}>
-            <div className="eyebrow">Eight ways in</div>
             <div className="shead">
               <h2>One membership.<br />Nobody uses it <span className="em">the same way.</span></h2>
               <span className="shint">Rest on the one that sounds like you ↗</span>
@@ -416,21 +408,23 @@ export default function MembershipPage() {
 
           {FILM && (
             <section className="film">
-              <div className="eyebrow">The membership in ninety seconds</div>
-              <h2 style={{ marginTop: 18 }}>Watch a year of membership, <span className="em">start to finish.</span></h2>
+              <h2>Watch a year of membership, <span className="em">start to finish.</span></h2>
               <div className="filmframe">
-                <video controls playsInline preload="none" poster={FILM.poster} src={FILM.src}>
+                <video controls={rolling} ref={film} playsInline preload="none" poster={FILM.poster} src={FILM.src}>
                   {FILM.captions && <track kind="captions" srcLang="en" label="English" src={FILM.captions} />}
                   Your browser cannot play this video. <a href="#arith">Read what is included instead.</a>
                 </video>
+                {!rolling && (
+                  <button type="button" onClick={() => { setRolling(true); film.current?.play().catch(() => {}) }} aria-label="Watch the membership film, 1:28, with sound">
+                    <span className="watch"><svg width="16" height="18" viewBox="0 0 20 22" aria-hidden="true"><path d="M4 2l14 9-14 9z" fill="currentColor" /></svg> Watch <small>1:28</small></span>
+                  </button>
+                )}
               </div>
-              <p className="filmcap"><span className="dur">1:28</span></p>
             </section>
           )}
 
           <section id="arith">
-            <div className="eyebrow">The arithmetic</div>
-            <h2 style={{ marginTop: 18 }}>Eight things included, with our own fee beside each one.</h2>
+            <h2>Eight things included, with our own fee beside each one.</h2>
             <p className="sdek">These are the fees we charge a patient who is not a member, so you can do the arithmetic yourself rather than take our word for it.</p>
             <div className="stack">
               <div className="srow head"><span>What you get</span><span>Our regular fee</span><span>You pay</span></div>
@@ -443,21 +437,18 @@ export default function MembershipPage() {
           </section>
 
           <div className="gate">
-            <div className="eyebrow">Why any of this matters</div>
             <h2>Your smile, the gateway to <span className="em">beauty, wellbeing and longevity.</span></h2>
             <p>Your teeth, the rest of your body and how well you age are one decision, not three. Almost everyone makes them separately, on faith, with no way to judge what they are being told. Your Primary iD is the thing that holds all of it in one place.</p>
           </div>
 
           <section id="idsec">
-            <div className="eyebrow">Three questions</div>
-            <h2 style={{ marginTop: 18 }}>It starts <span className="em">right here.</span></h2>
+            <h2>It starts <span className="em">right here.</span></h2>
             <p className="sdek">No sign-up, no form, nothing to download. Answer three and watch your Primary iD begin to exist on the right, then keep going if you want the rest of it.</p>
             <IdPreview />
           </section>
 
           <section>
-            <div className="eyebrow">The alternatives</div>
-            <h2 style={{ marginTop: 18 }}>Nobody else is <span className="em">looking here.</span></h2>
+            <h2>Nobody else is <span className="em">looking here.</span></h2>
             <p className="sdek">Longevity clinics run tens of thousands of dollars a year and mostly do not examine the mouth at all. Your dentist looks, but stops at the teeth. An at-home panel reads your blood and then leaves you with a PDF.</p>
             <div className="cmpwrap"><div className="cmpscroll"><table className="cmp">
               <thead><tr><th /><th className="us">Primary iD</th><th>Your dentist</th><th>At-home panels</th><th>Longevity clinics</th></tr></thead>
@@ -475,8 +466,7 @@ export default function MembershipPage() {
           </section>
 
           <section>
-            <div className="eyebrow">Everything else</div>
-            <h2 style={{ marginTop: 18 }}>Member pricing, published before you need it.</h2>
+            <h2>Member pricing, published before you need it.</h2>
             <p className="sdek">Every rate comes off the regular fee we charge a patient who is not a member. It applies for as long as your membership is active and it is for members only. Your price is confirmed in writing before anything is scheduled.</p>
             <div className="rtab">
               {RATES.map(([name, sub, rate]) => (
@@ -487,8 +477,7 @@ export default function MembershipPage() {
           </section>
 
           <section>
-            <div className="eyebrow">If you already have insurance</div>
-            <h2 style={{ marginTop: 18 }}>Not instead of your plan. The part your plan does not do.</h2>
+            <h2>Not instead of your plan. The part your plan does not do.</h2>
             <p className="sdek">We bill your insurance first, every time. The membership sits on top of it and covers what no dental plan covers at any price.</p>
             <div className="ins">
               <div className="ic"><h3>What a typical plan does</h3><ul>
@@ -532,38 +521,33 @@ export default function MembershipPage() {
 // From the reference page's stylesheet, every selector prefixed with .pm so it
 // cannot leak into the site shell. Tokens sit on .pm rather than :root because
 // globals.css already owns --muted, which the shell's Tailwind colours read.
-const CSS = `.pm{--navy:#0E2240;--navy-deep:#07142A;--blue:#24A7E0;--blue-soft:#5BC0EC;--cream:#FAF8F5;--warm:#FEFCF9;--ink:#121a2b;--ink-soft:#3a4a66;--muted:#5F6B7A;--line:rgba(14,34,64,.12);--line-soft:rgba(14,34,64,.06);--d-oral:#D4B584;--d-sleep:#7B68EE;--d-nutrition:#48C28C;--d-family:#E8985E;--d-longevity:#D97757;--r-chip:8px;--r-card:16px;--r-panel:24px;--r-pill:999px;--blue-text:#1273A0;--display:"LP Montserrat","Helvetica Neue",Arial,sans-serif;--sans:"LP Montserrat","Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif;--mono:var(--font-jetbrains),"JetBrains Mono",ui-monospace,Menlo,monospace;--gx:max(22px,env(safe-area-inset-left,0px));--gxr:max(22px,env(safe-area-inset-right,0px));display:flow-root;color:var(--ink-soft);font-family:var(--sans);font-size:17px;line-height:1.62;background:linear-gradient(165deg,#FCFBF9 0%,#F8F9FC 38%,#EEF3F9 72%,#F6F4F1 100%);background-attachment:fixed;padding-bottom:max(48px,env(safe-area-inset-bottom,0px))}
+const CSS = `.pm{--ink:var(--navy);--ink-soft:var(--soft);--muted:var(--mute);--line-soft:rgba(14,34,64,.08);--d-oral:#D4B584;--d-sleep:#7B68EE;--d-nutrition:#48C28C;--d-family:#E8985E;--d-longevity:#D97757;--r-chip:8px;--r-panel:24px;--r-pill:999px;--blue-text:var(--link);--display:var(--sans);--mono:var(--sans);--gx:max(24px,env(safe-area-inset-left,0px));--gxr:max(24px,env(safe-area-inset-right,0px));display:flow-root;color:var(--ink-soft);font-family:var(--serif);font-size:17px;line-height:1.5;background:var(--warm);padding-bottom:max(48px,env(safe-area-inset-bottom,0px))}
 .pm,.pm *{box-sizing:border-box}
 .pm [id]{scroll-margin-top:84px}
-.pm .wrap{max-width:1224px; margin:0 auto; padding-left:var(--gx); padding-right:var(--gxr)}
+.pm .wrap{max-width:1228px; margin:0 auto; padding-left:var(--gx); padding-right:var(--gxr)}
 .pm h1,.pm h2,.pm h3,.pm h4{font-family:var(--display); font-weight:400; color:var(--ink); margin:0}
-.pm h1{font-size:clamp(34px,4.7vw,58px); letter-spacing:-.02em; line-height:1.05}
-.pm h2{font-size:clamp(29px,3.6vw,46px); letter-spacing:-.02em; line-height:1.06}
+.pm h1{font-size:var(--h1)}
+.pm h2{font-size:var(--h2)}
 .pm h3{font-size:21px; letter-spacing:-.015em; line-height:1.22}
 .pm p{margin:0}
 .pm .em{font-family:var(--serif); font-style:italic; color:var(--blue-text)}
-.pm .eyebrow{font-family:var(--sans); font-weight:600; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--blue-text); display:flex; align-items:center; gap:12px}
-.pm .eyebrow::before{content:""; width:26px; height:1px; background:var(--blue); display:block; flex:0 0 26px}
+.pm .eyebrow{margin-bottom:16px; font:600 12px/1.4 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--link)}
 .pm .num{font-family:var(--serif); font-variant-numeric:lining-nums tabular-nums}
 .pm .film{margin-top:30px}
-.pm .filmframe{position:relative; margin-top:30px; border-radius:var(--r-panel); overflow:hidden; background:linear-gradient(150deg,#15305A 0%,#0E2240 55%,#07142A 100%); box-shadow:0 26px 60px rgba(14,34,64,.16); aspect-ratio:16/9}
-.pm .filmframe video{display:block; width:100%; height:100%; object-fit:cover; background:#07142A}
-.pm .filmcap{margin-top:16px; display:flex; gap:18px; flex-wrap:wrap; align-items:baseline; font-size:14px; color:var(--muted)}
-.pm .filmcap .dur{font-family:var(--mono); font-size:12px}
-.pm .pill{display:inline-block; font-family:var(--sans); font-weight:600; font-size:14px; letter-spacing:.01em; padding:12px 24px; border-radius:var(--r-pill); text-decoration:none; border:0; cursor:pointer}
+.pm .filmframe{position:relative; margin-top:30px; border-radius:var(--r-panel); overflow:hidden; background:var(--edge); aspect-ratio:16/9}
+.pm .filmframe button{position:absolute; inset:0; width:100%; border:0; background:none; cursor:pointer}
+.pm .filmframe video{display:block; width:100%; height:100%; object-fit:cover}
+.pm .pill{display:inline-flex; align-items:center; justify-content:center; min-height:52px; font:600 15px/1.2 var(--sans); padding:0 28px; border-radius:var(--r-pill); text-decoration:none; border:0; cursor:pointer}
 .pm .pill.solid{background:var(--navy); color:#fff}
-.pm .pill.ghost{background:rgba(255,255,255,.7); color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--navy)}
-.pm .pill.light{background:#fff; color:var(--navy)}
+.pm .pill.ghost{padding:0 12px; color:var(--navy); font-size:14.5px; text-decoration:underline; text-decoration-color:rgba(14,34,64,.3); text-underline-offset:5px}
 .pm .pills{display:flex; gap:12px; flex-wrap:wrap; margin-top:32px}
-.pm .herobleed{overflow:hidden; margin-top:-90px; padding-top:90px}
-.pm .hero{padding:84px 0 10px}
+.pm .hero{margin-top:20px; padding:56px; border-radius:var(--r-panel); background:var(--enamel)}
+@media(max-width:760px){.pm .herobleed .wrap{padding:0 8px}.pm .hero{margin-top:8px; padding:26px 18px 18px}}
 .pm .herogrid{display:grid; gap:40px}
 @media(min-width:980px){.pm .herogrid{grid-template-columns:1.06fr .94fr; gap:64px; align-items:start}}
-.pm .hero .lede{margin:26px 0 0; max-width:48ch; font-size:18px}
+.pm .hero .lede{margin:18px 0 0; max-width:48ch; font-size:18.5px}
 .pm .mwrap{position:relative}
-.pm .mwrap::before{content:""; position:absolute; inset:-16% -19%; border-radius:50%; z-index:0; pointer-events:none; background: radial-gradient(36% 34% at 20% 16%, rgba(212,181,132,.64), transparent 68%), radial-gradient(32% 32% at 82% 14%, rgba(123,104,238,.50), transparent 68%), radial-gradient(38% 38% at 92% 58%, rgba(72,194,140,.48), transparent 68%), radial-gradient(34% 34% at 54% 96%, rgba(232,152,94,.52), transparent 68%), radial-gradient(32% 32% at 8% 76%, rgba(217,119,87,.46), transparent 68%); filter:blur(42px); opacity:.78; transform:translate(var(--hx,0px),var(--hy,0px)) scale(var(--hs,1)) rotate(var(--hr,0deg)); transition:opacity .6s ease, transform .55s cubic-bezier(.22,.9,.3,1);}
-.pm .mwrap:hover::before{opacity:1}
-.pm .mcard{position:relative; z-index:1; background:#FEFDFB; border:1px solid rgba(255,255,255,.9); border-radius:var(--r-panel); padding:26px 28px 22px; box-shadow:0 20px 48px rgba(14,34,64,.10); transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px)); transform-style:preserve-3d; transition:transform .5s cubic-bezier(.22,.9,.3,1), box-shadow .5s ease}
+.pm .mcard{position:relative; z-index:1; background:#fff; border-radius:var(--r-panel); padding:26px 28px 22px; box-shadow:0 20px 48px rgba(14,34,64,.10); transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px)); transform-style:preserve-3d; transition:transform .5s cubic-bezier(.22,.9,.3,1), box-shadow .5s ease}
 .pm .mwrap:hover .mcard{box-shadow:0 36px 74px rgba(14,34,64,.17)}
 .pm .mprice{transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
 .pm .mwrap:hover .mprice{transform:translateZ(26px) scale(1.015)}
@@ -601,12 +585,13 @@ const CSS = `.pm{--navy:#0E2240;--navy-deep:#07142A;--blue:#24A7E0;--blue-soft:#
 .pm h1{text-wrap:balance}
 .pm .mmore:hover{transform:translateX(4px)}
 .pm .mfine{margin-top:15px; padding-top:13px; border-top:1px solid var(--line); font-size:12.5px; line-height:1.6; color:var(--muted)}
-@media (prefers-reduced-motion:reduce){.pm .mwrap::before,.pm .mcard,.pm .mmore,.pm .mprice,.pm .mhead,.pm .msub,.pm .mrow.tot b,.pm .mlist li::before{transition:none}.pm .mwrap::before{transform:none}.pm .mcard{transform:none}.pm .mwrap:hover .mprice,.pm .mwrap:hover .mhead,.pm .mwrap:hover .msub,.pm .mwrap:hover .mrow.tot b,.pm .mwrap:hover .mlist li::before{transform:none}}
-.pm section{padding:84px 0 0; border-top:1px solid var(--line-soft); margin-top:76px}
+@media (prefers-reduced-motion:reduce){.pm .mcard,.pm .mmore,.pm .mprice,.pm .mhead,.pm .msub,.pm .mrow.tot b,.pm .mlist li::before{transition:none}.pm .mcard{transform:none}.pm .mwrap:hover .mprice,.pm .mwrap:hover .mhead,.pm .mwrap:hover .msub,.pm .mwrap:hover .mrow.tot b,.pm .mwrap:hover .mlist li::before{transform:none}}
+.pm section{padding:64px 0 0; margin-top:64px}
+.pm .wrap > section:first-child{margin-top:0}
 .pm .shead{display:flex; align-items:flex-end; gap:24px; flex-wrap:wrap}
-.pm .shead h2{flex:1; min-width:300px; margin-top:18px}
+.pm .shead h2{flex:1; min-width:300px}
 .pm .shint{font-size:14px; color:var(--muted); padding-bottom:6px}
-.pm .sdek{margin:18px 0 0; max-width:62ch}
+.pm .sdek{margin:14px 0 0; font-size:18.5px; max-width:62ch}
 .pm .acc{display:grid; gap:26px; margin-top:40px}
 @media(min-width:960px){.pm .acc{grid-template-columns:minmax(300px,.82fr) 1.18fr; gap:52px; align-items:start}}
 .pm .alist{list-style:none; margin:0; padding:0}
@@ -622,20 +607,20 @@ const CSS = `.pm{--navy:#0E2240;--navy-deep:#07142A;--blue:#24A7E0;--blue-soft:#
 .pm .arow:focus-visible{outline:2px solid var(--blue); outline-offset:3px; border-radius:var(--r-chip)}
 .pm .astage{position:relative; min-height:560px}
 @media(max-width:959px){.pm .astage{display:none}}
-.pm .acard{position:absolute; inset:0; border-radius:var(--r-panel); overflow:hidden; border:1px solid rgba(255,255,255,.9); box-shadow:0 26px 60px rgba(14,34,64,.09); display:flex; flex-direction:column; padding:30px 34px 34px; opacity:0; visibility:hidden; transform:translateY(10px); transition:opacity .42s ease, transform .42s cubic-bezier(.3,1.08,.4,1), visibility .42s}
+.pm .acard{position:absolute; inset:0; border-radius:var(--r-panel); overflow:hidden; background:var(--enamel); display:flex; flex-direction:column; padding:30px 34px 34px; opacity:0; visibility:hidden; transform:translateY(10px); transition:opacity .42s ease, transform .42s cubic-bezier(.3,1.08,.4,1), visibility .42s}
 .pm .acard.on{opacity:1; visibility:visible; transform:none}
 .pm .astack{display:grid; gap:16px; margin-top:28px}
 @media(min-width:960px){.pm .astack{display:none}}
 .pm .astack .acard{position:static; opacity:1; visibility:visible; transform:none; min-height:430px}
 .pm .ctop{display:flex; align-items:center; gap:14px}
-.pm .chip{display:inline-flex; align-items:center; background:rgba(255,255,255,.92); border-radius:var(--r-pill); padding:7px 15px; font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase}
-.pm .ctile{margin-left:auto; width:46px; height:46px; border-radius:var(--r-chip); background:rgba(255,255,255,.92); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(14,34,64,.07)}
+.pm .chip{font:600 14px/1.4 var(--sans); color:var(--link)}
+.pm .ctile{margin-left:auto; color:var(--link); width:46px; height:46px; border-radius:var(--r-chip); background:rgba(255,255,255,.92); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(14,34,64,.07)}
 .pm .ctile svg{width:21px; height:21px; display:block}
 .pm .cfive{display:flex; gap:3px; align-items:center}
 .pm .cfive i{display:block; width:7px; height:7px; border-radius:var(--r-pill)}
 .pm .cbody{margin-top:auto}
-.pm .acard h3{font-size:clamp(28px,2.9vw,38px); line-height:1.08; letter-spacing:-.022em; max-width:17ch}
-.pm .acard h3 em{font-style:italic}
+.pm .acard h3{font-size:clamp(25px,2.5vw,32px); max-width:20ch}
+.pm .acard h3 em{color:var(--link)}
 .pm .acard .cp{margin-top:16px; max-width:48ch; font-size:16.5px; line-height:1.58; color:var(--ink-soft)}
 .pm .marks{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:28px; padding-top:22px; border-top:1px solid rgba(14,34,64,.1)}
 @media(max-width:560px){.pm .marks{grid-template-columns:1fr 1fr}}
@@ -645,22 +630,11 @@ const CSS = `.pm{--navy:#0E2240;--navy-deep:#07142A;--blue:#24A7E0;--blue-soft:#
 .pm .cfoot{margin-top:20px; display:flex; gap:14px; flex-wrap:wrap; align-items:baseline; font-size:14.5px}
 .pm .cfoot b{font-family:var(--sans); font-weight:600; font-size:13.5px; color:var(--ink)}
 .pm .cfoot .fee{margin-left:auto; font-family:var(--mono); font-size:12px; color:var(--muted)}
-.pm .acard.dark{border-color:transparent; color:rgba(255,255,255,.82)}
-.pm .acard.dark h3{color:#fff}
-.pm .acard.dark .cp{color:rgba(255,255,255,.78)}
-.pm .acard.dark .marks{border-top-color:rgba(255,255,255,.22)}
-.pm .acard.dark .mk svg{color:var(--blue-soft)}
-.pm .acard.dark .mk b{color:#fff}
-.pm .acard.dark .cfoot b{color:#fff}
-.pm .acard.dark .cfoot .fee{color:rgba(255,255,255,.55)}
-.pm .acard.dark .chip,.pm .acard.dark .ctile{background:rgba(255,255,255,.14)}
-.pm .gate{margin-top:76px; padding:92px 0 0; border-top:1px solid var(--line-soft); text-align:center}
-.pm .gate h2{font-size:clamp(32px,5vw,62px); line-height:1.04; max-width:16ch; margin:22px auto 0}
-.pm .gate .eyebrow{justify-content:center}
-.pm .gate p{margin:26px auto 0; max-width:56ch}
+.pm .gate{margin-top:64px; padding:64px 0 0; max-width:760px}
+.pm .gate p{margin:14px 0 0; font-size:18.5px}
 .pm .idwrap{display:grid; gap:34px; margin-top:44px}
 @media(min-width:960px){.pm .idwrap{grid-template-columns:1.02fr .98fr; gap:56px; align-items:start}}
-.pm .qstep{font-family:var(--mono); font-size:12px; letter-spacing:.08em; color:var(--d-sleep); text-transform:uppercase}
+.pm .qstep{font-family:var(--mono); font-size:12px; letter-spacing:.08em; color:var(--link)}
 .pm .qtext{font-family:var(--display); font-weight:600; font-size:clamp(25px,2.9vw,36px); line-height:1.1; letter-spacing:-.02em; color:var(--ink); margin-top:14px; max-width:19ch}
 .pm .opts{margin-top:28px; display:grid; gap:11px; max-width:460px}
 .pm .opt{display:flex; align-items:center; gap:14px; background:rgba(255,255,255,.72); border:1px solid var(--line-soft); border-radius:var(--r-pill); padding:15px 22px; cursor:pointer; font-size:16px; color:var(--ink); text-align:left; width:100%; font-family:var(--sans); transition:background .25s ease, border-color .25s ease, transform .25s ease}
@@ -674,7 +648,7 @@ const CSS = `.pm{--navy:#0E2240;--navy-deep:#07142A;--blue:#24A7E0;--blue-soft:#
 .pm .qback{background:none; border:0; font-family:var(--sans); font-size:14px; color:var(--muted); cursor:pointer; padding:4px 2px}
 .pm .qback:hover{color:var(--ink)}
 .pm .qback[hidden]{visibility:hidden; display:inline-block}
-.pm .idcard{background:var(--warm); border-radius:var(--r-panel); border:1px solid rgba(255,255,255,.9); box-shadow:0 26px 60px rgba(14,34,64,.1); padding:32px 32px 30px}
+.pm .idcard{background:var(--enamel); border-radius:var(--r-panel); padding:32px 32px 30px}
 .pm .idhead{display:flex; align-items:baseline}
 .pm .idhead .lg{font-family:var(--display); font-weight:600; font-size:21px; color:var(--ink)}
 .pm .idhead .lg i{font-family:var(--serif); font-weight:400; font-style:italic; color:var(--blue-text)}
@@ -694,57 +668,56 @@ const CSS = `.pm{--navy:#0E2240;--navy-deep:#07142A;--blue:#24A7E0;--blue-soft:#
 .pm .idfoot{margin-top:18px; font-family:var(--mono); font-size:12px; line-height:1.7; color:var(--muted)}
 .pm .iddone{margin-top:24px; display:none}
 .pm .iddone.on{display:block}
-.pm .cmpwrap{margin-top:38px; background:rgba(255,255,255,.78); border:1px solid var(--line); border-radius:var(--r-panel); overflow:hidden}
+.pm .cmpwrap{margin-top:38px; background:#fff; border:1px solid var(--line-soft); border-radius:var(--r-panel); overflow:hidden}
 .pm .cmpscroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
 .pm .cmp{width:100%; min-width:720px; border-collapse:collapse}
 .pm .cmp th,.pm .cmp td{text-align:left; padding:18px 20px; vertical-align:middle}
-.pm .cmp thead th{font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding-top:26px; padding-bottom:16px; white-space:nowrap}
+.pm .cmp thead th{font:600 15px/1.35 var(--sans); color:var(--muted); padding-top:26px; padding-bottom:16px; white-space:nowrap}
 .pm .cmp thead th.us{color:var(--blue-text)}
-.pm .cmp thead tr{border-bottom:1.5px solid var(--navy)}
+.pm .cmp thead tr{border-bottom:1px solid var(--line)}
 .pm .cmp tbody tr{border-bottom:1px solid var(--line-soft)}
 .pm .cmp tbody tr:last-child{border-bottom:0}
 .pm .cmp td.lbl{color:var(--ink); font-size:16px; min-width:210px}
 .pm .cmp td.us,.pm .cmp th.us{background:rgba(36,167,224,.045)}
 .pm .cmp td.us{color:var(--ink); font-size:16px; font-weight:500}
 .pm .cmp td.alt{color:var(--muted); font-size:16px}
-.pm .cmp td.alt.has{color:#3FA97A}
+.pm .cmp td.alt.has{color:var(--navy)}
 .pm .cmp tr.price td{padding-top:22px; padding-bottom:24px}
 .pm .cmp tr.price td.lbl,.pm .cmp tr.price td.us{font-family:var(--sans)}
 .pm .cmp tr.price td.us{font-weight:600}
-@media(max-width:700px){.pm .cmp td.lbl{position:sticky; left:0; background:#FDFCFA; z-index:2}.pm .cmp thead th:first-child{position:sticky; left:0; background:#FDFCFA; z-index:2}}
+@media(max-width:700px){.pm .cmp td.lbl{position:sticky; left:0; background:#fff; z-index:2}.pm .cmp thead th:first-child{position:sticky; left:0; background:#fff; z-index:2}}
 .pm .cmpnote{margin-top:16px; font-size:13.5px; color:var(--muted); max-width:72ch}
-.pm .stack{margin-top:34px; background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:var(--r-panel); overflow:hidden}
+.pm .stack{margin-top:34px; background:#fff; border:1px solid var(--line-soft); border-radius:var(--r-panel); overflow:hidden}
 .pm .srow{display:grid; grid-template-columns:1fr auto 108px; gap:16px; align-items:baseline; padding:15px 26px; border-bottom:1px solid var(--line-soft)}
-.pm .srow.head{background:var(--navy); border-bottom:0; padding-top:17px; padding-bottom:17px}
-.pm .srow.head span{font-family:var(--sans); font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:rgba(255,255,255,.72)}
+.pm .srow.head span{font:600 15px/1.35 var(--sans); color:var(--mute)}
 .pm .srow.head span:nth-child(2),.pm .srow.head span:nth-child(3){text-align:right}
 .pm .sname{color:var(--ink); font-size:16px}
 .pm .sfee{font-family:var(--serif); font-variant-numeric:lining-nums tabular-nums; font-size:16px; color:var(--muted); text-align:right}
-.pm .syou{font-family:var(--sans); font-size:12px; font-weight:600; color:#1F7A55; text-align:right; letter-spacing:.08em; text-transform:uppercase}
-.pm .srow.tot{background:var(--navy); border-bottom:0; padding-top:19px; padding-bottom:19px}
-.pm .srow.tot .sname{font-family:var(--sans); font-size:16.5px; font-weight:600; color:#fff}
-.pm .srow.tot .sfee{color:rgba(255,255,255,.62)}
-.pm .srow.tot .syou{font-family:var(--serif); font-size:26px; color:#fff; letter-spacing:0; text-transform:none}
+.pm .syou{font-family:var(--sans); font-size:12px; font-weight:600; color:var(--link); text-align:right}
+.pm .srow.tot{background:var(--enamel); border-bottom:0; padding-top:19px; padding-bottom:19px}
+.pm .srow.tot .sname{font-family:var(--sans); font-size:16.5px; font-weight:600}
+.pm .srow.tot .syou{font-family:var(--serif); font-size:26px; font-weight:400; color:var(--navy)}
 @media(max-width:620px){.pm .srow{grid-template-columns:1fr auto; row-gap:4px; padding:14px 20px}.pm .srow span:nth-child(3){grid-column:2; text-align:right}.pm .srow.head span:nth-child(3){display:none}}
 .pm .tnote{margin-top:16px; font-size:14px; color:var(--muted); max-width:70ch}
-.pm .rtab{margin-top:34px; background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:var(--r-panel); padding:8px 26px}
+.pm .rtab{margin-top:34px; background:#fff; border:1px solid var(--line-soft); border-radius:var(--r-panel); padding:8px 26px}
 .pm .rrow{display:flex; gap:20px; align-items:baseline; justify-content:space-between; padding:15px 0; border-bottom:1px solid var(--line-soft)}
 .pm .rrow:last-child{border-bottom:0}
 .pm .rrow span{color:var(--ink); font-size:16px}
 .pm .rrow em{font-style:normal; color:var(--muted); font-size:13.5px; display:block; margin-top:2px}
 .pm .rrow b{font-family:var(--sans); font-size:15px; font-weight:600; white-space:nowrap; color:var(--ink)}
-.pm .nocap{margin-top:22px; background:linear-gradient(135deg,#FEFCF9 0%,#E6F3FA 100%); border:1px solid var(--line); color:var(--ink-soft); border-radius:var(--r-panel); padding:26px 28px; font-size:16px}
+.pm .nocap{margin-top:22px; background:var(--enamel); border-radius:var(--r-panel); padding:26px 28px; font-size:16px}
 .pm .nocap b{color:var(--ink); font-weight:600}
 .pm .ins{display:grid; gap:18px; margin-top:34px}
 @media(min-width:800px){.pm .ins{grid-template-columns:1fr 1fr}}
-.pm .ic{background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:var(--r-panel); padding:30px}
-.pm .ic.hi{background:linear-gradient(135deg,#FEFCF9 0%,#E6F3FA 100%); border:1.5px solid var(--blue)}
+.pm .ic{background:#fff; border:1px solid var(--line-soft); border-radius:var(--r-panel); padding:30px}
+.pm .ic.hi{background:var(--enamel); border-color:transparent}
 .pm .ic ul{list-style:none; padding:0; margin:18px 0 0}
 .pm .ic li{position:relative; padding-left:24px; margin-top:11px; font-size:15.5px}
 .pm .ic li::before{content:""; position:absolute; left:3px; top:9px; width:7px; height:7px; border-radius:var(--r-pill); background:rgba(14,34,64,.2)}
 .pm .ic.hi li::before{background:var(--blue)}
 .pm .ic li b{color:var(--ink); font-weight:600}
-.pm .close{margin-top:84px; background:linear-gradient(135deg,#FEFCF9 0%,#E6F3FA 100%); border:1px solid var(--line); border-radius:var(--r-panel); padding:72px 28px; text-align:center; color:var(--ink-soft)}
+.pm .close p{text-wrap:balance}
+.pm .close{margin-top:64px; background:var(--enamel); border-radius:var(--r-panel); padding:64px 24px; text-align:center; color:var(--ink-soft)}
 .pm .close h2{max-width:26ch; margin:0 auto}
 .pm .close h2 .em{display:block}
 .pm .close p{margin:22px auto 0; max-width:50ch}

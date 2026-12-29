@@ -12,12 +12,12 @@ export function Film({ id, length, title, poster, alt, children }: { id: string;
   return (
     <figure className="fa-hs">
       <div className="fa-hs-frame">
-        <button type="button" onClick={() => { setOpen(true); box.current?.showModal() }}>
+        <button type="button" aria-label={`Watch the film, ${length}`} onClick={() => { setOpen(true); box.current?.showModal() }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={poster} alt={alt} fetchPriority="high" />
-          <span className="fa-hs-watch">
-            <svg width="16" height="18" viewBox="0 0 22 24" aria-hidden="true"><path d="M1 1.5 L21 12 L1 22.5 Z" fill="currentColor" /></svg>
-            Watch the film <i>{length}</i>
+          <span className="watch">
+            <svg width="16" height="18" viewBox="0 0 20 22" aria-hidden="true"><path d="M4 2l14 9-14 9z" fill="currentColor" /></svg>
+            Watch <small>{length}</small>
           </span>
         </button>
       </div>

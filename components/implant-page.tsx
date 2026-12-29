@@ -57,7 +57,7 @@ const T = {
   navy: "#0E2240",
   blue: "#24A7E0",
   blueSoft: "#5BC0EC",
-  cream: "#FAF8F5",
+  cream: "#FEFCF9",
   warm: "#FEFCF9",
   ink: "#121a2b",
   inkSoft: "#3a4a66",
@@ -78,7 +78,7 @@ const R = { chip: 8, card: 16, panel: 24, pill: 999 } as const
 
 const SERIF = "Georgia, Gelasio, 'Times New Roman', serif"
 const HEAD = '"LP Montserrat", "Helvetica Neue", Arial, sans-serif'
-const SANS = "var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif"
+const SANS = HEAD
 
 export const PHONE_DISPLAY = "(310) 826-8260"
 export const PHONE_HREF = "tel:+13108268260"
@@ -247,16 +247,16 @@ export const WHY_IMPLANTS = [
 ]
 
 // ─── Shared styles ────────────────────────────────────────────────────────
-const eyebrow: React.CSSProperties = { fontFamily: SANS, fontSize: 12, color: "#1273A0", letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 600, margin: "0 0 18px" }
-const h2: React.CSSProperties = { fontFamily: HEAD, fontSize: "clamp(28px, 4.2vw, 46px)", fontWeight: 600, color: T.navy, lineHeight: 1.14, letterSpacing: "-0.025em", margin: "0 0 20px" }
+const eyebrow: React.CSSProperties = { fontFamily: SANS, fontSize: 12, color: "#147CA9", letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 600, margin: "0 0 18px" }
+const h2: React.CSSProperties = { fontFamily: HEAD, fontSize: "var(--h2)", fontWeight: 600, color: T.navy, lineHeight: 1.14, letterSpacing: "-0.025em", margin: "0 0 20px" }
 const h3: React.CSSProperties = { fontFamily: HEAD, fontSize: 19, fontWeight: 600, color: T.navy, lineHeight: 1.25, letterSpacing: "-0.02em", margin: 0 }
-const lead: React.CSSProperties = { fontFamily: SANS, fontSize: 17, lineHeight: 1.62, color: T.inkSoft, margin: 0, maxWidth: "62ch" }
-const small: React.CSSProperties = { fontFamily: SANS, fontSize: 15, lineHeight: 1.6, color: T.inkSoft, margin: 0 }
+const lead: React.CSSProperties = { fontFamily: SERIF, fontSize: 18.5, lineHeight: 1.5, color: T.inkSoft, margin: 0, maxWidth: "62ch" }
+const small: React.CSSProperties = { fontFamily: SERIF, fontSize: 16.5, lineHeight: 1.5, color: T.inkSoft, margin: 0 }
 // The italic blue phrase: one per screen, as on /membership/.
-const em: React.CSSProperties = { fontFamily: SERIF, fontStyle: "italic", fontWeight: 400, letterSpacing: "-0.01em", color: "#1273A0" }
-const btn: React.CSSProperties = { display: "inline-block", padding: "14px 26px", borderRadius: R.pill, fontFamily: SANS, fontWeight: 600, fontSize: 14.5, letterSpacing: "0.02em", textDecoration: "none" }
-const ghost: React.CSSProperties = { padding: "13px 25px", background: "rgba(254,252,249,0.7)", color: T.navy, border: `1px solid ${T.line}` }
-const card: React.CSSProperties = { background: T.warm, border: `1px solid ${T.line}`, borderRadius: R.card }
+const em: React.CSSProperties = { fontFamily: SERIF, fontStyle: "italic", fontWeight: 400, letterSpacing: "-0.01em", color: "#147CA9" }
+const btn: React.CSSProperties = { display: "inline-block", padding: "17px 28px", borderRadius: R.pill, fontFamily: SANS, fontWeight: 600, fontSize: 15, lineHeight: 1.2, textDecoration: "none" }
+const ghost: React.CSSProperties = { padding: "17px 12px", fontSize: 14.5, background: "none", color: T.navy, textDecoration: "underline", textDecorationColor: "rgba(14,34,64,0.3)", textUnderlineOffset: 5 }
+const card: React.CSSProperties = { background: "var(--enamel)", borderRadius: R.panel }
 
 // Materials, for the small swatches on the option cards.
 const MAT = {
@@ -315,7 +315,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
   const reviews = isMain ? REVIEWS.filter(rv => /implant/i.test(rv.quote)) : REVIEWS
   const scrolls = reviews.length > 2
   return (
-    <div className="imp-page" style={{ fontFamily: SANS, color: T.inkSoft, background: `radial-gradient(115vmax 78vmax at 82% 4%, rgba(36,167,224,0.13), transparent 58%), radial-gradient(95vmax 66vmax at 6% 96%, rgba(36,167,224,0.08), transparent 56%), ${T.cream}`, backgroundAttachment: "fixed" }}>
+    <div className="look imp-page" style={{ fontFamily: SANS, color: T.inkSoft, background: T.warm }}>
       <SiteHeader />
       <main>
       <ServiceSchema
@@ -350,14 +350,13 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       />}
 
       {/* HERO: light, two columns, as on /membership/ */}
-      <section className="imp-hero" style={{ padding: "64px 28px 96px" }}>
-        <div className="hero-grid" style={{ maxWidth: 1180, margin: "0 auto", display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 56, alignItems: "center" }}>
+      <section className="imp-hero" style={{ padding: "20px 24px 64px" }}>
+        <div className="hero-grid" style={{ padding: "48px 56px", borderRadius: "var(--r-panel)", background: "var(--enamel)", maxWidth: 1180, margin: "0 auto", display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 56, alignItems: "center" }}>
           <div>
-            <p style={{ display: "inline-flex", alignItems: "center", gap: 10, fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: T.blue, background: "rgba(36,167,224,0.10)", border: "1px solid rgba(36,167,224,0.28)", borderRadius: R.pill, padding: "8px 14px", margin: 0 }}>
-              <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: R.pill, background: T.blue, flexShrink: 0 }} />
+            <p style={{ ...eyebrow, margin: 0 }}>
               {H.eyebrow}
             </p>
-            <h1 style={{ fontFamily: HEAD, fontSize: "clamp(36px, 5vw, 60px)", fontWeight: 600, lineHeight: 1.12, letterSpacing: "-0.025em", color: T.navy, margin: "24px 0 0" }}>
+            <h1 style={{ fontFamily: HEAD, fontSize: "var(--h1)", fontWeight: 600, lineHeight: 1.12, letterSpacing: "-0.025em", color: T.navy, margin: "24px 0 0" }}>
               {H.h1}<em style={em}>{H.h1em}</em>
             </h1>
             <p style={{ ...lead, fontSize: 19, color: T.navy, margin: "26px 0 0", maxWidth: 520 }}>
@@ -398,7 +397,6 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       <section id="why-implants" className="imp-sec">
         <div className="why-grid" style={{ maxWidth: 1180, margin: "0 auto", display: "grid", gridTemplateColumns: "0.85fr 1.15fr", gap: 72, alignItems: "start" }}>
           <div className="why-head">
-            <p className="eb" style={eyebrow}>Why implants</p>
             <h2 style={h2}>
               What fixed teeth <em style={em}>give you back.</em>
             </h2>
@@ -419,10 +417,9 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       </section>
 
       {/* PATIENT STORIES */}
-      <section id="patient-stories" className="imp-sec" style={{ borderTop: `1px solid ${T.line}`, paddingLeft: 0, paddingRight: 0 }}>
+      <section id="patient-stories" className="imp-sec" style={{ paddingLeft: 0, paddingRight: 0 }}>
         <div className="imp-gutter" style={{ maxWidth: 1156, margin: "0 auto", padding: "0 28px" }}>
           <div style={{ maxWidth: 720, marginBottom: 34 }}>
-            <p className="eb" style={eyebrow}>Smile and life stories</p>
             <h2 style={h2}>
               Meet Peter, Dorothy <em style={em}>and Jordan.</em>
             </h2>
@@ -489,7 +486,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
 
       {/* DR. GABI: who does the work. His note and his credentials in one place,
           after the stories: they are the promise, he is the reason to believe. */}
-      <section id="dr-gabi" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
+      <section id="dr-gabi" className="imp-sec">
         <div className="doc-grid" style={{ maxWidth: 1180, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }}>
           <figure style={{ margin: 0 }}>
             <YouTubeFacade id={MEET_DOCTOR_VIDEO.id} title={MEET_DOCTOR_VIDEO.title} poster={MEET_DOCTOR_VIDEO.poster} />
@@ -499,7 +496,6 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
           </figure>
 
           <div>
-            <p className="eb" style={eyebrow}>Your doctor</p>
             <h2 style={h2}>
               Meet Dr.&nbsp;Gabi, <em style={em}>the prosthodontist who does your surgery.</em>
             </h2>
@@ -546,12 +542,11 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       </section>
 
       {/* FOUR OPTIONS */}
-      <section id="options" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
+      <section id="options" className="imp-sec">
         <div className="opt-wrap" style={{ maxWidth: 1180, margin: "0 auto" }}>
           <ImplantIllustrationStyles />
           <div className="options-head" style={{ display: "grid", gridTemplateColumns: "1fr 440px", gap: 56, alignItems: "center", marginBottom: 56 }}>
             <div>
-              <p className="eb" style={eyebrow}>Your options</p>
               <h2 style={h2}>
                 The four types of <em style={em}>implant treatment.</em>
               </h2>
@@ -616,7 +611,6 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
           <div className="teeth-mat" style={{ ...card, borderRadius: R.panel, padding: "32px 32px 30px", marginTop: 28 }}>
             <div className="teeth-mat-grid" style={{ display: "grid", gridTemplateColumns: "0.9fr 1fr 1fr 1fr", gap: 28, alignItems: "start" }}>
               <div>
-                <p className="eb" style={{ ...eyebrow, margin: "0 0 12px" }}>Materials</p>
                 <h3 style={{ ...h3, fontSize: 24, margin: "0 0 10px" }}>What your new teeth can be made of.</h3>
                 <p style={{ ...small, fontSize: 14.5 }}>For a full set of teeth there are three common choices. Dr. Gabi will recommend one for your case.</p>
               </div>
@@ -656,10 +650,9 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
           written plan, drawn as a page with five lines), monthly payments
           through one application, and the scholarship and the membership.
           Every button here opens the one consult card on its paying side. */}
-      <section id="paying-for-it" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
+      <section id="paying-for-it" className="imp-sec">
         <div style={{ maxWidth: 1180, margin: "0 auto" }}>
           <div style={{ maxWidth: 720, marginBottom: 56 }}>
-            <p className="eb" style={eyebrow}>Cost</p>
             <h2 style={h2}>
               What will this cost me, <em style={em}>and can I afford it?</em>
             </h2>
@@ -756,11 +749,10 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       {/* GET STARTED: the one place the page asks for something. One card, two
           ways in (about my teeth, about paying for it). Right after
           cost, because that is when people decide. */}
-      <section id="virtual-consult" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
+      <section id="virtual-consult" className="imp-sec">
         <div style={{ maxWidth: 1180, margin: "0 auto" }}>
           <div className="anchor-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1.05fr", gap: 64, alignItems: "center" }}>
             <div>
-              <p className="eb" style={eyebrow}>Get started</p>
               <h2 style={{ ...h2, margin: "0 0 24px" }}>
                 Start with a <em style={em}>complimentary call.</em>
               </h2>
@@ -780,11 +772,10 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       </section>
 
       {/* AM I A CANDIDATE: the four things Dr. Gabi asks before he plans */}
-      <section id="candidate" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
+      <section id="candidate" className="imp-sec">
         <div style={{ maxWidth: 1180, margin: "0 auto" }}>
           <div className="anchor-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1.15fr", gap: 64, alignItems: "center" }}>
             <div>
-              <p className="eb" style={eyebrow}>Is it right for you</p>
               <h2 style={{ ...h2, margin: "0 0 24px" }}>
                 Am I a candidate <em style={em}>for implants?</em>
               </h2>
@@ -812,10 +803,9 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       </section>
 
       {/* JOURNEY (no durations) */}
-      <section id="what-happens" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
+      <section id="what-happens" className="imp-sec">
         <div style={{ maxWidth: 1180, margin: "0 auto" }}>
           <div style={{ maxWidth: 720, marginBottom: 64 }}>
-            <p className="eb" style={eyebrow}>What to expect</p>
             <h2 style={h2}>
               What happens, <em style={em}>step by step.</em>
             </h2>
@@ -842,10 +832,9 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       </section>
 
       {/* COMPARING OFFICES: seven questions to ask anywhere, then the second opinion */}
-      <section id="compare" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
+      <section id="compare" className="imp-sec">
         <div style={{ maxWidth: 1180, margin: "0 auto" }}>
           <div style={{ maxWidth: 720, marginBottom: 48 }}>
-            <p className="eb" style={eyebrow}>Comparing offices</p>
             <h2 style={h2}>
               Seven questions to ask <em style={em}>any office.</em>
             </h2>
@@ -882,10 +871,9 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="imp-sec" style={{ borderTop: `1px solid ${T.line}` }}>
+      <section id="faq" className="imp-sec">
         <div style={{ maxWidth: 760, margin: "0 auto" }}>
           <div style={{ marginBottom: 36 }}>
-            <p className="eb" style={eyebrow}>FAQ</p>
             <h2 style={h2}>
               Common <em style={em}>questions.</em>
             </h2>
@@ -896,41 +884,39 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
 
           <div className="imp-faq">
             {FAQ_ITEMS.map((f, i) => (
-              <details key={i} style={{ borderTop: i === 0 ? `1px solid ${T.line}` : "none", borderBottom: `1px solid ${T.line}`, padding: "22px 0" }}>
-                <summary style={{ ...h3, fontSize: 17, cursor: "pointer" }}>
-                  {f.q}
-                </summary>
-                <p style={{ ...small, marginTop: 14 }}>{f.a}</p>
+              <details key={i}>
+                <summary>{f.q}</summary>
+                <p style={{ ...small, margin: 0 }}>{f.a}</p>
               </details>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CLOSE: the one navy band on the page. The campaign first, then the one action. */}
-      <section id="things-we-miss" className="imp-sec" style={{ background: T.navy, color: "#FFFFFF" }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto" }}>
-          <h2 style={{ fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(255,255,255,0.78)", margin: "0 0 44px" }}>
+      {/* CLOSE: the campaign first, then the one action. */}
+      <section id="things-we-miss" className="imp-sec">
+        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "clamp(24px, 4vw, 56px)", borderRadius: "var(--r-panel)", background: "var(--enamel)" }}>
+          <h2 style={{ fontFamily: SANS, fontSize: 17, fontWeight: 600, color: T.navy, margin: "0 0 28px" }}>
             The Things We Miss<span style={{ fontSize: "0.7em", verticalAlign: "top", letterSpacing: 0 }}>™</span>
           </h2>
 
           <ThingsWeMiss frames={MISS_FRAMES} />
 
-          <div className="close-row" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "24px 40px", marginTop: 64, paddingTop: 44, borderTop: "1px solid rgba(255,255,255,0.16)" }}>
+          <div className="close-row" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "24px 40px", marginTop: 36, paddingTop: 32, borderTop: `1px solid ${T.line}` }}>
             <div style={{ flex: "1 1 380px" }}>
-              <p style={{ fontFamily: SERIF, fontSize: "clamp(26px, 3vw, 36px)", lineHeight: 1.14, letterSpacing: "-0.02em", color: "#FFFFFF", margin: "0 0 12px" }}>
-                Find out where you stand, <em style={{ ...em, color: T.blueSoft }}>from home.</em>
-              </p>
-              <p style={{ fontFamily: SANS, fontSize: 13.5, lineHeight: 1.6, color: T.onNavy, margin: 0, maxWidth: "56ch" }}>
+              <h3 style={{ fontSize: "clamp(25px, 2.5vw, 32px)", color: T.navy, margin: "0 0 12px" }}>
+                Find out where you stand, <em style={em}>from home.</em>
+              </h3>
+              <p style={{ fontFamily: SERIF, fontSize: 16.5, lineHeight: 1.5, color: T.inkSoft, margin: 0, maxWidth: "56ch" }}>
                 The call is about 15 minutes with your iD Guide. Already have a treatment plan?{" "}
-                <a href="/second-opinion/" style={{ color: "#FFFFFF", textUnderlineOffset: 3 }}>Bring it in for a second opinion</a>.
+                <a href="/second-opinion/" style={{ color: T.navy, textUnderlineOffset: 3 }}>Bring it in for a second opinion</a>.
               </p>
             </div>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <a href={CONSULT} style={{ ...btn, background: T.blue, color: "#FFFFFF" }}>
+              <a href={CONSULT} style={{ ...btn, background: T.navy, color: "#FFFFFF" }}>
                 Ask for a complimentary call
               </a>
-              <a href={PHONE_HREF} style={{ ...btn, background: "#FFFFFF", color: T.navy }}>
+              <a href={PHONE_HREF} style={{ ...btn, ...ghost }}>
                 Call {PHONE_DISPLAY}
               </a>
             </div>
@@ -939,12 +925,13 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       </section>
 
       <style>{`
-        .imp-sec { padding: 104px 28px; }
+        .imp-sec { padding: 64px 24px; }
         html { scroll-behavior: smooth; }
         .imp-sec[id], #financing, #scholarship { scroll-margin-top: 76px; }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         .sheet-line { border-bottom: 1px solid rgba(14,34,64,0.12); }
         .sheet-line summary { display: grid; grid-template-columns: 26px 1fr 64px; gap: 12px; align-items: baseline; padding: 15px 0; cursor: pointer; list-style: none; }
+        .sheet-line summary::after { content: none !important; }
         .sheet-line summary::-webkit-details-marker { display: none; }
         .sheet-line summary:focus-visible { outline: 3px solid #24A7E0; outline-offset: 2px; border-radius: 4px; }
         .sheet-n { font-family: ${SANS}; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #66707F; }
@@ -953,12 +940,11 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
         .sheet-amt { justify-self: end; width: 56px; height: 0; border-bottom: 1.5px dashed rgba(14,34,64,0.3); transform: translateY(-4px); }
         .sheet-why { font-family: ${SANS}; font-size: 14.5px; line-height: 1.6; color: #3a4a66; margin: 0; padding: 0 76px 18px 38px; }
         .eb { display: flex; align-items: center; gap: 12px; }
-        .eb::before { content: ""; width: 26px; height: 1px; background: #24A7E0; flex-shrink: 0; }
         .eb-c { justify-content: center; }
         /* material switch */
         .mat-opt { cursor: pointer; }
         .mat-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-        .mat-opt span { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-montserrat), 'Montserrat', Arial, sans-serif; font-size: 13.5px; font-weight: 600; color: #3a4a66; padding: 8px 16px 8px 12px; border-radius: 999px; transition: background .2s ease, color .2s ease; }
+        .mat-opt span { display: inline-flex; align-items: center; gap: 8px; font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: #3a4a66; padding: 8px 16px 8px 12px; border-radius: 999px; transition: background .2s ease, color .2s ease; }
         .mat-opt i { width: 13px; height: 13px; border-radius: 999px; border: 1px solid rgba(14,34,64,0.4); display: inline-block; }
         .mat-opt input:checked + span { background: #0E2240; color: #FFFFFF; }
         .mat-opt input:focus-visible + span { outline: 3px solid #24A7E0; outline-offset: 2px; }
@@ -1000,8 +986,9 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
           .teeth-mat-grid > div:first-child { grid-column: 1 / -1; }
         }
         @media (max-width: 759px) {
-          .imp-sec { padding: 64px 20px; }
-          .imp-hero { padding: 40px 20px 64px !important; }
+          .imp-sec { padding: 44px 18px; }
+          .imp-hero { padding: 8px 8px 36px !important; }
+          .hero-grid { padding: 24px 18px !important; }
           .imp-gutter { padding-left: 20px !important; padding-right: 20px !important; }
           .rv-card { width: 300px; }
           .teeth-mat { padding: 24px 20px !important; }

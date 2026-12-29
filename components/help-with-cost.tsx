@@ -95,12 +95,12 @@ export function HelpWithCost({ consultHref }: { consultHref: string }) {
         .hwc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.34fr); gap: 24px; align-items: stretch; --hwc-sans: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; --hwc-serif: Georgia, 'Times New Roman', serif; }
         .hwc-p { border-radius: 24px; padding: 36px 36px 34px; display: flex; flex-direction: column; min-width: 0; }
         .hwc-sch { justify-content: space-between; gap: 28px; }
-        .hwc-sch { background: linear-gradient(170deg, #F6EBD6 0%, #FAF3E5 55%, #FCF8EF 100%); border: 1px solid rgba(190, 152, 96, 0.3); }
-        .hwc-mem { background: linear-gradient(170deg, #E3F2FA 0%, #EDF6FB 55%, #F5FAFD 100%); border: 1px solid rgba(36, 167, 224, 0.2); }
+        .hwc-sch { background: var(--enamel); border: 0; }
+        .hwc-mem { background: var(--enamel); border: 0; }
 
         .hwc-title { font-family: var(--hwc-serif); font-size: 30px; font-weight: 400; line-height: 1.12; letter-spacing: -0.015em; color: #0E2240; margin: 0 0 14px; }
         .hwc-body { font-family: var(--hwc-sans); font-size: 16px; line-height: 1.65; color: #3a4a66; margin: 0 0 20px; }
-        .hwc-said { font-family: var(--hwc-serif); font-size: 19px; line-height: 1.45; color: #0E2240; margin: 0; padding-left: 16px; border-left: 2px solid #D4B584; }
+        .hwc-said { font-family: var(--hwc-serif); font-size: 19px; line-height: 1.45; color: #0E2240; margin: 0; padding-left: 16px; border-left: 3px solid #24A7E0; }
         .hwc-btn { align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #FFFFFF; border: 1px solid rgba(14, 34, 64, 0.16); color: #0E2240; font-family: var(--hwc-sans); font-size: 15px; font-weight: 600; text-decoration: none; transition: border-color 400ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 400ms cubic-bezier(0.4, 0, 0.2, 1); }
         .hwc-btn:hover { border-color: rgba(14, 34, 64, 0.42); box-shadow: 0 10px 24px -16px rgba(122, 92, 48, 0.7); transition-duration: 140ms; }
         .hwc-btn:focus-visible, .hwc-link:focus-visible { outline: 3px solid #24A7E0; outline-offset: 3px; }

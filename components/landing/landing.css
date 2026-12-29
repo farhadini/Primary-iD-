@@ -1,37 +1,7 @@
 /* The shared landing page and the booking page. Scoped to .lp, in the homepage's look:
    warm white page, tooth-enamel panels, one idea on each phone screen. */
-@font-face {
-  font-family: "LP Montserrat";
-  src: url(/fonts/montserrat.woff2);
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: Gelasio;
-  src: url(/home/gelasio.woff2);
-  font-weight: 400 700;
-}
-@font-face {
-  font-family: Gelasio;
-  src: url(/home/gelasio-italic.woff2);
-  font-style: italic;
-  font-weight: 400 700;
-}
 .lp {
-  --navy: #0e2240;
-  --blue: #24a7e0;
-  --link: #147ca9;
-  --warm: #fefcf9;
-  --edge: #d8eefa;
-  --root: #fdf2e6;
-  --enamel: linear-gradient(196deg, var(--edge) 0%, #eaf6fb 34%, #fbfaf7 64%, var(--root) 100%);
-  --soft: #3a4a66;
-  --mute: #5d6a7c;
-  --line: rgba(14, 34, 64, 0.12);
   --alert: #b4532f;
-  --sans: "LP Montserrat", "Helvetica Neue", Arial, sans-serif;
-  --serif: Georgia, Gelasio, "Times New Roman", serif;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
   background: var(--warm);
   color: var(--navy);
   font: 17px/1.5 var(--serif);
@@ -73,10 +43,10 @@
   color: var(--link);
 }
 .lp h1 {
-  font-size: clamp(36px, 4.6vw, 58px);
+  font-size: var(--h1);
 }
 .lp h2 {
-  font-size: clamp(29px, 3.3vw, 42px);
+  font-size: var(--h2);
 }
 .lp h3 {
   font-size: 19px;
@@ -175,7 +145,7 @@
   gap: 32px;
   min-height: min(600px, calc(100vh - 110px));
   padding: 48px 56px;
-  border-radius: 28px;
+  border-radius: var(--r-panel);
   background: var(--enamel);
   overflow: hidden;
 }
@@ -247,7 +217,7 @@
   min-height: 52px;
   padding: 13px 20px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 16px;
   background: #fff;
   color: var(--navy);
   font: 500 15.5px/1.35 var(--sans);
@@ -286,6 +256,11 @@
   gap: 14px;
   margin-top: 34px;
   list-style: none;
+}
+@media (min-width: 1100px) {
+  .lp .cards:has(> :nth-child(5):last-child) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 .lp .cards > li {
   display: flex;
@@ -369,7 +344,7 @@
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
   gap: 24px;
   align-items: end;
-  border-radius: 28px;
+  border-radius: var(--r-panel);
   background: var(--enamel);
   overflow: hidden;
 }
@@ -485,7 +460,7 @@
   margin-top: 6px;
   padding: 0 14px;
   border: 1px solid rgba(14, 34, 64, 0.24);
-  border-radius: 12px;
+  border-radius: 16px;
   background: #fff;
   color: var(--navy);
   font: 17px var(--serif);
@@ -548,25 +523,186 @@
 
 /* right now: what to do first */
 .lp .now {
-  background: var(--navy);
+  max-width: 1228px;
+  margin: 0 auto;
+  padding: 24px 24px 0;
 }
-.lp .now h2,
-.lp .now h3 {
-  color: #fff;
-}
-.lp .now p {
-  color: rgba(255, 255, 255, 0.8);
-}
-.lp .now h2 em {
-  color: #7fcdf0;
-}
-.lp .now .steps li {
-  border-color: rgba(255, 255, 255, 0.35);
+.lp .now .sec {
+  padding: 48px 56px;
+  border-radius: var(--r-panel);
+  background: var(--enamel);
 }
 .lp .note {
   margin-top: 24px;
   font-size: 15px;
   color: var(--mute);
+}
+
+/* a picture or a film, with the words beside it: the same row on every page */
+.lp .two {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 28px 64px;
+  align-items: center;
+}
+.lp .two .lead {
+  margin-top: 14px;
+  font-size: 18.5px;
+}
+.lp .list {
+  margin-top: 22px;
+  list-style: none;
+}
+.lp .list > li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.lp .list > li p {
+  margin-top: 4px;
+}
+
+.lp .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 48px;
+}
+.lp .kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.lp .kv small {
+  font: 500 13.5px/1.4 var(--sans);
+  color: var(--mute);
+}
+.lp .src {
+  margin-top: auto;
+  padding-top: 14px;
+  font: 500 13.5px/1.4 var(--sans);
+  color: var(--mute);
+}
+
+/* figures */
+.lp .stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 32px;
+}
+.lp .stats.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lp .stats > div {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.lp .stats dt {
+  font: 400 clamp(34px, 3.6vw, 46px)/1.1 var(--serif);
+  color: var(--navy);
+  font-variant-numeric: lining-nums;
+}
+.lp .stats dd {
+  margin-top: 6px;
+  font-size: 16.5px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+.lp .stats.small {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin-top: 14px;
+}
+.lp .stats.small > div {
+  padding-top: 10px;
+}
+.lp .stats.small dt {
+  font-size: 23px;
+}
+.lp .stats.small dd {
+  margin-top: 2px;
+  font-size: 15.5px;
+}
+.lp .half {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 64px;
+  align-items: start;
+  margin-top: 40px;
+}
+.lp .bars {
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--enamel);
+}
+.lp .bars dl {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+}
+.lp .bars dl > div {
+  display: grid;
+  grid-template-columns: 136px 1fr 44px;
+  align-items: center;
+  gap: 14px;
+  font: 500 15px/1.3 var(--sans);
+}
+.lp .bars i {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--link);
+}
+.lp .bars dd:last-child {
+  text-align: right;
+}
+.lp .bars p {
+  margin-top: 20px;
+  font-size: 15px;
+  color: var(--mute);
+}
+
+/* us beside another office */
+.lp .vs {
+  width: 100%;
+  margin-top: 30px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  text-align: left;
+}
+.lp .vs :is(th, td) {
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  font: 400 17px/1.4 var(--sans);
+}
+.lp .vs :is(th, td):first-child {
+  width: 24%;
+  padding-left: 0;
+}
+.lp .vs tbody th {
+  font: 400 21px/1.3 var(--serif);
+}
+.lp .vs :is(th, td):nth-child(2) {
+  background: #fff;
+  font-weight: 600;
+}
+.lp .vs :is(th, td):nth-child(3) {
+  color: var(--mute);
+}
+.lp .vs thead th {
+  font-weight: 600;
+}
+.lp .vs thead th:nth-child(2) {
+  border-top: 4px solid var(--blue);
+  border-radius: 16px 16px 0 0;
+  font-size: 19px;
+}
+.lp .vs tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.lp .vs tbody tr:last-child > :nth-child(2) {
+  border-radius: 0 0 16px 16px;
 }
 
 /* booking */
@@ -689,7 +825,7 @@
 }
 .lp .booked > div {
   padding: 64px 56px;
-  border-radius: 28px;
+  border-radius: var(--r-panel);
   background: var(--enamel);
 }
 .lp .booked p {
@@ -746,12 +882,6 @@
     margin-bottom: 8px;
     font-size: 11px;
   }
-  .lp h1 {
-    font-size: clamp(31px, 8.8vw, 38px);
-  }
-  .lp h2 {
-    font-size: clamp(27px, 7.4vw, 32px);
-  }
   .lp .top .lead {
     margin-top: 10px;
     font-size: 17.5px;
@@ -804,6 +934,77 @@
   }
   .lp .rows > div {
     padding: 13px 18px;
+  }
+  .lp .two {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .lp .list {
+    margin-top: 14px;
+  }
+  .lp .list > li {
+    padding: 11px 0;
+  }
+  .lp .list > li p {
+    margin-top: 2px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .lp :is(.pair, .half) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp :is(.stats, .stats.three, .stats.small) {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 20px;
+  }
+  .lp .bars {
+    padding: 22px 18px;
+  }
+  .lp .bars dl > div {
+    grid-template-columns: 112px 1fr 38px;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .lp .now {
+    padding: 8px 8px 0;
+  }
+  .lp .now .sec {
+    padding: 28px 20px 24px;
+  }
+  .lp .vs,
+  .lp .vs :is(thead, tbody) {
+    display: block;
+  }
+  .lp .vs {
+    margin-top: 18px;
+  }
+  .lp .vs tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .lp .vs :is(th, td) {
+    padding: 4px 14px 14px;
+    border: 0;
+    font-size: 15.5px;
+  }
+  .lp .vs thead td {
+    display: none;
+  }
+  .lp .vs thead th {
+    padding: 14px 14px 10px;
+    align-content: end;
+  }
+  .lp .vs thead th:nth-child(2) {
+    font-size: 17px;
+  }
+  .lp .vs tbody th:first-child {
+    grid-column: 1 / -1;
+    width: auto;
+    padding: 10px 14px 0;
+    border-top: 1px solid var(--line);
+    background: linear-gradient(90deg, #fff 50%, transparent 50%);
+    font: 600 13.5px/1.4 var(--sans);
+    color: var(--link);
   }
   .lp .who {
     padding: 8px;
@@ -871,7 +1072,7 @@
   }
   .lp .way {
     padding: 15px 18px;
-    border-radius: 20px;
+    border-radius: 16px;
   }
   .lp .way span {
     margin: 4px 0 8px;

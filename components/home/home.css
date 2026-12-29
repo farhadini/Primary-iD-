@@ -166,24 +166,10 @@
 .hp {
   & {
     color-scheme: light;
-    --navy: #0e2240;
-    --blue: #24a7e0;
-    --link: #147ca9;
-    --cream: #fefcf9;
     /* Tooth enamel, held to the light: blue at the edge, warm at the root. Every section takes its color from this. */
-    --edge: #d8eefa;
     --clear: #e4f3fb;
-    --root: #fdf2e6;
-    --enamel: linear-gradient(196deg, var(--edge) 0%, #eaf6fb 34%, #fbfaf7 64%, var(--root) 100%);
-    --warm: #fefcf9;
-    --soft: #3a4a66;
-    --mute: #5d6a7c;
-    --line: rgba(14, 34, 64, 0.12);
     --panel: #eef6fb;
-    --sans: "HP Montserrat", "Helvetica Neue", Arial, sans-serif;
-    --serif: Georgia, Gelasio, "Times New Roman", serif;
     --c: var(--blue);
-    --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
   & * {
     box-sizing: border-box;
@@ -380,7 +366,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 50px;
+    min-height: 52px;
     padding: 0 28px;
     border-radius: 999px;
     border: 0;
@@ -612,7 +598,7 @@
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
-    height: 50px;
+    height: 52px;
     margin: 0;
     background: none;
     cursor: grab;
@@ -707,7 +693,7 @@
     mask-image: radial-gradient(ellipse 58% 52% at 50% 52%, #000 25%, transparent 78%);
   }
   .panel h2 {
-    font-size: clamp(33px, 4.2vw, 56px);
+    font-size: var(--h2);
     margin-top: 16px;
   }
   .hd {
@@ -886,7 +872,7 @@
     justify-content: space-between;
   }
   .hdr h2 {
-    font-size: clamp(30px, 3.8vw, 50px);
+    font-size: var(--h2);
   }
   @media (min-width: 861px) {
     .learn.began:not(.open) .hdr h2 {
@@ -1254,7 +1240,7 @@
     padding: 72px 24px 80px;
   }
   .whole h2 {
-    font-size: clamp(30px, 3.8vw, 50px);
+    font-size: var(--h2);
     max-width: 16em;
   }
   .whole .lead {
@@ -1493,7 +1479,7 @@
     padding: 56px 24px 96px;
   }
   .visit > h2 {
-    font-size: clamp(30px, 3.8vw, 50px);
+    font-size: var(--h2);
   }
   .visit > .sub {
     font-size: 19px;
@@ -1954,7 +1940,7 @@
     max-width: 1228px;
     margin: 0 auto 26px;
     padding: 0 24px;
-    font-size: clamp(28px, 3.4vw, 44px);
+    font-size: var(--h2);
   }
   .rail {
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
@@ -2040,7 +2026,7 @@
     align-self: center;
   }
   .doc h2 {
-    font-size: clamp(31px, 3.6vw, 48px);
+    font-size: var(--h2);
   }
   .doc p {
     font: 19px/1.5 var(--serif);
@@ -2060,7 +2046,7 @@
     text-align: center;
   }
   .fin h2 {
-    font-size: clamp(33px, 4.4vw, 58px);
+    font-size: var(--h2);
     max-width: 15em;
     margin: 0 auto;
   }
@@ -2084,42 +2070,7 @@
     position: absolute;
     inset: 0;
     border: 0;
-    display: flex;
-    align-items: flex-end;
-    gap: 16px;
-    padding: 28px 30px;
-    text-align: left;
-    color: #fff;
-    background: linear-gradient(
-      0deg,
-      rgba(14, 34, 64, 0.66),
-      rgba(14, 34, 64, 0.16) 36%,
-      rgba(14, 34, 64, 0) 54%
-    );
-  }
-  .ply button > span:first-child {
-    width: 62px;
-    height: 62px;
-    border-radius: 50%;
-    background: #fff;
-    display: grid;
-    place-items: center;
-    flex: none;
-    padding-left: 3px;
-    transition: transform 0.35s var(--ease);
-  }
-  .ply button:hover > span:first-child {
-    transform: scale(1.07);
-  }
-  .ply b {
-    display: block;
-    font: 600 20px/1.25 var(--sans);
-  }
-  .ply small {
-    display: block;
-    font: 500 14px/1.4 var(--sans);
-    margin-top: 3px;
-    opacity: 0.94;
+    background: none;
   }
   @media (max-width: 860px) {
     .hero {
@@ -2218,20 +2169,6 @@
     .fin .ply {
       border-radius: 20px;
       margin: 24px auto;
-    }
-    .ply button {
-      padding: 16px;
-      gap: 12px;
-    }
-    .ply button > span:first-child {
-      width: 48px;
-      height: 48px;
-    }
-    .ply b {
-      font-size: 16.5px;
-    }
-    .ply small {
-      font-size: 12.5px;
     }
     .fin .pill {
       width: 100%;
@@ -2359,7 +2296,7 @@
     align-items: center;
   }
   .mem h2 {
-    font-size: clamp(33px, 4.1vw, 54px);
+    font-size: var(--h2);
   }
   .mem h2 em {
     display: block;
@@ -2640,7 +2577,7 @@
   }
   .catch h2,
   .eight h2 {
-    font-size: clamp(30px, 3.8vw, 50px);
+    font-size: var(--h2);
   }
   .catch p {
     font-size: 20px;

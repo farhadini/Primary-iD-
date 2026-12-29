@@ -4,19 +4,8 @@
   display: block;
 }
 
-/* the film, with the promise on a card over it */
-.lp .np .opn {
-  position: relative;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 20px 24px 0;
-}
+/* the film, in the opening panel */
 .lp .np .flm {
-  position: relative;
-  height: min(720px, calc(100vh - 110px));
-  min-height: 560px;
-  border-radius: 28px;
-  background: var(--enamel);
   overflow: hidden;
 }
 .lp .np .flm video,
@@ -34,58 +23,16 @@
   background: rgba(254, 252, 249, 0.94);
   font: 600 13.5px/1.3 var(--sans);
 }
-.lp .np .prm {
-  position: absolute;
-  left: 52px;
-  bottom: 28px;
-  width: min(520px, 48%);
-  padding: 34px 36px 30px;
-  border-radius: 24px;
-  background: rgba(254, 252, 249, 0.97);
-}
-.lp .np .prm h1 {
-  margin-top: 12px;
-  font-size: clamp(34px, 3.7vw, 48px);
-}
-.lp .np .prm .lead {
-  margin-top: 14px;
-  font-size: 18.5px;
-}
-.lp .np .prm .acts {
-  margin-top: 22px;
-}
-.lp .np .prm .proof {
-  margin-top: 12px;
-}
-
 /* what makes it different */
-.lp .np .dif {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: 32px 72px;
-  align-items: center;
-}
 .lp .np .dif .hed {
-  aspect-ratio: 1;
-  border-radius: 28px;
+  aspect-ratio: 1.2;
+  border-radius: var(--r-card);
   overflow: hidden;
 }
 .lp .np .dif .hed video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.lp .np .dif ul {
-  margin-top: 26px;
-  list-style: none;
-}
-.lp .np .dif li {
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
-}
-.lp .np .dif li p {
-  margin-top: 4px;
-  font-size: 17.5px;
 }
 
 /* the six steps */
@@ -137,7 +84,7 @@
 .lp .np .stg > div {
   position: relative;
   height: 100%;
-  border-radius: 28px;
+  border-radius: var(--r-panel);
   background: var(--enamel);
   overflow: hidden;
 }
@@ -349,7 +296,7 @@
   font-size: 16.5px;
   line-height: 1.35;
   color: var(--soft);
-  background: linear-gradient(var(--blue), var(--blue)) 2px 15px / 8px 8px no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23147ca9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6l4 4 7-9'/%3E%3C/svg%3E") 0 14px / 14px 12px no-repeat;
 }
 .lp .np .way li.no {
   color: var(--mute);
@@ -496,57 +443,19 @@
   }
 }
 @media (max-width: 760px) {
-  .lp .np .opn {
-    display: flex;
-    flex-direction: column;
-    height: calc(100svh - 72px);
-    min-height: 540px;
-    max-height: 760px;
-    padding: 8px 8px 0;
-  }
-  .lp .np .flm {
-    flex: 1;
-    height: auto;
-    min-height: 0;
-    border-radius: 24px;
-  }
   .lp .np .flm > * {
     position: absolute;
     inset: 0;
+  }
+  .lp .np .flm {
+    position: relative;
   }
   .lp .np .cap {
     inset: auto 12px 12px auto;
     padding: 6px 12px;
     font-size: 12.5px;
   }
-  .lp .np .prm {
-    position: static;
-    width: auto;
-    padding: 16px 10px 0;
-    background: none;
-  }
-  .lp .np .prm h1 {
-    margin-top: 4px;
-    font-size: clamp(29px, 8vw, 36px);
-  }
-  .lp .np .prm .lead {
-    margin-top: 8px;
-    font-size: 17px;
-    line-height: 1.4;
-  }
-  .lp .np .prm .acts {
-    gap: 2px;
-    margin-top: 14px;
-  }
-  .lp .np .prm .acts > * {
-    width: 100%;
-    justify-content: center;
-  }
-  .lp .np .prm .proof {
-    margin-top: 0;
-  }
   .lp .np .dif {
-    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
     padding-block: 24px;
   }
@@ -560,9 +469,6 @@
   }
   .lp .np .dif .hed video {
     object-position: 50% 42%;
-  }
-  .lp .np .dif ul {
-    margin-top: 12px;
   }
   .lp .np .dif li {
     padding: 7px 0;

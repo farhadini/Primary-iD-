@@ -123,15 +123,9 @@ export function StoryReel({ stories }: { stories: Story[] }) {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img className="sr-img" src={s.poster} alt={s.alt} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
-                  <span className="sr-shade" aria-hidden="true" />
-                  <span className="sr-chip" aria-hidden="true">
-                    <span className="sr-chip-btn">
-                      <svg width="18" height="20" viewBox="0 0 22 24"><path d="M1 1.5 L21 12 L1 22.5 Z" fill="#0E2240" /></svg>
-                    </span>
-                    <span className="sr-chip-text">
-                      <span className="sr-chip-title">Watch {s.first}&rsquo;s story</span>
-                      <span className="sr-chip-meta">{s.length}</span>
-                    </span>
+                  <span className="watch" aria-hidden="true">
+                    <svg width="16" height="18" viewBox="0 0 20 22" aria-hidden="true"><path d="M4 2l14 9-14 9z" fill="currentColor" /></svg>
+                    Watch <small>{s.length}</small>
                   </span>
                 </button>
               )}
@@ -188,28 +182,20 @@ export function StoryReel({ stories }: { stories: Story[] }) {
         .sr-slide { flex: 0 0 var(--sr-w); scroll-snap-align: center; scroll-snap-stop: always; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); background: #FEFCF9; border: 1px solid rgba(14,34,64,0.12); border-radius: 24px; overflow: hidden; box-shadow: 0 36px 70px -46px rgba(14,34,64,0.45); opacity: 0.4; transform: scale(0.97); transition: opacity 500ms ease, transform 500ms ease; }
         .sr-slide[data-active="true"] { opacity: 1; transform: none; }
 
-        .sr-media { position: relative; aspect-ratio: 11 / 10; background: #07142A; overflow: hidden; }
+        .sr-media { position: relative; aspect-ratio: 11 / 10; background: #D8EEFA; overflow: hidden; }
         .sr-play { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
         .sr-img { position: absolute; inset: 0; width: 100%; height: 100% !important; max-width: none; object-fit: cover; transform-origin: 50% 38%; }
         .sr-slide[data-active="true"] .sr-img { animation: sr-settle 9s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
         @keyframes sr-settle { from { transform: scale(1.07); } to { transform: scale(1); } }
-        .sr-shade { position: absolute; inset: 0; background: linear-gradient(20deg, rgba(7,20,42,0.62) 0%, rgba(7,20,42,0.18) 30%, rgba(7,20,42,0) 52%); }
-        .sr-chip { position: absolute; left: 24px; bottom: 24px; display: flex; align-items: center; gap: 14px; }
-        .sr-chip-btn { width: 62px; height: 62px; border-radius: 999px; background: #FEFCF9; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 26px rgba(7,20,42,0.35); transition: transform 160ms ease; }
-        .sr-chip-btn svg { margin-left: 4px; }
-        .sr-play:hover .sr-chip-btn, .sr-play:focus-visible .sr-chip-btn { transform: scale(1.07); }
         .sr-play:focus-visible { outline: 3px solid #24A7E0; outline-offset: -3px; }
-        .sr-chip-text { display: grid; gap: 2px; }
-        .sr-chip-title { font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.01em; color: #FFFFFF; text-shadow: 0 1px 12px rgba(7,20,42,0.5); }
-        .sr-chip-meta { font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 12.5px; font-weight: 500; letter-spacing: 0.04em; color: rgba(255,255,255,0.86); text-shadow: 0 1px 12px rgba(7,20,42,0.5); }
         .sr-frame { position: absolute; left: 0; top: 50%; width: 100%; aspect-ratio: 16 / 9; transform: translateY(-50%); border: 0; }
 
         .sr-body { display: flex; flex-direction: column; justify-content: center; padding: 44px 44px 44px 46px; }
         .sr-kicker { font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #1273A0; margin: 0 0 18px; }
-        .sr-name { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(34px, 3.6vw, 50px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.05; color: #0E2240; margin: 0; }
+        .sr-name { font-family: 'LP Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(25px, 2.5vw, 32px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.14; color: #0E2240; margin: 0; }
         .sr-treat { font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 13.5px; font-weight: 500; line-height: 1.5; color: #66707F; margin: 10px 0 0; }
         .sr-quote { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: clamp(21px, 2vw, 27px); line-height: 1.34; letter-spacing: -0.01em; color: #0E2240; margin: 30px 0 0; padding: 0 0 0 20px; border-left: 2px solid #24A7E0; }
-        .sr-cap { font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 14.5px; line-height: 1.6; color: #3a4a66; margin: 26px 0 0; }
+        .sr-cap { font-family: Georgia, Gelasio, serif; font-size:  16.5px; line-height: 1.6; color: #3a4a66; margin: 26px 0 0; }
 
         .sr-tap { display: none; font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; font-weight: 600; color: #0E2240; margin: 14px 0 0; }
 
@@ -234,14 +220,9 @@ export function StoryReel({ stories }: { stories: Story[] }) {
           .sr-kicker { margin-bottom: 12px; }
           .sr-quote { margin-top: 20px; padding-left: 16px; }
           .sr-cap { margin-top: 18px; }
-          .sr-chip { left: 16px; bottom: 16px; }
-          .sr-chip-btn { width: 52px; height: 52px; }
-          .sr-chip-text { display: none; }
-          .sr-shade { background: linear-gradient(35deg, rgba(7,20,42,0.45) 0%, rgba(7,20,42,0) 34%); }
           .sr-tap { display: block; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .sr-slide, .sr-chip-btn, .sr-dot::before, .sr-arrow { transition: none !important; }
           .sr-slide { transform: none !important; }
           .sr-slide[data-active="true"] .sr-img { animation: none !important; }
         }

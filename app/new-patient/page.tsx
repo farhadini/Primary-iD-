@@ -44,25 +44,27 @@ export default function NewPatientPage() {
       <BreadcrumbSchema items={[{ name: "Home", url: "https://myprimaryid.com/" }, { name: "Your first visit", url: "https://myprimaryid.com/new-patient/" }]} />
 
       <div className="np">
-        <section className="opn">
-          <Film />
-          <div className="prm">
-            <p className="eb">The new patient visit</p>
-            <h1>A first dental visit that looks at <em>the whole you.</em></h1>
-            <p className="lead">Tell us what you want. See your own mouth on screen. Go home with one clear plan.</p>
-            <div className="acts">
-              <a className="pill" href="/book/">Book your first visit</a>
-              <a className="txt" href="#cost">What it costs</a>
+        <section className="top">
+          <div>
+            <div>
+              <p className="eb">The new patient visit</p>
+              <h1>A first dental visit that looks at <em>the whole you.</em></h1>
+              <p className="lead">Tell us what you want. See your own mouth on screen. Go home with one clear plan.</p>
+              <div className="acts">
+                <a className="pill" href="/book/">Book your first visit</a>
+                <a className="txt" href="#cost">What it costs</a>
+              </div>
+              <p className="proof"><i aria-hidden="true">★★★★★</i> <GoogleProof /></p>
             </div>
-            <p className="proof"><i aria-hidden="true">★★★★★</i> <GoogleProof /></p>
+            <div className="pic"><Film /></div>
           </div>
         </section>
 
-        <section className="sec dif">
+        <section className="sec two dif">
           <div className="hed"><Clip src="/images/visit/person.mp4" poster="/images/visit/person-poster.webp" /></div>
           <div>
             <h2>What makes this visit <em>different</em></h2>
-            <ul>{DIFFERENT.map((d) => <li key={d.t}><h3>{d.t}</h3><p>{d.p}</p></li>)}</ul>
+            <ul className="list">{DIFFERENT.map((d) => <li key={d.t}><h3>{d.t}</h3><p>{d.p}</p></li>)}</ul>
           </div>
         </section>
 

@@ -207,7 +207,7 @@ export async function FullArchPage() {
         </p>
       </section>
 
-      <section id="dr-gabi" className="fa-sec fa-white">
+      <section id="dr-gabi" className="fa-sec">
         <div className="fa-in fa-two">
           <div>
             <h2>Not every dentist is a <em>prosthodontist.</em></h2>
@@ -267,7 +267,7 @@ export async function FullArchPage() {
         </div>
       </section>
 
-      <section id="options" className="fa-sec fa-navy">
+      <section id="options" className="fa-sec">
         <div className="fa-in">
           <ImplantIllustrationStyles />
           <h2>Four ways to <em>replace teeth.</em></h2>
@@ -292,7 +292,7 @@ export async function FullArchPage() {
         </div>
       </section>
 
-      <section id="materials" className="fa-sec fa-white">
+      <section id="materials" className="fa-sec">
         <div className="fa-in">
           <h2>What your final teeth <em>are made of.</em></h2>
           <p className="fa-lead fa-under">There are three common choices. Dr. Gabi recommends one for your bite, and you decide together.</p>
@@ -344,7 +344,7 @@ export async function FullArchPage() {
         </div>
       </section>
 
-      <section id="virtual-consult" className="fa-sec fa-white">
+      <section id="virtual-consult" className="fa-sec">
         <div className="fa-in fa-two">
           <div>
             <h2>Three questions. <em>Then we call you.</em></h2>
@@ -365,7 +365,7 @@ export async function FullArchPage() {
         </div>
       </section>
 
-      <section id="faq" className="fa-sec fa-white">
+      <section id="faq" className="fa-sec">
         <div className="fa-in fa-split">
           <div>
             <h2>Your <em>questions.</em></h2>

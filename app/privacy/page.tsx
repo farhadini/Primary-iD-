@@ -45,7 +45,7 @@ export default function PrivacyPolicyPage() {
           subtitle="This policy explains what information Primary Integrative Dentistry collects through this website and our communications, how we use it, and the choices you have."
         />
 
-        <p style={{ color: PALETTE.muted, fontSize: 15, marginTop: -24 }}>
+        <p style={{ color: PALETTE.muted, fontSize: 15, }}>
           Last updated: {EFFECTIVE}
         </p>
 

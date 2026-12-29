@@ -34,7 +34,7 @@ export function Film() {
   useEffect(() => setPhone(matchMedia("(max-width: 760px)").matches), [])
   const f = phone ? "film-phone" : "film"
   return (
-    <div className="flm">
+    <div className="flm ph">
       {phone === null ? (
         <picture>
           <source media="(max-width: 760px)" srcSet="/videos/new-patient/film-phone.webp" />

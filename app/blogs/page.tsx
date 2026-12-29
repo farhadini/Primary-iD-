@@ -14,7 +14,7 @@ export default function BlogsIndexPage() {
       <ArticleContainer>
         <Hero
           eyebrow="Primary Journal"
-          title="Writing on integrative dentistry."
+          title={<>Writing on <em>integrative dentistry.</em></>}
           subtitle="The oral-systemic connection, airway, biocompatible materials, and the science behind the Primary iD framework."
         />
         <div style={{ marginTop: 16 }}>
@@ -32,12 +32,9 @@ export default function BlogsIndexPage() {
             >
               <div
                 style={{
-                  textTransform: "uppercase",
-                  letterSpacing: "0.14em",
-                  fontSize: 12,
+                  font: "600 13.5px/1.4 var(--sans)",
                   color: PALETTE.blueText,
                   marginBottom: 8,
-                  fontWeight: 500,
                 }}
               >
                 {post.category} ·{" "}
@@ -49,9 +46,7 @@ export default function BlogsIndexPage() {
               </div>
               <h2
                 style={{
-                  fontFamily: "Georgia,serif",
                   fontSize: 24,
-                  fontWeight: 500,
                   color: PALETTE.navy,
                   margin: "0 0 8px",
                   lineHeight: 1.25,

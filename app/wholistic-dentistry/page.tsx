@@ -18,7 +18,8 @@ export default function WholisticDentistryPage() {
       <ArticleContainer>
         <Hero
           eyebrow="Integrative Care"
-          title="Wholistic Dentistry in Los Angeles."
+          title={<>Wholistic Dentistry <em>in Los Angeles.</em></>}
+          image={{ src: "/home/c-longevity.webp", alt: "A small glass vial" }}
           subtitle="Dentistry that sees the whole you: your airway, your microbiome, your sleep, your metabolism, not just your teeth."
           action={{ label: "Book a visit", href: "/book/" }}
         />
