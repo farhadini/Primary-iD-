@@ -73,7 +73,7 @@ export function SiteFooter() {
                 style={{ height: 52, width: "auto", filter: "brightness(0) invert(1)" }}
               />
             </div>
-            <p style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 13, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, maxWidth: 260 }}>
+            <p style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 13, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, maxWidth: 300, textWrap: "balance" }}>
               Integrative dentistry that looks at your whole health picture, not just your teeth.
             </p>
             <p style={{ fontFamily: "var(--font-montserrat), 'Montserrat', Arial, sans-serif", fontSize: 12, color: "rgba(255,255,255,0.62)", marginTop: 16 }}>

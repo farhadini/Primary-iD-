@@ -124,7 +124,7 @@ const MATERIALS = [
 const WAYS = [
   { name: "Monthly payments", body: "Spread the cost out. We set it up with you, here in our office." },
   { name: "Our lending partners", body: "Several lenders have partnered with our office. One application reaches them, and a no from one is not a no from all." },
-  { name: "Our in-house membership", body: "$499 a year. It includes a yearly 3D scan and our member rate on implant treatment." },
+  { name: "Our in‑house membership", body: "$499 a year. It includes a yearly 3D scan and our member rate on implant treatment." },
   { name: "The Primary Scholarship", body: "Awarded every month toward care for people who have faced extra hardship." },
 ]
 
@@ -185,7 +185,7 @@ export async function FullArchPage() {
             <Cta cta="first-screen" />
             <p className="fa-fine fa-next">Three quick questions, then a complimentary call from our team.</p>
             <a href={GOOGLE.url} target="_blank" rel="noopener" className="fa-rating">
-              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.8 1-5.9L1.5 7.8l5.9-.8z" fill="#D4B584" /></svg>
+              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.8 1-5.9L1.5 7.8l5.9-.8z" fill="#e0834a" /></svg>
               {google.rating} from {google.count} Google reviews
             </a>
           </div>
@@ -276,7 +276,7 @@ export async function FullArchPage() {
           <Watch
             id={EXPLAINER_VIDEO.id} title={EXPLAINER_VIDEO.title} length={EXPLAINER_VIDEO.length}
             image="/videos/implants/all-on-4-preview.webp"
-            heading="New to All-on-4? Start here."
+            heading="New to All‑on‑4? Start here."
           >
             What it is and what to expect, explained in plain words.
           </Watch>

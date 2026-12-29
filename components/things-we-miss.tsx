@@ -100,8 +100,8 @@ export function ThingsWeMiss({ frames, interval = 7000 }: { frames: MissFrame[];
 
       <style>{`
         .twm-stage { display: grid; }
-        .twm-frame { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 72px; align-items: center; opacity: 0; visibility: hidden; transition: opacity 900ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 900ms; }
-        .twm-frame[data-active="true"] { opacity: 1; visibility: visible; transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s; }
+        .twm-frame { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 72px; align-items: center; opacity: 0; visibility: hidden; transition: opacity 260ms ease, visibility 0s linear 260ms; }
+        .twm-frame[data-active="true"] { opacity: 1; visibility: visible; transition: opacity 600ms ease 280ms, visibility 0s linear 280ms; }
         .twm-copy { transform: translateY(14px); transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1); }
         .twm-frame[data-active="true"] .twm-copy { transform: none; }
         .twm-line { font-family: var(--sans); font-size: var(--h1); font-weight: 600; line-height: 1.14; letter-spacing: -0.025em; color: var(--navy); margin: 0 0 24px; text-wrap: balance; }

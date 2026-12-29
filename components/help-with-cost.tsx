@@ -87,19 +87,19 @@ export function HelpWithCost({ consultHref }: { consultHref: string }) {
         </details>
         <p className="hwc-not">Membership is not insurance and does not pay for treatment.</p>
         <Link href="/membership/" className="hwc-link">
-          See everything in the membership →
+          See everything in the membership
         </Link>
       </div>
 
       <style>{`
-        .hwc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.34fr); gap: 24px; align-items: stretch; --hwc-sans: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; --hwc-serif: Georgia, 'Times New Roman', serif; }
+        .hwc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.34fr); gap: 24px; align-items: stretch; --hwc-sans: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; --hwc-serif: Georgia, Gelasio, 'Times New Roman', serif; }
         .hwc-p { border-radius: 24px; padding: 36px 36px 34px; display: flex; flex-direction: column; min-width: 0; }
         .hwc-sch { justify-content: space-between; gap: 28px; }
         .hwc-sch { background: var(--enamel); border: 0; }
         .hwc-mem { background: var(--enamel); border: 0; }
 
         .hwc-title { font-family: var(--hwc-serif); font-size: 30px; font-weight: 400; line-height: 1.12; letter-spacing: -0.015em; color: #0E2240; margin: 0 0 14px; }
-        .hwc-body { font-family: var(--hwc-sans); font-size: 16px; line-height: 1.65; color: #3a4a66; margin: 0 0 20px; }
+        .hwc-body { font-family: var(--hwc-serif); font-size: 16px; line-height: 1.65; color: #3a4a66; margin: 0 0 20px; }
         .hwc-said { font-family: var(--hwc-serif); font-size: 19px; line-height: 1.45; color: #0E2240; margin: 0; padding-left: 16px; border-left: 3px solid #24A7E0; }
         .hwc-btn { align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #FFFFFF; border: 1px solid rgba(14, 34, 64, 0.16); color: #0E2240; font-family: var(--hwc-sans); font-size: 15px; font-weight: 600; text-decoration: none; transition: border-color 400ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 400ms cubic-bezier(0.4, 0, 0.2, 1); }
         .hwc-btn:hover { border-color: rgba(14, 34, 64, 0.42); box-shadow: 0 10px 24px -16px rgba(122, 92, 48, 0.7); transition-duration: 140ms; }
@@ -110,7 +110,7 @@ export function HelpWithCost({ consultHref }: { consultHref: string }) {
         .hwc-price { display: flex; align-items: baseline; gap: 10px; }
         .hwc-now { font-family: var(--hwc-serif); font-size: 56px; line-height: 1; letter-spacing: -0.025em; color: #0E2240; }
         .hwc-per { font-family: var(--hwc-sans); font-size: 15px; font-weight: 500; color: #7A8695; }
-        .hwc-note { font-family: var(--hwc-sans); font-size: 13.5px; line-height: 1.5; color: #3a4a66; margin: 12px 0 0; }
+        .hwc-note { font-family: var(--hwc-serif); font-size: 13.5px; line-height: 1.5; color: #3a4a66; margin: 12px 0 0; }
 
 
         .hwc-label { font-family: var(--hwc-sans); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #1E86B8; margin: 30px 0 4px; }
@@ -119,15 +119,15 @@ export function HelpWithCost({ consultHref }: { consultHref: string }) {
         .hwc-rows > .hwc-lead { grid-column: 1 / -1; padding: 16px 0 18px; }
         .hwc-rows > .hwc-lead dt { font-size: 23px; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 5px; }
         .hwc-rows > .hwc-lead dd { font-size: 15px; }
-        .hwc-rows dt { font-family: var(--hwc-serif); font-size: 18px; line-height: 1.3; color: #0E2240; margin: 0 0 3px; }
-        .hwc-rows dd { font-family: var(--hwc-sans); font-size: 14.5px; line-height: 1.55; color: #3a4a66; margin: 0; }
+        .hwc-rows dt { font-family: var(--hwc-sans); font-weight: 600; font-size: 16px; line-height: 1.3; color: #0E2240; margin: 0 0 3px; }
+        .hwc-rows dd { font-family: var(--hwc-serif); font-size: 14.5px; line-height: 1.55; color: #3a4a66; margin: 0; }
 
         .hwc-more { margin: 0 0 14px; }
         .hwc-more summary { font-family: var(--hwc-sans); font-size: 14.5px; font-weight: 600; color: #0E2240; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
         .hwc-more summary::after { content: "+"; margin-left: auto; font-size: 20px; font-weight: 400; }
         .hwc-more[open] summary::after { content: "−"; }
         .hwc-inc { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 0 0 14px; }
-        .hwc-inc p { font-family: var(--hwc-sans); font-size: 13px; line-height: 1.6; color: #3a4a66; margin: 0; }
+        .hwc-inc p { font-family: var(--hwc-serif); font-size: 13px; line-height: 1.6; color: #3a4a66; margin: 0; }
         .hwc-inc em { display: block; font-family: var(--hwc-serif); font-style: italic; font-size: 14px; color: #0E2240; margin-bottom: 3px; }
         .hwc-not { font-family: var(--hwc-sans); font-size: 13px; line-height: 1.6; font-weight: 600; color: #0E2240; margin: 0 0 20px; }
         .hwc-link { align-self: flex-start; font-family: var(--hwc-sans); font-size: 14.5px; font-weight: 600; color: #0E2240; text-decoration: underline; text-decoration-color: rgba(14, 34, 64, 0.3); text-underline-offset: 4px; }

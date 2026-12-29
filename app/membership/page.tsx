@@ -81,12 +81,12 @@ const CARDS: Card[] = [
     m: [["layers", "Bone, sinuses, airway, roots"], ["screen", "Gone through with you on screen"], ["year", "Once every year"]],
     fee: "Our regular fee · $500" },
   { tab: "Caught early", chip: "Oral health", icon: "small",
-    h: ["Found at one millimetre, ", "not five."],
+    h: ["Found at one millimeter, ", "not five."],
     p: "Decay and gum disease looked for while they are still small enough that you have choices. An oral cancer screening every single year. And a saliva test, at the member rate, that shows what is actually growing in there.",
     m: [["small", "Decay found while it is small"], ["search", "Cancer screening every year"], ["lab", "Saliva test at the member rate"]],
     fee: "Our regular fee · $150 for the screening" },
   { tab: "Whitening in the chair", chip: "Cosmetic", icon: "spark",
-    h: ["Whiter teeth you did not have to ", "organise."],
+    h: ["Whiter teeth you did not have to ", "organize."],
     p: "In-office whitening, both arches, every year. Not a kit posted to your house that you use twice and lose. You sit in the chair for an hour and you leave with it done.",
     m: [["spark", "Done in the chair"], ["both", "Both arches"], ["year", "Every year, not once"]],
     fee: "Our regular fee · $450" },
@@ -331,7 +331,7 @@ export default function MembershipPage() {
             <div>
               <div className="eyebrow">The Primary iD founding membership</div>
               <h1>Everything your insurance <br />was never built to pay for.</h1>
-              <p className="lede">Most people only see a dentist once something already hurts. This is the other version: the bacteria cleared before they settle in, decay found while it is still a millimetre, and the whole picture looked at again every year. <span className="em">Before anything goes wrong, not after.</span></p>
+              <p className="lede">Most people only see a dentist once something already hurts. This is the other version: the bacteria cleared before they settle in, decay found while it is still a millimeter, and the whole picture looked at again every year. <span className="em">Before anything goes wrong, not after.</span></p>
               <div className="pills"><a className="pill solid" href="#join">Join the founding membership</a><a className="pill ghost" href={ID_HREF}>Build your Primary iD</a></div>
             </div>
             <aside className="mcard">
@@ -357,7 +357,7 @@ export default function MembershipPage() {
           <section style={{ borderTop: 0, marginTop: 34 }}>
             <div className="shead">
               <h2>One membership.<br />Nobody uses it <span className="em">the same way.</span></h2>
-              <span className="shint">Rest on the one that sounds like you ↗</span>
+              <span className="shint">Choose one to see what it includes.</span>
             </div>
             <Accordion />
           </section>
@@ -521,6 +521,7 @@ const CSS = `.pm{--ink:var(--navy);--ink-soft:var(--soft);--muted:var(--mute);--
 .pm h1{text-wrap:balance}
 .pm .mfine{margin-top:8px; padding-top:10px; border-top:1px solid var(--line); font-size:12.5px; line-height:1.5; color:var(--muted)}
 .pm .mfine a{color:var(--blue-text); white-space:nowrap}
+.pm section{padding:64px 0 0; margin-top:64px}
 .pm .shead{display:flex; align-items:flex-end; gap:24px; flex-wrap:wrap}
 .pm .shead h2{flex:1; min-width:300px}
 .pm .shint{font-size:14px; color:var(--muted); padding-bottom:6px}
@@ -550,19 +551,19 @@ const CSS = `.pm{--ink:var(--navy);--ink-soft:var(--soft);--muted:var(--mute);--
 .pm .ctile{margin-left:auto; color:var(--link); width:46px; height:46px; border-radius:var(--r-chip); background:rgba(255,255,255,.92); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(14,34,64,.07)}
 .pm .ctile svg{width:21px; height:21px; display:block}
 .pm .cfive{display:flex; gap:3px; align-items:center}
-.pm .cfive i{display:block; width:7px; height:7px; border-radius:var(--r-pill)}
+.pm .cfive i{display:block; width:5px; height:5px; border-radius:var(--r-pill)}
 .pm .cbody{margin-top:auto}
 .pm .acard h3{font-size:clamp(25px,2.5vw,32px); max-width:20ch}
 .pm .acard h3 em{color:var(--link)}
 .pm .acard .cp{margin-top:16px; max-width:48ch; font-size:16.5px; line-height:1.58; color:var(--ink-soft)}
 .pm .marks{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:28px; padding-top:22px; border-top:1px solid rgba(14,34,64,.1)}
-@media(max-width:560px){.pm .marks{grid-template-columns:1fr 1fr}}
 .pm .mk svg{display:block; width:22px; height:22px; margin-bottom:10px; color:var(--navy); transition:transform .42s cubic-bezier(.3,1.4,.5,1)}
 .pm .mk:hover svg{transform:translateY(-5px) scale(1.12)}
 .pm .mk b{font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:-.005em; line-height:1.3; display:block; color:var(--ink)}
 .pm .cfoot{margin-top:20px; display:flex; gap:14px; flex-wrap:wrap; align-items:baseline; font-size:14.5px}
 .pm .cfoot b{font-family:var(--sans); font-weight:600; font-size:13.5px; color:var(--ink)}
 .pm .cfoot .fee{margin-left:auto; font-family:var(--mono); font-size:12px; color:var(--muted)}
+@media(max-width:560px){.pm .marks{grid-template-columns:1fr; gap:12px}.pm .mk{display:flex; align-items:center; gap:12px}.pm .mk svg{flex:none; margin:0}.pm .cfoot{display:block}.pm .cfoot .fee{display:block; margin:4px 0 0}}
 .pm .gate{margin-top:64px; padding:64px 0 0; max-width:760px}
 .pm .gate p{margin:14px 0 0; font-size:18.5px}
 .pm .idwrap{display:grid; gap:34px; margin-top:44px}
@@ -618,7 +619,7 @@ const CSS = `.pm{--ink:var(--navy);--ink-soft:var(--soft);--muted:var(--mute);--
 .pm .cmp tr.price td{padding-top:22px; padding-bottom:24px}
 .pm .cmp tr.price td.lbl,.pm .cmp tr.price td.us{font-family:var(--sans)}
 .pm .cmp tr.price td.us{font-weight:600}
-@media(max-width:700px){.pm .cmp td.lbl{position:sticky; left:0; background:#fff; z-index:2}.pm .cmp thead th:first-child{position:sticky; left:0; background:#fff; z-index:2}}
+@media(max-width:700px){.pm .cmp{min-width:0; display:block}.pm .cmp thead,.pm .cmp tbody{display:block}.pm .cmp tr{display:grid; grid-template-columns:repeat(4,minmax(0,1fr))}.pm .cmp th,.pm .cmp td{padding:4px 5px 14px 12px}.pm .cmp thead th{padding:18px 5px 14px 12px; font-size:12.5px; white-space:normal; align-self:stretch}.pm .cmp thead th:first-child{display:none}.pm .cmp td.lbl{grid-column:1 / -1; min-width:0; padding:14px 12px 6px; font:600 15px/1.35 var(--sans)}.pm .cmp td.us,.pm .cmp td.alt{font-size:15px; line-height:1.35}.pm .cmp tr.price td{padding-top:4px; padding-bottom:18px}.pm .cmp tr.price td.lbl{padding-top:14px; padding-bottom:6px}.pm .cmp tr.price td.us{font-size:14px}.pm .cmp tr.price td.alt{font-size:13.5px}}
 .pm .cmpnote{margin-top:16px; font-size:13.5px; color:var(--muted); max-width:72ch}
 .pm .stack{margin-top:34px; background:#fff; border:1px solid var(--line-soft); border-radius:var(--r-panel); overflow:hidden}
 .pm .srow{display:grid; grid-template-columns:1fr auto 108px; gap:16px; align-items:baseline; padding:15px 26px; border-bottom:1px solid var(--line-soft)}
@@ -630,6 +631,7 @@ const CSS = `.pm{--ink:var(--navy);--ink-soft:var(--soft);--muted:var(--mute);--
 .pm .srow.tot{background:var(--enamel); border-bottom:0; padding-top:19px; padding-bottom:19px}
 .pm .srow.tot .sname{font-family:var(--sans); font-size:16.5px; font-weight:600}
 .pm .srow.tot .syou{font-family:var(--serif); font-size:26px; font-weight:400; color:var(--navy)}
+@media(max-width:760px){.pm section{padding-top:44px; margin-top:44px}.pm .hero .pill{width:100%}}
 @media(max-width:620px){.pm .srow{grid-template-columns:1fr auto; row-gap:4px; padding:14px 20px}.pm .srow span:nth-child(3){grid-column:2; text-align:right}.pm .srow.head span:nth-child(3){display:none}}
 .pm .tnote{margin-top:16px; font-size:14px; color:var(--muted); max-width:70ch}
 .pm .rtab{margin-top:34px; background:#fff; border:1px solid var(--line-soft); border-radius:var(--r-panel); padding:8px 26px}
@@ -637,7 +639,7 @@ const CSS = `.pm{--ink:var(--navy);--ink-soft:var(--soft);--muted:var(--mute);--
 .pm .rrow:last-child{border-bottom:0}
 .pm .rrow span{color:var(--ink); font-size:16px}
 .pm .rrow em{font-style:normal; color:var(--muted); font-size:13.5px; display:block; margin-top:2px}
-.pm .rrow b{font-family:var(--sans); font-size:15px; font-weight:600; white-space:nowrap; color:var(--ink)}
+.pm .rrow b{flex:none; font-family:var(--sans); font-size:15px; font-weight:600; white-space:nowrap; color:var(--ink)}
 .pm .nocap{margin-top:22px; background:var(--enamel); border-radius:var(--r-panel); padding:26px 28px; font-size:16px}
 .pm .nocap b{color:var(--ink); font-weight:600}
 .pm .ins{display:grid; gap:18px; margin-top:34px}

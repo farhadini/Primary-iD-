@@ -85,7 +85,7 @@ export default function NewPatientPage() {
             </a>
           ))}
         </div>
-        <p className="note"><a href="/membership/">See everything in the membership</a></p>
+        <p className="note"><a className="txt" href="/membership/">See everything in the membership</a></p>
       </section>
 
       </div>

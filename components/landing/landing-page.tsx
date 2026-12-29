@@ -26,9 +26,9 @@ export function LandingShell({ children }: { children: ReactNode }) {
 
 export function Faq({ items, heading = ["Questions people ask"] }: { items: Landing["faq"]; heading?: Heading }) {
   return (
-    <section className="sec">
+    <section className="sec qs">
       <div className="hd"><h2><Head h={heading} /></h2></div>
-      <div className="faq" style={{ marginTop: 26 }}>
+      <div className="faq">
         {items.map((f) => (
           <details key={f.q} name="faq">
             <summary>{f.q}</summary>

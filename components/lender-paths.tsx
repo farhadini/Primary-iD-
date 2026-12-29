@@ -23,7 +23,7 @@ const BLUE = "#24A7E0"
 const BLUE_SOFT = "#5BC0EC"
 const MUTED = "#7A8695"
 const SANS = "var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif"
-const SERIF = "Georgia, 'Times New Roman', serif"
+const SERIF = "Georgia, Gelasio, 'Times New Roman', serif"
 
 // One entry per lender, top to bottom. `offer` decides how it answers.
 const LENDERS = [

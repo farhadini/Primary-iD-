@@ -64,13 +64,13 @@ export function ScholarshipYear() {
 
       <style>{`
         .sy-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-        .sy-m { aspect-ratio: 1; border-radius: 999px; display: grid; place-items: center; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 16px; color: #7A5C30; border: 1.25px solid rgba(160, 120, 60, 0.36); background: rgba(255, 255, 255, 0.5); transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1), transform 500ms cubic-bezier(0.16, 1, 0.3, 1), background-color 500ms cubic-bezier(0.16, 1, 0.3, 1), border-color 500ms cubic-bezier(0.16, 1, 0.3, 1), color 500ms cubic-bezier(0.16, 1, 0.3, 1); transition-delay: calc(var(--i) * 70ms); }
+        .sy-m { aspect-ratio: 1; border-radius: 999px; display: grid; place-items: center; font-family: Georgia, Gelasio, 'Times New Roman', serif; font-style: italic; font-size: 16px; color: #3a4a66; border: 1.25px solid rgba(14, 34, 64, 0.18); background: rgba(255, 255, 255, 0.5); transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1), transform 500ms cubic-bezier(0.16, 1, 0.3, 1), background-color 500ms cubic-bezier(0.16, 1, 0.3, 1), border-color 500ms cubic-bezier(0.16, 1, 0.3, 1), color 500ms cubic-bezier(0.16, 1, 0.3, 1); transition-delay: calc(var(--i) * 70ms); }
         .sy[data-phase="armed"] .sy-m { opacity: 0; transform: scale(0.86); transition: none; }
-        .sy-m[data-now="true"] { background: #D4B584; border-color: #D4B584; color: #0E2240; animation: sy-breathe 5s ease-in-out 1.6s infinite; box-shadow: 0 0 0 5px rgba(212, 181, 132, 0.26); }
-        .sy-cap { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 15px; line-height: 1.5; color: #7A5C30; margin: 18px 0 0; }
+        .sy-m[data-now="true"] { background: #0E2240; border-color: #0E2240; color: #fff; animation: sy-breathe 5s ease-in-out 1.6s infinite; box-shadow: 0 0 0 5px rgba(36, 167, 224, 0.26); }
+        .sy-cap { font-family: Georgia, Gelasio, 'Times New Roman', serif; font-style: italic; font-size: 15px; line-height: 1.5; color: #3a4a66; margin: 18px 0 0; }
         @keyframes sy-breathe {
-          0%, 100% { box-shadow: 0 0 0 5px rgba(212, 181, 132, 0.26); }
-          50% { box-shadow: 0 0 0 9px rgba(212, 181, 132, 0.14); }
+          0%, 100% { box-shadow: 0 0 0 5px rgba(36, 167, 224, 0.26); }
+          50% { box-shadow: 0 0 0 9px rgba(36, 167, 224, 0.14); }
         }
         @media (max-width: 860px) {
           .sy-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; max-width: none; }

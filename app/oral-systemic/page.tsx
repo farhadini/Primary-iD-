@@ -77,7 +77,7 @@ const Bars = ({ title, rows, note }: { title: string; rows: readonly (readonly [
 export default function OralSystemicPage() {
   return (
     <LandingShell>
-      <section className="top">
+      <section className="top long">
         <div>
           <div>
             <p className="eb">A letter from Dr. Tzur Gabi, founder</p>

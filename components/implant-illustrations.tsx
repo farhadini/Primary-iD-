@@ -179,7 +179,7 @@ export function VideoCover({ kicker, scene, title, accent, image }: { kicker: st
         .vcov-art .ix-svg { width: 100%; height: auto; }
         .vcov-kicker { position: absolute; left: 5.2%; top: 7.5%; display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-montserrat), 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(9.5px, 2cqw, 11.5px); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: ${C.blue}; }
         .vcov-kicker::before { content: ""; width: 22px; height: 1px; background: ${C.blue}; }
-        .vcov-line { position: absolute; left: 5.2%; right: 8%; top: 22%; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(20px, 6.2cqw, 38px); line-height: 1.1; letter-spacing: -0.02em; color: ${C.navy}; text-align: left; }
+        .vcov-line { position: absolute; left: 5.2%; right: 8%; top: 22%; font-family: Georgia, Gelasio, 'Times New Roman', serif; font-size: clamp(20px, 6.2cqw, 38px); line-height: 1.1; letter-spacing: -0.02em; color: ${C.navy}; text-align: left; }
         .vcov-line em { display: block; font-style: italic; color: ${C.blue}; }
         .vcov-title .vcov-art { top: auto; bottom: -3%; right: -5%; width: 54%; }
         /* A cover holds still: the drawing rests assembled. */

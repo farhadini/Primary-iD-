@@ -161,7 +161,7 @@ export default function PrimaryInnovationLabPage() {
               ))}
             </div>
             <p className="il-holds">
-              We build it here first, <em>so no practice has to build it alone.</em>
+              We build it here first, <em style={{ display: "inline-block" }}>so no practice has to build it alone.</em>
             </p>
             {LAB_CONTACT ? (
               <p className="il-cta">
@@ -189,9 +189,9 @@ const CSS = `
 .il-day { padding: 64px 0; }
 .il-eyebrow { margin: 0 0 16px; font: 600 12px/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--link); }
 .il-h1 { margin: 0; max-width: 15ch; font-size: var(--h1); font-weight: 600; line-height: 1.14; letter-spacing: -.025em; text-wrap: balance; }
-.il-h1 em, .il-h2 em, .il-holds em { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; color: var(--link); letter-spacing: -.015em; }
+.il-h1 em, .il-h2 em, .il-holds em { font-family: Georgia, Gelasio, "Times New Roman", serif; font-style: italic; font-weight: 400; color: var(--link); letter-spacing: -.015em; }
 .il-sub { margin: 18px 0 0; max-width: 34em; font: 400 19.5px/1.5 var(--serif); color: var(--soft); }
-.il-data { padding: 0 24px; }
+.il-data { padding: 0; }
 .il-lead { margin: 40px 0 16px; font: 400 17px/1.5 var(--serif); color: var(--soft); }
 .il-film { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-card); overflow: hidden; background: var(--edge); }
 .il-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -199,7 +199,7 @@ const CSS = `
 .il-film-play:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
 .il-stats { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 24px; }
 .il-stats li { padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
-.il-n { font-size: clamp(32px, 3.4vw, 44px); font-weight: 600; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.il-n { font: 400 clamp(34px, 3.6vw, 46px)/1.1 var(--serif); font-variant-numeric: lining-nums; }
 .il-l { font: 400 16px/1.4 var(--serif); color: var(--soft); }
 .il-note { margin: 28px 0 0; max-width: 72ch; font: 400 15px/1.5 var(--serif); color: var(--mute); }
 .il-h2 { margin: 0; max-width: 21ch; font-size: var(--h2); font-weight: 600; line-height: 1.14; letter-spacing: -.025em; text-wrap: balance; }
@@ -207,13 +207,13 @@ const CSS = `
 .il-arg { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 12px 48px; padding: clamp(28px, 3.4vw, 44px) 0; border-bottom: 1px solid var(--line); }
 .il-tag { margin: 6px 0 0; font: 600 14px/1.4 var(--sans); color: var(--link); }
 .il-arg h3 { margin: 0 0 14px; max-width: 30ch; font-size: clamp(21px, 2vw, 26px); font-weight: 600; line-height: 1.25; letter-spacing: -.012em; text-wrap: balance; }
-.il-arg > div > p { margin: 0 0 12px; max-width: 62ch; font: 400 18px/1.62 Georgia, "Times New Roman", serif; color: var(--body); }
+.il-arg > div > p { margin: 0 0 12px; max-width: 62ch; font: 400 18px/1.62 Georgia, Gelasio, "Times New Roman", serif; color: var(--body); }
 .il-arg sup a { color: var(--navy); text-decoration: none; font: 500 11px var(--sans); }
 .il-who { margin: 18px 0 0; border-bottom: 1px solid var(--line); }
 .il-who > div { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 4px 28px; padding: 12px 0; border-top: 1px solid var(--line); }
 .il-who dt { font-size: 16px; font-weight: 600; line-height: 1.45; }
-.il-who dd { margin: 0; max-width: 56ch; font: 400 17px/1.55 Georgia, "Times New Roman", serif; color: var(--body); }
-.il-holds { margin: 64px 0 0; max-width: 26ch; font-size: clamp(25px, 2.5vw, 32px); font-weight: 600; line-height: 1.2; letter-spacing: -.018em; text-wrap: balance; }
+.il-who dd { margin: 0; max-width: 56ch; font: 400 17px/1.55 Georgia, Gelasio, "Times New Roman", serif; color: var(--body); }
+.il-holds { margin: 64px 0 0; max-width: 34ch; font-size: clamp(25px, 2.5vw, 32px); font-weight: 600; line-height: 1.2; letter-spacing: -.018em; text-wrap: balance; }
 .il-cta { margin: 32px 0 0; }
 .il-cta a { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; }
 .il-src { margin: 40px 0 0; font: 400 15px/1.5 var(--serif); color: var(--mute); }
@@ -223,7 +223,7 @@ const CSS = `
 @media (max-width: 760px) {
   .il-night { padding: 8px 8px 0; }
   .il-night > .il-wrap { padding: 28px 18px; }
-  .il-data { padding: 0 16px; }
+  .il-data { padding: 0 8px; }
   .il-day { padding: 44px 0; }
   .il-sub { font-size: 17.5px; }
   .il-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }

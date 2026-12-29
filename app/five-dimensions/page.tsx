@@ -66,6 +66,7 @@ export default function PrimaryIdExplainedPage() {
         <div className="hd">
           <h2>What you <em>get back</em></h2>
           <p>A score out of 100 for each part, and the one to work on first. This is a made-up example. Here the lowest is {lowest.name.toLowerCase()}, so that’s where the visit would begin.</p>
+          <div className="acts"><a className="pill" href="/primary-id/">Build mine</a></div>
         </div>
         <figure className="idc" aria-label={`A sample Primary iD: ${total} out of 100`}>
           <figcaption><b>Sample Primary iD</b><span>{total}<small> / 100</small></span></figcaption>
@@ -79,7 +80,6 @@ export default function PrimaryIdExplainedPage() {
             ))}
           </ul>
         </figure>
-        <div className="acts"><a className="pill" href="/primary-id/">Build mine</a></div>
       </section>
 
       <section className="sec">
@@ -93,7 +93,7 @@ export default function PrimaryIdExplainedPage() {
             </li>
           ))}
         </ul>
-        <div className="qs">
+        <div className="eight">
           {CHAPTERS.map((c) => (
             <details key={c.slug} name="questions">
               <summary>{c.name}: the eight questions</summary>
@@ -115,9 +115,9 @@ export default function PrimaryIdExplainedPage() {
         </div>
       </section>
 
-      <section className="sec">
+      <section className="sec qs">
         <div className="hd"><h2>What it is, <em>and what it isn’t</em></h2></div>
-        <div className="faq" style={{ marginTop: 22 }}>
+        <div className="faq">
           {FAQ.map((f) => <details key={f.q} name="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
         </div>
       </section>
