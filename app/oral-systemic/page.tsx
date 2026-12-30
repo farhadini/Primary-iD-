@@ -88,7 +88,7 @@ export default function OralSystemicPage() {
               <a className="txt" href="/book/">Book a visit</a>
             </div>
           </div>
-          <div className="pic"><img className="cut" src="/home/gabi.webp" alt="Dr. Tzur Gabi, prosthodontist" fetchPriority="high" /></div>
+          <div className="pic glow thing"><img className="cut" src="/home/gabi.webp" alt="Dr. Tzur Gabi, prosthodontist" fetchPriority="high" /></div>
         </div>
       </section>
 

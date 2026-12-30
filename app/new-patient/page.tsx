@@ -72,7 +72,7 @@ export default function NewPatientPage() {
 
       <section className="sec" id="cost">
         <div className="hd"><h2>Three ways <em>to come in</em></h2><p>Pick the one that fits. You can become a member later.</p></div>
-        <div className="ways">
+        <div className="glow"><div className="ways">
           {WAYS.map((w) => (
             <a key={w.way} className="way" href={`/book/?way=${w.way}`}>
               <b>{w.t}</b>
@@ -84,7 +84,7 @@ export default function NewPatientPage() {
               <u>{w.cta}</u>
             </a>
           ))}
-        </div>
+        </div></div>
         <p className="note"><a className="txt" href="/membership/">See everything in the membership</a></p>
       </section>
 

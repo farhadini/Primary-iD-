@@ -64,7 +64,7 @@ export default function SecondOpinionPage() {
               <a className="txt" href={TEL}>Or call (310) 826-8260</a>
             </div>
           </div>
-          <div className="pic"><img className="ob" src="/home/c-implant.webp" alt="A dental implant with its crown" fetchPriority="high" /></div>
+          <div className="pic glow thing"><img className="ob" src="/home/c-implant.webp" alt="A dental implant with its crown" fetchPriority="high" /></div>
         </div>
       </section>
 

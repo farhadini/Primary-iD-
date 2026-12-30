@@ -68,7 +68,7 @@ export function LandingPage({ page: p }: { page: Landing }) {
             </div>
             <p className="proof"><i aria-hidden="true">★★★★★</i> <GoogleProof /></p>
           </div>
-          <div className="pic"><img className={p.image.kind} src={p.image.src} alt={p.image.alt} fetchPriority="high" /></div>
+          <div className={p.image.kind === "ph" ? "pic" : "pic glow thing"}><img className={p.image.kind} src={p.image.src} alt={p.image.alt} fetchPriority="high" /></div>
         </div>
       </section>
 

@@ -107,7 +107,7 @@ export function AboutPage() {
                 </a>
               </div>
             </div>
-            <img src="/home/gabi.webp" width={991} height={768} alt="Dr. Tzur Gabi, smiling, in black scrubs" fetchPriority="high" />
+            <div className="glow thing"><img src="/home/gabi.webp" width={991} height={768} alt="Dr. Tzur Gabi, smiling, in black scrubs" fetchPriority="high" /></div>
           </section>
 
           <section className="idea" aria-labelledby="idea">
