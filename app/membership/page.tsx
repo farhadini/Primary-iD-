@@ -334,7 +334,7 @@ export default function MembershipPage() {
               <p className="lede">Most people only see a dentist once something already hurts. This is the other version: the bacteria cleared before they settle in, decay found while it is still a millimeter, and the whole picture looked at again every year. <span className="em">Before anything goes wrong, not after.</span></p>
               <div className="pills"><a className="pill solid" href="#join">Join the founding membership</a><a className="pill ghost" href={ID_HREF}>Build your Primary iD</a></div>
             </div>
-            <aside className="mcard">
+            <div className="mwrap"><aside className="mcard">
               <div className="mhead"><span className="t">The <em>founding</em> membership</span></div>
               <div className="mprice">$499<em> / year</em></div>
               <p className="msub">One plan. Insured or not.</p>
@@ -349,7 +349,7 @@ export default function MembershipPage() {
                 <div className="mrow tot"><span>At our regular fees</span><b>$3,119</b></div>
               </div>
               <p className="mfine">Prices are Primary&rsquo;s regularly charged self-pay fees. Membership is not insurance. <a href="#arith">See everything included</a></p>
-            </aside>
+            </aside></div>
           </div></div>
         </div></div>
 
@@ -497,13 +497,17 @@ const CSS = `.pm{--ink:var(--navy);--ink-soft:var(--soft);--muted:var(--mute);--
 .pm .pill.solid{background:var(--navy); color:#fff}
 .pm .pill.ghost{padding:0 12px; color:var(--navy); font-size:14.5px; text-decoration:underline; text-decoration-color:rgba(14,34,64,.3); text-underline-offset:5px}
 .pm .pills{display:flex; gap:12px; flex-wrap:wrap; margin-top:24px}
-.pm .herobleed{background:var(--enamel)}
+.pm .herobleed{background:var(--enamel); overflow:hidden}
 .pm .hero{display:grid; align-items:center; min-height:var(--open-h); padding:40px 0}
 @media(max-width:760px){.pm .hero{padding:28px 0 24px; min-height:0}}
 .pm .herogrid{display:grid; gap:40px}
 @media(min-width:980px){.pm .herogrid{grid-template-columns:minmax(0,1fr) minmax(0,.92fr); gap:48px; align-items:center}}
 .pm .hero .lede{margin:18px 0 0; max-width:48ch; font-size:18.5px}
-.pm .mcard{background:#fff; border-radius:var(--r-card); padding:20px 28px 18px; box-shadow:0 20px 48px rgba(14,34,64,.10)}
+/* the five Primary iD colors, glowing softly behind the card */
+.pm .mwrap{position:relative}
+.pm .mwrap::before{content:""; position:absolute; inset:-13% -19%; border-radius:50%; pointer-events:none; background: radial-gradient(36% 34% at 20% 16%, rgba(212,181,132,.64), transparent 68%), radial-gradient(32% 32% at 82% 14%, rgba(123,104,238,.50), transparent 68%), radial-gradient(38% 38% at 92% 58%, rgba(72,194,140,.48), transparent 68%), radial-gradient(34% 34% at 54% 96%, rgba(232,152,94,.52), transparent 68%), radial-gradient(32% 32% at 8% 76%, rgba(217,119,87,.46), transparent 68%), radial-gradient(closest-side, var(--warm) 70%, transparent); filter:blur(38px); opacity:.88}
+.pm .herogrid > :first-child{position:relative; z-index:1}
+.pm .mcard{position:relative; background:#fff; border-radius:var(--r-card); padding:20px 28px 18px; box-shadow:0 20px 48px rgba(14,34,64,.10)}
 .pm .mhead{display:flex; align-items:baseline; gap:16px}
 .pm .mhead .t{font-family:var(--display); font-weight:600; font-size:24px; letter-spacing:-.02em; color:var(--ink)}
 .pm .mhead .t em{font-family:var(--serif); font-weight:400; font-style:italic; color:var(--blue-text)}
