@@ -69,6 +69,25 @@
 /* The blue phrase in a heading moves to the next line whole instead of splitting ("Dr. / Gabi's specialty"). */
 :is(.lp, .fa, .dg, .look, .pm, .il) :is(h1, h2) > :is(em, .em):last-child { display: inline-block; }
 
+/* A faint version of the membership card's glow. Only behind a white card that shows a price or
+   starts a booking, never behind objects, people, photos or words. */
+.glow { position: relative; isolation: isolate; }
+.glow::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -7% -8%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(36% 34% at 20% 16%, rgba(212,181,132,.64), transparent 68%),
+    radial-gradient(32% 32% at 82% 14%, rgba(123,104,238,.50), transparent 68%),
+    radial-gradient(38% 38% at 92% 58%, rgba(72,194,140,.48), transparent 68%),
+    radial-gradient(34% 34% at 54% 96%, rgba(232,152,94,.52), transparent 68%),
+    radial-gradient(32% 32% at 8% 76%, rgba(217,119,87,.46), transparent 68%);
+  filter: blur(44px);
+  opacity: 0.42;
+}
+
 /* One film player's cover, wherever a film sits. */
 .watch {
   position: absolute;
