@@ -76,7 +76,7 @@ export function Hero({
             </>
           )}
         </div>
-        {image && <div className="glow thing"><img className={image.cut ? "cut" : undefined} src={image.src} alt={image.alt} fetchPriority="high" /></div>}
+        {image && <img className={image.cut ? "cut" : undefined} src={image.src} alt={image.alt} fetchPriority="high" />}
       </header>
       {action && (
         <blockquote>

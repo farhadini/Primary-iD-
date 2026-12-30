@@ -131,7 +131,7 @@ export default function BookPage() {
               <div className="acts"><a href="#inside" className="pill">See what’s inside</a></div>
               <p className="by">By <a href="/about/">Dr. Tzur Gabi</a>, prosthodontist and founder of Primary Integrative Dentistry. The book behind the <a href="/five-dimensions/">five-dimension</a> framework.</p>
             </div>
-            <div className="pic glow thing">
+            <div className="pic">
             <div className="book-stage">
               <div className="book">
                 <div className="spine">

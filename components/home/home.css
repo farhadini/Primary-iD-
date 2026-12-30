@@ -2336,6 +2336,21 @@
     color: var(--navy);
     white-space: nowrap;
   }
+  .halo {
+    position: relative;
+  }
+  .halo:before {
+    content: "";
+    position: absolute;
+    inset: -7% -14% -12%;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 52% at 62% 20%, #a9dbf3, transparent 70%),
+      radial-gradient(56% 40% at 42% 90%, #f8d3b2, transparent 70%);
+    filter: blur(42px);
+    opacity: 0.75;
+  }
   .card {
     position: relative;
     background: var(--warm);

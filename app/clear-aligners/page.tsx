@@ -232,7 +232,7 @@ export default function ClearAlignersPage() {
             <a className="txt" href="/book/">Or book a first visit</a>
           </div>
         </div>
-        <div className="glow"><VirtualConsult track="aligners" /></div>
+        <VirtualConsult track="aligners" />
       </section>
 
       <p className="sec note fin">Aligners aren’t right for every case. Dr. Gabi decides with you after an exam. Membership is not insurance. AirFlex is a trademark of OrthoFX.</p>

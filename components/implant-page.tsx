@@ -766,7 +766,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
                 Prefer the phone? Call us at <a href={PHONE_HREF} style={{ color: T.navy, fontWeight: 700 }}>{PHONE_DISPLAY}</a>.
               </p>
             </div>
-            <div className="glow"><ConsultStart /></div>
+            <ConsultStart />
           </div>
         </div>
       </section>

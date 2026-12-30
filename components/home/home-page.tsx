@@ -642,7 +642,7 @@ export function HomePage() {
                   </dl>
                 </div>
               </div>
-              <div className="halo glow">
+              <div className="halo">
                 <div className="card" id="card">
                   <ul>
                     <li>

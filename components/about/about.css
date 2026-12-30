@@ -129,11 +129,7 @@
     max-width: 25em;
     margin: 22px 0 28px;
   }
-  .hero > .glow {
-    align-self: end;
-    min-height: 0;
-  }
-  .hero > .glow img {
+  .hero > img {
     width: calc(100% + min(var(--bleed), 150px));
     max-width: none;
     max-height: calc(var(--open-h) - 40px);
@@ -587,7 +583,7 @@
       flex: 1;
       padding: 0 10px;
     }
-    .hero > .glow img {
+    .hero > img {
       width: 100%;
       height: 100%;
       max-height: none;

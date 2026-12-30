@@ -351,7 +351,7 @@ export async function FullArchPage() {
             <p className="fa-lead">Tap the answers that sound like you. {CALLER} from our team calls to talk through your options. It is complimentary.</p>
             <p className="fa-fine">The call is not an exam, so it does not replace a visit with Dr. Gabi. We never ask for your Social Security number or your income here.</p>
           </div>
-          <div className="glow"><ConsultStart /></div>
+          <ConsultStart />
         </div>
       </section>
 
