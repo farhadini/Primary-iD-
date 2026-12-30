@@ -8,7 +8,7 @@ import "@/components/five-dimensions/primary-id.css"
 
 // ─────────────────────────────────────────────────────────────────────────
 // /five-dimensions/ : the Primary iD. The five-color picture from the earlier
-// page is back as the opening (SampleId, with the one glow on the page), then
+// page is back as the opening (SampleId), then
 // the vision: x-ray, 3D scan and plan inside the same record (Record), then
 // what patients get today and what comes next, five questions to try, Dr. Gabi.
 //
@@ -49,7 +49,7 @@ export default function PrimaryIdExplainedPage() {
 
       <section className="top idt">
         <div>
-          <div className="wd">
+          <div>
             <p className="eb">The Primary iD</p>
             <h1>See your whole health <em>in one picture.</em></h1>
             <p className="lead">Answer a few questions about your mouth, sleep, food, family and habits. You see where to start, and your visit begins there.</p>
@@ -59,7 +59,7 @@ export default function PrimaryIdExplainedPage() {
             </div>
             <p className="note">Forty quick questions, about eight minutes. We ask for your name and number before you see your score.</p>
           </div>
-          <div className="glw"><SampleId /></div>
+          <div className="idw"><SampleId /></div>
         </div>
       </section>
 

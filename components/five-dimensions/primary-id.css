@@ -93,35 +93,11 @@
   border-radius: 50%;
 }
 
-/* the opening: the Primary iD, on the one glow of the page.
-   TODO: use the shared .glow class once it is on main; same colors and reach. */
-.lp .idt .wd {
-  position: relative;
-  z-index: 1;
-}
-.lp .glw {
-  position: relative;
-  isolation: isolate;
+/* the opening: the Primary iD. Its colors live in the shape, with no glow behind the card. */
+.lp .idw {
   width: 100%;
   max-width: 500px;
   justify-self: end;
-}
-.lp .glw::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -13% -19%;
-  border-radius: 50%;
-  pointer-events: none;
-  background:
-    radial-gradient(36% 34% at 20% 16%, rgba(212, 181, 132, 0.64), transparent 68%),
-    radial-gradient(32% 32% at 82% 14%, rgba(123, 104, 238, 0.5), transparent 68%),
-    radial-gradient(38% 38% at 92% 58%, rgba(72, 194, 140, 0.48), transparent 68%),
-    radial-gradient(34% 34% at 54% 96%, rgba(232, 152, 94, 0.52), transparent 68%),
-    radial-gradient(32% 32% at 8% 76%, rgba(217, 119, 87, 0.46), transparent 68%),
-    radial-gradient(closest-side, var(--warm) 70%, transparent);
-  filter: blur(38px);
-  opacity: 0.88;
 }
 .lp .pid {
   padding: 22px 26px 20px;
