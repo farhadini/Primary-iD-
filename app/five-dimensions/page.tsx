@@ -1,32 +1,38 @@
 import { CHAPTERS } from "@/components/five-dimensions/chapters"
 import { FirstLook } from "@/components/five-dimensions/first-look"
+import { Record } from "@/components/five-dimensions/record"
+import { SampleId } from "@/components/five-dimensions/sample-id"
 import { LandingShell } from "@/components/landing/landing-page"
 import { BreadcrumbSchema, FAQPageSchema } from "@/components/schema"
 import "@/components/five-dimensions/primary-id.css"
 
 // ─────────────────────────────────────────────────────────────────────────
-// /five-dimensions/ : what the Primary iD is, for someone who has never heard
-// of it. One idea a screen: what it is, try five questions, what you get back,
-// the five parts, how Dr. Gabi uses it, what it isn't, ways to come in.
+// /five-dimensions/ : the Primary iD. The five-color picture from the earlier
+// page is back as the opening (SampleId, with the one glow on the page), then
+// the vision: x-ray, 3D scan and plan inside the same record (Record), then
+// what patients get today and what comes next, five questions to try, Dr. Gabi.
 //
-// Rails: "Family history", never "Genetics"; the score is directional, not a
-// diagnosis and not biological age; no claim that care treats sleep apnea,
-// lowers inflammation or lengthens life; every one of the forty questions and
-// its source stays readable on this page, folded.
+// Rails: the record is a sample of what we are building, and says so. Move a
+// line from NEXT to TODAY only when patients can really open it. "Family
+// history", never "Genetics"; the score is directional, not a diagnosis and
+// not biological age; no claim that care treats sleep apnea, lowers
+// inflammation or lengthens life; the forty questions and their sources stay
+// readable here, folded.
 // ─────────────────────────────────────────────────────────────────────────
 
-const PLAIN: Record<string, string> = {
-  oral: "Teeth, gums and saliva. Bleeding and dryness often show before anything hurts.",
-  sleep: "How well you breathe at night. Some of the signs show up in your mouth first.",
-  nutrition: "What you eat and drink reaches your teeth and gums before anything else.",
-  family: "What runs in your family, so we know what to watch for early.",
-  longevity: "The everyday habits that shape your next twenty years.",
-}
-
-const total = Math.round(CHAPTERS.reduce((a, c) => a + c.score, 0) / CHAPTERS.length)
-const lowest = CHAPTERS.reduce((a, c) => (c.score < a.score ? c : a))
+const TODAY = [
+  "Your score in five parts, online, with the one to start on.",
+  "Your photos, x‑rays and any 3D scan on the screen in your room, explained by Dr. Gabi.",
+  "Your plan and the fee for each step, in writing, to take home.",
+]
+const NEXT = [
+  "All of it inside your Primary iD, to open on your phone whenever you like.",
+  "Every finding in plain words, beside the picture it came from.",
+  "Ask a question or book a step, right from your plan.",
+]
 
 const FAQ = [
+  { q: "Can I see my x‑rays and scans in it now?", a: "Not yet. Today your Primary iD holds your answers and your score. You see your x‑rays and scans on screen at your visit, and we’re building the part that keeps them with you." },
   { q: "Is it a diagnosis?", a: "No. It’s a starting point built from your own answers. Dr. Gabi checks it with you at your visit." },
   { q: "Is it my biological age?", a: "No. It doesn’t give you an age. It shows which part of your health has the most room to improve." },
   { q: "How long does it take?", a: "There are forty questions with quick taps, about eight minutes for most people. You can stop and come back." },
@@ -41,75 +47,46 @@ export default function PrimaryIdExplainedPage() {
       <FAQPageSchema questions={FAQ.map((f) => ({ question: f.q, answer: f.a }))} />
       <BreadcrumbSchema items={[{ name: "Home", url: "https://myprimaryid.com/" }, { name: "The Primary iD", url: "https://myprimaryid.com/five-dimensions/" }]} />
 
-      <section className="top">
+      <section className="top idt">
         <div>
-          <div>
+          <div className="wd">
             <p className="eb">The Primary iD</p>
-            <h1>Five parts of your health, <em>in one picture.</em></h1>
-            <p className="lead">Answer a few questions at home. You see where to start, and Dr. Gabi knows you before you walk in.</p>
+            <h1>See your whole health <em>in one picture.</em></h1>
+            <p className="lead">Answer a few questions about your mouth, sleep, food, family and habits. You see where to start, and your visit begins there.</p>
             <div className="acts">
               <a className="pill" href="/primary-id/">Build my Primary iD</a>
               <a className="txt" href="#try">Try five questions first</a>
             </div>
-            <p className="note">Request your visit, then answer 40 questions. About eight minutes. We ask for your name and number before you see your score.</p>
+            <p className="note">Forty quick questions, about eight minutes. We ask for your name and number before you see your score.</p>
           </div>
-          <div className="pic"><img className="ph" src="/home/body-b.webp" alt="A woman in profile with her mouth, heart, lungs and gut lightly drawn over her" style={{ objectPosition: "50% 12%", mixBlendMode: "multiply" }} fetchPriority="high" /></div>
+          <div className="glw"><SampleId /></div>
+        </div>
+      </section>
+
+      <section className="sec vis" id="record">
+        <div className="hd">
+          <p className="eb">What we’re building</p>
+          <h2>Your whole record, <em>in your hands.</em></h2>
+          <p>Most people never see their own x‑rays again after the visit. We want yours to live in your Primary iD, in words you understand, with what to do about each one. Here’s a sample.</p>
+        </div>
+        <Record />
+        <div className="half">
+          <div><h3>What you get today</h3><ul className="list">{TODAY.map((t) => <li key={t}>{t}</li>)}</ul></div>
+          <div><h3>What comes next</h3><ul className="list">{NEXT.map((t) => <li key={t}>{t}</li>)}</ul></div>
         </div>
       </section>
 
       <section className="sec sort" id="try">
-        <div className="hd"><h2>A first look, <em>in five taps.</em></h2><p>One question from each part. No name, no number, and nothing is saved.</p></div>
+        <div className="hd"><h2>Start yours, <em>in five taps.</em></h2><p>One question from each part. No name, no number, and nothing is saved.</p></div>
         <FirstLook />
-      </section>
-
-      <section className="sec cost">
-        <div className="hd">
-          <h2>What you <em>get back</em></h2>
-          <p>A score out of 100 for each part, and the one to work on first. This is a made-up example. Here the lowest is {lowest.name.toLowerCase()}, so that’s where the visit would begin.</p>
-          <div className="acts"><a className="pill" href="/primary-id/">Build mine</a></div>
-        </div>
-        <figure className="idc" aria-label={`A sample Primary iD: ${total} out of 100`}>
-          <figcaption><b>Sample Primary iD</b><span>{total}<small> / 100</small></span></figcaption>
-          <ul>
-            {CHAPTERS.map((c) => (
-              <li key={c.slug} className={c === lowest ? "low" : undefined}>
-                <b>{c.name}</b><span>{c.score}</span>
-                <i><i style={{ width: `${c.score}%`, background: c.color }} /></i>
-                {c === lowest ? <em>Start here</em> : null}
-              </li>
-            ))}
-          </ul>
-        </figure>
-      </section>
-
-      <section className="sec">
-        <div className="hd"><h2>The <em>five parts</em></h2><p>Eight questions in each. Open one to read them all, and why we ask.</p></div>
-        <ul className="cards five">
-          {CHAPTERS.map((c) => (
-            <li key={c.slug} id={c.slug}>
-              <h3><i style={{ background: c.color }} />{c.name}</h3>
-              <p>{PLAIN[c.slug]}</p>
-              <a className="txt" href={c.href}>Start here</a>
-            </li>
-          ))}
-        </ul>
-        <div className="eight">
-          {CHAPTERS.map((c) => (
-            <details key={c.slug} name="questions">
-              <summary>{c.name}: the eight questions</summary>
-              <ol>{c.qs.map((q) => <li key={q.q}><b>{q.q}</b><span>{q.why}</span></li>)}</ol>
-              <p className="srcs">Adapted from: {c.sources}</p>
-            </details>
-          ))}
-        </div>
       </section>
 
       <section className="who">
         <div>
           <img src="/home/gabi.webp" alt="Dr. Tzur Gabi" loading="lazy" />
           <div className="dx">
-            <h2>Dr. Gabi reads it <em>before you arrive.</em></h2>
-            <p>So the visit begins with your answers. If your gums bleed, that’s measured first. If you’re tired all day, your airway gets a closer look. Then you go through it together.</p>
+            <h2>Your visit starts <em>with your answers.</em></h2>
+            <p>If your gums bleed, that’s measured first. If you’re tired all day, your airway gets a closer look. Then Dr. Gabi goes through it with you.</p>
             <blockquote>“He genuinely listens and is never rushed.”<cite>Sarah H., on Google</cite></blockquote>
           </div>
         </div>
@@ -119,6 +96,18 @@ export default function PrimaryIdExplainedPage() {
         <div className="hd"><h2>What it is, <em>and what it isn’t</em></h2></div>
         <div className="faq">
           {FAQ.map((f) => <details key={f.q} name="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          <details className="forty" name="faq">
+            <summary>What are the forty questions?</summary>
+            <div className="eight">
+              {CHAPTERS.map((c) => (
+                <details key={c.slug} id={c.slug} name="questions">
+                  <summary><span><i style={{ background: c.color }} />{c.name}</span></summary>
+                  <ol>{c.qs.map((q) => <li key={q.q}><b>{q.q}</b><span>{q.why}</span></li>)}</ol>
+                  <p className="srcs">Adapted from: {c.sources}</p>
+                </details>
+              ))}
+            </div>
+          </details>
         </div>
       </section>
 
