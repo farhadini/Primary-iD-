@@ -51,6 +51,15 @@ export function LandingPage({ page: p }: { page: Landing }) {
   const call = (
     <a className="pill" href={TEL}>Call (310) 826-8260</a>
   )
+  const plan = p.kind === "plan"
+  const now = p.now ? (
+        <div className="now">
+          <section className="sec">
+            <div className="hd"><h2><Head h={p.now.h} /></h2><p>{p.now.p}</p></div>
+            <ul className="steps">{p.now.items.map((x) => <li key={x.t}><h3>{x.t}</h3><p>{x.p}</p></li>)}</ul>
+          </section>
+        </div>
+  ) : null
   return (
     <LandingShell>
       <ServiceSchema serviceType={p.name} description={p.description} url={url} />
@@ -67,7 +76,7 @@ export function LandingPage({ page: p }: { page: Landing }) {
               {p.callFirst ? call : <a className="pill" href={p.book.href}>{p.book.label}</a>}
               <a className="txt" href="#ask">{p.second}</a>
             </div>
-            <p className="proof"><i aria-hidden="true">★★★★★</i> <GoogleProof /></p>
+            {plan ? null : <p className="proof"><i aria-hidden="true">★★★★★</i> <GoogleProof /></p>}
           </div>
           <div className="pic"><img className={p.image.kind} src={p.image.src} alt={p.image.alt} fetchPriority="high" /></div>
         </div>
@@ -75,14 +84,7 @@ export function LandingPage({ page: p }: { page: Landing }) {
 
       {p.film ? <Film film={p.film} /> : null}
 
-      {p.now ? (
-        <div className="now">
-          <section className="sec">
-            <div className="hd"><h2><Head h={p.now.h} /></h2><p>{p.now.p}</p></div>
-            <ul className="steps">{p.now.items.map((x) => <li key={x.t}><h3>{x.t}</h3><p>{x.p}</p></li>)}</ul>
-          </section>
-        </div>
-      ) : null}
+      {plan ? null : now}
 
       {p.sort ? (
         <section className="sec sort">
@@ -105,6 +107,8 @@ export function LandingPage({ page: p }: { page: Landing }) {
           ))}
         </ul>
       </section>
+
+      {plan ? now : null}
 
       <section className="sec cost">
         <div className="hd">

@@ -33,12 +33,13 @@ export const PAGES: Record<string, Landing> = {
     description:
       "Metal-free crowns in Brentwood, Los Angeles, made from a 3D scan in two visits. Watch what happens to the tooth, what happens if it waits, and how to get ready.",
     pathway: "cosmetic",
-    eyebrow: "Crowns in Brentwood",
+    kind: "plan",
+    eyebrow: "Your treatment plan: a crown",
     h1: ["Keep the tooth", "you already have."],
-    lead: "A crown covers a cracked or heavily filled tooth so you can chew on it again. Two visits, about an hour each.",
+    lead: "Dr. Gabi has recommended a crown. See what it does, what happens if it waits, and how to get ready.",
     image: { src: "/films/crown/finished.webp", alt: "A finished crown on a back tooth, shown as a 3D model", kind: "ph" },
-    book: book("cosmetic", "Book your crown visit"),
-    second: "Ask us to call you",
+    book: { href: "/book/?way=existing", label: "Book your crown visit" },
+    second: "Ask a question first",
     film: {
       src: "/films/crown/crown.mp4",
       poster: "/films/crown/poster.jpg",
@@ -46,12 +47,22 @@ export const PAGES: Record<string, Landing> = {
       length: 77.5,
       eyebrow: "The film, 78 seconds",
       h: ["See your crown,", "start to finish."],
-      p: "The same film we send you with your plan. No sound needed.",
+      p: "Watch it before you decide. No sound needed.",
       parts: [
         { t: "Today", p: "A corner has broken off, with decay under it.", at: 0 },
         { t: "If it waits", p: "Decay can reach the nerve, and the tooth can be lost.", at: 10 },
         { t: "The treatment", p: "The tooth is rebuilt and scanned, then your crown goes on.", at: 27 },
         { t: "Getting ready", p: "What to plan for, and what to tell us before you come.", at: 66.5 },
+      ],
+    },
+    now: {
+      h: ["Before", "your crown visit"],
+      p: "Four things make both visits easy.",
+      items: [
+        { t: "Plan two visits", p: "About 60 minutes each." },
+        { t: "Tell us what you take", p: "Medicines and allergies, before we numb you." },
+        { t: "Wait to eat", p: "After each visit, until the numbness has faded." },
+        { t: "Go easy on the temporary", p: "It protects the tooth until your crown is ready." },
       ],
     },
     care: {
@@ -66,11 +77,11 @@ export const PAGES: Record<string, Landing> = {
     },
     cost: {
       h: ["Members pay", "25% less."],
-      p: "The fee depends on the tooth and the material, so you get it in writing before you say yes. Membership is $499 a year.",
+      p: "Your fee is in your written plan. If you aren’t a member yet, ask us to show you the crown both ways.",
       rows: [
+        { t: "Your fee", p: "For this tooth and this material.", v: "In your plan" },
         { t: "With PPO insurance", p: "We check what your plan pays before your visit.", v: "Your plan first" },
-        { t: "As a member", p: "The member rate on crowns.", v: "25% off" },
-        { t: "Membership", p: "Cleanings and exams are included.", v: "$499 a year" },
+        { t: "As a member", p: "Membership is $499 a year.", v: "25% off" },
       ],
     },
     who: {
@@ -86,12 +97,12 @@ export const PAGES: Record<string, Landing> = {
       PPO,
     ],
     ask: {
-      h: ["Ask us", "about your crown."],
-      p: "We’ll call to answer your questions and find a time that works for you.",
+      h: ["Ask us anything", "before you decide."],
+      p: "We’ll call, answer your questions and book both visits if you’re ready.",
       form: {
         reason: "Restorative: crown",
         visit: "Crown visit",
-        question: { key: "have", q: "Where are you now?", options: ["I have a plan from Primary", "Another dentist said I need a crown", "A tooth broke or hurts", "I’m not sure yet"] },
+        question: { key: "have", q: "What would help most?", options: ["I’m ready to book", "A question about the treatment", "A question about the cost", "I’d like to wait"] },
         submit: "Call me about my crown",
         purpose: "to talk through your crown",
       },

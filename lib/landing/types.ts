@@ -12,6 +12,8 @@ export type Landing = {
   description: string
   /** Primary iD door the lead belongs to. */
   pathway: string
+  /** plan: for a patient who has just been told they need this. No ads point here; it is not in the menu. */
+  kind?: "plan"
   eyebrow: string
   h1: Heading
   lead: string
