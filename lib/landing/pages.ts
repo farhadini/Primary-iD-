@@ -607,8 +607,8 @@ export const PAGES: Record<string, Landing> = {
       ],
     },
     cost: {
-      h: ["Two first visits.", "Pick by how you pay."],
-      p: "With insurance or as a member, you get the full visit with the 3D scan. The $99 Express Visit is shorter, with no 3D scan.",
+      h: ["Three ways", "to come in."],
+      p: "Pick the one that fits. You can become a member later.",
       rows: FIRST_VISIT_ROWS,
     },
     who: {
