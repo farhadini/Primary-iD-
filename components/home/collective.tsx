@@ -5,10 +5,10 @@ export function Collective() {
   return (
     <div className="col">
       <h2>
-        And the people who care for <em>the rest of you.</em>
+        Care that goes <em>beyond your teeth.</em>
       </h2>
       <p>
-        The Primary Collective works alongside Dr. Gabi<span>, so one place can help with more than your teeth</span>.
+        The Primary Collective works alongside Dr. Gabi.
       </p>
       <ul className="ppl">
         {PEOPLE.map((p) => (

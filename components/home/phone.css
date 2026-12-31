@@ -48,19 +48,19 @@
     .rev,
     .panel,
     .learn,
-    .whole,
     .visit,
     .end,
     .mem::before,
     .mem::after,
     .doc > div,
+    .whole,
+    .folk,
     .fin {
       scroll-snap-align: start;
     }
     .rev,
     .panel,
     .learn,
-    .whole > div,
     .visit,
     .end,
     .fin {
@@ -95,28 +95,8 @@
       width: 20px;
       background: var(--navy);
     }
-    .opts {
-      display: grid;
-      grid-template-rows: repeat(2, auto);
-      grid-auto-flow: column;
-      grid-auto-columns: max-content;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      margin-inline: -18px;
-      padding-inline: 18px;
-    }
-    .opt {
-      min-height: 44px;
-      padding: 0 16px;
-      font-size: 14.5px;
-      white-space: nowrap;
-    }
     #tell {
       touch-action: pan-y pinch-zoom;
-    }
-    .opts {
-      touch-action: auto;
     }
 
     /* hero */
@@ -140,10 +120,10 @@
       align-items: stretch;
     }
     .trk figure {
-      width: 84vw;
+      width: 80vw;
     }
     .rev .all {
-      margin-top: 6px;
+      margin: 6px 16px 0;
     }
 
     /* the head */
@@ -151,11 +131,12 @@
       height: var(--scr);
       min-height: 480px;
       margin-top: 0;
-      padding: 18px 14px 8px;
+      padding: 22px 16px 12px;
       overflow: hidden;
     }
-    .panel h2 {
-      margin-top: 7px;
+    .panel .one {
+      font-size: 16px;
+      margin-top: 6px;
     }
     .hd {
       flex: 1 1 0;
@@ -304,17 +285,11 @@
 
     /* The rest of the body, then the visit: one card per idea, swiped, the next one showing
        at the edge. The versions with things to tap are for wider screens. */
-    .whole > div,
     .visit {
       /* Safari's bottom bar floats over the page, so these also fill the space behind it. */
       min-height: calc(100lvh - 65px);
       padding: 20px 16px calc(100lvh - 100svh + 12px);
     }
-    .whole {
-      background: none; /* so each card stands out from the page */
-    }
-    .whole .lead,
-    .map,
     .fvp,
     .fvs {
       display: none;
@@ -355,8 +330,7 @@
       scroll-snap-align: start;
       scroll-snap-stop: always;
     }
-    .deck li > img,
-    .deck .spot {
+    .deck li > img {
       flex: 1 1 0;
       height: 0;
       min-height: 120px;
@@ -384,6 +358,10 @@
     #visit-steps li > img {
       border-radius: 24px;
     }
+    .visit > .see {
+      width: 100%;
+      margin-top: 10px;
+    }
     #visit-steps li > div {
       padding: 16px 4px 4px;
     }
@@ -395,64 +373,52 @@
       font: 17px/1.42 var(--serif);
       color: var(--soft);
     }
-    .deck .by {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      font-size: 16px;
-    }
-    .deck .by b {
-      display: block;
-      font: 600 14px/1.4 var(--sans);
-      color: var(--navy);
-    }
     .deck .pill {
       width: 100%;
       margin-top: 14px;
     }
     /* The figure, moved so the place on the card is in view. --k is its width against the
        card's, --fx and --fy the point that sits at the center. */
-    .spot {
-      position: relative;
-      overflow: hidden;
-      background: #e4f1fa;
+
+    /* your mouth and the rest of you: heading, picture, three lines, one button */
+    .whole > div {
+      gap: 0;
+      padding: 18px 16px;
+      justify-items: stretch;
     }
-    .spot > div {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: calc(var(--k) * 100%);
-      aspect-ratio: 3/4;
-      transform: translate(calc(var(--fx) * -100%), calc(var(--fy) * -100%));
+    .con {
+      display: contents;
     }
-    .spot :is(img, svg) {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+    .whole h2 {
+      order: 1;
     }
-    .spot path {
-      fill: none;
-      stroke: #fff;
-      stroke-width: 5px;
-      stroke-linecap: round;
-      vector-effect: non-scaling-stroke;
+    .fig {
+      order: 2;
+      width: 206px;
+      margin: 10px auto -44px;
+      clip-path: inset(0 -100px 48px);
     }
-    .spot path + path {
-      stroke: var(--c);
-      stroke-width: 2.6px;
+    .con dl {
+      order: 3;
+      margin: 0 0 14px;
     }
-    .spot i {
-      position: absolute;
-      left: var(--x);
-      top: var(--y);
-      width: 28px;
-      height: 28px;
-      margin: -14px;
-      border: 8px solid var(--c);
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 3px 12px rgba(14, 34, 64, 0.45);
+    .con dl div {
+      padding: 9px 0;
+    }
+    .con dt {
+      font-size: 16px;
+    }
+    .con dd {
+      font-size: 16px;
+      line-height: 1.38;
+    }
+    .con .pill {
+      order: 4;
+    }
+    .stop b {
+      font-size: 12.5px;
+      line-height: 28px;
+      top: -10px;
     }
 
     /* three ways to come in */
@@ -463,10 +429,6 @@
     .ways h3 {
       font-size: clamp(25px, 7.2vw, 30px);
       padding: 0 0 4px;
-    }
-    .ways h3 .tl {
-      margin-top: 6px;
-      padding: 6px 0;
     }
     .ways > a {
       grid-template-columns: minmax(0, 1fr);
@@ -503,7 +465,7 @@
     }
     .mem > div {
       display: grid;
-      grid-template-rows: 88px minmax(calc(var(--scr) - 88px), auto) auto auto auto;
+      grid-template-rows: auto auto auto auto;
       gap: 0;
       align-items: start;
     }
@@ -512,7 +474,7 @@
     }
     .mem h2 {
       order: 1;
-      padding: 16px 4px 0;
+      padding: 16px 4px 18px;
       font-size: clamp(23px, 6.6vw, 27px);
     }
     .mem h2 em {
@@ -524,11 +486,6 @@
       align-self: center;
       width: 100%;
     }
-    .mp {
-      order: 3;
-      margin: 0 4px;
-      padding-top: calc((var(--scr) - 396px) / 2);
-    }
     .mem .ld2 {
       order: 4;
       margin: 16px 4px;
@@ -536,12 +493,8 @@
     }
     .mem .pill {
       order: 5;
-      margin: 0 4px calc((var(--scr) - 396px) / 2);
+      margin: 0 4px 28px;
       width: auto;
-    }
-    .mp h3 {
-      font-size: clamp(25px, 7.2vw, 30px);
-      margin-bottom: 14px;
     }
     .card ul {
       padding-top: 4px;
@@ -607,12 +560,18 @@
       margin-bottom: 14px;
       padding-left: 14px;
     }
-    .doc .col {
+    .folk {
+      padding: 8px 16px;
+    }
+    .folk .col {
       margin: 0;
       padding: 16px 4px 10px;
       min-height: var(--scr);
       display: flex;
       flex-direction: column;
+    }
+    .col > .dots {
+      margin-bottom: 14px;
     }
     .col > .pill {
       margin-top: auto;
@@ -637,14 +596,14 @@
       display: none;
     }
     /* The photo keeps its shape and is never cut to fit the screen, so the whole face shows. */
-    .doc .ppl li > img {
+    .ppl li > img {
       width: 100%;
       aspect-ratio: 480/446;
       object-fit: cover;
       object-position: 50% var(--at);
     }
     .ppl div {
-      padding: 12px 16px 14px;
+      padding: 12px 4px 14px;
     }
     .ppl span {
       font-size: 16px;
@@ -689,9 +648,6 @@
 /* The smallest iPhones (SE): the same screens with less on each. */
 @media (max-width: 760px) and (orientation: portrait) and (max-device-height: 700px) {
   .hp {
-    .ways h3 .tl {
-      display: none;
-    }
     .deck h3 {
       font-size: 20px;
     }
@@ -704,12 +660,6 @@
     }
     .cue {
       margin: 4px 0 10px;
-    }
-    .whole .cue {
-      display: none;
-    }
-    .whole .deck {
-      margin-top: 12px;
     }
     .open .play:not([hidden]) {
       grid-template-rows: minmax(150px, 1fr) auto;
@@ -730,12 +680,8 @@
       font-size: 24px;
     }
     .rev,
-    .learn,
-    .whole > div {
+    .learn {
       padding-top: 12px;
-    }
-    .trk figure {
-      padding: 15px 18px 13px;
     }
     .trk blockquote {
       font-size: 15.5px;

@@ -1,9 +1,18 @@
 /**
- * The homepage: hero, reviews, "Your health, read from your mouth", eight short
- * lessons, the body, the first visit, membership, Dr. Gabi, the closing film.
+ * The homepage. Each section answers the next question a visitor has, and has one next step:
+ *   hero            What is this?               Book a visit
+ *   reviews         Can I trust them?           Google
+ *   head            Why is it different?        /five-dimensions/
+ *   eight topics    Can they help me?           that treatment's page or booking
+ *   first visit     What happens when I go?     /new-patient/
+ *   three ways      What will it cost me?       booking, by how you pay
+ *   membership      Isn't this expensive?       /membership/
+ *   Dr. Gabi        Who will treat me?          /about/
+ *   body + people   What about the rest of me?  /oral-systemic/, then /collective/
+ *   film            (the close)                 Book a visit
  *
- * Rendered on the server so search engines read all of it. The empty containers
- * (#shelf, #map, #mom and so on) are filled by behavior.js once the page loads.
+ * Rendered on the server so search engines read all of it. behavior.js fills the
+ * empty containers (#shelf, #bod and so on) once the page loads.
  */
 import { SiteNav } from "@/components/site-nav"
 import { SiteFooter } from "@/components/site-footer"
@@ -37,7 +46,7 @@ export function HomePage() {
                 <a className="pill" href="/book/">
                   Book a visit
                 </a>
-                <a href="/five-dimensions/">See how the Primary iD works</a>
+                <a href="/new-patient/">See what a first visit is like</a>
               </div>
             </div>
           </div>
@@ -91,120 +100,6 @@ export function HomePage() {
                     Sarah H.<span>New patient</span>
                   </figcaption>
                 </figure>
-                <figure aria-hidden="true">
-                  <i role="img" aria-label="5 out of 5 stars">
-                    ★★★★★
-                  </i>
-                  <blockquote>
-                    “I called for an emergency and Dr. Tzur saw me right away. He was so comforting through
-                    the whole experience and completely changed how I feel about going in. I could not
-                    recommend a better doctor and team to take care of your smile.”
-                  </blockquote>
-                  <figcaption>
-                    Sivan T.<span>Came in for an emergency</span>
-                  </figcaption>
-                </figure>
-                <figure aria-hidden="true">
-                  <i role="img" aria-label="5 out of 5 stars">
-                    ★★★★★
-                  </i>
-                  <blockquote>
-                    “I have been treated by Dr. Gabi and his team for two years, for everything from cleanings
-                    to crowns and implants, with excellent results. As a physician myself, I highly recommend
-                    Dr. Gabi and his team for any work, regardless of complexity.”
-                  </blockquote>
-                  <figcaption>
-                    Ali D., MD<span>Physician patient</span>
-                  </figcaption>
-                </figure>
-                <figure aria-hidden="true">
-                  <i role="img" aria-label="5 out of 5 stars">
-                    ★★★★★
-                  </i>
-                  <blockquote>
-                    “I really enjoyed how personable Dr. Gabi is. He genuinely listens and is never rushed. He
-                    gave me the most thorough cleaning I have ever had, and his office and staff are lovely.”
-                  </blockquote>
-                  <figcaption>
-                    Sarah H.<span>New patient</span>
-                  </figcaption>
-                </figure>
-                <figure aria-hidden="true">
-                  <i role="img" aria-label="5 out of 5 stars">
-                    ★★★★★
-                  </i>
-                  <blockquote>
-                    “I called for an emergency and Dr. Tzur saw me right away. He was so comforting through
-                    the whole experience and completely changed how I feel about going in. I could not
-                    recommend a better doctor and team to take care of your smile.”
-                  </blockquote>
-                  <figcaption>
-                    Sivan T.<span>Came in for an emergency</span>
-                  </figcaption>
-                </figure>
-                <figure aria-hidden="true">
-                  <i role="img" aria-label="5 out of 5 stars">
-                    ★★★★★
-                  </i>
-                  <blockquote>
-                    “I have been treated by Dr. Gabi and his team for two years, for everything from cleanings
-                    to crowns and implants, with excellent results. As a physician myself, I highly recommend
-                    Dr. Gabi and his team for any work, regardless of complexity.”
-                  </blockquote>
-                  <figcaption>
-                    Ali D., MD<span>Physician patient</span>
-                  </figcaption>
-                </figure>
-                <figure aria-hidden="true">
-                  <i role="img" aria-label="5 out of 5 stars">
-                    ★★★★★
-                  </i>
-                  <blockquote>
-                    “I really enjoyed how personable Dr. Gabi is. He genuinely listens and is never rushed. He
-                    gave me the most thorough cleaning I have ever had, and his office and staff are lovely.”
-                  </blockquote>
-                  <figcaption>
-                    Sarah H.<span>New patient</span>
-                  </figcaption>
-                </figure>
-                <figure aria-hidden="true">
-                  <i role="img" aria-label="5 out of 5 stars">
-                    ★★★★★
-                  </i>
-                  <blockquote>
-                    “I called for an emergency and Dr. Tzur saw me right away. He was so comforting through
-                    the whole experience and completely changed how I feel about going in. I could not
-                    recommend a better doctor and team to take care of your smile.”
-                  </blockquote>
-                  <figcaption>
-                    Sivan T.<span>Came in for an emergency</span>
-                  </figcaption>
-                </figure>
-                <figure aria-hidden="true">
-                  <i role="img" aria-label="5 out of 5 stars">
-                    ★★★★★
-                  </i>
-                  <blockquote>
-                    “I have been treated by Dr. Gabi and his team for two years, for everything from cleanings
-                    to crowns and implants, with excellent results. As a physician myself, I highly recommend
-                    Dr. Gabi and his team for any work, regardless of complexity.”
-                  </blockquote>
-                  <figcaption>
-                    Ali D., MD<span>Physician patient</span>
-                  </figcaption>
-                </figure>
-                <figure aria-hidden="true">
-                  <i role="img" aria-label="5 out of 5 stars">
-                    ★★★★★
-                  </i>
-                  <blockquote>
-                    “I really enjoyed how personable Dr. Gabi is. He genuinely listens and is never rushed. He
-                    gave me the most thorough cleaning I have ever had, and his office and staff are lovely.”
-                  </blockquote>
-                  <figcaption>
-                    Sarah H.<span>New patient</span>
-                  </figcaption>
-                </figure>
               </div>
             </div>
             <a
@@ -217,10 +112,10 @@ export function HomePage() {
             </a>
           </section>
           <section className="panel" id="visit" aria-labelledby="t">
-            <p className="eyebrow">New patients · Your first visit</p>
             <h2 id="t">
               Your health, read <em>from your mouth.</em>
             </h2>
+            <p className="one">One visit looks at all of it. Your Primary iD puts it together.</p>
             <div className="hd" id="hd">
               <div className="fr">
                 <video
@@ -401,12 +296,9 @@ export function HomePage() {
               </span>
             </div>
             <div className="go">
-              <a className="pill" href="/book/">
-                Book your first visit
+              <a className="pill" href="/five-dimensions/">
+                See how the Primary iD works
               </a>
-              <button className="txt" id="down">
-                See what your mouth can tell you
-              </button>
             </div>
           </section>
           <section className="learn" id="learn" aria-labelledby="w">
@@ -450,37 +342,6 @@ export function HomePage() {
                 </div>
               </div>
               <div className="tell" id="tell" aria-live="polite" />
-            </div>
-          </section>
-          <section className="whole" id="whole" aria-labelledby="b">
-            <div>
-              <h2 id="b">
-                Your mouth is connected to <em>the rest of you.</em>
-              </h2>
-              <p className="lead">Tap a place to see how, and who here can help.</p>
-              <p className="cue">Swipe to see each connection.</p>
-              <ul className="deck" id="places" tabIndex={0} aria-labelledby="b" />
-              <div className="map" id="map">
-                <div className="fig">
-                  <div className="in">
-                    <div id="bod" />
-                    <div id="lits" />
-                    <svg viewBox="0 0 300 400" preserveAspectRatio="none" id="thread" aria-hidden="true" />
-                    <div id="stops" />
-                  </div>
-                </div>
-                <div className="side">
-                  <div className="tabs">
-                    <button data-t="0" aria-pressed="true">
-                      What it connects to
-                    </button>
-                    <button data-t="1" aria-pressed="false">
-                      What you carry
-                    </button>
-                  </div>
-                  <div id="info" aria-live="polite" />
-                </div>
-              </div>
             </div>
           </section>
           <section className="visit" id="inside" aria-labelledby="v">
@@ -563,20 +424,17 @@ export function HomePage() {
                     You leave with <em>one clear plan.</em>
                   </h3>
                   <p>What to do first, what can wait, and what we watch.</p>
-                  <a className="pill" href="/book/">
-                    Book your first visit
-                  </a>
                 </div>
               </li>
             </ul>
+            <a className="pill see" href="/new-patient/">
+              See your first visit, step by step
+            </a>
           </section>
           <section className="end">
             <div className="ways">
               <h3>
                 Three ways <em>to come in.</em>
-                <a className="tl" href="/new-patient/">
-                  See what a first visit includes
-                </a>
               </h3>
               <a href="/book/?way=insurance">
                 <b>With your insurance</b>
@@ -605,32 +463,11 @@ export function HomePage() {
                     All of this, in one membership. <em>$499 a year.</em>
                   </h2>
                   <p className="ld2">
-                    Everything on the card is included. If you have insurance, we bill it first.
+                    Everything on the card is included, and treatment costs members 10% to 25% less. Have insurance? We bill it first.
                   </p>
                   <a className="pill" href="/membership/">
                     See the membership
                   </a>
-                </div>
-                <div className="mp">
-                  <h3>If you need more, you pay less for it</h3>
-                  <dl>
-                    <div>
-                      <dt>Fillings, bonding and crowns</dt>
-                      <dd>25% off</dd>
-                    </div>
-                    <div>
-                      <dt>Gum treatment, veneers, night guards</dt>
-                      <dd>20% off</dd>
-                    </div>
-                    <div>
-                      <dt>Implants and sleep appliances</dt>
-                      <dd>15% off</dd>
-                    </div>
-                    <div>
-                      <dt>Clear aligners</dt>
-                      <dd>10% off</dd>
-                    </div>
-                  </dl>
                 </div>
               </div>
               <div className="halo">
@@ -724,6 +561,41 @@ export function HomePage() {
                 </a>
               </div>
             </div>
+          </section>
+          <section className="whole" id="whole" aria-labelledby="b">
+            <div>
+              {/* The lines and the light are drawn by behavior.js. The words are all here, nothing to tap. */}
+              <div className="fig" aria-hidden="true">
+                <div id="bod" />
+                <div id="lits" />
+                <svg viewBox="0 0 300 400" preserveAspectRatio="none" id="thread" />
+                <div id="stops" />
+              </div>
+              <div className="con">
+                <h2 id="b">
+                  Your mouth is connected to <em>the rest of you.</em>
+                </h2>
+                <dl>
+                  <div>
+                    <dt>Jaw and neck</dt>
+                    <dd>Jaw pain often comes with headaches and a sore neck.</dd>
+                  </div>
+                  <div>
+                    <dt>Heart</dt>
+                    <dd>Gum disease and heart disease often turn up together. It isn’t proven that one causes the other.</dd>
+                  </div>
+                  <div>
+                    <dt>Blood sugar</dt>
+                    <dd>Gum disease and diabetes can each make the other harder to control.</dd>
+                  </div>
+                </dl>
+                <a className="pill" href="/oral-systemic/">
+                  See how it’s connected
+                </a>
+              </div>
+            </div>
+          </section>
+          <section className="folk">
             <Collective />
           </section>
           <section className="fin" aria-labelledby="fn">

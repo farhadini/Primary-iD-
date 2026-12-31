@@ -27,8 +27,7 @@ export function initHome() {
 
   const $ = (s) => document.querySelector(s),
     still = matchMedia("(prefers-reduced-motion:reduce)").matches
-  const BOOK = "/book/",
-    ID = "/primary-id/"
+  const BOOK = "/book/"
   // Pass the light over her once. A film takes over only when it is really playing.
   function sweep(e, wait = 0) {
     clearTimeout(e.t)
@@ -108,50 +107,41 @@ export function initHome() {
   ]
   // What an open topic says: one headline, one line, one button. Nothing to answer and no steps.
   // more: the link to its own page. first: these are bigger decisions, so the page comes before booking.
-  // b: the place on the body this topic lights up further down the page.
   const Q = {
     white: {
       say: ["Whiter teeth <em>in about an hour.</em>", "Once your teeth are ready, we whiten top and bottom here in the office."],
       more: "More about whitening",
-      b: 2,
     },
     straight: {
       say: ["A straighter smile, <em>with clear aligners.</em>", "You see a 3D preview of your finish before you start, with the fee in writing."],
       more: "See how aligners work",
       first: true,
-      b: 4,
     },
     gums: {
       say: ["Healthy gums <em>don’t bleed.</em>", "We measure around every tooth, clean where it’s inflamed, then measure again."],
       more: "More about gum care",
-      b: 1,
     },
     implant: {
       say: ["New teeth <em>that stay in.</em>", "From one tooth to a full set. Your first visit is a conversation and a 3D scan."],
       more: "See implants and full arch",
       first: true,
-      b: -1,
     },
     airway: {
       say: ["We look into <em>why you snore.</em>", "We check your airway first. If you need a sleep test, you take it in your own bed."],
       more: "More about sleep and airway",
-      b: 3,
     },
     jaw: {
       say: ["Protect your teeth, <em>relax your jaw.</em>", "A night guard made for your bite, and hands-on care for tight muscles."],
       more: "More about jaw pain",
-      b: 4,
     },
     makeover: {
       say: ["See your new smile <em>before you decide.</em>", "We design it on your own face, on screen, and you get the fee in writing."],
       more: "See smile makeovers",
       first: true,
-      b: -1,
     },
     longevity: {
       say: ["Your gums and blood work, <em>read together.</em>", "Members get a longevity consultation every year. Lab tests are billed separately."],
       more: "More about longevity",
-      b: 1,
     },
   }
   const IX = Object.fromEntries(L.map((x, i) => [x[0], i]))
@@ -211,11 +201,6 @@ export function initHome() {
     addEventListener("resize", draw)
     draw()
   }
-  // Wherever the page names a Collective treatment, it links to the people who give it.
-  const who = (t) =>
-    /chiropractic|acupuncture|craniosacral/i.test(t)
-      ? `${t} <a class="tl" href="/collective/#people">Meet the people who do this</a>`
-      : t
   const morph = (f) => (document.startViewTransition && !still ? document.startViewTransition(f) : f())
   const film = () => L[w]?.[0] === "longevity"
   function setP(p) {
@@ -287,7 +272,6 @@ export function initHome() {
       [h, x] = q.say,
       book = BOOK + L[w][5],
       page = L[w][7]
-    if (q.b >= 0) mode === 0 ? stop(q.b) : (here = q.b)
     $("#tell").innerHTML = `<h3>${h}</h3><p class="x">${x}</p><div class="acts">${
       q.first
         ? `<a class="pill" href="${page}">${q.more}</a><a class="txt" href="${book}">Book your first visit</a>`
@@ -305,9 +289,6 @@ export function initHome() {
         $(`#names [data-i="${IX[b.dataset.k]}"]`).focus({ preventScroll: true })
       }
     })
-  $("#down").addEventListener("click", () =>
-    $("#learn").scrollIntoView({ behavior: still ? "auto" : "smooth" }),
-  )
   // The row of names stays above an open topic: one tap moves to another.
   let back = () => {},
     names = () => {}
@@ -374,207 +355,30 @@ export function initHome() {
   $("#bod").innerHTML =
     `<div class="xr v"><img src="/home/body-p.webp" alt=""><div class="ry"><img src="/home/body-b.webp" alt=""><video src="${LITE}/body.mp4" muted loop playsinline preload="none"></video></div><i class="bm"></i></div>`
   $("#bod video").muted = true
-  // The rest of you: each stop draws a line from the mouth and warms the place it reaches.
-  const M = [0.325, 0.262],
-    S = [
-      [
-        "Stress",
-        0.47,
-        0.105,
-        "#D97757",
-        "Stress often <em>lands in the jaw.</em>",
-        "Many people clench when life is heavy, and don’t know it until a tooth cracks.",
-        "Wear on your teeth, tight jaw muscles, and how you’re doing.",
-        "Acupuncture, craniosacral therapy and performance coaching.",
-      ],
-      [
-        "Heart",
-        0.445,
-        0.59,
-        "#D97757",
-        "Your gums and your heart <em>are linked.</em>",
-        "People with gum disease have heart disease more often. The link is well established. Whether one causes the other isn’t proven.",
-        "Your gums around every tooth, your blood pressure and your family history.",
-        "Gum care here, and a yearly longevity consultation with membership.",
-      ],
-      [
-        "Gut",
-        0.425,
-        0.865,
-        "#48C28C",
-        "Your mouth is where <em>digestion starts.</em>",
-        "You swallow your saliva all day, along with the bacteria in it. And stomach acid can come back up and wear your teeth.",
-        "Acid wear, dry mouth, what you eat, and a saliva test if it would help.",
-        "Advice on food and water, and your own doctor if it looks like reflux.",
-      ],
-      [
-        "Sleep and airway",
-        0.44,
-        0.345,
-        "#7B68EE",
-        "How you breathe at night <em>shows in your mouth.</em>",
-        "A dry mouth, worn teeth and a tired tongue can all point to a rough night.",
-        "Your jaws, sinuses and airway on the 3D scan, and how you wake up.",
-        "A home sleep test read by a physician, and tongue therapy when it helps.",
-      ],
-      [
-        "Jaw and neck",
-        0.53,
-        0.275,
-        "#24A7E0",
-        "Your bite and your neck <em>work together.</em>",
-        "Jaw pain often comes with headaches and a sore neck.",
-        "How your teeth meet, your jaw joints, and where it hurts.",
-        "A night guard, chiropractic, acupuncture and craniosacral therapy.",
-      ],
-      [
-        "Blood sugar",
-        0.47,
-        0.735,
-        "#E8985E",
-        "Gum disease and diabetes <em>feed each other.</em>",
-        "High blood sugar makes gum disease more likely, and gum disease makes blood sugar harder to control.",
-        "How your gums heal, dry mouth, and whether diabetes runs in your family.",
-        "Gum care here, and blood work through the longevity consultation.",
-      ],
-    ]
-  const C = [
-    [
-      "Bleeding gums",
-      "Bleeding is a sign of inflammation, and it’s there day and night until it’s treated.",
-      "We measure around every tooth.",
-    ],
-    [
-      "An old root canal or sore tooth",
-      "An infection at the root can sit there for years without hurting.",
-      "The 3D scan can show what a flat x-ray misses.",
-    ],
-    [
-      "Silver fillings",
-      "They contain mercury. Most can stay. Cracked or leaking ones need a look.",
-      'If one comes out, we use full mercury protection. <a class="tl" href="/safe-mercury-removal/">How we do it</a>',
-    ],
-    [
-      "Grinding or clenching",
-      "Hours of pressure on teeth, joints and muscles.",
-      "We look for wear, cracks and sore muscles.",
-    ],
-    [
-      "Poor sleep",
-      "Short, broken sleep is linked with higher inflammation.",
-      "We ask how you sleep and look at your airway.",
-    ],
-    [
-      "A lot of sugar",
-      "It feeds the bacteria behind decay and gum disease.",
-      "We look for early decay, and talk about what’s easy to change.",
-    ],
-  ]
-  let on = new Set(),
-    last = -1,
-    mode = 0,
-    here = 1
-  $("#stops").innerHTML = S.map(
-    (x, i) =>
-      `<button class="stop ${i === 3 ? "l" : ""}" data-o="${i}" aria-pressed="false" style="--x:${x[1] * 100}%;--y:${x[2] * 100}%;--c:${x[3]}"><span>${x[0]}</span></button>`,
-  ).join("")
-  const LIT = [
-    [0.35, 0.262],
-    [0.385, 0.245],
-    [0.41, 0.265],
-    [0.46, 0.235],
-    [0.47, 0.1],
-    [0.46, 0.76],
-  ]
-  const light = (a) => {
-    $("#lits").innerHTML = ""
-    a.forEach(([x, y, z]) =>
-      $("#lits").insertAdjacentHTML(
-        "beforeend",
-        `<span class="lit" style="--x:${x * 100}%;--y:${y * 100}%;--w:${z || 22}%"></span>`,
-      ),
-    )
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => document.querySelectorAll(".lit").forEach((e) => e.classList.add("on"))),
-    )
+  // Your mouth and the rest of you: a line runs from the mouth to each place and warms it. Nothing to tap.
+  {
+    const M = [0.325, 0.262],
+      S = [
+        ["Jaw and neck", 0.53, 0.275, "#24A7E0"],
+        ["Heart", 0.445, 0.59, "#D97757"],
+        ["Blood sugar", 0.47, 0.735, "#E8985E"],
+      ]
+    const pc = (n) => n * 100 + "%"
+    $("#stops").innerHTML = S.map(
+      ([n, x, y, c]) => `<span class="stop" style="--x:${pc(x)};--y:${pc(y)};--c:${c}"><b>${n}</b></span>`,
+    ).join("")
+    $("#lits").innerHTML = S.slice(1)
+      .map(([, x, y]) => `<span class="lit" style="--x:${pc(x)};--y:${pc(y)};--w:26%"></span>`)
+      .join("")
+    // The line from the mouth to a place, in the picture's own 300 by 400.
+    $("#thread").innerHTML = S.map(([, x, y, c]) => {
+      const X = x * 300,
+        Y = y * 400,
+        m = [M[0] * 300, M[1] * 400],
+        d = `M${m} C${m[0] + 26} ${m[1] + (Y - m[1]) * 0.12},${X - 14} ${m[1] + (Y - m[1]) * 0.6},${X} ${Y}`
+      return `<path d="${d}" pathLength="1"/><path d="${d}" pathLength="1" style="--c:${c}"/>`
+    }).join("")
   }
-  const carried = () => light([...on].map((i) => LIT[i]))
-  // The line from the mouth to a place, in the picture's own 300 by 400.
-  const line = (i) => {
-    const X = S[i][1] * 300,
-      Y = S[i][2] * 400,
-      m = [M[0] * 300, M[1] * 400]
-    return `M${m} C${m[0] + 26} ${m[1] + (Y - m[1]) * 0.12 - (i ? 0 : 20)},${X + (i ? -14 : -20)} ${m[1] + (Y - m[1]) * 0.6},${X} ${Y}`
-  }
-  // Phones: one card per place, swiped.
-  // [place, how close the picture comes, the point at its center, the one thing to know, how we help]
-  const PLACES = [
-    [1, 0.94, 0.45, 0.44, "People with gum disease have heart disease more often. It isn’t proven that one causes the other.", "Gum care and a longevity consultation"],
-    [0, 1.3, 0.43, 0.2, "Many people clench, and don’t know it until a tooth cracks.", "Acupuncture and craniosacral therapy"],
-    [3, 1.3, 0.43, 0.28, "A dry mouth and worn teeth can both point to a rough night.", "A home sleep test, read by a physician"],
-    [4, 1.3, 0.45, 0.26, "Jaw pain often comes with headaches and a sore neck.", "A night guard, chiropractic, acupuncture"],
-    [5, 0.94, 0.45, 0.62, "Each one can make the other harder to control.", "Gum care, and blood work if you want it"],
-    [2, 0.94, 0.45, 0.72, "You swallow your saliva all day, along with the bacteria in it.", "Advice on food, water and acid wear"],
-  ]
-  $("#places").innerHTML = PLACES.map(([i, k, fx, fy, t, b]) => {
-    const [n, x, y, c, h] = S[i]
-    return `<li style="--c:${c}"><div class="spot"><div style="--k:${k};--fx:${fx};--fy:${fy}"><img src="/home/body-b.webp" alt="" loading="lazy"><span class="lit on" style="--x:${x * 100}%;--y:${y * 100}%;--w:30%"></span><svg viewBox="0 0 300 400" aria-hidden="true"><path d="${line(i)}"/><path d="${line(i)}"/></svg><i style="--x:${x * 100}%;--y:${y * 100}%"></i></div></div><div><small>${n}</small><h3>${h}</h3><p>${t}</p><p class="by"><b>How we help</b>${b}</p></div></li>`
-  }).join("")
-  function stop(i) {
-    here = i
-    const [n, x, y, col, h, t, a, b] = S[i]
-    document.querySelectorAll(".stop").forEach((e, j) => e.setAttribute("aria-pressed", j === i))
-    $("#info").innerHTML =
-      `<p class="dim" style="--c:${col}"><span class="dot"></span>${n}</p><h3>${h}</h3><p class="x">${t}</p><dl class="rows"><div><dt>What we read</dt><dd>${a}</dd></div><div><dt>Who can help here</dt><dd>${who(b)}</dd></div></dl><div class="acts" style="margin-top:22px"><a class="pill" href="${BOOK}">Book your first visit</a><button class="pill o" data-o="${(i + 1) % 6}">Next: ${S[(i + 1) % 6][0].toLowerCase()}</button></div>`
-    const d = line(i),
-      th = $("#thread")
-    th.style.setProperty("--c", col)
-    th.innerHTML = `<path d="${d}"/><path d="${d}"/>`
-    if (!still && mode === 0)
-      th.querySelectorAll("path").forEach((q) => {
-        const L = q.getTotalLength()
-        q.style.strokeDasharray = L
-        q.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], {
-          duration: 900,
-          easing: "cubic-bezier(.4,0,.2,1)",
-        })
-      })
-    light([[x, y, 30]])
-  }
-  function carry() {
-    const n = on.size,
-      x = C[last]
-    $("#info").innerHTML =
-      `<h3>What might your body <em>be carrying?</em></h3><p class="x">Inflammation and old dental work add up quietly. Tap what sounds like you.</p><div class="tg">${C.map((c, i) => `<button class="opt" data-c="${i}" aria-pressed="${on.has(i)}">${c[0]}</button>`).join("")}</div><div class="read" style="animation:none">${n ? `<b>${n === 1 ? "One thing" : n + " things"} for us to look at</b><p>${x && on.has(last) ? x[1] + " " + x[2] : "We’d check each of these at your first visit."}</p><p>This isn’t a diagnosis. Your visit is where we find out.</p>` : "<b>Nothing picked yet</b><p>Each one shows where we’d look.</p>"}</div><div class="acts" style="margin-top:20px"><a class="pill" href="${BOOK}">Book your first visit</a><a class="pill o" href="${ID}">Start your Primary iD</a></div>`
-  }
-  function tab(t) {
-    mode = t
-    $("#map").classList.toggle("load", !!t)
-    document.querySelectorAll(".tabs button").forEach((b, i) => b.setAttribute("aria-pressed", i === t))
-    if (t) {
-      carry()
-      carried()
-    } else stop(here)
-  }
-  $("#map").addEventListener("click", (e) => {
-    const b = e.target.closest("button")
-    if (!b) return
-    const d = b.dataset
-    if (d.t != null) tab(+d.t)
-    else if (d.o != null) {
-      stop(+d.o)
-      // On a phone the answer sits under the picture, so bring both into view.
-      if (innerWidth <= 860) $("#map").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" })
-    }
-    else if (d.c != null) {
-      const i = +d.c
-      on.has(i) ? on.delete(i) : on.add(i)
-      last = i
-      carry()
-      $(`[data-c="${i}"]`).focus({ preventScroll: true })
-      carried()
-    }
-  })
   $("#ply button").addEventListener("click", (e) => {
     const v = $("#ply video")
     e.currentTarget.remove()
@@ -617,7 +421,6 @@ export function initHome() {
     slide($("#tell"), d)
   })
   dots($(".rail"))
-  dots($("#places"))
   dots($("#visit-steps"))
   // The row of names: jumps to a card, and follows the cards as they are swiped.
   {
@@ -671,11 +474,11 @@ export function initHome() {
     (es, o) => {
       if (es[0].isIntersecting) {
         o.disconnect()
-        sweep($("#bod .xr"), 500)
+        sweep($("#bod .xr"), 300)
+        $(".fig").classList.add("on")
+        document.querySelectorAll(".lit").forEach((e) => e.classList.add("on"))
       }
     },
     { threshold: 0.35 },
   ).observe($(".fig"))
-  stop(1)
-  $("#map").classList.add("ready")
 }
