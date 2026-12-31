@@ -414,15 +414,6 @@ export function HomePage() {
               <h2 id="w">
                 What do you want to <em>feel better about?</em>
               </h2>
-              <div className="mine">
-                <div className="k">
-                  <span>Your Primary iD</span>
-                  <button id="start" hidden>
-                    See where we’d start
-                  </button>
-                </div>
-                <div className="dims" id="dims" />
-              </div>
             </div>
             <div className="pick">
               <div className="names" id="names" role="group" aria-label="Jump to a topic" />
@@ -438,27 +429,17 @@ export function HomePage() {
                   </svg>
                 </button>
               </div>
+              <button className="shut" id="shut">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+                Close
+              </button>
             </div>
             <div className="shelf" id="shelf" />
             <div className="play" id="play">
               <div className="scene" id="scene">
                 <div id="pic" />
-                <button className="back" id="back">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2.2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M15 6l-6 6 6 6" />
-                  </svg>
-                  All eight
-                </button>
                 <span className="ill">Illustration</span>
                 <div className="drag">
                   <div>
@@ -468,9 +449,8 @@ export function HomePage() {
                   <input type="range" id="rg" min="0" max="1000" defaultValue="0" />
                 </div>
               </div>
-              <div className="tell deep" id="tell" aria-live="polite" />
+              <div className="tell" id="tell" aria-live="polite" />
             </div>
-            <div id="sum" />
           </section>
           <section className="whole" id="whole" aria-labelledby="b">
             <div>

@@ -29,52 +29,6 @@ export function initHome() {
     still = matchMedia("(prefers-reduced-motion:reduce)").matches
   const BOOK = "/book/",
     ID = "/primary-id/"
-  // The five parts of the Primary iD. o = answers, ok = which of them get the first reply.
-  const D = [
-    {
-      k: "oral",
-      n: "Oral health",
-      c: "#D4B584",
-      o: ["No", "Yes"],
-      ok: [0],
-      y: [
-        ["Your gums don’t bleed", "We’ll still measure around every tooth."],
-        ["Your gums bleed", "We’d start here, with a full gum measurement."],
-      ],
-    },
-    {
-      k: "sleep",
-      n: "Sleep and airway",
-      c: "#7B68EE",
-      o: ["No", "Yes"],
-      ok: [0],
-      y: [
-        ["You feel rested", "We’ll check your teeth for signs of grinding."],
-        ["You’re often tired", "We’ll check your jaw and bite, and ask how you sleep."],
-      ],
-    },
-    {
-      k: "nutrition",
-      n: "Nutrition",
-      c: "#48C28C",
-    },
-    {
-      k: "family",
-      n: "Family history",
-      c: "#E8985E",
-      o: ["No", "Yes"],
-      ok: [0],
-      y: [
-        ["No heart disease or diabetes in the family", "We’ll ask about gum disease in the family too."],
-        ["Heart disease or diabetes in the family", "We’d measure your gums early, and keep watch."],
-      ],
-    },
-    {
-      k: "longevity",
-      n: "Longevity",
-      c: "#D97757",
-    },
-  ]
   // Pass the light over her once. A film takes over only when it is really playing.
   function sweep(e, wait = 0) {
     clearTimeout(e.t)
@@ -141,7 +95,7 @@ export function initHome() {
     }
     cv.raf = requestAnimationFrame(k)
   }
-  // Eight lessons. [key, name, the line on its card, slider from, slider to, booking page, which part of the Primary iD, its page]
+  // Eight topics. [key, name, the line on its card, slider from, slider to, booking page, which part of the Primary iD, its page]
   const L = [
     ["white", "Whiter teeth", "A brighter smile that still looks like you.", "Stained", "White", "cosmetic/", 0, "/teeth-whitening/"],
     ["straight", "Straighter teeth", "A straighter smile, with clear aligners.", "Crowded", "Straight", "aligners/", 0, "/clear-aligners/"],
@@ -152,144 +106,64 @@ export function initHome() {
     ["makeover", "Smile makeover", "A new smile, designed on your own face.", "Worn", "Rebuilt", "cosmetic/", 0, "/cosmetic-dentistry/"],
     ["longevity", "Longevity", "Care for your gums with your heart in mind.", "", "", "longevity/", 4, "/longevity/"],
   ]
-  // Each lesson is three small screens. see: the one thing most people don't know, and why it matters. q: a question that sorts
-  // them, and r: what their answer means. help: what we do about it. One idea and one button on each.
-  // c: the care, always on screen. d: the part of the Primary iD whose answers it uses. at: where the picture moves.
+  // What an open topic says: one headline, one line, one button. Nothing to answer and no steps.
   // more: the link to its own page. first: these are bigger decisions, so the page comes before booking.
-  // b: the place on the body this lesson lights up further down the page.
+  // b: the place on the body this topic lights up further down the page.
   const Q = {
     white: {
-      c: "Professional whitening",
+      say: ["Whiter teeth <em>in about an hour.</em>", "Once your teeth are ready, we whiten top and bottom here in the office."],
       more: "More about whitening",
-      see: ["Whitening won’t change <em>a filling or a crown.</em>", "So we look at what’s in your smile first, then plan one shade that matches."],
-      q: "Do your front teeth have <em>a filling, crown or veneer?</em>",
-      o: ["No", "Yes", "Not sure"],
-      r: ["Then whitening alone may be enough. We check for decay first.", "Then we whiten first, and match that tooth afterward.", "That’s common. We’ll show you at your visit."],
-      at: [0.8, 0.4, 0.2],
-      help: ["Whiter teeth <em>in about an hour.</em>", "Once your teeth are ready, we whiten top and bottom here in the office."],
       b: 2,
     },
     straight: {
-      c: "Clear aligners",
+      say: ["A straighter smile, <em>with clear aligners.</em>", "You see a 3D preview of your finish before you start, with the fee in writing."],
       more: "See how aligners work",
       first: true,
-      see: ["Teeth keep moving <em>your whole life.</em>", "That’s why they can crowd again, even after braces. Clear aligners guide them back."],
-      q: "Have you had <em>braces before?</em>",
-      o: ["No", "Yes"],
-      r: ["Then we start with your gums and bone. They hold the teeth we move.", "Teeth often drift afterward. This time, your plan includes retainers."],
-      at: [0, 0.55],
-      help: ["See your finish <em>before you start.</em>", "A 3D preview shows the plan, with the fee and timing in writing."],
       b: 4,
     },
     gums: {
-      c: "Gum treatment and cleaning",
+      say: ["Healthy gums <em>don’t bleed.</em>", "We measure around every tooth, clean where it’s inflamed, then measure again."],
       more: "More about gum care",
-      d: 0,
-      see: ["Healthy gums <em>don’t bleed.</em>", "Not even when you floss. Bleeding and bad breath often start the same way, with bacteria under the gums."],
-      q: "Do your gums bleed <em>when you brush or floss?</em>",
-      r: ["Good sign. We still measure, because gum disease often doesn’t hurt.", "Don’t wait on this one. Caught early, it can usually be reversed."],
-      help: ["Know your numbers, <em>then treat them.</em>", "We measure around every tooth, clean where it’s inflamed, then measure again."],
       b: 1,
     },
     implant: {
-      c: "Implants and full arch",
+      say: ["New teeth <em>that stay in.</em>", "From one tooth to a full set. Your first visit is a conversation and a 3D scan."],
       more: "See implants and full arch",
       first: true,
-      see: ["The bone shrinks <em>when a tooth is gone.</em>", "An implant gives it work to do, which helps keep it. Waiting can mean adding bone first."],
-      q: "How many teeth <em>are missing or failing?</em>",
-      o: ["One", "A few", "Most or all"],
-      r: ["One implant and a crown can fill the gap. The teeth beside it stay untouched.", "Two implants can often hold three or four teeth, with no neighbors ground down.", "A full set can be fixed on four to six implants. It stays in day and night."],
-      at: [0.5, 0.5, 1],
-      help: ["See your new teeth <em>before surgery.</em>", "Your first visit is a conversation and a 3D scan. No treatment that day."],
       b: -1,
     },
     airway: {
+      say: ["We look into <em>why you snore.</em>", "We check your airway first. If you need a sleep test, you take it in your own bed."],
       more: "More about sleep and airway",
-      c: "Airway check and sleep test",
-      d: 1,
-      see: ["Snoring is air squeezing <em>through a tight space.</em>", "Your throat relaxes as you sleep. We can look at that space on a 3D scan."],
-      q: "Do you often feel tired <em>or sleepy during the day?</em>",
-      r: ["Good. If you snore, we still check your airway and look for grinding.", "Worth finding out why. If you snore too, that’s a good reason to test."],
-      help: ["Take the test <em>in your own bed.</em>", "We check your airway first. If you need the test, a physician reads it."],
       b: 3,
     },
     jaw: {
-      c: "Night guard and jaw care",
+      say: ["Protect your teeth, <em>relax your jaw.</em>", "A night guard made for your bite, and hands-on care for tight muscles."],
       more: "More about jaw pain",
-      see: ["You can clench all night <em>and never know.</em>", "The clues are a sore jaw, morning headaches and worn teeth."],
-      q: "When is your jaw <em>at its worst?</em>",
-      o: ["On waking", "At my desk", "It’s fine"],
-      r: ["That can point to clenching at night. We look for wear on your teeth.", "That can point to posture and stress. We check your neck too.", "Good. We still look for wear, because many people never feel it."],
-      at: [0, 0.3, 1],
-      help: ["Protect your teeth, <em>relax the muscle.</em>", "A night guard made for your bite, and hands-on care for tight muscles."],
       b: 4,
     },
     makeover: {
-      c: "Veneers, crowns and bonding",
+      say: ["See your new smile <em>before you decide.</em>", "We design it on your own face, on screen, and you get the fee in writing."],
       more: "See smile makeovers",
       first: true,
-      see: ["In the right order, <em>you often need less.</em>", "Straighten and whiten first, and fewer teeth may need a veneer or a crown."],
-      q: "What would you <em>change first?</em>",
-      o: ["Color", "Shape", "Worn teeth"],
-      r: ["Then we start with whitening. It may be all you need.", "Then we look at bonding or veneers, only where they add something.", "Then we find out what wore them down, so the new ones are protected."],
-      at: [0.5, 0.7, 0],
-      help: ["See it on your own face, <em>then decide.</em>", "We design your smile on screen, and you get the fee in writing."],
       b: -1,
     },
     longevity: {
-      c: "Yearly longevity consultation",
+      say: ["Your gums and blood work, <em>read together.</em>", "Members get a longevity consultation every year. Lab tests are billed separately."],
       more: "More about longevity",
-      d: 3,
-      see: ["Most checkups <em>skip the mouth.</em>", "Yet people with gum disease have heart disease more often. We look at both."],
-      q: "Does heart disease or diabetes <em>run in your family?</em>",
-      r: ["Good. We still check your gums, because they can change quietly.", "Good to know. Both are linked with gum disease, so we watch your gums closely."],
-      help: ["Your gums and blood work, <em>read together.</em>", "Members get a longevity consultation every year. Lab tests are billed separately."],
       b: 1,
     },
   }
-  for (const x of Object.values(Q))
-    if (x.d != null) {
-      const { o, ok } = D[x.d],
-        low = x.r[1]
-      x.o = o
-      x.r = o.map((_, j) => (ok.includes(j) ? x.r[0] : low))
-      x.at = o.map((_, j) => (ok.includes(j) ? 1 : 0))
-    }
-  const ST = ["What to know", "Your turn", "How we help"],
-    GO = ["One quick question", "See what we’d do"],
-    IX = Object.fromEntries(L.map((x, i) => [x[0], i]))
+  const IX = Object.fromEntries(L.map((x, i) => [x[0], i]))
   let w = -1,
-    step = 0,
-    ans = {},
     done = new Set(),
     pic,
     cv,
     P = 0
-  // Nutrition has no lesson of its own: it is asked in the full Primary iD.
-  const asks = (i) => (L.find((x) => Q[x[0]].d === i) || L.find((x) => x[6] === i))?.[0]
-  const TICK = '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-    ico = (p) =>
-      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`
   $("#shelf").innerHTML = L.map(
     (x, i) =>
       `<a class="ob" href="${x[7]}" data-k="${x[0]}"><span class="pic" style="view-transition-name:o${i}"><img src="/home/c-${x[0]}.webp" alt="" loading="lazy"></span><b>${x[1]}</b><span class="w">${x[2]}</span><span class="ar">See how we help</span></a>`,
   ).join("")
-  // The Primary iD fills as you go: a question fills its part, a lesson without one half fills it.
-  function dims() {
-    $("#dims").innerHTML = D.map((d, i) => {
-      const own = L.some((x) => Q[x[0]].d === i && ans[x[0]] != null),
-        near = L.some((x) => x[6] === i && ans[x[0]] != null)
-      const t = `style="--c:${d.c};--f:${own ? 1 : near ? 0.5 : 0}"><i></i>${["Oral", "Sleep", "Nutrition", "Family", "Longevity"][i]}`
-      return asks(i) ? `<button data-k="${asks(i)}" ${t}</button>` : `<a href="${ID}" ${t}</a>`
-    }).join("")
-    $("#start").hidden = !Object.keys(ans).length
-    $("#learn").classList.toggle("began", !!Object.keys(ans).length)
-    document.querySelectorAll(".ob").forEach((b) => {
-      const y = done.has(b.dataset.k)
-      b.classList.toggle("done", y)
-      b.querySelector(".ar").innerHTML = y ? ico(TICK) + "<span>See it again</span>" : "See how we help"
-    })
-  }
   // Phones: one screen at a time, moved with a finger.
   const phone = () => innerWidth <= 760
   function swipe(el, go) {
@@ -298,7 +172,7 @@ export function initHome() {
       "touchstart",
       (e) => {
         const t = e.touches[0]
-        s = !phone() || e.touches.length > 1 || e.target.closest("input,.opts,.tg") ? null : [t.clientX, t.clientY]
+        s = !phone() || e.touches.length > 1 || e.target.closest("input,.tg") ? null : [t.clientX, t.clientY]
       },
       { passive: true },
     )
@@ -360,13 +234,11 @@ export function initHome() {
     if (y < -40 || y > innerHeight * 0.25)
       $(q).scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" })
   }
-  function open(k, st = 0) {
-    const first = !$("#learn").classList.contains("open"),
-      go = () => {
+  function open(k) {
+    const go = () => {
         w = IX[k]
         const [, n, , a, b] = L[w]
         $("#learn").classList.add("open")
-        $("#learn").classList.remove("sm")
         $("#scene").classList.toggle("nod", film())
         $("#scene").classList.add("pre")
         $("#from").textContent = a
@@ -380,8 +252,8 @@ export function initHome() {
         const v = pic.querySelector("video")
         if (v) v.muted = true
         setP(0)
-        tell(st)
-        dims()
+        tell()
+        names(w)
         const mine = pic
         if (cv) draw(cv, k, 0)
         const ready = film()
@@ -400,14 +272,8 @@ export function initHome() {
             () => {
               if (mine !== pic) return
               $("#scene").classList.remove("pre")
-              if (step === 0 && !mine.held && !film() && !still)
-                glide(cv, k, 0, 0.22, 900, (p) => {
-                  setP(p)
-                  if (p >= 0.22)
-                    setTimeout(() => {
-                      if (mine === pic && step === 0 && !mine.held) to(0, 900)
-                    }, 150)
-                })
+              // The picture plays the change once and rests on the result. After that it is theirs to move.
+              if (!mine.held && !film()) still ? hold(1) : to(1, 2600)
             },
             still ? 0 : 2000,
           )
@@ -415,120 +281,53 @@ export function initHome() {
       }
     morph(go)
     top()
-    const b = $(`.ob[data-k=${k}]`),
-      s = $("#shelf")
-    setTimeout(() => s.scrollTo({ left: b.offsetLeft - s.clientWidth / 2 + 40, behavior: "smooth" }), 80)
   }
-  function tell(j) {
-    step = j
+  function tell() {
     const k = L[w][0],
       q = Q[k],
-      said = ans[k] != null
-    let h,
-      x = "",
-      mid = "",
-      act = `<button class="pill" data-g="${j + 1}">${GO[j]}</button>`
-    if (j === 0) [h, x] = q.see
-    if (j === 1) {
-      h = q.q
-      mid = `<div class="opts">${q.o.map((t, i) => `<button class="opt" data-a="${i}" aria-pressed="${ans[k] === i}">${t}</button>`).join("")}</div><div id="rep">${said ? rep() : ""}</div>`
-      if (!said) act = `<button class="txt" data-g="2">Skip</button>`
-    }
-    if (j === 2) {
-      ;[h, x] = q.help
-      done.add(k)
-      dims()
-      if (q.b >= 0) mode === 0 ? stop(q.b) : (here = q.b)
-      const book = BOOK + L[w][5],
-        page = L[w][7]
-      act = q.first
+      [h, x] = q.say,
+      book = BOOK + L[w][5],
+      page = L[w][7]
+    done.add(k)
+    if (q.b >= 0) mode === 0 ? stop(q.b) : (here = q.b)
+    $("#tell").innerHTML = `<h3>${h}</h3><p class="x">${x}</p><div class="acts">${
+      q.first
         ? `<a class="pill" href="${page}">${q.more}</a><a class="txt" href="${book}">Book your first visit</a>`
         : `<a class="pill" href="${book}">Book your first visit</a><a class="txt" href="${page}">${q.more}</a>`
-    }
-    $("#tell").innerHTML =
-      `<div class="care"><p><b>${L[w][1]}</b><span>${q.c}</span></p><div class="steps">${ST.map((t, n) => `<button data-g="${n}" class="${n < j ? "done" : ""}" aria-current="${n === j}" aria-label="${t}"></button>`).join("")}</div></div><div class="idea"><h3>${h}</h3>${x && `<p class="x">${x}</p>`}${mid}</div><div class="acts">${act}</div>`
+    }</div>`
   }
-  const rep = () => `<p class="ans">${Q[L[w][0]].r[ans[L[w][0]]]}</p>`
-  $("#tell").addEventListener("click", (e) => {
-    const b = e.target.closest("button")
-    if (!b) return
-    const t = b.dataset,
-      k = L[w][0]
-    if (t.g != null) {
-      tell(+t.g)
-      if (+t.g === 2) to(1, 2600)
-      if (+t.g === 0) to(0)
-      if (innerWidth < 861) top(phone() ? "#learn" : "#play")
-    } else if (t.a != null) {
-      ans[k] = +t.a
-      b.parentNode.querySelectorAll(".opt").forEach((x) => x.setAttribute("aria-pressed", x === b))
-      $("#rep").innerHTML = rep()
-      $("#tell .acts").innerHTML = '<button class="pill" data-g="2">' + GO[1] + "</button>"
-      to(Q[k].at[+t.a], 1500)
-      dims()
-    }
-  })
-  for (const q of ["#shelf", "#dims", "#visit"])
+  for (const q of ["#shelf", "#visit"])
     $(q).addEventListener("click", (e) => {
       const b = e.target.closest("[data-k]")
       // The cards are real links, so a new tab still opens the page. A plain tap opens the lesson.
       if (b?.href && (e.metaKey || e.ctrlKey || e.shiftKey)) return
       if (b) e.preventDefault()
-      if (b) open(b.dataset.k, q === "#dims" ? 1 : 0)
+      if (b) {
+        open(b.dataset.k)
+        $(`#names [data-i="${IX[b.dataset.k]}"]`).focus({ preventScroll: true })
+      }
     })
   $("#down").addEventListener("click", () =>
     $("#learn").scrollIntoView({ behavior: still ? "auto" : "smooth" }),
   )
-  let back = () => {}
+  // The row of names stays above an open topic: one tap moves to another.
+  let back = () => {},
+    names = () => {}
   const shut = () => {
     morph(() => {
       const last = w
-      $("#learn").classList.remove("open", "sm")
+      $("#learn").classList.remove("open")
       back(last)
       w = -1
       pic = null
       $("#pic").innerHTML = ""
-      dims()
+      $("#shelf").children[last].focus({ preventScroll: true })
     })
     top()
   }
-  $("#back").addEventListener("click", shut)
-  function sum() {
-    morph(() => {
-      $("#learn").classList.add("open", "sm")
-      w = -1
-      pic = null
-      dims()
-      $("#sum").innerHTML =
-        `<div><h3>Here’s where <em>we’d start with you.</em></h3><p>A few answers aren’t a score. They tell us where to look first.</p><div class="go"><a class="pill" href="${BOOK}">Book your first visit</a><a class="txt" href="${ID}">Get your full Primary iD score</a></div><button class="txt" data-x>Back to all eight</button></div><ul class="first">${D.map(
-          (d, i) => {
-            let k = asks(i),
-              y = null
-            if (!k) return { y: [d.n, "Asked in your full Primary iD."], z: 2 }
-            if (Q[k].d === i && ans[k] != null) y = d.y[d.ok.includes(ans[k]) ? 0 : 1]
-            else {
-              const n = L.find((x) => x[6] === i && ans[x[0]] != null)
-              if (n) {
-                k = n[0]
-                y = [n[1], Q[k].r[ans[k]]]
-              }
-            }
-            return { k, y: y || [d.n, "Not answered yet. Tap to answer."], z: y ? 0 : 1 }
-          },
-        )
-          .sort((a, b) => a.z - b.z)
-          .map(
-            ({ k, y }) =>
-              `<li>${k ? `<button data-k="${k}">` : `<a href="${ID}">`}<img src="/home/t-${k || "breath"}.webp" alt=""><b>${y[0]}</b><span class="t">${y[1]}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>${k ? "</button>" : "</a>"}</li>`,
-          )
-          .join("")}</ul>`
-    })
-    top()
-  }
-  $("#start").addEventListener("click", sum)
-  $("#sum").addEventListener("click", (e) => {
-    const b = e.target.closest("button")
-    if (b) b.dataset.k ? open(b.dataset.k, 1) : shut()
+  $("#shut").addEventListener("click", shut)
+  $("#learn").addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && w >= 0) shut()
   })
   const hold = (p) => {
     if (film() || !pic) return
@@ -543,7 +342,7 @@ export function initHome() {
     let s0 = null
     const z = $("#scene")
     z.addEventListener("pointerdown", (e) => {
-      if (film() || e.target.closest("#rg,#back")) return
+      if (film() || e.target.closest("#rg")) return
       s0 = [e.clientX, P]
       z.setPointerCapture(e.pointerId)
     })
@@ -986,9 +785,7 @@ export function initHome() {
       o.disconnect()
       if (!own) {
         const l =
-          Object.keys(ans)
-            .filter((k) => WHY[k])
-            .pop() || [...done].filter((k) => WHY[k]).pop()
+          [...done].filter((k) => WHY[k]).pop()
         if (l) vk = l
       }
       moment(0)
@@ -1032,8 +829,8 @@ export function initHome() {
     }
   }
   swipe($("#tell"), (d) => {
-    if (step + d < 0 || step + d >= ST.length) return
-    $(`#tell .steps [data-g="${step + d}"]`).click()
+    if (!L[w + d]) return
+    open(L[w + d][0])
     slide($("#tell"), d)
   })
   dots($(".rail"))
@@ -1070,20 +867,23 @@ export function initHome() {
       const b = e.target.closest("[data-i]")
       if (!b) return
       held = Date.now() + 900
+      if (w >= 0) return +b.dataset.i !== w && open(L[+b.dataset.i][0])
       mark(+b.dataset.i)
       jump(+b.dataset.i)
     })
     const page = (d) => s.scrollBy({ left: d * (obs[1].offsetLeft - obs[0].offsetLeft), behavior: still ? "auto" : "smooth" })
     $("#prev").addEventListener("click", () => page(-1))
     $("#next").addEventListener("click", () => page(1))
+    names = mark
     back = (i) => {
+      // The name stays on the topic just closed, even at the end of the row.
+      held = Date.now() + 900
       s.scrollLeft = left(obs[Math.max(i, 0)])
       read()
     }
     read()
   }
   if ($(".ppl")) dots($(".ppl"))
-  dims()
   new IntersectionObserver(
     (es, o) => {
       if (es[0].isIntersecting) {

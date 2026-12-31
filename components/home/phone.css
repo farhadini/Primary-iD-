@@ -249,22 +249,25 @@
     }
 
     /* an open lesson: picture on top, words below, buttons always in the same place */
-    .back {
-      left: 10px;
-      top: 10px;
+    .learn.open .hdr {
+      display: none;
     }
-    /* once a question is answered, the answer takes the introduction's place */
-    #sum {
-      padding: 16px;
-      gap: 8px;
-      margin: auto 0;
-    }
-    .learn.open:not(.sm) {
+    .learn.open {
       padding: 8px 10px;
+    }
+    .open .pick {
+      margin: 0 -10px;
+      gap: 0;
+    }
+    .open .names {
+      padding: 0 10px;
+    }
+    .shut {
+      padding: 0 16px 0 10px;
     }
     .open .play:not([hidden]) {
       flex: 1;
-      grid-template-rows: minmax(150px, 1fr) 306px;
+      grid-template-rows: minmax(150px, 1fr) auto;
     }
     .play .scene::before {
       padding-top: 0;
@@ -275,54 +278,19 @@
       aspect-ratio: auto;
     }
     .tell {
-      padding: 6px 18px 12px;
-    }
-    .care {
-      gap: 10px;
-      padding-top: 4px;
-    }
-    .care b {
-      font-size: 18px;
-    }
-    .care span {
-      margin-top: 0;
-      font-size: 14.5px;
-    }
-    .steps button {
-      height: 40px;
-      width: 28px;
-    }
-    .idea {
-      padding: 0 0 18px;
+      padding: 22px 18px 10px;
     }
     .tell h3 {
       font-size: min(26px, 6.2vw);
     }
-    .tell .x,
-    .tell .ans {
+    .tell .x {
       margin-top: 10px;
       font-size: min(18px, 4.4vw);
       line-height: 1.4;
     }
-    /* the answer takes the place of the choices */
-    .idea:has(.ans) .opts {
-      display: none;
-    }
-    .tell .opts {
-      display: flex;
-      flex-wrap: wrap;
-      margin: 16px 0 0;
-      padding: 0;
-      overflow: visible;
-    }
-    .tell .opt {
-      flex: 1 1 auto;
-      min-height: 50px;
-      padding: 0 10px;
-      font-size: 15px;
-    }
     .tell .acts {
-      gap: 0;
+      margin-top: 20px;
+      gap: 4px;
       min-height: 50px;
       justify-content: center;
     }
@@ -332,57 +300,6 @@
     }
     .tell .acts .txt {
       min-height: 40px;
-    }
-    .open.sm #sum {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-    }
-    #sum > div,
-    #sum .go {
-      display: contents;
-    }
-    #sum p {
-      display: none;
-    }
-    #sum .first {
-      order: 1;
-      width: 100%;
-    }
-    #sum .pill {
-      order: 2;
-      width: 100%;
-    }
-    #sum .txt {
-      order: 3;
-    }
-    #sum .txt {
-      min-height: 40px;
-      font-size: 14px;
-    }
-    #sum .first :is(button, a) {
-      grid-template-columns: 44px minmax(0, 1fr) 16px;
-      gap: 0 12px;
-      padding: 6px 0;
-    }
-    #sum .first img {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
-    }
-    #sum .first b {
-      font: 600 15px/1.25 var(--sans);
-    }
-    #sum .first .t {
-      font-size: 14.5px;
-      line-height: 1.3;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      overflow: hidden;
-    }
-    #sum h3 {
-      font-size: 24px;
     }
 
     /* The rest of the body, then the visit: one card per idea, swiped, the next one showing
@@ -746,20 +663,6 @@
     .learn:not(.open) .shelf {
       min-height: 300px;
     }
-    #sum {
-      padding-block: 12px 4px;
-      gap: 5px;
-    }
-    #sum .first :is(button, a) {
-      padding: 4px 0;
-    }
-    #sum .first img {
-      width: 36px;
-      height: 36px;
-    }
-    #sum .first .t {
-      -webkit-line-clamp: 1;
-    }
     .card li {
       padding: 3px 0;
     }
@@ -792,13 +695,12 @@
       margin-top: 12px;
     }
     .open .play:not([hidden]) {
-      grid-template-rows: minmax(150px, 1fr) 292px;
+      grid-template-rows: minmax(150px, 1fr) auto;
     }
     .tell h3 {
       font-size: 22px;
     }
-    .tell .x,
-    .tell .ans {
+    .tell .x {
       font-size: 16.5px;
     }
     h2,
@@ -822,7 +724,6 @@
       font-size: 15.5px;
       margin: 8px 0 10px;
     }
-    .learn:not(.open) .mine,
     .col > p,
     .ppl span,
     .card li small,
@@ -832,7 +733,6 @@
     .ppl {
       margin-top: 10px;
     }
-    #sum .txt,
     .drag div,
     .ill {
       display: none;
