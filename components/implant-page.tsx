@@ -131,11 +131,15 @@ export const PATIENT_STORIES = [
   },
 ]
 
+// Farhad, 30 Dec 2026: Dorothy appears on the full arch page (/dental-implant/) only.
+// Every other page leaves her out: photos, posters and film clips.
+const STORIES_HERE = PATIENT_STORIES.filter((s) => s.first !== "Dorothy")
+
 export const EXPLAINER_VIDEO = { id: "gUk2lot7W7k", title: "What All-on-4 is, and what to expect", length: "2:24", iso: "PT2M24S", uploaded: "2024-11-11" }
 
 // "Meet the Doctor - Dr Tzur S. Gabi DMD" on the practice channel. Its upload
 // date and length are not confirmed, so it has no VideoObject schema yet.
-export const MEET_DOCTOR_VIDEO = { id: "6-PaAY5zcsI", title: "Meet Dr. Gabi", poster: "/images/stories/gabi-with-patient.jpg" }
+export const MEET_DOCTOR_VIDEO = { id: "6-PaAY5zcsI", title: "Meet Dr. Gabi", poster: "/images/stories/first-visit-wide.jpg", note: "Edited photo" }
 
 // Why Dr. Gabi, for full-arch and complex cases. Every line restates something
 // already published on /about/. Nothing here compares him to other dentists.
@@ -421,16 +425,16 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
         <div className="imp-gutter" style={{ maxWidth: 1228, margin: "0 auto", padding: "0 24px" }}>
           <div style={{ maxWidth: 720, marginBottom: 34 }}>
             <h2 style={h2}>
-              Meet Peter, Dorothy <em style={em}>and Jordan.</em>
+              Meet Peter <em style={em}>and Jordan.</em>
             </h2>
             <p style={lead}>
-              Each of them had full-arch implants with Dr. Gabi. Each tells the story in about a minute.
+              Both had full-arch implants with Dr. Gabi. Each tells the story in about a minute.
             </p>
           </div>
         </div>
 
         {/* One story at a time, full width. Swipe, scroll sideways or use the arrows. */}
-        <StoryReel stories={PATIENT_STORIES} />
+        <StoryReel stories={STORIES_HERE} />
 
         <div className="imp-gutter" style={{ maxWidth: 1228, margin: "0 auto", padding: "0 24px" }}>
           <p style={{ fontFamily: SANS, fontSize: 12, lineHeight: 1.6, color: T.muted, margin: "26px 0 0", maxWidth: 760 }}>
@@ -489,9 +493,9 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       <section id="dr-gabi" className="imp-sec">
         <div className="doc-grid" style={{ maxWidth: 1180, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }}>
           <figure style={{ margin: 0 }}>
-            <YouTubeFacade id={MEET_DOCTOR_VIDEO.id} title={MEET_DOCTOR_VIDEO.title} poster={MEET_DOCTOR_VIDEO.poster} />
+            <YouTubeFacade id={MEET_DOCTOR_VIDEO.id} title={MEET_DOCTOR_VIDEO.title} poster={MEET_DOCTOR_VIDEO.poster} note={MEET_DOCTOR_VIDEO.note} />
             <figcaption style={{ fontFamily: SANS, fontSize: 12.5, lineHeight: 1.55, color: T.muted, marginTop: 14 }}>
-              Dr. Gabi with Dorothy, whose story is above. Press play to meet him.
+              Press play to meet Dr. Gabi.
             </figcaption>
           </figure>
 

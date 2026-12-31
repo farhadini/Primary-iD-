@@ -20,6 +20,7 @@ export function YouTubeFacade({
   poster,
   cover,
   label,
+  note,
 }: {
   /** The 11-character YouTube video ID. */
   id: string
@@ -33,6 +34,8 @@ export function YouTubeFacade({
   cover?: React.ReactNode
   /** Words beside the play button on a designed cover, e.g. "Watch the explainer". */
   label?: string
+  /** A small label on the still, e.g. "Edited photo". Optional. */
+  note?: string
 }) {
   const [playing, setPlaying] = useState(false)
   const [thumb, setThumb] = useState(poster ?? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`)
@@ -112,6 +115,7 @@ export function YouTubeFacade({
         }}
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
       />
+      {note ? <span className="photo-note">{note}</span> : null}
       <span className="watch" aria-hidden="true">
         <svg width="16" height="18" viewBox="0 0 20 22"><path d="M4 2l14 9-14 9z" fill="currentColor" /></svg>
         Watch {duration ? <small>{duration}</small> : null}

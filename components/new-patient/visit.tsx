@@ -59,7 +59,12 @@ function Media({ step, r }: { step: Step; r: Reason }) {
     case "scan":
       return <Clip src={`${v}scan.mp4`} poster={`${v}scan.webp`} label="A 3D scan showing teeth, roots and jaw" />
     case "read":
-      return <img src="/images/stories/gabi-with-patient.jpg" alt="Dr. Gabi and a patient smiling over a tablet" loading="lazy" style={{ objectPosition: "32% 50%" }} />
+      return (
+        <>
+          <img src="/images/stories/first-visit.jpg" alt="Dr. Gabi and a patient smiling over a tablet" loading="lazy" style={{ objectPosition: "50% 30%" }} />
+          <span className="photo-note">Edited photo</span>
+        </>
+      )
     case "plan":
       return (
         <div className="scr">

@@ -1180,3 +1180,10 @@
     bottom: -28px;
   }
 }
+@media (max-width: 860px) {
+  .lp .who .photo-wrap img.photo {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1.1;
+  }
+}

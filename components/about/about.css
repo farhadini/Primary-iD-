@@ -147,11 +147,11 @@
     gap: 64px;
     align-items: center;
   }
-  .film > img {
+  .film img {
     width: 100%;
-    aspect-ratio: 1.6;
+    aspect-ratio: 1.2;
     object-fit: cover;
-    object-position: 50% 16%;
+    object-position: 50% 10%;
     border-radius: 24px;
   }
   .idea p {
@@ -881,8 +881,8 @@
     .film {
       gap: 16px;
     }
-    .film > img {
-      aspect-ratio: 1.5;
+    .film img {
+      aspect-ratio: 1.2;
       object-position: 50% 6%;
     }
     .yrs li {

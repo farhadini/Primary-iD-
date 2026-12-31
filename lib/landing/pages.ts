@@ -467,7 +467,7 @@ export const PAGES: Record<string, Landing> = {
       ],
     },
     who: {
-      image: "/about/dr-gabi-in-the-chair.webp",
+      image: "/about/dr-gabi-plan.webp",
       h: ["You won’t be rushed,", "or scolded."],
       p: "Plenty of people come in after years away because something finally hurt. We start with the pain.",
       quote: {

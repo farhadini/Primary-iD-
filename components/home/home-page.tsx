@@ -500,7 +500,7 @@ export function HomePage() {
                 </div>
               </li>
               <li>
-                <img src="/images/stories/story-dorothy.jpg" alt="" loading="lazy" style={{ objectPosition: "60% 60%" }} />
+                <img src="/home/hero.jpg" alt="" loading="lazy" style={{ objectPosition: "42% 50%" }} />
                 <div>
                   <small>Step 2 of 4</small>
                   <h3>
@@ -513,11 +513,12 @@ export function HomePage() {
               </li>
               <li>
                 <img
-                  src="/images/stories/gabi-with-patient.jpg"
+                  src="/images/stories/first-visit.jpg"
                   alt=""
                   loading="lazy"
-                  style={{ objectPosition: "42% 50%" }}
+                  style={{ objectPosition: "50% 40%" }}
                 />
+                <span className="photo-note">Edited photo</span>
                 <div>
                   <small>Step 3 of 4</small>
                   <h3>
