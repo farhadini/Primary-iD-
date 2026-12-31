@@ -4,12 +4,13 @@ import { SiteFooter } from "@/components/site-footer"
 import { GoogleProof } from "@/components/google-rating"
 import { BreadcrumbSchema, FAQPageSchema, ServiceSchema } from "@/components/schema"
 import { RequestForm } from "./request-form"
-import { Sorter } from "./sorter"
+import { Film } from "./film"
 import type { Heading, Landing } from "@/lib/landing/types"
 import "./landing.css"
 
 const SITE = "https://myprimaryid.com"
 const TEL = "tel:+13108268260"
+const MEMBER = { href: "/membership/", label: "See what membership includes" }
 
 export const Head = ({ h }: { h: Heading }) => <>{h[0]} {h[1] ? <em>{h[1]}</em> : null}</>
 
@@ -41,8 +42,8 @@ export function Faq({ items, heading = ["Questions people ask"] }: { items: Land
 }
 
 /**
- * Every service page has one shape: what you want, a question that sorts you,
- * what we do, what it costs, who does it, what people ask, and a short form.
+ * Every service page has one shape: what you want, the film where there is one,
+ * where we start, what we do, what it costs, who does it, what people ask, and a short form.
  * The words live in lib/landing/pages.ts.
  */
 export function LandingPage({ page: p }: { page: Landing }) {
@@ -72,6 +73,8 @@ export function LandingPage({ page: p }: { page: Landing }) {
         </div>
       </section>
 
+      {p.film ? <Film film={p.film} /> : null}
+
       {p.now ? (
         <div className="now">
           <section className="sec">
@@ -84,7 +87,9 @@ export function LandingPage({ page: p }: { page: Landing }) {
       {p.sort ? (
         <section className="sec sort">
           <div className="hd"><h2><Head h={p.sort.h} /></h2><p>{p.sort.p}</p></div>
-          <Sorter options={p.sort.options} />
+          <dl className="ifs">
+            {p.sort.options.map((o) => <div key={o.a}><dt>{o.a}</dt><dd>{o.r}</dd></div>)}
+          </dl>
         </section>
       ) : null}
 
@@ -102,7 +107,11 @@ export function LandingPage({ page: p }: { page: Landing }) {
       </section>
 
       <section className="sec cost">
-        <div className="hd"><h2><Head h={p.cost.h} /></h2><p>{p.cost.p}</p></div>
+        <div className="hd">
+          <h2><Head h={p.cost.h} /></h2>
+          <p>{p.cost.p}</p>
+          <div className="acts"><a className="txt" href={(p.cost.link ?? MEMBER).href}>{(p.cost.link ?? MEMBER).label}</a></div>
+        </div>
         <dl className="rows">
           {p.cost.rows.map((r) => (
             <div key={r.t}><dt>{r.t}{r.p ? <small>{r.p}</small> : null}</dt><dd>{r.v}</dd></div>

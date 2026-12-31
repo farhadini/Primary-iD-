@@ -21,10 +21,22 @@ export type Landing = {
   second: string
   /** The main button calls the office instead of opening the calendar. */
   callFirst?: boolean
+  /** The treatment film, in parts. `at` is the second each part starts. */
+  film?: {
+    src: string
+    poster: string
+    alt: string
+    length: number
+    eyebrow: string
+    h: Heading
+    p: string
+    parts: { t: string; p: string; at: number }[]
+    note?: string
+  }
   now?: { h: Heading; p: string; items: { t: string; p: string }[] }
   sort?: { h: Heading; p: string; options: { a: string; r: string }[] }
   care: { h: Heading; p?: string; items: { t: string; p: string; href?: string; link?: string }[] }
-  cost: { h: Heading; p: string; rows: { t: string; p?: string; v: string }[] }
+  cost: { h: Heading; p: string; link?: { href: string; label: string }; rows: { t: string; p?: string; v: string }[] }
   who: { h: Heading; p: string; image?: string; quote?: { text: string; name: string } }
   faq: { q: string; a: string }[]
   ask: { h: Heading; p: string; form: Omit<RequestFormProps, "page" | "pathway"> }

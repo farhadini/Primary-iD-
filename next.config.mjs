@@ -93,7 +93,6 @@ const nextConfig = {
       { source: "/smile-makeover/", destination: "/cosmetic-dentistry/", permanent: true },        // rank 19
       { source: "/root-canals/", destination: "/wholistic-dentistry/", permanent: true },          // rank 20
       { source: "/emergency-dentistry/", destination: "/emergency-dentist/", permanent: true },          // rank 20
-      { source: "/crowns/", destination: "/cosmetic-dentistry/", permanent: true },                // rank 21
       { source: "/invisalign/", destination: "/clear-aligners/", permanent: true },                  // rank 21
       { source: "/veneers/", destination: "/cosmetic-dentistry/", permanent: true },               // rank 29
       { source: "/oral-surgery/", destination: "/dental-implant/", permanent: true },              // DA91 backlink
@@ -180,7 +179,7 @@ const nextConfig = {
       { source: "/monthly-gab/", destination: "/blogs/", permanent: true },
       { source: "/the-monthly-gab-october-issue/", destination: "/blogs/", permanent: true },
       { source: "/esthetic/", destination: "/cosmetic-dentistry/", permanent: true },
-      { source: "/dental-crowns/", destination: "/cosmetic-dentistry/", permanent: true },
+      { source: "/dental-crowns/", destination: "/crowns/", permanent: true },
       { source: "/dentures/", destination: "/dental-implant/", permanent: true },
       { source: "/full-mouth-reconstruction/", destination: "/dental-implant/", permanent: true },
       { source: "/sleep-apnea/", destination: "/airway-sleep/", permanent: true },

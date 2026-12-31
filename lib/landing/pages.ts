@@ -26,6 +26,77 @@ const PPO = {
 }
 
 export const PAGES: Record<string, Landing> = {
+  crowns: {
+    slug: "crowns",
+    name: "Dental crowns",
+    title: "Dental Crowns in Brentwood, Los Angeles",
+    description:
+      "Metal-free crowns in Brentwood, Los Angeles, made from a 3D scan in two visits. Watch what happens to the tooth, what happens if it waits, and how to get ready.",
+    pathway: "cosmetic",
+    eyebrow: "Crowns in Brentwood",
+    h1: ["Keep the tooth", "you already have."],
+    lead: "A crown covers a cracked or heavily filled tooth so you can chew on it again. Two visits, about an hour each.",
+    image: { src: "/films/crown/finished.webp", alt: "A finished crown on a back tooth, shown as a 3D model", kind: "ph" },
+    book: book("cosmetic", "Book your crown visit"),
+    second: "Ask us to call you",
+    film: {
+      src: "/films/crown/crown.mp4",
+      poster: "/films/crown/poster.jpg",
+      alt: "A 3D film of a broken back tooth, what happens if it is left, and how a crown is made and fitted",
+      length: 77.5,
+      eyebrow: "The film, 78 seconds",
+      h: ["See your crown,", "start to finish."],
+      p: "The same film we send you with your plan. No sound needed.",
+      parts: [
+        { t: "Today", p: "A corner has broken off, with decay under it.", at: 0 },
+        { t: "If it waits", p: "Decay can reach the nerve, and the tooth can be lost.", at: 10 },
+        { t: "The treatment", p: "The tooth is rebuilt and scanned, then your crown goes on.", at: 27 },
+        { t: "Getting ready", p: "What to plan for, and what to tell us before you come.", at: 66.5 },
+      ],
+    },
+    care: {
+      h: ["Two visits,", "about an hour each"],
+      items: [
+        { t: "Visit one", p: "The area is numbed, the decay comes out and the tooth is rebuilt and shaped." },
+        { t: "A 3D scan", p: "No putty. The scan goes to the lab the same day." },
+        { t: "A temporary", p: "It protects the tooth while your crown is made." },
+        { t: "Visit two", p: "We check the fit, the bite and the color, then cement your crown." },
+        { t: "After that", p: "We look at it at every visit, with the rest of your mouth." },
+      ],
+    },
+    cost: {
+      h: ["Members pay", "25% less."],
+      p: "The fee depends on the tooth and the material, so you get it in writing before you say yes. Membership is $499 a year.",
+      rows: [
+        { t: "With PPO insurance", p: "We check what your plan pays before your visit.", v: "Your plan first" },
+        { t: "As a member", p: "The member rate on crowns.", v: "25% off" },
+        { t: "Membership", p: "Cleanings and exams are included.", v: "$499 a year" },
+      ],
+    },
+    who: {
+      h: ["Made by", "a prosthodontist."],
+      p: "That is the dental specialty for rebuilding and replacing teeth. Dr. Gabi checks your bite before he designs a crown, because a bad bite is what breaks them.",
+    },
+    faq: [
+      { q: "Do I really need a crown?", a: "Not always. A smaller crack or cavity can sometimes be fixed with a filling or an onlay, which keeps more of your tooth. Dr. Gabi shows you the tooth on screen and tells you which one he would choose, and why." },
+      { q: "What happens if I wait?", a: "A cracked or decayed tooth doesn’t heal. The decay can reach the nerve, and then the tooth may need a root canal, or may not be savable. Treating it earlier is usually the smaller job." },
+      { q: "Will I feel it?", a: "The area is numbed before anything else happens, and we wait until it has worked. Tell us if you are nervous. We go at your pace." },
+      { q: "What is the crown made of?", a: "Porcelain or zirconia, with no metal underneath. If you know you react to a material, tell us before your visit." },
+      { q: "How long does a crown last?", a: "Many last ten years or more. Grinding and a bad bite shorten that, so we check both before we make yours." },
+      PPO,
+    ],
+    ask: {
+      h: ["Ask us", "about your crown."],
+      p: "We’ll call to answer your questions and find a time that works for you.",
+      form: {
+        reason: "Restorative: crown",
+        visit: "Crown visit",
+        question: { key: "have", q: "Where are you now?", options: ["I have a plan from Primary", "Another dentist said I need a crown", "A tooth broke or hurts", "I’m not sure yet"] },
+        submit: "Call me about my crown",
+        purpose: "to talk through your crown",
+      },
+    },
+  },
   "cosmetic-dentistry": {
     slug: "cosmetic-dentistry",
     name: "Cosmetic dentistry",
@@ -40,7 +111,7 @@ export const PAGES: Record<string, Landing> = {
     book: book("cosmetic", "Book a smile visit"),
     second: "Ask us to call you",
     sort: {
-      h: ["What would you", "change first?"],
+      h: ["Start with what", "bothers you most."],
       p: "Start with the smallest thing that gets you there. In the right order, you often need less.",
       options: [
         { a: "The color", r: "Then we start with whitening. It may be all you need." },
@@ -110,12 +181,12 @@ export const PAGES: Record<string, Landing> = {
     book: book("cosmetic", "Book whitening"),
     second: "Ask us to call you",
     sort: {
-      h: ["Do your front teeth have", "a filling, crown or veneer?"],
-      p: "Whitening only changes natural teeth. It won’t change the color of a filling or a crown.",
+      h: ["Fillings and crowns", "don’t whiten."],
+      p: "Whitening only changes natural teeth, so what is on your front teeth decides the plan.",
       options: [
-        { a: "No", r: "Then whitening alone may be enough. We check for decay first." },
-        { a: "Yes", r: "Then we whiten first, and match that tooth afterward." },
-        { a: "Not sure", r: "That’s common. We’ll show you at your visit." },
+        { a: "Nothing on your front teeth", r: "Then whitening alone may be enough. We check for decay first." },
+        { a: "A filling, crown or veneer", r: "Then we whiten first, and match that tooth afterward." },
+        { a: "You’re not sure", r: "That’s common. We’ll show you at your visit." },
       ],
     },
     care: {
@@ -174,12 +245,12 @@ export const PAGES: Record<string, Landing> = {
     book: book("preventive"),
     second: "Ask us to call you",
     sort: {
-      h: ["Do your gums bleed", "when you brush or floss?"],
-      p: "Healthy gums don’t bleed. Bleeding is often the first sign of gum disease, when it’s easiest to treat.",
+      h: ["Healthy gums", "don’t bleed."],
+      p: "Bleeding is often the first sign of gum disease, when it’s easiest to treat.",
       options: [
-        { a: "No", r: "Good sign. We still measure, because gum disease often doesn’t hurt." },
-        { a: "Sometimes", r: "Worth checking soon. Caught early, it can usually be reversed." },
-        { a: "Most days", r: "Don’t wait on this one. We measure around every tooth and start where it’s worst." },
+        { a: "They never bleed", r: "Good sign. We still measure, because gum disease often doesn’t hurt." },
+        { a: "They bleed sometimes", r: "Worth checking soon. Caught early, it can usually be reversed." },
+        { a: "They bleed most days", r: "Don’t wait on this one. We measure around every tooth and start where it’s worst." },
         { a: "It’s my breath I notice", r: "That usually starts under the gums, on the tongue or with a dry mouth. We check all three." },
       ],
     },
@@ -241,7 +312,7 @@ export const PAGES: Record<string, Landing> = {
     book: book("airway", "Book an airway check"),
     second: "Ask us to call you",
     sort: {
-      h: ["Which one", "sounds like you?"],
+      h: ["Where we start", "depends on the sign."],
       p: "Most people hear about it from someone else in the room.",
       options: [
         { a: "I snore", r: "We check your airway and jaw, and look for grinding, which often goes with it." },
@@ -307,8 +378,8 @@ export const PAGES: Record<string, Landing> = {
     book: book("airway", "Book a jaw check"),
     second: "Ask us to call you",
     sort: {
-      h: ["When is your jaw", "at its worst?"],
-      p: "The time of day tells us where to look first.",
+      h: ["The time of day", "tells us where to look."],
+      p: "Jaw pain has more than one cause, and each needs different care.",
       options: [
         { a: "When I wake up", r: "That can point to clenching at night. We look for wear on your teeth, and check your airway too." },
         { a: "At my desk", r: "That can point to posture and stress. We check your neck and shoulders as well." },
@@ -372,12 +443,12 @@ export const PAGES: Record<string, Landing> = {
     book: book("longevity"),
     second: "Ask us to call you",
     sort: {
-      h: ["Does heart disease or diabetes", "run in your family?"],
+      h: ["Your family history", "changes what we watch."],
       p: "People with gum disease have both more often. The link is well established. Whether one causes the other isn’t proven.",
       options: [
-        { a: "No", r: "Good. We still check your gums, because they can change quietly." },
-        { a: "Yes", r: "Good to know. Both are linked with gum disease, so we watch your gums closely." },
-        { a: "I’m not sure", r: "Ask a relative if you can. It’s one of the most useful things to know before your visit." },
+        { a: "No heart disease or diabetes", r: "Good. We still check your gums, because they can change quietly." },
+        { a: "One or both run in the family", r: "Good to know. Both are linked with gum disease, so we watch your gums closely." },
+        { a: "You’re not sure", r: "Ask a relative if you can. It’s one of the most useful things to know before your visit." },
       ],
     },
     care: {

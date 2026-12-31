@@ -209,10 +209,10 @@
   letter-spacing: 1px;
 }
 
-/* one question that sorts you */
+/* where we start: every answer is already on the page */
 .lp .sort {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: 24px 72px;
   align-items: start;
 }
@@ -220,6 +220,27 @@
   margin-top: 14px;
   font-size: 18.5px;
 }
+.lp .ifs > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: 4px 28px;
+  align-items: baseline;
+  padding: 17px 0;
+  border-top: 1px solid var(--line);
+}
+.lp .ifs > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.lp .ifs dt {
+  font: 600 16.5px/1.35 var(--sans);
+  letter-spacing: -0.01em;
+}
+.lp .ifs dd {
+  color: var(--soft);
+  font-size: 17.5px;
+}
+
+/* the answers on the short form */
 .lp .opts {
   display: grid;
   gap: 10px;
@@ -248,46 +269,26 @@
   border-color: var(--navy);
   color: #fff;
 }
-.lp .ans {
-  margin-top: 18px;
-  padding-left: 18px;
-  border-left: 3px solid var(--blue);
-}
-.lp .ans p {
-  color: var(--navy);
-  font-size: 18.5px;
-}
-.lp .ans.idle {
-  display: none;
-}
 
-/* what we do: cards in a row on a laptop, swiped on a phone */
+/* what we do: plain columns under a thin line on a laptop, swiped on a phone */
 .lp .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 28px 36px;
   margin-top: 34px;
   list-style: none;
 }
 @media (min-width: 1100px) {
   .lp .cards:has(> :nth-child(5):last-child) {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 28px;
   }
 }
 .lp .cards > li {
   display: flex;
   flex-direction: column;
-  padding: 26px 24px 24px;
-  border-radius: 24px;
-  background: var(--enamel);
-}
-.lp .cards img {
-  display: block;
-  width: 100%;
-  height: 168px;
-  margin-bottom: 22px;
-  object-fit: contain;
-  filter: drop-shadow(-8px 12px 12px rgba(14, 34, 64, 0.17));
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
 }
 .lp .cards p {
   margin-top: 8px;
@@ -295,8 +296,101 @@
 }
 .lp .cards .txt {
   margin-top: auto;
-  padding-top: 12px;
+  padding-top: 8px;
   align-self: flex-start;
+}
+
+/* the treatment film: it sits on its own ground, with its parts beside it */
+.lp .filmband {
+  background: linear-gradient(#f6f6f1, #f1ede3);
+}
+.lp .film {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: 24px 72px;
+  align-items: center;
+  padding-block: 0;
+}
+.lp .film .scr {
+  position: relative;
+  justify-self: end;
+  height: min(100vh - 96px, 780px);
+  aspect-ratio: 9 / 16;
+}
+.lp .film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.lp .film .pp {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(14, 34, 64, 0.82);
+  color: #fff;
+  font: 600 13.5px/1 var(--sans);
+  cursor: pointer;
+}
+.lp .film .tx {
+  max-width: 500px;
+  padding-block: 56px;
+}
+.lp .film .eb {
+  margin-bottom: 14px;
+}
+.lp .film .lead {
+  margin-top: 14px;
+  font-size: 18.5px;
+}
+.lp .parts {
+  margin-top: 30px;
+  list-style: none;
+}
+.lp .parts button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 2px 20px;
+  align-items: baseline;
+  width: 100%;
+  padding: 18px 0 17px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.lp .parts i {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: rgba(14, 34, 64, 0.12);
+}
+.lp .parts i b {
+  display: block;
+  height: 100%;
+  background: var(--link);
+  transform-origin: 0 50%;
+}
+.lp .parts strong {
+  font: 600 16.5px/1.35 var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+.lp .parts span {
+  font: 17.5px/1.45 var(--serif);
+  color: var(--soft);
+}
+.lp .parts li.on span {
+  color: var(--navy);
 }
 
 /* cost */
@@ -311,22 +405,18 @@
   font-size: 18.5px;
 }
 .lp .rows {
-  border-radius: 24px;
-  background: #fff;
-  box-shadow: 0 26px 60px -34px rgba(14, 34, 64, 0.35);
-  border: 1px solid rgba(14, 34, 64, 0.07);
-  overflow: hidden;
+  border-top: 1px solid var(--line);
 }
 .lp .rows > div {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 18px;
-  padding: 15px 22px;
+  padding: 17px 0;
   border-bottom: 1px solid var(--line);
 }
-.lp .rows > div:last-child {
-  border-bottom: 0;
+.lp .cost .acts {
+  margin-top: 14px;
 }
 .lp .rows dt {
   font: 600 15px/1.35 var(--sans);
@@ -340,7 +430,7 @@
 .lp .rows dd {
   flex: none;
   max-width: 46%;
-  font-size: 18px;
+  font-size: 21px;
   text-align: right;
   color: var(--navy);
 }
@@ -951,14 +1041,79 @@
   .lp .cards > li {
     flex: 0 0 min(80%, 320px);
     padding: 20px;
+    border: 0;
+    border-radius: 24px;
+    background: var(--enamel);
     scroll-snap-align: start;
+  }
+  .lp .ifs > div {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 13px 0;
+  }
+  .lp .ifs dd {
+    font-size: 16.5px;
+    line-height: 1.42;
+  }
+  .lp .film {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 36px 18px 30px;
+  }
+  .lp .film .tx {
+    display: contents;
+  }
+  .lp .film .eb {
+    order: -3;
+    margin-bottom: 8px;
+  }
+  .lp .film h2 {
+    order: -2;
+  }
+  .lp .film .lead {
+    display: none;
+  }
+  .lp .film .scr {
+    order: -1;
+    justify-self: center;
+    height: min(100svh - 268px, 600px);
+    margin-top: 6px;
+  }
+  .lp .film .pp {
+    bottom: 8px;
+  }
+  .lp .parts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .lp .parts button {
+    display: block;
+    padding: 10px 0 0;
+  }
+  .lp .parts strong {
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.25;
+    letter-spacing: 0;
+    color: var(--soft);
+  }
+  .lp .parts li.on strong {
+    color: var(--navy);
+  }
+  .lp .parts span,
+  .lp .film .note {
+    display: none;
   }
   .lp .cards img {
     height: 128px;
     margin-bottom: 16px;
   }
   .lp .rows > div {
-    padding: 13px 18px;
+    padding: 13px 0;
+  }
+  .lp .rows dd {
+    font-size: 18px;
   }
   .lp .two {
     grid-template-columns: minmax(0, 1fr);
@@ -1053,9 +1208,6 @@
   .lp .who img.photo {
     height: 230px;
     min-height: 0;
-  }
-  .lp .ans.idle {
-    display: none;
   }
   .lp .ask .acts {
     margin-top: 4px;
@@ -1185,5 +1337,16 @@
     height: auto;
     min-height: 0;
     aspect-ratio: 1.1;
+  }
+}
+
+/* a still from a treatment film at the top: its own ground melts into the page */
+.lp .top .ph[src^="/films/"] {
+  object-position: 30% 50%;
+  mix-blend-mode: multiply;
+}
+@media (max-width: 760px) {
+  .lp .top .ph[src^="/films/"] {
+    object-position: 40% 12%;
   }
 }
