@@ -314,7 +314,9 @@
       background: none; /* so each card stands out from the page */
     }
     .whole .lead,
-    .map {
+    .map,
+    .fvp,
+    .fvs {
       display: none;
     }
     .visit > h2 {
@@ -372,6 +374,18 @@
     .deck h3 {
       margin: 5px 0 8px;
       font-size: 23px;
+    }
+    /* the visit's steps: a picture with plain words under it, no box */
+    #visit-steps li {
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+    #visit-steps li > img {
+      border-radius: 24px;
+    }
+    #visit-steps li > div {
+      padding: 16px 4px 4px;
     }
     #visit-steps h3 em {
       display: block;
@@ -443,22 +457,25 @@
 
     /* three ways to come in */
     .end {
-      padding: 16px 12px;
+      padding: 16px;
       justify-content: center;
-    }
-    .end .ways {
-      gap: 9px;
     }
     .ways h3 {
       font-size: clamp(25px, 7.2vw, 30px);
-      padding: 0 4px 4px;
+      padding: 0 0 4px;
     }
     .ways h3 .tl {
       margin-top: 6px;
       padding: 6px 0;
     }
     .ways > a {
-      padding: 14px 18px 12px;
+      grid-template-columns: minmax(0, 1fr);
+      padding: 18px 0;
+    }
+    .ways u {
+      grid-column: 1;
+      grid-row: auto;
+      margin-top: 8px;
     }
     .ways p {
       font-size: 16px;

@@ -487,6 +487,29 @@ export function HomePage() {
             <h2 id="v">
               What happens <em>when you come in.</em>
             </h2>
+            {/* Laptop: one picture and four plain lines. Phone: the same four steps, swiped. */}
+            <figure className="fvp">
+              <img src="/images/stories/first-visit.jpg" alt="Dr. Gabi and a patient smiling over a tablet" loading="lazy" />
+              <span className="photo-note">Edited photo</span>
+            </figure>
+            <ol className="fvs">
+              <li>
+                <b>Tell us why you’re coming in.</b>
+                <p>“My gums bleed” is enough. Your visit starts there.</p>
+              </li>
+              <li>
+                <b>We look closely, and you see it too.</b>
+                <p>Close-up photos, a gum check, an oral cancer check, and a 3D scan with the full visit.</p>
+              </li>
+              <li>
+                <b>Dr. Gabi shows you what’s going on.</b>
+                <p>On the screen beside you, in plain words.</p>
+              </li>
+              <li>
+                <b>You leave with one clear plan.</b>
+                <p>What to do first, what can wait, and what we watch.</p>
+              </li>
+            </ol>
             <p className="cue">Swipe through your first visit.</p>
             <ul className="deck" id="visit-steps" tabIndex={0} aria-labelledby="v">
               <li>
@@ -557,19 +580,18 @@ export function HomePage() {
               </h3>
               <a href="/book/?way=insurance">
                 <b>With your insurance</b>
-                <p>We take PPO plans. The full visit is billed to your plan.</p>
+                <p>We take PPO plans and bill the full visit to yours.</p>
                 <u>Book with insurance</u>
               </a>
               <a href="/book/?way=member">
                 <b>As a member, $499 a year</b>
-                <p>No insurance needed. Your first visit and 3D scan are included, with unlimited cleanings and exams.</p>
+                <p>Your first visit, a 3D scan, and unlimited cleanings and exams.</p>
                 <u>Book as a member</u>
               </a>
               <a href="/book/?way=express">
                 <b>Express Visit, $99</b>
                 <p>
-                  Photos, a gum check and time with Dr. Gabi, with x-rays if you need them. The 3D scan isn’t
-                  included.
+                  Photos, a gum check and time with Dr. Gabi. X-rays if you need them, no 3D scan.
                 </p>
                 <u>Book an Express Visit</u>
               </a>
