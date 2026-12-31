@@ -314,10 +314,7 @@
       background: none; /* so each card stands out from the page */
     }
     .whole .lead,
-    .map,
-    .visit > .sub,
-    .mom,
-    .vis {
+    .map {
       display: none;
     }
     .visit > h2 {
@@ -375,6 +372,9 @@
     .deck h3 {
       margin: 5px 0 8px;
       font-size: 23px;
+    }
+    #visit-steps h3 em {
+      display: block;
     }
     .deck p {
       margin: 0;

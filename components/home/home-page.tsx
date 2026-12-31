@@ -487,7 +487,6 @@ export function HomePage() {
             <h2 id="v">
               What happens <em>when you come in.</em>
             </h2>
-            <p className="sub">Tell us one thing, and follow it through your first visit.</p>
             <p className="cue">Swipe through your first visit.</p>
             <ul className="deck" id="visit-steps" tabIndex={0} aria-labelledby="v">
               <li>
@@ -497,14 +496,11 @@ export function HomePage() {
                   <h3>
                     Tell us <em>why you’re coming in.</em>
                   </h3>
-                  <p>
-                    It can be as simple as “my gums bleed.” We read it before you arrive, so you never start from
-                    zero.
-                  </p>
+                  <p>“My gums bleed” is enough. Your visit starts there.</p>
                 </div>
               </li>
               <li>
-                <img src="/home/visit-scan.webp" alt="" loading="lazy" style={{ objectPosition: "50% 45%" }} />
+                <img src="/images/stories/story-dorothy.jpg" alt="" loading="lazy" style={{ objectPosition: "60% 60%" }} />
                 <div>
                   <small>Step 2 of 4</small>
                   <h3>
@@ -527,10 +523,7 @@ export function HomePage() {
                   <h3>
                     Dr. Gabi shows you <em>what’s going on.</em>
                   </h3>
-                  <p>
-                    For example, you might think you brush too hard. Dr. Gabi may see deeper gaps around your back
-                    teeth, where the bleeding starts.
-                  </p>
+                  <p>On the screen beside you, in plain words.</p>
                 </div>
               </li>
               <li>
@@ -545,18 +538,13 @@ export function HomePage() {
                   <h3>
                     You leave with <em>one clear plan.</em>
                   </h3>
-                  <p>What to do first, what can wait, and what we keep an eye on.</p>
+                  <p>What to do first, what can wait, and what we watch.</p>
                   <a className="pill" href="/book/">
                     Book your first visit
                   </a>
                 </div>
               </li>
             </ul>
-            <div className="mom" id="mom" />
-            <div className="vis">
-              <div className="film" id="film" />
-              <div className="vt" id="vt" aria-live="polite" />
-            </div>
           </section>
           <section className="end">
             <div className="ways">

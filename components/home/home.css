@@ -1058,14 +1058,6 @@
   .scene.nod {
     cursor: default;
   }
-  .qq {
-    margin: 6px 0 16px;
-  }
-  .qq > b {
-    display: block;
-    font: 600 17px/1.4 var(--sans);
-    margin-bottom: 13px;
-  }
   .opt {
     background: #fff;
   }
@@ -1311,219 +1303,65 @@
   .read p + p {
     margin-top: 8px;
   }
-  /* what one visit can pick up */
-  /* the visit: real rooms, real people, and one card that carries your words from the front desk to the plan */
+  /* the visit: four steps, all in view, nothing to tap. Phones swipe the same four cards (phone.css). */
   .visit {
     max-width: 1228px;
     margin: 0 auto;
-    padding: 56px 24px 96px;
+    padding: 56px 24px 28px;
   }
   .visit > h2 {
     font-size: var(--h2);
   }
-  .visit > .sub {
-    font-size: 19px;
-    color: var(--soft);
-    margin: 8px 0 22px;
+  @media not all and (max-width: 760px) and (orientation: portrait) {
+    #visit-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 28px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    #visit-steps li {
+      overflow: hidden;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+    #visit-steps img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+    #visit-steps li > div {
+      padding: 20px 22px 26px;
+    }
+    #visit-steps small {
+      font: 600 14px/1.3 var(--sans);
+      color: var(--link);
+    }
+    #visit-steps h3 {
+      margin: 7px 0 10px;
+      font-size: 22px;
+      line-height: 1.22;
+    }
+    #visit-steps h3 em {
+      display: block;
+    }
+    #visit-steps p {
+      margin: 0;
+      font: 17px/1.45 var(--serif);
+      color: var(--soft);
+    }
+    /* the three ways to book are right below */
+    #visit-steps .pill {
+      display: none;
+    }
   }
-  .mom {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-  .mom button {
-    background: none;
-    border: 0;
-    padding: 0 0 6px;
-    text-align: left;
-    font-weight: 600;
-    font-size: 16px;
-    color: var(--mute);
-    min-height: 48px;
-    transition: color 0.3s;
-  }
-  .mom button::before {
-    content: "";
-    display: block;
-    height: 4px;
-    border-radius: 9px;
-    background: rgba(14, 34, 64, 0.13);
-    margin-bottom: 11px;
-    transition: 0.4s;
-  }
-  .mom .done::before {
-    background: var(--blue);
-  }
-  .mom [aria-current="true"] {
-    color: var(--navy);
-  }
-  .mom [aria-current="true"]::before {
-    background: var(--navy);
-  }
-  .vis {
-    display: grid;
-    grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
-    height: 612px;
-    background: var(--warm);
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow: 0 34px 70px -56px rgba(14, 34, 64, 0.7);
-  }
-  .film {
-    position: relative;
-    overflow: hidden;
-    background: #d9d6d2;
-    isolation: isolate;
-  }
-  .film .xr {
-    animation: hp-show 0.7s ease both;
-  }
-  .note {
-    position: absolute;
-    left: 20px;
-    bottom: 20px;
-    width: min(330px, calc(100% - 40px));
-    background: rgba(255, 255, 255, 0.96);
-    border-radius: 16px;
-    padding: 14px 16px;
-    box-shadow: 0 24px 50px -24px rgba(14, 34, 64, 0.7);
-    animation: hp-rise 0.7s var(--ease) both;
-  }
-  .note .h {
-    display: grid;
-    grid-template-columns: 46px 1fr;
-    gap: 12px;
-    align-items: center;
-  }
-  .note img {
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    object-fit: cover;
-    object-position: 50% 88%;
-  }
-  .note small {
-    display: block;
-    font: 600 12.5px var(--sans);
-    color: var(--mute);
-  }
-  .note q {
-    font: italic 18px/1.3 var(--serif);
-    quotes: "“" "”";
-  }
-  .note ul {
-    list-style: none;
-    margin: 12px 0 0;
-    padding: 11px 0 0;
-    border-top: 1px solid var(--line);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px 14px;
-    font: 600 13.5px var(--sans);
-  }
-  .note li::before {
-    content: "✓";
-    color: var(--link);
-    margin-right: 6px;
-  }
-  .vt {
-    padding: 34px 32px 28px;
-    display: flex;
-    flex-direction: column;
-    overflow: auto;
-  }
-  .vt > * {
-    animation: hp-rise 0.5s var(--ease) both;
-  }
-  .vt h3 {
-    font-size: clamp(26px, 2.5vw, 34px);
-  }
-  .vt .x {
-    font-size: 18px;
-    color: var(--soft);
-    margin: 12px 0 20px;
-  }
-  .vt .acts {
-    margin-top: auto;
-    padding-top: 20px;
-  }
-  .vt .qq {
-    margin: 0;
-  }
-  .lk {
-    display: grid;
-    gap: 8px;
-  }
-  .lk button {
-    display: grid;
-    grid-template-columns: 24px 1fr;
-    gap: 2px 12px;
-    text-align: left;
-    border: 1.5px solid var(--line);
-    background: #fff;
-    border-radius: 16px;
-    padding: 13px 15px;
-    font-weight: 600;
-    font-size: 15.5px;
-    transition: 0.25s;
-  }
-  .lk button:hover {
-    border-color: var(--navy);
-  }
-  .lk i {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 1.5px rgba(14, 34, 64, 0.28);
-    display: grid;
-    place-items: center;
-    font: 700 12px var(--sans);
-    color: transparent;
-  }
-  .lk .on i {
-    background: var(--navy);
-    color: #fff;
-  }
-  .lk span {
-    grid-column: 2;
-    font: 16px/1.4 var(--serif);
-    color: var(--soft);
-    display: none;
-  }
-  .lk [aria-pressed="true"] {
-    border-color: var(--navy);
-  }
-  .lk [aria-pressed="true"] span {
-    display: block;
-  }
-  .pl {
-    margin: 0;
-  }
-  .pl div {
-    padding: 13px 0;
-    border-top: 1px solid var(--line);
-  }
-  .pl dt {
-    font: 600 14px var(--sans);
-    display: flex;
-    gap: 9px;
-    align-items: center;
-  }
-  .pl dd {
-    margin: 4px 0 0;
-    font-size: 17px;
-    line-height: 1.42;
-    color: var(--soft);
-  }
-  .two dd {
-    font-size: 19px;
-    color: var(--navy);
-  }
-  .two q {
-    font-style: italic;
-    quotes: "“" "”";
-    color: var(--soft);
+  @media (max-width: 1000px) {
+    #visit-steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
   }
   .ways {
     display: grid;
@@ -1570,55 +1408,8 @@
     .visit {
       padding: 56px 12px 64px;
     }
-    .visit > h2,
-    .visit > .sub {
+    .visit > h2 {
       padding: 0 4px;
-    }
-    .visit > .sub {
-      font-size: 17.5px;
-      margin-bottom: 20px;
-    }
-    .mom {
-      gap: 7px;
-      padding: 0 4px;
-      scroll-margin-top: 12px;
-    }
-    .mom button {
-      font-size: 13.5px;
-    }
-    .vis {
-      grid-template-columns: minmax(0, 1fr);
-      height: auto;
-      border-radius: 20px;
-    }
-    .film {
-      height: 92vw;
-      max-height: 440px;
-    }
-    .note {
-      left: 12px;
-      bottom: 12px;
-      width: calc(100% - 24px);
-      padding: 11px 13px;
-    }
-    .note ul {
-      margin-top: 9px;
-      padding-top: 8px;
-      gap: 3px 11px;
-      font-size: 12px;
-    }
-    .note li::before {
-      margin-right: 4px;
-    }
-    .vt {
-      padding: 24px 18px 22px;
-      overflow: visible;
-    }
-    .vt .acts .pill {
-      width: 100%;
-    }
-    .vt .opt {
-      padding: 0 17px;
     }
     .ways {
       grid-template-columns: minmax(0, 1fr);
@@ -2795,9 +2586,6 @@
     .eyebrow {
       font-size: 13px;
     }
-    .note ul {
-      font-size: 12.5px;
-    }
     .idp {
       font-size: 11.5px;
       gap: 8px;
@@ -2829,9 +2617,6 @@
     }
     .visit {
       padding: 44px 12px 48px;
-    }
-    .film {
-      height: 74vw;
     }
     .mem {
       padding: 40px 12px 48px;
