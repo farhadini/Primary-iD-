@@ -35,9 +35,13 @@ export type Landing = {
     parts: { t: string; p: string; at: number }[]
     note?: string
   }
+  /** The main button starts the Primary iD for this page's door; booking becomes the second link. */
+  idFirst?: boolean
+  /** The membership shown as the way in, in place of the price rows. `mine` is the card line this page is about. */
+  member?: { h: Heading; p: string; mine: string; alone: string }
   now?: { h: Heading; p: string; items: { t: string; p: string }[] }
   sort?: { h: Heading; p: string; options: { a: string; r: string }[] }
-  care: { h: Heading; p?: string; items: { t: string; p: string; href?: string; link?: string }[] }
+  care?: { h: Heading; p?: string; items: { t: string; p: string; href?: string; link?: string }[] }
   cost: { h: Heading; p: string; link?: { href: string; label: string }; rows: { t: string; p?: string; v: string }[] }
   who: { h: Heading; p: string; image?: string; quote?: { text: string; name: string } }
   faq: { q: string; a: string }[]

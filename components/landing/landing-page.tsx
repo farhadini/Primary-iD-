@@ -15,6 +15,16 @@ const MEMBER = { href: "/membership/", label: "See what membership includes" }
 export const Head = ({ h }: { h: Heading }) => <>{h[0]} {h[1] ? <em>{h[1]}</em> : null}</>
 
 /** Menu, footer and the .lp look, for pages that aren't built from the data. */
+// The lines on the membership card, as on /membership/. Numbers that must not drift: $499, $3,119.
+const MEMBER_CARD: [string, string][] = [
+  ["Unlimited cleanings and exams", "$1,125"],
+  ["A 3D scan of both jaws", "$500"],
+  ["Whitening in the chair, both arches", "$450"],
+  ["Oral cancer and sleep screening", "$225"],
+  ["Ozone, nitrous and x-rays", "$624"],
+  ["The longevity consultation", "$195"],
+]
+
 export function LandingShell({ children }: { children: ReactNode }) {
   return (
     <>
@@ -52,6 +62,7 @@ export function LandingPage({ page: p }: { page: Landing }) {
     <a className="pill" href={TEL}>Call (310) 826-8260</a>
   )
   const plan = p.kind === "plan"
+  const idHref = `/primary-id/?door=${p.pathway}`
   const now = p.now ? (
         <div className="now">
           <section className="sec">
@@ -73,9 +84,10 @@ export function LandingPage({ page: p }: { page: Landing }) {
             <h1><Head h={p.h1} /></h1>
             <p className="lead">{p.lead}</p>
             <div className="acts">
-              {p.callFirst ? call : <a className="pill" href={p.book.href}>{p.book.label}</a>}
-              <a className="txt" href="#ask">{p.second}</a>
+              {p.callFirst ? call : p.idFirst ? <a className="pill" href={idHref}>Start my Primary iD</a> : <a className="pill" href={p.book.href}>{p.book.label}</a>}
+              {p.idFirst ? <a className="txt" href={p.book.href}>{p.book.label}</a> : <a className="txt" href="#ask">{p.second}</a>}
             </div>
+            {p.idFirst ? <p className="idnote">A few questions about you, then your email. About two minutes to start.</p> : null}
             {plan ? null : <p className="proof"><i aria-hidden="true">★★★★★</i> <GoogleProof /></p>}
           </div>
           <div className="pic"><img className={p.image.kind} src={p.image.src} alt={p.image.alt} fetchPriority="high" /></div>
@@ -95,7 +107,8 @@ export function LandingPage({ page: p }: { page: Landing }) {
         </section>
       ) : null}
 
-      <section className="sec">
+{p.care ? (
+            <section className="sec">
         <div className="hd"><h2><Head h={p.care.h} /></h2>{p.care.p ? <p>{p.care.p}</p> : null}</div>
         <ul className="cards">
           {p.care.items.map((x) => (
@@ -107,9 +120,32 @@ export function LandingPage({ page: p }: { page: Landing }) {
           ))}
         </ul>
       </section>
+      ) : null}
 
       {plan ? now : null}
 
+      {p.member ? (
+        <section className="sec mem">
+          <div className="hd">
+            <h2><Head h={p.member.h} /></h2>
+            <p>{p.member.p}</p>
+            <div className="acts">
+              <a className="pill" href="/membership/">See the membership</a>
+            </div>
+            <p className="alone">{p.member.alone}</p>
+          </div>
+          <div className="mcard">
+            <p className="eb">The Primary iD founding membership</p>
+            <dl>
+              {MEMBER_CARD.map(([t, v]) => (
+                <div key={t} className={t === p.member!.mine ? "mine" : undefined}><dt>{t}</dt><dd>{v}</dd></div>
+              ))}
+              <div className="tot"><dt>At our regular fees</dt><dd><s>$3,119</s></dd></div>
+            </dl>
+            <p className="price"><b>$499</b> a year</p>
+          </div>
+        </section>
+      ) : (
       <section className="sec cost">
         <div className="hd">
           <h2><Head h={p.cost.h} /></h2>
@@ -122,6 +158,7 @@ export function LandingPage({ page: p }: { page: Landing }) {
           ))}
         </dl>
       </section>
+      )}
 
       <section className="who">
         <div>
@@ -143,6 +180,17 @@ export function LandingPage({ page: p }: { page: Landing }) {
 
       <Faq items={p.faq} />
 
+      {p.idFirst ? (
+        <section className="sec idend" id="ask">
+          <h2>Start with <em>your Primary iD.</em></h2>
+          <p>A few questions about you, then your email. Dr. Gabi reads your answers before he meets you.</p>
+          <div className="acts">
+            <a className="pill" href={idHref}>Start my Primary iD</a>
+            <a className="txt" href={p.book.href}>{p.book.label}</a>
+            <a className="txt" href={TEL}>Call (310) 826-8260</a>
+          </div>
+        </section>
+      ) : (
       <section className="sec ask" id="ask">
         <div className="hd">
           <h2><Head h={p.ask.h} /></h2>
@@ -153,6 +201,7 @@ export function LandingPage({ page: p }: { page: Landing }) {
         </div>
         <RequestForm page={p.slug} pathway={p.pathway} {...p.ask.form} />
       </section>
+      )}
     </LandingShell>
   )
 }

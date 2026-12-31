@@ -191,23 +191,27 @@ export const PAGES: Record<string, Landing> = {
     image: { src: "/home/c-white.webp", alt: "A fan of tooth shades from dark to white", kind: "ob" },
     book: book("cosmetic", "Book whitening"),
     second: "Ask us to call you",
-    sort: {
-      h: ["Fillings and crowns", "don’t whiten."],
-      p: "Whitening only changes natural teeth, so what is on your front teeth decides the plan.",
-      options: [
-        { a: "Nothing on your front teeth", r: "Then whitening alone may be enough. We check for decay first." },
-        { a: "A filling, crown or veneer", r: "Then we whiten first, and match that tooth afterward." },
-        { a: "You’re not sure", r: "That’s common. We’ll show you at your visit." },
+    idFirst: true,
+    film: {
+      src: "/films/whitening/whitening.mp4",
+      poster: "/films/whitening/poster.jpg",
+      alt: "A 3D film of stained teeth, how whitening gel works inside the tooth, and the brighter result",
+      length: 56.5,
+      eyebrow: "The film, 57 seconds",
+      h: ["See how", "whitening works."],
+      p: "No sound needed.",
+      parts: [
+        { t: "Today", p: "Color has built up over the years.", at: 0 },
+        { t: "First", p: "We check teeth and gums, then a cleaning.", at: 16 },
+        { t: "Whitening", p: "The gel works inside the tooth.", at: 24 },
+        { t: "Getting ready", p: "What to know before your visit.", at: 47 },
       ],
     },
-    care: {
-      h: ["What happens", "on the day"],
-      items: [
-        { t: "We check first", p: "Whitening over decay or a crack can hurt. We look for both before we start." },
-        { t: "We pick the shade", p: "You see where you are and where you could be, against your own skin and eyes." },
-        { t: "We whiten", p: "Your gums are covered, the gel goes on, and you can listen to something for an hour." },
-        { t: "You keep it", p: "We tell you what stains most in the first two days, and how to top it up." },
-      ],
+    member: {
+      h: ["Whitening is included", "in the membership."],
+      p: "One yearly price covers your whitening and the care around it. It isn’t insurance.",
+      mine: "Whitening in the chair, both arches",
+      alone: "Whitening without joining is $450.",
     },
     cost: {
       h: ["One price,", "both arches."],
