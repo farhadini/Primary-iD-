@@ -150,7 +150,7 @@ export async function FullArchPage() {
 
   return (
     <div className="fa">
-      <SiteHeader />
+      <SiteHeader callOnPhone />
       <main>
       <ServiceSchema
         serviceType="Dental Implants & Full Arch Restoration"

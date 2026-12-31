@@ -30,8 +30,8 @@ export const PALETTE = {
   accent: "#E8985E",
 } as const
 
-export function SiteHeader() {
-  return <SiteNav />
+export function SiteHeader({ callOnPhone = false }: { callOnPhone?: boolean } = {}) {
+  return <SiteNav callOnPhone={callOnPhone} />
 }
 
 export function SiteFooter() {

@@ -505,6 +505,136 @@ export const PAGES: Record<string, Landing> = {
     },
   },
 
+  "safe-mercury-removal": {
+    slug: "safe-mercury-removal",
+    name: "Safe mercury filling removal",
+    title: "Safe Mercury Filling Removal in Los Angeles",
+    description:
+      "Silver fillings taken out with the SMART steps in Brentwood, Los Angeles: a rubber cover, strong suction and your own clean air. We check first whether they need to come out at all.",
+    pathway: "preventive",
+    eyebrow: "Mercury-safe filling removal in Brentwood",
+    h1: ["Silver fillings out,", "the careful way."],
+    lead: "Silver fillings are about half mercury. If yours come out, we keep the dust and vapor away from you.",
+    image: { src: "/home/c-gums.webp", alt: "A dental mirror and a toothbrush", kind: "ob" },
+    book: book("preventive", "Book a filling check"),
+    second: "Ask us to call you",
+    sort: {
+      h: ["Not every silver filling", "has to come out."],
+      p: "The FDA does not advise taking out silver fillings that are in good shape. So we look first, and tell you what we see.",
+      options: [
+        { a: "It’s cracked or worn", r: "It’s time to replace it. A broken filling lets decay in under it." },
+        { a: "It looks fine", r: "You can leave it. We’ll check it at each visit and tell you if it changes." },
+        { a: "You want it out anyway", r: "That’s your choice. We’ll go over the trade-offs, then do it with every safety step." },
+        { a: "You’re pregnant or nursing", r: "Tell us. We’ll talk through the timing with you before anything is done." },
+      ],
+    },
+    care: {
+      h: ["Five steps", "keep it away from you."],
+      p: "This is the SMART way of working. We use it every time a silver filling comes out.",
+      items: [
+        { t: "A rubber cover", p: "It seals off the tooth, so no bits reach the rest of your mouth." },
+        { t: "Strong suction", p: "It sits right by the tooth and pulls away dust and vapor as we work." },
+        { t: "Your own clean air", p: "You breathe through a small nose mask while the filling comes out." },
+        { t: "Out in big pieces", p: "We cut the filling into chunks under cool water. Less drilling makes less vapor." },
+        { t: "A new filling, same visit", p: "Tooth-colored and bonded to the tooth. Larger ones get a ceramic piece made to fit." },
+      ],
+    },
+    cost: {
+      h: ["The safety steps", "don’t cost extra."],
+      p: "You pay for the new filling, not for the way we take the old one out. Most PPO plans pay part of it. You get the fee in writing first.",
+      rows: [
+        ...FIRST_VISIT_ROWS.slice(0, 2),
+        { t: "Tooth-colored filling", p: "Per side of the tooth", v: "$300 to $500" },
+        { t: "Ceramic inlay or onlay", p: "For a larger filling", v: "$1,200 to $1,800" },
+      ],
+    },
+    who: {
+      h: ["We’d rather look", "than push."],
+      p: "Dr. Gabi is a prosthodontist. Rebuilding teeth is his field. He’ll show you each silver filling on screen and tell you which ones he would replace, and which he’d leave alone.",
+    },
+    faq: [
+      { q: "Is it safe to take them out?", a: "Drilling a silver filling lets off mercury vapor. The steps on this page keep most of it away from you. That is why we use them every time." },
+      { q: "How long does it take?", a: "About 60 to 90 minutes for one side of your mouth. That covers taking the old fillings out and putting the new ones in." },
+      { q: "How many visits will I need?", a: "We do up to three or four fillings a visit. A mouth with eight to ten silver fillings takes three or four visits, a few weeks apart." },
+      { q: "Will my health get better?", a: "We can’t promise that. Some people feel better. Many notice no change. We can promise it will be done with care." },
+      PPO,
+      { q: "Do I need to get ready?", a: "We send you a short guide before your visit. If you see a doctor about mercury, tell us, and we’ll plan around their advice." },
+    ],
+    ask: {
+      h: ["Not sure they", "need to come out?"],
+      p: "Leave your number. We’ll call, hear what worries you, and set up a time to look.",
+      form: {
+        reason: "Mercury filling removal",
+        visit: "Filling check",
+        question: { key: "count", q: "How many silver fillings do you have?", options: ["One or two", "Three to five", "More", "Not sure"] },
+        submit: "Call me about my fillings",
+        purpose: "to set up your filling check",
+      },
+    },
+  },
+
+  "wholistic-dentistry": {
+    slug: "wholistic-dentistry",
+    name: "Integrative dentistry",
+    title: "Wholistic (Holistic) Dentist in Los Angeles",
+    description:
+      "An integrative dentist in Brentwood, Los Angeles. One first visit looks at your teeth, gums, bite, breathing and sleep, and you leave with a plain plan.",
+    pathway: "preventive",
+    eyebrow: "Integrative dentistry in Brentwood",
+    h1: ["A dentist who looks at", "more than teeth."],
+    lead: "Your mouth is part of your body. We check your gums, your bite, your breathing and your sleep in one visit.",
+    image: { src: "/home/c-longevity.webp", alt: "A small glass vial", kind: "ob" },
+    book: book("preventive", "Book a first visit"),
+    second: "Ask us to call you",
+    sort: {
+      h: ["Start with", "what you came for."],
+      p: "People find us for different reasons. Each one has a clear first step.",
+      options: [
+        { a: "A dentist who sees the whole picture", r: "Book the full first visit. It takes about 90 minutes, and nothing is rushed." },
+        { a: "Silver fillings", r: "We check each one, and take them out with extra safety steps if they need to go." },
+        { a: "Snoring or poor sleep", r: "We screen how you breathe and sleep, and send you to a sleep doctor if it needs a closer look." },
+        { a: "Gums that bleed", r: "We measure them tooth by tooth, find out why, and treat it." },
+      ],
+    },
+    care: {
+      h: ["One visit,", "five things checked"],
+      items: [
+        { t: "Teeth and gums", p: "Every tooth, and the gum around it, measured and shown to you on screen." },
+        { t: "Your bite and jaw", p: "How your teeth meet, and signs that you clench or grind." },
+        { t: "Breathing and sleep", p: "A few questions and a look at your airway on the 3D scan." },
+        { t: "What’s in your mouth", p: "We note old fillings and metals, and use tooth-colored materials for new work." },
+        { t: "Your Primary iD", p: "Your answers in five parts of health, in one place you can come back to.", href: "/five-dimensions/", link: "See the Primary iD" },
+      ],
+    },
+    cost: {
+      h: ["The first visit is", "the same for everyone."],
+      p: "How you pay decides the price, not how closely we look.",
+      rows: FIRST_VISIT_ROWS,
+    },
+    who: {
+      h: ["Trained to rebuild teeth.", "Careful about when."],
+      p: "Dr. Gabi is a prosthodontist. He’ll tell you what needs care now, what can wait, and what to leave alone.",
+    },
+    faq: [
+      { q: "Is this holistic dentistry?", a: "Some people call it holistic, biological or wholistic. We say integrative. It means we treat your mouth as part of your body." },
+      { q: "Do you place silver fillings?", a: "No. New fillings here are tooth-colored." },
+      { q: "Is this instead of my doctor?", a: "No. We share what we find, and you can take it to your own doctor." },
+      PPO,
+      { q: "How long is the first visit?", a: "About 90 minutes with insurance or as a member. The $99 Express Visit takes about 40 minutes." },
+    ],
+    ask: {
+      h: ["Tell us what", "you’re looking for."],
+      p: "Leave your number. We’ll call and help you pick the right first visit.",
+      form: {
+        reason: "Integrative first visit",
+        visit: "First visit",
+        question: { key: "why", q: "What brings you in?", options: ["A full checkup", "Silver fillings", "Sleep or breathing", "Something else"] },
+        submit: "Call me about a first visit",
+        purpose: "to set up your first visit",
+      },
+    },
+  },
+
   "emergency-dentist": {
     slug: "emergency-dentist",
     name: "Emergency dentist",
