@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────
-// The Google tag and the one website conversion Google Ads counts.
+// The Google tag and the three website conversions Google Ads counts.
 //
 // Source of truth: Primary iD Project, "7 Systems/Google Ads account reset
 // (27 Oct 2026).md", section 4 (Asset Map OPS-18). Change the record first,
@@ -10,7 +10,7 @@
 // identifiers that appear in the page source of any site that carries a tag;
 // they are not secrets. NEXT_PUBLIC_GOOGLE_TAG_ID can override the tag ID.
 //
-// The conversion is "Consult card submitted" (label hGeLCNqYgYUYENqn0f4o),
+// The first is "Consult card submitted" (label hGeLCNqYgYUYENqn0f4o),
 // counted once per click. It fires only after /api/lead/ confirms the request
 // landed, never on the button. Nothing about the person goes with it: no name,
 // phone, answers or value. Enhanced conversions are off in the account.
@@ -20,14 +20,14 @@ export const GOOGLE_TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "GT-NNXWS9
 
 export const CONSULT_CONVERSION = "AW-11002991578/hGeLCNqYgYUYENqn0f4o"
 
-// "Visit booked" on /book/. Google Ads has no conversion for it yet: create one
-// in the account, then put its label here. Until then nothing is counted.
-export const BOOKED_CONVERSION: string | null = null
+// "Visit booked": the calendar on /book/ confirmed a booking. Created in Google
+// Ads 31 Dec 2026, counted once per click, enhanced conversions off.
+export const BOOKED_CONVERSION = "AW-11002991578/KEe7CJa7vdkdENqn0f4o"
 
 // "Visit requested": every other request for a call, from the landing pages, the
-// aligner page, /book/ and the Primary iD questions. Same as above: create it in
-// Google Ads, put its label here, and all of them count.
-export const REQUEST_CONVERSION: string | null = null
+// aligner page, /book/ and the Primary iD questions. Created 31 Dec 2026, same
+// settings, and it does not steer bidding.
+export const REQUEST_CONVERSION = "AW-11002991578/Co9ECJO7vdkdENqn0f4o"
 
 type Gtag = (...args: unknown[]) => void
 
@@ -47,12 +47,12 @@ export function countRequest(body: unknown) {
   const r = body as { phase?: string; assessmentId?: string; visit?: string; leadSource?: { from?: string } } | null
   if (!r?.assessmentId || r.phase !== "request") return
   if (r.visit === "Virtual consult" && r.leadSource?.from === "dental-implant") trackConsultSubmitted(r.assessmentId)
-  else if (REQUEST_CONVERSION) track(REQUEST_CONVERSION, r.assessmentId)
+  else track(REQUEST_CONVERSION, r.assessmentId)
 }
 
 /** Fire "Visit booked" once, after the calendar confirms it. */
 export function trackVisitBooked(requestId: string) {
-  if (BOOKED_CONVERSION) track(BOOKED_CONVERSION, requestId)
+  track(BOOKED_CONVERSION, requestId)
 }
 
 function track(conversion: string, requestId: string) {
