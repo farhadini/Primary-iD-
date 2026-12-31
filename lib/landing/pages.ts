@@ -590,7 +590,7 @@ export const PAGES: Record<string, Landing> = {
       h: ["Start with", "what you came for."],
       p: "People find us for different reasons. Each one has a clear first step.",
       options: [
-        { a: "A dentist who sees the whole picture", r: "Book the full first visit. It takes about 90 minutes, and nothing is rushed." },
+        { a: "A dentist who sees the whole picture", r: "Book the full first visit. Nothing is rushed." },
         { a: "Silver fillings", r: "We check each one, and take them out with extra safety steps if they need to go." },
         { a: "Snoring or poor sleep", r: "We screen how you breathe and sleep, and send you to a sleep doctor if it needs a closer look." },
         { a: "Gums that bleed", r: "We measure them tooth by tooth, find out why, and treat it." },
@@ -608,7 +608,7 @@ export const PAGES: Record<string, Landing> = {
     },
     cost: {
       h: ["Two first visits.", "Pick by how you pay."],
-      p: "With insurance or as a member, you get the full visit, about 90 minutes. The $99 Express Visit is shorter, about 40 minutes, with no 3D scan.",
+      p: "With insurance or as a member, you get the full visit with the 3D scan. The $99 Express Visit is shorter, with no 3D scan.",
       rows: FIRST_VISIT_ROWS,
     },
     who: {
@@ -620,7 +620,6 @@ export const PAGES: Record<string, Landing> = {
       { q: "Do you place silver fillings?", a: "No. New fillings here are tooth-colored." },
       { q: "Is this instead of my doctor?", a: "No. We share what we find, and you can take it to your own doctor." },
       PPO,
-      { q: "How long is the first visit?", a: "About 90 minutes with insurance or as a member. The $99 Express Visit takes about 40 minutes." },
     ],
     ask: {
       h: ["Tell us what", "you’re looking for."],
