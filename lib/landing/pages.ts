@@ -215,7 +215,7 @@ export const PAGES: Record<string, Landing> = {
       rows: [
         { t: "Whitening in the chair", p: "Top and bottom", v: "$450" },
         { t: "As a member", p: "Once a year, with your cleanings, exams and 3D scan, for $499 a year.", v: "Included" },
-        { t: "New here?", p: "We see you for a first visit before we whiten.", v: "From $99" },
+        { t: "New here?", p: "We see you for a first visit before we whiten. It’s billed to your PPO plan, or $99 as an Express Visit.", v: "First visit" },
       ],
     },
     who: {
@@ -583,7 +583,7 @@ export const PAGES: Record<string, Landing> = {
     eyebrow: "Integrative dentistry in Brentwood",
     h1: ["A dentist who looks at", "more than teeth."],
     lead: "Your mouth is part of your body. The full first visit checks your gums, your bite, your breathing and your sleep.",
-    image: { src: "/home/c-longevity.webp", alt: "A small glass vial", kind: "ob" },
+    image: { src: "/home/c-breath.webp", alt: "A sprig of mint in a glass of water", kind: "ob" },
     book: book("preventive", "Book a first visit"),
     second: "Ask us to call you",
     sort: {

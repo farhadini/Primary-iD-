@@ -32,7 +32,7 @@ const footerLinks = [
     { label: "Jaw pain and grinding", href: "/jaw-pain/" },
     { label: "Longevity", href: "/longevity/" },
     { label: "Safe mercury removal", href: "/safe-mercury-removal/" },
-    { label: "Holistic dentistry", href: "/wholistic-dentistry/" },
+    { label: "Integrative dentistry", href: "/wholistic-dentistry/" },
   ]},
   { heading: "Learn", links: [
     { label: "The Primary iD", href: "/five-dimensions/" },
