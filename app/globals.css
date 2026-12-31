@@ -497,20 +497,6 @@ img, video, svg, canvas { max-width: 100%; }
   .os-row { grid-template-columns: 112px minmax(0, 1fr) 40px !important; gap: 10px !important; }
 }
 
-/* Small label on a photo that was edited. Its parent holds the photo and must be positioned. */
-span.photo-note.photo-note.photo-note {
-  position: absolute;
-  right: 12px;
-  top: 12px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: rgba(14, 34, 64, 0.5);
-  color: #fff;
-  font: 500 11px/1.3 var(--sans);
-}
-.photo-wrap,
-.med:has(> .photo-note),
-li:has(> .photo-note) {
-  position: relative;
-}
+/* A photo that fills its column. */
+.photo-wrap { position: relative; }
 .photo-wrap { align-self: stretch; }

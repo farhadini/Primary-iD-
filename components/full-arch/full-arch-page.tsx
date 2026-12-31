@@ -220,7 +220,7 @@ export async function FullArchPage() {
           </figure>
         </div>
         <div className="fa-in fa-doc">
-          <YouTubeFacade id={MEET_DOCTOR_VIDEO.id} title={MEET_DOCTOR_VIDEO.title} poster={MEET_DOCTOR_VIDEO.poster} note={MEET_DOCTOR_VIDEO.note} />
+          <YouTubeFacade id={MEET_DOCTOR_VIDEO.id} title={MEET_DOCTOR_VIDEO.title} poster={MEET_DOCTOR_VIDEO.poster} />
           <ul>{TRAINING.map(t => <li key={t.head}><h3>{t.head}</h3><p>{t.body}</p></li>)}</ul>
         </div>
         <div className="fa-in">

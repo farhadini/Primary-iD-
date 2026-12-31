@@ -139,7 +139,7 @@ export const EXPLAINER_VIDEO = { id: "gUk2lot7W7k", title: "What All-on-4 is, an
 
 // "Meet the Doctor - Dr Tzur S. Gabi DMD" on the practice channel. Its upload
 // date and length are not confirmed, so it has no VideoObject schema yet.
-export const MEET_DOCTOR_VIDEO = { id: "6-PaAY5zcsI", title: "Meet Dr. Gabi", poster: "/images/stories/first-visit-wide.jpg", note: "Edited photo" }
+export const MEET_DOCTOR_VIDEO = { id: "6-PaAY5zcsI", title: "Meet Dr. Gabi", poster: "/images/stories/first-visit-wide.jpg" }
 
 // Why Dr. Gabi, for full-arch and complex cases. Every line restates something
 // already published on /about/. Nothing here compares him to other dentists.
@@ -493,7 +493,7 @@ export async function ImplantPage({ variant = "full-arch" }: { variant?: Implant
       <section id="dr-gabi" className="imp-sec">
         <div className="doc-grid" style={{ maxWidth: 1180, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }}>
           <figure style={{ margin: 0 }}>
-            <YouTubeFacade id={MEET_DOCTOR_VIDEO.id} title={MEET_DOCTOR_VIDEO.title} poster={MEET_DOCTOR_VIDEO.poster} note={MEET_DOCTOR_VIDEO.note} />
+            <YouTubeFacade id={MEET_DOCTOR_VIDEO.id} title={MEET_DOCTOR_VIDEO.title} poster={MEET_DOCTOR_VIDEO.poster} />
             <figcaption style={{ fontFamily: SANS, fontSize: 12.5, lineHeight: 1.55, color: T.muted, marginTop: 14 }}>
               Press play to meet Dr. Gabi.
             </figcaption>

@@ -351,7 +351,6 @@ export function HomePage() {
             {/* Laptop: one picture and four plain lines. Phone: the same four steps, swiped. */}
             <figure className="fvp">
               <img src="/images/stories/first-visit.jpg" alt="Dr. Gabi and a patient smiling over a tablet" loading="lazy" />
-              <span className="photo-note">Edited photo</span>
             </figure>
             <ol className="fvs">
               <li>
@@ -402,7 +401,6 @@ export function HomePage() {
                   loading="lazy"
                   style={{ objectPosition: "50% 40%" }}
                 />
-                <span className="photo-note">Edited photo</span>
                 <div>
                   <small>Step 3 of 4</small>
                   <h3>

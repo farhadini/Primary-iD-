@@ -115,7 +115,6 @@ export function LandingPage({ page: p }: { page: Landing }) {
           {p.who.image ? (
             <div className="photo-wrap">
               <img className="photo" src={p.who.image} alt="Dr. Tzur Gabi" loading="lazy" />
-              <span className="photo-note">Edited photo</span>
             </div>
           ) : (
             <img src="/home/gabi.webp" alt="Dr. Tzur Gabi" loading="lazy" />

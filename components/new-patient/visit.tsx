@@ -62,7 +62,6 @@ function Media({ step, r }: { step: Step; r: Reason }) {
       return (
         <>
           <img src="/images/stories/first-visit.jpg" alt="Dr. Gabi and a patient smiling over a tablet" loading="lazy" style={{ objectPosition: "50% 30%" }} />
-          <span className="photo-note">Edited photo</span>
         </>
       )
     case "plan":

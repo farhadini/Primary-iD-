@@ -112,7 +112,7 @@ export function AboutPage() {
 
           <section className="idea" aria-labelledby="idea">
             <div className="vid">
-              <YouTubeFacade id="6-PaAY5zcsI" title="Meet Dr. Gabi" poster="/images/stories/first-visit-wide.jpg" note="Edited photo" />
+              <YouTubeFacade id="6-PaAY5zcsI" title="Meet Dr. Gabi" poster="/images/stories/first-visit-wide.jpg" />
             </div>
             <div>
               <h2 id="idea">
@@ -258,7 +258,6 @@ export function AboutPage() {
               </h2>
               <div className="photo-wrap">
                 <img src="/about/dr-gabi-plan.webp" width={630} height={700} alt="Dr. Gabi talking through a plan at Primary" loading="lazy" />
-                <span className="photo-note">Edited photo</span>
               </div>
             </div>
             <ol className="yrs">
