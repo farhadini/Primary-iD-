@@ -1,0 +1,5 @@
+.newyear { max-width: 1180px; margin: 0 auto; padding: clamp(28px, 5vw, 64px) 24px clamp(56px, 7vw, 96px); text-align: center; }
+.newyear h1 { margin: 0; font: 600 var(--h1) / 1.08 var(--sans); letter-spacing: -0.028em; color: var(--navy); text-wrap: balance; }
+.newyear h1 em { font: italic 400 1em / 1.08 var(--serif); color: var(--blue); white-space: nowrap; }
+.newyear p { margin: 14px 0 26px; font: 400 18px / 1.5 var(--serif); color: var(--soft); }
+.newyear video { display: block; width: min(100%, 380px); aspect-ratio: 9 / 16; margin: 0 auto; border-radius: var(--r-pic); background: var(--navy); }
