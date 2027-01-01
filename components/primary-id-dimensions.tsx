@@ -32,7 +32,7 @@ export default function PrimaryIdDimensions() {
           <span className="eyebrow">Your Primary iD</span>
           <h2 id="pidd-h">Know where you stand <em>before you sit in the chair.</em></h2>
           <p className="lede">
-            Forty questions, about six minutes. Your Primary iD shows where you are strong and where a first visit would move you most, and Dr. Gabi reads it before he meets you.
+            Forty questions, about six minutes. Your Primary iD shows where you are strong and where a first visit would move you most.
           </p>
         </div>
 

@@ -262,7 +262,7 @@ function IdPreview() {
             <>
               <div className="qstep">Done · three of forty</div>
               <div className="qtext">That is two dimensions, barely started.</div>
-              <p className="sdek" style={{ marginTop: 18, maxWidth: "46ch" }}>The full Primary iD is forty questions across all five, and it takes about four minutes. Your dentist reads it before they meet you.</p>
+              <p className="sdek" style={{ marginTop: 18, maxWidth: "46ch" }}>The full Primary iD is forty questions across all five, and it takes about four minutes. It’s where your first visit starts.</p>
               <div className="qbar">
                 <div className="dashes"><i className="on" /><i className="on" /><i className="on" /></div>
                 <button type="button" className="qback" onClick={restart}>← Start again</button>

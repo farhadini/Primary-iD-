@@ -29,7 +29,7 @@ export const TEAM: TeamMember[] = [
   {
     name: "Dr. Tzur Gabi",
     role: "Prosthodontist",
-    line: "Reads your Primary iD before the exam, then goes through it with you and tells you what the exam shows.",
+    line: "Goes through your Primary iD with you, examines your mouth, and tells you what the exam shows.",
     photo: "/team/gabi.webp",
   },
   {

@@ -44,6 +44,13 @@
 //     watches: in pain, asked to book, or under 18.
 //   - On completion the full answers are kept on the contact as a note.
 //
+// NEW PATIENTS WHO ALREADY BOOKED (Jan 2027). `patientType: "booked"` comes from
+// the Primary iD opened after booking (?for=booked). They have a time, so they are
+// not a lead to call: no "Primary iD Lead" or "Appointment Request" tag, no card on
+// the Journey board and no new lead workflow. Booked is their word, not proof, so
+// nothing here says the visit is on the schedule. Text consent is not asked in that
+// path, so no consent tag or field is written over what the contact already has.
+//
 // THE ALIGNER DOOR'S SMILE QUIZ (Oct 2026). Door "aligners" (was "orthofx").
 // Questions 1 to 3 ride in `pf` (what = the aligner goal, wear_tolerance,
 // ortho_history) and land in pathfinder_answers as before. Questions 4 to 8
@@ -308,6 +315,7 @@ export async function POST(request: Request) {
     // Existing patient mode is also returning, so R1 holds for it everywhere below.
     const isExisting = b.patientType === "existing"
     const isReturning = b.newOrReturning === "returning" || isExisting
+    const isBooked = b.patientType === "booked"
     // Once the Primary iD is complete, every later save says so too. A tag or a
     // stage that only rides on the "complete" call is lost if another save
     // lands after it.
@@ -338,7 +346,7 @@ export async function POST(request: Request) {
       : /mail/i.test(src.utm_source ?? "") ? "Email" : "Website"
     const wantsVisit = isExisting && (b.wantsVisit === true || b.phase === "visit-request")
     const isMinor = isExisting && b.minor === true
-    const needsCall = isExisting && (priority === "urgent" || wantsVisit || isMinor)
+    const needsCall = (isBooked && b.inPain === true) || isExisting && (priority === "urgent" || wantsVisit || isMinor)
     // Where they came from (spec P1-01 L3). Kept to tags and the source line:
     // both always land, whereas a custom field missing in GHL sinks the whole upsert.
     const fromPage = clip(src.from)
@@ -369,8 +377,9 @@ export async function POST(request: Request) {
       : ""
 
     const tags = [
-      isReturning ? "Existing patient" : "Primary iD Lead",
+      isReturning ? "Existing patient" : isBooked ? "Says they booked" : "Primary iD Lead",
       isExisting ? "Primary iD: existing patient"
+        : isBooked ? "Primary iD: after booking"
         : isReturning ? "Primary iD — Existing patient request"
         : b.mode === "score" ? "Primary iD — Score Only" : "Primary iD — Appointment Request",
       b.newOrReturning ? `Patient: ${isReturning ? "Returning" : "New"}` : null,
@@ -409,7 +418,8 @@ export async function POST(request: Request) {
       // The tag every SMS workflow must filter on. Absence of
       // "SMS Consent: Yes" is the only thing standing between a bulk send
       // and a TCPA claim, so it is written on EVERY phase, not just the gate.
-      consentGiven ? "SMS Consent: Yes" : "SMS Consent: No",
+      // Not asked after booking, so nothing is written over an earlier answer.
+      isBooked ? null : consentGiven ? "SMS Consent: Yes" : "SMS Consent: No",
       inClinic ? "Source: In-clinic" : null,
       isTest ? "Test contact" : null,
       fromPage ? `From: ${fromPage}` : null,
@@ -457,7 +467,7 @@ export async function POST(request: Request) {
       // Stored as the decision, the moment, and the exact wording shown.
       // Carriers and plaintiffs both ask the same question: what did this
       // person actually agree to, and when. These three fields answer it.
-      { key: "sms_consent",       field_value: consentGiven ? "yes" : "no" },
+      { key: "sms_consent",       field_value: isBooked ? "" : consentGiven ? "yes" : "no" },
       { key: "sms_consent_at",    field_value: consent.at ?? "" },
       { key: "sms_consent_text",  field_value: consentGiven ? `[${consent.version ?? ""}] ${consent.text ?? ""}`.trim() : "" },
       { key: "sms_consent_source",field_value: consent.source ?? "" },
@@ -608,7 +618,7 @@ export async function POST(request: Request) {
             console.error("[lead] note failed:", e)
           }
         }
-      } else if (contactId && !inClinic && !isReturning) {
+      } else if (contactId && !inClinic && !isReturning && !isBooked) {
         await syncOpportunity(
           contactId,
           (isTest ? "TEST · " : "") + [f.firstName, f.lastName].filter(Boolean).join(" "),
@@ -620,7 +630,7 @@ export async function POST(request: Request) {
       // Enrol only on the request, so re-sends don't double-enrol. ("gate" is the
       // pre-spec name for the same moment.)
       const wf = b.mode === "score" ? WF_SCORE : WF_APPT
-      if (contactId && wf && !isReturning && (b.phase === "request" || b.phase === "gate")) {
+      if (contactId && wf && !isReturning && !isBooked && (b.phase === "request" || b.phase === "gate")) {
         const w = await fetch(
           `https://services.leadconnectorhq.com/contacts/${contactId}/workflow/${wf}`,
           { method: "POST", headers: H, body: JSON.stringify({}) },

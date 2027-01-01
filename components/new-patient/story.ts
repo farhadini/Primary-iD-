@@ -60,7 +60,7 @@ export const STEPS: Step[] = [
     key: "tell",
     short: "At home",
     title: "Tell us what you want",
-    line: "Answer a few questions about your mouth, sleep, food and family. That’s your Primary iD, and we read it before you arrive.",
+    line: "Answer a few questions about your mouth, sleep, food and family. That’s your Primary iD, and it’s where your visit starts.",
     who: { name: "Cesar", photo: "/team/cesar.webp", does: "helps you book" },
   },
   {

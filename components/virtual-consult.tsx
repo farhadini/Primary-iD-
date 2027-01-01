@@ -405,7 +405,7 @@ export function VirtualConsult({ track = "consult", cta, place }: {
         {more ? (
           <div className="vc-more">
             <h4>While you wait, finish your Primary iD.</h4>
-            <p>What you just told us is already in it. The rest takes about six minutes, and Dr. Gabi reads it before he meets you.</p>
+            <p>What you just told us is already in it. The rest takes about six minutes, and it’s where your visit starts.</p>
             <a href={more}>Keep going</a>
           </div>
         ) : null}

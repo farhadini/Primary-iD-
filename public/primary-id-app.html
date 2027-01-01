@@ -632,8 +632,31 @@
     S.prefill["oral.lastexam"]=true; S.prefill["oral.lastxray"]=true;
   }
   function stopExisting(){
-    S.patientType=""; delete S.prefill["oral.lastexam"]; delete S.prefill["oral.lastxray"];
+    if(isExisting()) S.patientType=""; delete S.prefill["oral.lastexam"]; delete S.prefill["oral.lastxray"];
   }
+  // BOOKED MODE (?for=booked, from the booking page's last screen, or "I've booked
+  // my first visit" on the second screen here).
+  //
+  // A new patient who already has a time. They keep the same questions, scoring
+  // and reveal, and skip what booking already settled: how they pay, the visit
+  // request, "nothing is booked until you have spoken", and date of birth, sex and
+  // address. Their time stays in Subscribili, which does not pass the booking to us
+  // yet, so first name and mobile are asked once here to match the two.
+  // ?way= says which visit they chose. It is their word, not proof of a booking:
+  // the lead route never moves a card to Appointment booked because of it.
+  var FOR_BOOKED = /[?&]for=booked\b/i.test((location.search||"")+(location.hash||""));
+  var BOOKED_WAYS = {
+    insurance: { visit:"New patient visit", pay:"PPO" },
+    member:    { visit:"Member first visit", pay:"Self-pay" },
+    express:   { visit:"Express Visit", pay:"Self-pay" }
+  };
+  function isBooked(){ return S.patientType==="booked"; }
+  function startBooked(){
+    S.patientType="booked"; S.newRet="new";
+    var m=/[?&]way=([a-z]+)/i.exec(location.search||""), k=m?m[1].toLowerCase():"";
+    if(Object.prototype.hasOwnProperty.call(BOOKED_WAYS,k)){ S.visit=BOOKED_WAYS[k].visit; S.insurance.type=BOOKED_WAYS[k].pay; }
+  }
+  function stopBooked(){ if(isBooked()){ S.patientType=""; S.visit=""; S.insurance.type=""; } }
   // Who goes through it with them, and when.
   function reviewLine(){
     return IS_CLINIC ? "Your care team will go through it with you today."
@@ -885,7 +908,7 @@
       + '<h1 class="head">'+d.heroH+'</h1>'
       + '<div class="promise">'
         + '<div><b>1</b>About two minutes to request your visit. A person from our team then calls you to confirm it.</div>'
-        + '<div><b>2</b>About six more to build your Primary iD, which Dr. Gabi reads before he meets you.</div>'
+        + '<div><b>2</b>About six more to build your Primary iD, which is where your visit starts.</div>'
       + '</div>'
       + '<div class="actions"><button class="cta blue" id="go">Begin</button></div>',
       0);
@@ -922,7 +945,7 @@
   // The booking menu (spec: "The first visit each answer leads to"). V1: what is
   // shown here must match that table. V3: no credit, no "free", no range.
   var VISITS = {
-    ppo:     { key:"New patient visit · with insurance", name:"Your new patient visit", len:"About 90 minutes",
+    ppo:     { key:"New patient visit · with insurance", name:"Your new patient visit", len:"About 60 minutes",
                inc:"Photos, x-rays, a 3D CBCT scan and vitals, plus a 3D scan of your teeth when it is needed. An exam with Dr. Gabi and a conversation about your plan.",
                exc:"", price:"Billed to your plan. We check your benefits with you before the visit." },
     express: { key:"Express Visit · $99", name:"The Express Visit", len:"40 minutes",
@@ -1287,6 +1310,93 @@
     S.wantsVisit=true; save(); pidLead("visit-request");
   }
 
+  // ── BOOKED (see BOOKED MODE above) ────────────────────────────────────────
+  function scrBookedStart(){
+    S.at="bstart";
+    function v(id){ var el=document.getElementById(id); return el?el.value.trim():""; }
+    show(
+      coach("<p>You have your time, so there is nothing to request here.</p>")
+      + '<h1 class="head">Now let\'s get <em>ready for you</em>.</h1>'
+      + '<p class="lede">About six minutes of questions about you. Use the mobile number you booked with, so we can match this to your visit.</p>'
+      + '<div class="fieldgrid">'
+        + '<div class="field"><label>First name</label><input id="b_first" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" value="'+esc(S.name||"")+'" /></div>'
+        + '<div class="field"><label>Mobile</label><input id="b_phone" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="done" placeholder="(___) ___-____" value="'+esc(S.demo.phone||"")+'" /><div class="fielderr" id="e_phone"></div></div>'
+      + '</div>'
+      + '<div class="actions"><button class="cta blue" id="go" disabled>Start my Primary iD</button><button class="ghost" id="notyet">I haven\'t booked yet</button></div>',
+      0);
+    var go=document.getElementById("go");
+    function chk(){
+      go.disabled=!(v("b_first") && cleanMobile(v("b_phone")));
+      document.getElementById("e_phone").textContent=(v("b_phone") && !cleanMobile(v("b_phone"))) ? "Please enter a 10-digit US mobile number." : "";
+    }
+    ["b_first","b_phone"].forEach(function(id){ document.getElementById(id).oninput=chk; });
+    var f0=document.getElementById("b_first"); if(!f0.value) f0.focus(); chk();
+    go.onclick=function(){
+      S.name=v("b_first"); S.demo.phone=fmtMobile(cleanMobile(v("b_phone")));
+      // No text consent here: booking has its own. The lead route leaves the
+      // consent record alone when the question was not asked.
+      S.leadFired=true; S.requestedAt=(new Date()).toISOString();
+      pidLead("booked");
+      updateTwin("Booked, "+esc(S.name.split(" ")[0])+".");
+      if(S.reason || doorCfg().reason) routePF(); else scrBookedWhy();
+    };
+    document.getElementById("notyet").onclick=function(){ try{ window.top.location.href="/book/"; }catch(e){ location.href="/book/"; } };
+  }
+
+  function scrBookedWhy(){
+    S.at="bwhy";
+    var tiles=REASONS.map(function(r){ return '<div class="tile why'+(S.reason===r.k?" sel":"")+'" data-k="'+r.k+'"><div class="tchk"></div><div class="tt">'+r.t+'</div><div class="td">'+r.d+'</div></div>'; }).join("");
+    show(
+      coach("<p>Thank you, "+esc((S.name||"").split(" ")[0])+". First, the reason you booked.</p>")
+      + '<h1 class="head">What <em>brings you in</em>?</h1>'
+      + '<div class="grid">'+tiles+'</div>'
+      + '<div class="addfield"><input id="rdetail" type="text" maxlength="200" placeholder="Want to say more? (optional)" value="'+esc(S.reasonDetail||"")+'" /></div>'
+      + '<div class="actions"><button class="cta" id="go"'+(S.reason?'':' disabled')+'>Continue</button><button class="ghost" id="back">Back</button></div>',
+      0);
+    var go=document.getElementById("go");
+    Array.prototype.forEach.call(document.querySelectorAll(".tile.why"),function(t){
+      t.onclick=function(){ S.reason=t.getAttribute("data-k"); go.disabled=false;
+        Array.prototype.forEach.call(document.querySelectorAll(".tile.why"),function(x){x.classList.toggle("sel",x===t);}); };
+    });
+    go.onclick=function(){ S.reasonDetail=document.getElementById("rdetail").value.trim(); routePF(); };
+    document.getElementById("back").onclick=scrBookedStart;
+  }
+
+  // Asked of everyone who booked. A yes gets the phone number now: their visit may
+  // be days away, and nobody here is promised a call we cannot see being made.
+  function scrBookedPain(){
+    S.at="bpain";
+    var opts=[["yes","Yes, I'm in pain right now"],["no","No"]].map(function(o){
+      var sel=(S.inPain===true&&o[0]==="yes")||(S.inPain===false&&o[0]==="no");
+      return '<button class="opt'+(sel?" sel":"")+'" data-v="'+o[0]+'"><span>'+o[1]+'</span><span class="chk"></span></button>';
+    }).join("");
+    show(
+      coach("<p>One quick one before we start.</p>")
+      + '<h1 class="head">Are you in <em>pain</em> right now?</h1>'
+      + '<div class="opts">'+opts+'</div>'
+      + '<div class="actions"><button class="ghost" id="back">Back</button></div>',
+      0);
+    Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(o){
+      o.onclick=function(){ S.inPain = o.getAttribute("data-v")==="yes";
+        Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(x){x.classList.toggle("sel",x===o);});
+        pidLead("progress");
+        setTimeout(S.inPain ? scrBookedPainNote : bookedQuestions, 240); };
+    });
+    document.getElementById("back").onclick=function(){ if(doorCfg().reason) scrBookedStart(); else scrBookedWhy(); };
+  }
+  function scrBookedPainNote(){
+    S.at="bpainnote";
+    show(
+      coach("<p>Thank you for telling us.</p>")
+      + '<h1 class="head">Please <em>call us now</em>.</h1>'
+      + '<p class="lede">Call '+esc(CALL_FROM)+' and tell us it hurts, so we can look for an earlier time. We\'re open Monday to Thursday 9 to 6, and Friday 9 to 5. Your booked time stays yours until you change it.</p>'
+      + '<div class="actions"><a class="cta blue" style="text-decoration:none;display:inline-flex;align-items:center" target="_top" href="tel:+13108268260">Call '+esc(CALL_FROM)+'</a><button class="ghost" id="go">Keep going with my Primary iD</button><button class="ghost" id="back">Back</button></div>',
+      0);
+    document.getElementById("go").onclick=bookedQuestions;
+    document.getElementById("back").onclick=scrBookedPain;
+  }
+  function bookedQuestions(){ if(S.pfTrack==="alignment" && !S.align.smile_done) scrYourSmile(); else scrGoals(); }
+
   // P1-07: THE BRIDGE. The request is acknowledged in one breath, and the
   // patient is invited to keep going while they are here.
   function idAnswered(){ var n=0; DIMS.forEach(function(d){ (S.scores[d.key]||[]).forEach(function(x){ if(x!=null) n++; }); }); return n; }
@@ -1299,7 +1409,7 @@
         coach("<p>Thank you, "+first+". Because you are in pain, you are first on our list.</p>")
         + '<h1 class="head">Your request is <em>in</em>.</h1>'
         + '<p class="lede">'+esc(CALLER)+', your '+esc(ROLE)+', will call you '+esc(w)+' from '+esc(CALL_FROM)+'. You do not need to do anything else now. If the pain gets worse, call us on that number.</p>'
-        + '<p class="lede" style="margin-top:22px">If you feel up to it while you wait, you can finish your Primary iD now. It takes about six minutes, and Dr. Gabi reads it before he sees you.</p>'
+        + '<p class="lede" style="margin-top:22px">If you feel up to it while you wait, you can finish your Primary iD now. It takes about six minutes.</p>'
         // Offered, not pushed (spec P1-07): two equal quiet choices, no call to action.
         + '<div class="actions"><button class="ghost" id="go">Finish my Primary iD now</button><button class="ghost" id="later">Finish later</button></div>',
         1);
@@ -1312,7 +1422,7 @@
       + '<h1 class="head">Your request is <em>in</em>.</h1>'
       + '<div class="steps">'
         + '<div class="stepitem"><div class="num" style="font-style:normal">&check;</div><div style="flex:1"><h4>Your visit request</h4><p>Done. Your answers so far are already part of your Primary iD.</p></div></div>'
-        + '<div class="stepitem"><div class="num">2</div><div style="flex:1"><h4>Your Primary iD</h4><p>About six minutes. Dr. Gabi reads it before he meets you, so your visit starts with what matters to you. It is yours to keep.</p></div></div>'
+        + '<div class="stepitem"><div class="num">2</div><div style="flex:1"><h4>Your Primary iD</h4><p>About six minutes, so your visit starts with what matters to you.</p></div></div>'
       + '</div>'
       + '<div class="actions"><button class="cta blue" id="go">Finish my Primary iD</button><button class="ghost" id="later">Finish later</button></div>',
       1);
@@ -1339,7 +1449,7 @@
       var b=this, done=function(){ b.textContent="Link copied"; };
       try{ navigator.clipboard.writeText(link).then(done,function(){ window.prompt("Copy this link:", link); }); }catch(e){ window.prompt("Copy this link:", link); }
     };
-    document.getElementById("back").onclick=scrBridge;
+    document.getElementById("back").onclick=isBooked() ? scrHow : scrBridge;
   }
 
   // ── GHL capture ───────────────────────────────────────────────────────────
@@ -1475,7 +1585,7 @@
   function pidLead(phase){
     var body; try{ body=leadBody(phase); }catch(e){ return; }
     if(body.answers){ S.noteSent=true; save(); }
-    if(phase==="request" || phase==="verify" || phase==="visit-request" || (phase==="complete" && body.answers)){
+    if(phase==="request" || phase==="booked" || phase==="verify" || phase==="visit-request" || (phase==="complete" && body.answers)){
       var tries=0;
       (function attempt(){
         post(body).catch(function(){
@@ -1541,7 +1651,11 @@
       else if(at==="done") scrYours();
       else if(at==="xminor") scrUnder18();
       else if(at==="xpain") scrExistingPain();
-      else if(isExisting()) scrGoals();
+      else if(at==="bstart") scrBookedStart();
+      else if(at==="bwhy") scrBookedWhy();
+      else if(at==="bpain") scrBookedPain();
+      else if(at==="bpainnote") scrBookedPainNote();
+      else if(isExisting() || isBooked()) scrGoals();
       else scrBridge();
       return true;
     }catch(e){ return false; }
@@ -1553,12 +1667,12 @@
     if(t==="alignment") scrPathfinderAlign();
     else if(t==="secondop") scrPathfinderSO();
     else if(t==="restorative") scrPathfinder();
-    else if(t==="pain") scrPathfinderPain();
+    else if(t==="pain" && !isBooked()) scrPathfinderPain();
     else afterPF();
   }
-  function backFromPF(){ scrStart(); }
+  function backFromPF(){ if(!isBooked()) scrStart(); else if(doorCfg().reason) scrBookedStart(); else scrBookedWhy(); }
   // After the Pathfinder: the pain question, unless pain is already the reason.
-  function afterPF(){ if(pfTrack()==="pain") scrPay(); else scrPain(); }
+  function afterPF(){ if(isBooked()) scrBookedPain(); else if(pfTrack()==="pain") scrPay(); else scrPain(); }
 
   // 2 — WHY (the single most important signal: what actually brought them in)
   var REASONS=[
@@ -1573,7 +1687,7 @@
   // reason is already set; on the general door they pick it here.
   function scrStart(){
     var askWhy = !doorCfg().reason;
-    var nr=[["new","I'm new to Primary","This would be my first visit"],["returning","I've been to Primary before","I'm already a patient"]].map(function(o){
+    var nr=[["new","I'm new to Primary","This would be my first visit"],["booked","I've booked my first visit","I already have a time"],["returning","I've been to Primary before","I'm already a patient"]].map(function(o){
       return '<div class="tile nr'+(S.newRet===o[0]?" sel":"")+'" data-k="'+o[0]+'"><div class="tchk"></div><div class="tt">'+o[1]+'</div><div class="td">'+o[2]+'</div></div>';
     }).join("");
     var tiles=REASONS.map(function(r){ var sel=S.reason===r.k;
@@ -1592,7 +1706,7 @@
       0);
     var go=document.getElementById("go"), det=document.getElementById("rdetail");
     if(det && S.reasonDetail) det.value=S.reasonDetail;
-    function chk(){ go.disabled = !(S.newRet==="returning" || (S.newRet==="new" && (!askWhy || S.reason))); }
+    function chk(){ go.disabled = !(S.newRet==="returning" || S.newRet==="booked" || (S.newRet==="new" && (!askWhy || S.reason))); }
     Array.prototype.forEach.call(document.querySelectorAll(".tile.nr"),function(t){
       t.onclick=function(){ S.newRet=t.getAttribute("data-k");
         Array.prototype.forEach.call(document.querySelectorAll(".tile.nr"),function(x){x.classList.toggle("sel",x===t);});
@@ -1609,6 +1723,8 @@
     chk();
     go.onclick=function(){
       if(det && det.value.trim()) S.reasonDetail=det.value.trim();
+      if(S.newRet==="booked"){ stopExisting(); startBooked(); scrBookedStart(); return; }
+      stopBooked();
       if(S.newRet==="returning") scrReturnChoice(); else { stopExisting(); routePF(); }
     };
     document.getElementById("back").onclick=scrWelcome;
@@ -1848,7 +1964,7 @@
     wireChips(S.align);
     document.querySelector(".chipset").addEventListener("click", function(){ try{ pidSync(); }catch(e){} });
     document.getElementById("go").onclick=function(){ S.align.smile_done=true; scrGoals(); };
-    document.getElementById("back").onclick=scrBridge;
+    document.getElementById("back").onclick=isBooked() ? scrBookedPain : scrBridge;
   }
   function finishAlign(){
     // Every aligner answer reaches the call, not just the first (data map).
@@ -1910,8 +2026,9 @@
       coach("<p>Most care looks everywhere but here. Your mouth is the front door to the rest of your body — closest to your heart and brain, and where inflammation begins.</p><p>"+(S.first?"We start with what you picked, then look at the rest.":"We start there, then follow what runs through it.")+" You'll leave with your <em>Primary iD</em> — a living record you own.</p>")
       + '<h1 class="head">Five dimensions. <em>One you.</em></h1>'
       + '<div class="steps">'+rows+'</div>'
-      + '<div class="actions"><button class="cta blue" id="go">'+(DIMS[0].key==="oral"?"Start with my mouth":"Start with "+esc(DIMS[0].name).toLowerCase())+'</button><span class="hint">You\'ll see your foundation and your clearest next step</span></div>',
+      + '<div class="actions"><button class="cta blue" id="go">'+(DIMS[0].key==="oral"?"Start with my mouth":"Start with "+esc(DIMS[0].name).toLowerCase())+'</button>'+(isBooked()?'<button class="ghost" id="later">Finish later</button>':'<span class="hint">You\'ll see your foundation and your clearest next step</span>')+'</div>',
       2);
+    var lt=document.getElementById("later"); if(lt) lt.onclick=scrLater;
     document.getElementById("go").onclick=function(){
       S.di=0; S.qi=0; scrDimIntro();
     };
@@ -2062,8 +2179,9 @@
       8);
     wireChips(S.records);
     // Existing patients skip the essentials: date of birth was asked up front,
-    // and legal sex and address are already in their chart.
-    document.getElementById("go").onclick=function(){ if(isExisting()) scrComplaint(); else scrEssentials(); };
+    // and legal sex and address are already in their chart. People who booked
+    // gave all three to Subscribili when they booked.
+    document.getElementById("go").onclick=function(){ if(isExisting() || isBooked()) scrComplaint(); else scrEssentials(); };
     document.getElementById("back").onclick=scrSafety;
   }
 
@@ -2135,7 +2253,7 @@
       9);
     var cc=document.getElementById("cc"); cc.focus();
     document.getElementById("go").onclick=function(){ S.complaint=cc.value.trim(); scrReveal(); };
-    document.getElementById("back").onclick=function(){ if(isExisting()) scrRecords(); else scrEssentials(); };
+    document.getElementById("back").onclick=function(){ if(isExisting() || isBooked()) scrRecords(); else scrEssentials(); };
   }
 
   // reveal
@@ -2223,6 +2341,8 @@
       nowBody="A longevity baseline: your gums, sleep, food and family history, read with your score. Your first lever: <b>"+esc(lever.d.name)+"</b> ("+lever.v+")."+flagNote; }
     else if(rec==="emergency"){ nowTitle="Your emergency visit — we'll get you seen";
       nowBody="We get you seen and out of pain first"+(S.reasonDetail?" — “"+esc(S.reasonDetail)+"”":"")+", then baseline <b>"+esc(lever.d.name)+"</b> ("+lever.v+") once you're comfortable."+flagNote; }
+    // They have a visit on the calendar. Never name a different one here.
+    if(isBooked()){ nowTitle="Your first visit"; nowBody=nowLead+"<b>"+esc(lever.d.name)+"</b> ("+lever.v+"), your clearest lever toward "+goalTxt+"."+flagNote; }
     show(
       coach("<p>Here's the point of all of this. Your baseline isn't the finish line — it's where your care journey begins. Here's what we'd recommend, in order.</p>")
       + '<h1 class="head">Your recommended <em>care journey</em>.</h1>'
@@ -2246,10 +2366,10 @@
     var scoreChips=DIMS.map(function(d){ var v=dimScore(d.key);
       return '<div class="bscore"><div class="n">'+v+'</div><div class="l">'+esc(d.name.split(" ")[0])+'</div></div>'; }).join("");
     var saved=[];
-    saved.push("Medical & dental history · complete");
+    saved.push("Your five dimensions · answered");
     if(S.insurance.type) saved.push("Insurance · "+esc(S.insurance.type));
     var plats=(S.records.platforms||[]).filter(function(p){return p!=="None";});
-    if(plats.length) saved.push("Connecting: "+plats.join(", "));
+    if(plats.length) saved.push("You use: "+plats.join(", "));
     var ex=isExisting();
     // Until the patient portal exists, an existing patient's Primary iD is not
     // portable, so this screen does not say it is (design section 3).
@@ -2267,21 +2387,22 @@
         ? coach("<p>This part is just for you.</p>")
           + '<h1 class="head">This one\'s <em>yours</em>.</h1>'
           + '<p class="lede">Your Primary iD is with your care team now, and it grows with every visit.</p>'
-        : coach("<p>This part is just for you. Everything you shared is saved, private, and portable — it's yours to keep.</p>")
+        : coach("<p>This part is just for you. Your Primary iD is saved on this phone or computer. Open your link here to see it again.</p>")
           + '<h1 class="head">This one\'s <em>yours</em>.</h1>'
-          + '<p class="lede">Your Primary iD lives here — a living record you own and take with you. It grows every visit.</p>')
+          + '<p class="lede">This is your starting point. We go through it together at your visit, and it grows from there.</p>')
       + '<div class="brief">'
         + '<div class="bhead"><div class="bname">'+esc(S.name||"You")+'<small>Your Primary iD</small></div>'
           + '<div class="bcomp"><div class="n">'+c+'</div><div class="t" style="color:'+ct.c+'">'+esc(ct.w)+'</div></div></div>'
         + '<div class="brow"><div class="bk">Your five dimensions</div><div class="bscores">'+scoreChips+'</div></div>'
         + (S.goals.length?'<div class="brow"><div class="bk">What matters to you</div><div class="bv">'+esc(S.goals.map(goalOf).join(" · "))+'</div></div>':'')
         + (S.complaint?'<div class="brow"><div class="bk">In your words</div><div class="bv">“'+esc(S.complaint)+'”</div></div>':'')
-        + '<div class="brow"><div class="bk">Saved to your record</div><div class="bchips"><span>'+saved.map(esc).join('</span><span>')+'</span></div></div>'
+        + '<div class="brow"><div class="bk">What you told us</div><div class="bchips"><span>'+saved.map(esc).join('</span><span>')+'</span></div></div>'
       + '</div>'
       + DISCLAIM
-      + (ex ? visitBox : '<p class="foot-note">No forms. Your record is private and portable — it moves with you.</p>')
+      + (ex ? visitBox : '')
       // S3: no second Book button. The request already went in at P1-06.
-      + (S.leadFired && !ex ? '<div class="insight"><div class="il">Your visit</div><p>Your request is in. '+esc(CALLER)+' will call you '+esc(callWindow())+' from '+esc(CALL_FROM)+' to confirm your time. You will meet Dr. Gabi, and the team confirms your Primary iD with you at the visit.</p></div>' : '')
+      + (isBooked() ? '<div class="insight"><div class="il">Your visit</div><p>You\'re booked. Come at the time you picked, and bring this phone if your Primary iD is on it. To change your time, call '+esc(CALL_FROM)+'.</p></div>' : '')
+      + (S.leadFired && !ex && !isBooked() ? '<div class="insight"><div class="il">Your visit</div><p>Your request is in. '+esc(CALLER)+' will call you '+esc(callWindow())+' from '+esc(CALL_FROM)+' to confirm your time. You will meet Dr. Gabi, and the team confirms your Primary iD with you at the visit.</p></div>' : '')
       + '<div class="actions"><button class="cta" id="copy">Copy my link</button><button class="ghost" id="back">Back</button>'
       + (IS_CLINIC ? '<button class="ghost" id="prov" style="margin-left:auto;opacity:.6">Provider view (team only)</button>' : '') + '</div>',
       10);
@@ -2368,6 +2489,10 @@
         applyDoor("general");
         startExisting();
         scrWelcomeBack();
+      } else if(FOR_BOOKED){
+        applyDoor(dp || "general");
+        startBooked();
+        scrBookedStart();
       } else {
         applyDoor(dp || "general");
         applyPreview();

@@ -83,9 +83,12 @@ export function Booking({ door }: { door?: string }) {
     window.scrollTo({ top: 0 })
   }
 
-  const primaryId = `/primary-id/${door ? `?door=${door}` : ""}`
-
   const way = view === "booked" ? fromAddress() : view
+  // The Primary iD opens knowing they have a time, so it never asks them to
+  // request one. Existing patients go to their own version of it.
+  const primaryId = way === "existing"
+    ? "/primary-id/?for=existing"
+    : `/primary-id/?for=booked${way !== "choose" && way !== "booked" ? `&way=${way}` : ""}${door ? `&door=${door}` : ""}`
   const due = way === "member" || way === "express" ? pay[way] : undefined
 
   if (view === "booked" && due)
@@ -109,7 +112,7 @@ export function Booking({ door }: { door?: string }) {
         <div role="status">
           <p className="eb" style={{ margin: 0 }}>You’re booked</p>
           <h1 style={{ marginTop: 12 }}>Now help us <em>get ready for you.</em></h1>
-          <p>Build your Primary iD before you come in. Dr. Gabi reads your answers first, so your visit starts with you and not a clipboard.</p>
+          <p>Build your Primary iD before you come in. It takes about six minutes, and your visit starts with what matters to you.</p>
           <div className="acts">
             <a className="pill" href={primaryId}>Build my Primary iD</a>
             <a className="txt" href="/new-patient/">What happens at your visit</a>
