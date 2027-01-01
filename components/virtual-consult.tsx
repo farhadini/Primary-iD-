@@ -266,6 +266,7 @@ export function VirtualConsult({ track = "consult", cta, place }: {
     const data = new FormData(e.currentTarget)
     const firstName = String(data.get("firstName") || "").trim()
     const mobile = String(data.get("phone") || "").trim()
+    const email = String(data.get("email") || "").trim()
     if (!isMobile(mobile)) { setPhoneError(true); return }
     setPhoneError(false)
     const consent = data.get("smsConsent") === "on"
@@ -277,7 +278,7 @@ export function VirtualConsult({ track = "consult", cta, place }: {
       mode: "appt",
       phase: "request",
       assessmentId: assessmentId.current,
-      form: { firstName, mobile, reason: T.reason },
+      form: { firstName, mobile, ...(email ? { email } : {}), reason: T.reason },
       inPain,
       visit: T.visit,
       idStatus: "Pathfinder",
@@ -304,7 +305,7 @@ export function VirtualConsult({ track = "consult", cta, place }: {
       const ref = assessmentId.current
       try {
         localStorage.setItem(`pid:v1:${ref}`, JSON.stringify({
-          at: track === "aligners" ? "smile" : "goals", name: firstName, demo: { phone: mobile }, newRet: "new", door: T.pathway, reason: "fix",
+          at: track === "aligners" ? "smile" : "goals", name: firstName, demo: { phone: mobile, ...(email ? { email } : {}) }, newRet: "new", door: T.pathway, reason: "fix",
           visit: T.visit, inPain, pf: answers, pfTrack: T.pfTrack, pathfinder: true,
           smsConsent: body.smsConsent, leadFired: true, requestedAt: at,
         }))
@@ -363,6 +364,12 @@ export function VirtualConsult({ track = "consult", cta, place }: {
             First name
             <input id={id("name")} name="firstName" type="text" autoComplete="given-name" autoCapitalize="words" enterKeyHint="next" required style={{ ...input, marginTop: 6 }} />
           </label>
+          {track === "aligners" ? (
+            <label htmlFor={id("email")} style={{ fontFamily: SANS, fontSize: 13, fontWeight: 600, color: NAVY }}>
+              Email
+              <input id={id("email")} name="email" type="email" autoComplete="email" autoCapitalize="off" spellCheck={false} enterKeyHint="next" required style={{ ...input, marginTop: 6 }} />
+            </label>
+          ) : null}
           <label htmlFor={id("phone")} style={{ fontFamily: SANS, fontSize: 13, fontWeight: 600, color: NAVY }}>
             Mobile number
             <input id={id("phone")} name="phone" type="tel" autoComplete="tel" inputMode="tel" enterKeyHint="send" required aria-invalid={phoneError} aria-describedby={phoneError ? id("phone-error") : undefined} style={{ ...input, marginTop: 6, borderColor: phoneError ? DANGER : LINE }} />
@@ -405,7 +412,7 @@ export function VirtualConsult({ track = "consult", cta, place }: {
         {more ? (
           <div className="vc-more">
             <h4>While you wait, finish your Primary iD.</h4>
-            <p>What you just told us is already in it. The rest takes about six minutes, and Dr. Gabi reads it before he meets you.</p>
+            <p>{track === "aligners" ? "What you just told us is already in it. The rest takes about six minutes." : "What you just told us is already in it. The rest takes about six minutes, and Dr. Gabi reads it before he meets you."}</p>
             <a href={more}>Keep going</a>
           </div>
         ) : null}

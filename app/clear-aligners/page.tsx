@@ -1,4 +1,4 @@
-import { Faq, LandingShell } from "@/components/landing/landing-page"
+import { Faq, LandingShell, Member } from "@/components/landing/landing-page"
 import { GoogleProof } from "@/components/google-rating"
 import { BreadcrumbSchema, FAQPageSchema, ServiceSchema } from "@/components/schema"
 import MobileStickyCTA from "@/components/mobile-sticky-cta"
@@ -11,7 +11,7 @@ import "@/components/aligner-page/aligner.css"
 
 // The clear aligner page. Ads land here: SiteNav hides the menu for an ad click by itself.
 // Search ad groups point at #smile, #life, #finish and #years. Keep those anchors.
-// One ask on the whole page: the three questions at #ask, then a call.
+// One ask on the whole page: the start of the Primary iD at #ask (three questions, then name, email and mobile; P1-04, P1-06), then a call.
 //
 // Not shown until signed off (lib/aligner-page.ts): the fee, OrthoFX's wear-time wording, Dr. Gabi's credentials line, the 3D preview.
 // The films (cleared by Farhad, 21 Oct 2026) each sit with the question they answer: journey under the opening,
@@ -31,11 +31,11 @@ const NOTICE = [
 const LIFE = [
   { t: "Out when you eat", p: "And for any drink but water. Brush, then back in." },
   { t: "In for the rest", p: "Work, calls, the gym, sleep. They’re clear." },
-  { t: "Hours you can keep", p: "Dr. Gabi sets them with you, around your real day." },
+  { t: "Hours you can keep", p: "Set with you, around your real day." },
 ]
 
 const ORDER = [
-  { img: "/home/c-straight.webp", t: "1. Straighten", p: "Aligners move your teeth to where Dr. Gabi has planned them." },
+  { img: "/home/c-straight.webp", t: "1. Straighten", p: "Aligners move your teeth to where your plan puts them." },
   { img: "/home/c-white.webp", t: "2. Brighten", p: "Whitening once they’re straight, so the color comes out even." },
   { img: "/home/c-makeover.webp", t: "3. Then decide", p: "Bonding or veneers only where they still add something. You may not want any." },
 ]
@@ -50,7 +50,7 @@ const V = "/videos/new-patient/"
 const STEPS: RunStep[] = [
   {
     key: "tell", short: "Today", title: "Tell us what bothers you",
-    line: "Three quick questions here, then a call to talk it through.",
+    line: "Three quick questions start your Primary iD. Then a call to talk it through.",
     media: (
       <div className="scr"><div className="phn" aria-hidden="true">
         <small>Question 1 of 3</small>
@@ -100,7 +100,7 @@ const YEARS = [
 ]
 
 const VERSUS = [
-  { part: "Your doctor", us: "Dr. Gabi, a prosthodontist", them: "A dentist or an orthodontist" },
+  { part: "Your doctor", us: "A prosthodontist plans it", them: "A dentist or an orthodontist" },
   { part: "Before teeth move", us: "Gums, bite and decay, checked first", them: "Ask what they check" },
   { part: "Your aligner", us: "Matched to your case: AirFlex™ by OrthoFX, or another", them: "Often the one brand they carry" },
   { part: "Your fee", us: "One fee, first retainers included", them: "Ask if retainers cost extra" },
@@ -109,7 +109,6 @@ const VERSUS = [
 
 const COST = [
   { t: "Included", p: "Your plan, every aligner, your check-ins, your first retainers and a year of checks", v: "One fee" },
-  { t: "As a member", p: "Membership is $499 a year", v: "10% off" },
   { t: "With insurance", p: "Some plans cover part of it", v: "We check for you" },
   { t: "FSA or HSA", p: "You get an itemized receipt. Your plan decides", v: "Often, yes" },
 ]
@@ -221,12 +220,20 @@ export default function ClearAlignersPage() {
         </section>
       </div>
 
+      <Member id="membership" m={{
+        h: ["Members pay", "10% less for aligners."],
+        p: "One yearly price covers your cleanings, exams and whitening. It isn’t insurance.",
+        mine: "",
+        alone: "You can become a member later.",
+        extra: ["Your aligners", "10% off"],
+      }} />
+
       <Faq items={FAQ} heading={["What people", "ask first"]} />
 
       <section className="sec ask" id="ask">
         <div className="hd">
-          <h2>Three questions. <em>Then we call you.</em></h2>
-          <p>Tap the answers that sound like you. Cesar from our team calls to talk it through. It’s complimentary.</p>
+          <h2>Start your <em>Primary iD.</em></h2>
+          <p>Three questions, then your email. Cesar from our team calls to talk it through. It’s complimentary.</p>
           <div className="acts">
             <a className="txt" href={PHONE.href}>Or call {PHONE.display}</a>
             <a className="txt" href="/book/">Or book a first visit</a>

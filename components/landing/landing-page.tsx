@@ -25,6 +25,33 @@ const MEMBER_CARD: [string, string][] = [
   ["The longevity consultation", "$195"],
 ]
 
+/** The membership as the special way in: the card from /membership/, with this page's line marked. */
+export function Member({ m, id }: { m: { h: Heading; p: string; mine: string; alone: string; extra?: [string, string] }; id?: string }) {
+  return (
+    <section className="sec mem" id={id}>
+      <div className="hd">
+        <h2><Head h={m.h} /></h2>
+        <p>{m.p}</p>
+        <div className="acts">
+          <a className="pill" href="/membership/">See the membership</a>
+        </div>
+        <p className="alone">{m.alone}</p>
+      </div>
+      <div className="mcard">
+        <p className="eb">The Primary iD founding membership</p>
+        <dl>
+          {MEMBER_CARD.map(([t, v]) => (
+            <div key={t} className={t === m.mine ? "mine" : undefined}><dt>{t}</dt><dd>{v}</dd></div>
+          ))}
+          <div className="tot"><dt>At our regular fees</dt><dd><s>$3,119</s></dd></div>
+          {m.extra ? <div className="mine"><dt>{m.extra[0]}</dt><dd>{m.extra[1]}</dd></div> : null}
+        </dl>
+        <p className="price"><b>$499</b> a year</p>
+      </div>
+    </section>
+  )
+}
+
 export function LandingShell({ children }: { children: ReactNode }) {
   return (
     <>
@@ -125,26 +152,7 @@ export function LandingPage({ page: p }: { page: Landing }) {
       {plan ? now : null}
 
       {p.member ? (
-        <section className="sec mem">
-          <div className="hd">
-            <h2><Head h={p.member.h} /></h2>
-            <p>{p.member.p}</p>
-            <div className="acts">
-              <a className="pill" href="/membership/">See the membership</a>
-            </div>
-            <p className="alone">{p.member.alone}</p>
-          </div>
-          <div className="mcard">
-            <p className="eb">The Primary iD founding membership</p>
-            <dl>
-              {MEMBER_CARD.map(([t, v]) => (
-                <div key={t} className={t === p.member!.mine ? "mine" : undefined}><dt>{t}</dt><dd>{v}</dd></div>
-              ))}
-              <div className="tot"><dt>At our regular fees</dt><dd><s>$3,119</s></dd></div>
-            </dl>
-            <p className="price"><b>$499</b> a year</p>
-          </div>
-        </section>
+        <Member m={p.member} />
       ) : (
       <section className="sec cost">
         <div className="hd">
